@@ -1,7 +1,7 @@
 enum UserRole {Committee, Voter}
 enum ElectionStatus {Upcoming, Active, Closed}
 
-class User{
+export class User{
     constructor(
         public user_id: number,
         public user_email: string,
@@ -11,7 +11,7 @@ class User{
     ){}
 }
 
-class Election{
+export class Election{
     constructor(
         public election_id: number,
         public election_title: string,
@@ -26,7 +26,7 @@ class Election{
     ){}
 }
 
-class ElectionPosition{
+export class ElectionPosition{
     constructor(
         public position_id: number,
         public election_id: number,
@@ -34,7 +34,7 @@ class ElectionPosition{
     ){}
 }
 
-class ElectionMember {
+export class ElectionMember {
     constructor(
         public election_id: number,
         public user_id: number,
@@ -42,7 +42,7 @@ class ElectionMember {
     ){}
 }
 
-class ElectionCandidate{
+export class ElectionCandidate{
     constructor(
         public candidate_id: number,
         public election_id: number,
@@ -52,7 +52,7 @@ class ElectionCandidate{
     ){}
 }
 
-class VotingToken{
+export class VotingToken{
     constructor(
         public token_id: number,
         public voter_id: number,
@@ -62,13 +62,13 @@ class VotingToken{
     ){}
 }
 
-class Vote{
+export class Vote{
     constructor(
         public vote_id: number,
         public token_hash: string,
         public election_id: number,
         public position_id: number,
-        public candidate_id: number,
+        public candidate_ids: number[],
         public voted_at: Date,
     ){}
 }
