@@ -1,4 +1,4 @@
-enum UserRole {Committee, Voter, Admin}
+enum UserRole {Committee, Voter}
 enum ElectionStatus {Upcoming, Active, Closed}
 
 class User{
@@ -7,7 +7,6 @@ class User{
         public user_email: string,
         public user_firstname: string,
         public user_lastname: string,
-        public user_role: UserRole,
         public user_created_at: Date,
     ){}
 }
@@ -22,10 +21,12 @@ class Election{
         public election_status: ElectionStatus,
         public election_created_by: number,
         public election_created_at: Date,
+        public election_candidates: ElectionCandidate,
+        public election_members: ElectionMember[],
     ){}
 }
 
-class Position{
+class ElectionPosition{
     constructor(
         public position_id: number,
         public election_id: number,
@@ -33,9 +34,18 @@ class Position{
     ){}
 }
 
-class Candidate{
+class ElectionMember {
+    constructor(
+        public election_id: number,
+        public user_id: number,
+        public user_role: UserRole,
+    ){}
+}
+
+class ElectionCandidate{
     constructor(
         public candidate_id: number,
+        public election_id: number,
         public position_id: number,
         public user_id: number,
         public candidate_manifesto: string,
