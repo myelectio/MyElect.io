@@ -1,5 +1,5 @@
 import Image from "next/image";
-import monashLogo from "@/assets/monash-logo-mono.svg"
+import monashLogo from "@/assets/monash-logo-mono.svg";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 
