@@ -1,8 +1,9 @@
 import { IconArrowLeft } from "@tabler/icons-react";
-import { SignupForm } from "@/components/signup-form";
+import { CandidateSelection } from "@/components/candidate-selection";
+import { ElectionInfo } from "@/components/election-info";
 import { Button } from "@/components/ui/button";
 
-export default function SignupPage() {
+export default function CastPage() {
 	return (
 		<div className="grid min-h-svh lg:grid-cols-2">
 			<div className="flex flex-col gap-4 p-6 md:p-10">
@@ -13,16 +14,14 @@ export default function SignupPage() {
 				</div>
 				<div className="flex flex-1 items-center justify-center">
 					<div className="w-full max-w-md">
-						<SignupForm />
+						<ElectionInfo />
 					</div>
 				</div>
 			</div>
-			<div className="relative bg-muted">
-				<img
-					src="/placeholder.svg"
-					alt="Image"
-					className="absolute inset-0 h-full w-full object-cover dark:brightness-[0.2] dark:grayscale"
-				/>
+			<div className="relative bg-muted absolute inset-0  h-full w-full object-cover dark:brightness-[0.2] dark:grayscale">
+				<div className="flex flex-col my-10 items-center">
+					<CandidateSelection />
+				</div>
 			</div>
 		</div>
 	);
