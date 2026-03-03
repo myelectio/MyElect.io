@@ -7,5 +7,6 @@ ignoredBuiltDependencies:
 onlyBuiltDependencies:
   - '@firebase/util'
   - esbuild
+  - msw
   - protobufjs
   - workerd
