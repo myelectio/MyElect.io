@@ -1,6 +1,6 @@
 import Image from "next/image";
 import monashLogo from "@/assets/monash-logo-mono.svg";
-import { Button } from "@/components/ui/button";
+import LoginButton from "@/components/login-button";
 import {
 	Card,
 	CardHeader,
@@ -22,7 +22,7 @@ export default function LoginPage() {
 					<Image src={monashLogo} alt="Monash logo" />
 				</CardContent>
 				<CardFooter className="flex-col gap-2">
-					<Button className="w-full">Sign in with Google</Button>
+					<LoginButton />
 				</CardFooter>
 			</Card>
 		</main>
