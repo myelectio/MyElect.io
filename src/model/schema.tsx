@@ -21,7 +21,7 @@ export class Election{
         public election_status: ElectionStatus,
         public election_created_by: number,
         public election_created_at: Date,
-        public election_candidates: ElectionCandidate,
+        public election_candidates: ElectionCandidate[],
         public election_members: ElectionMember[],
     ){}
 }
