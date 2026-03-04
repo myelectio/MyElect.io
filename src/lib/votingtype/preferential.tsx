@@ -9,108 +9,143 @@ import {
 
 const DEFAULT_SEED = "default-seed";
 
-function computeIRVRound(
-  candidates: ElectionCandidate[],
-  votes: Vote[]
-): Tally[] {
-  const tallies = new Map<ElectionCandidate["candidate_id"], number>();
-  for (const { candidate_id } of candidates) tallies.set(candidate_id, 0);
+type Ballot = {
+  preferences: number[];
+  currentIndex: number;
+};
 
-  for (const vote of votes) {
-    const choice = vote.candidate_ids.find(id => tallies.has(id));
-    if (choice !== undefined) {
-      tallies.set(choice, tallies.get(choice)! + 1);
+function computeQuota(totalVotes: number, seats: number): number {
+  return Math.floor(totalVotes / (seats + 1)) + 1;
+}
+
+function allocateBallots(
+  candidates: Set<ElectionCandidate["candidate_id"]>,
+  ballots: Ballot[]
+): Map<ElectionCandidate["candidate_id"], Ballot[]> {
+  const allocation = new Map<ElectionCandidate["candidate_id"], Ballot[]>();
+  for (const c of candidates) allocation.set(c, []);
+
+  for (const ballot of ballots) {
+    while (
+      ballot.currentIndex < ballot.preferences.length &&
+      !candidates.has(ballot.preferences[ballot.currentIndex])
+    ) {
+      ballot.currentIndex++;
+    }
+
+    if (ballot.currentIndex < ballot.preferences.length) {
+      const candidate = ballot.preferences[ballot.currentIndex];
+      allocation.get(candidate)?.push(ballot);
     }
   }
 
-  return Array.from(tallies, ([candidate_id, count]) => ({ candidate_id, count }))
-    .toSorted((a, b) => {
-      if (b.count !== a.count) return b.count - a.count;
-      return a.candidate_id - b.candidate_id;
-    });
+  return allocation;
 }
 
-// Recursive IRV elimination
-function resolveRunoff(
-  candidates: ElectionCandidate[],
-  votes: Vote[],
+function resolveCountingRound(
+  candidates: Set<ElectionCandidate["candidate_id"]>,
+  ballots: Ballot[],
   seats: number,
-  rounds: ElectionRound[]
+  rounds: ElectionRound[],
+  confirmedWinners: ElectionCandidate["candidate_id"][] = []
 ): ElectionCandidate["candidate_id"][] {
-  if (candidates.length <= seats) {
-    // If candidates ≤ seats, everyone wins
-    return candidates.map(c => c.candidate_id);
+  if (confirmedWinners.length >= seats) return confirmedWinners;
+  if (candidates.size === 0) return confirmedWinners;
+
+  const allocation = allocateBallots(candidates, ballots);
+
+  const tallies: Tally[] = Array.from(allocation.entries())
+    .map(([candidate_id, ballots]) => ({
+      candidate_id,
+      count: ballots.length,
+    }))
+    .toSorted((a, b) => b.count - a.count);
+
+  rounds.push({ tallies, runoff: false });
+
+  const totalVotes = ballots.length;
+  const quota = computeQuota(totalVotes, seats);
+
+  // 🔹 ELECTION PHASE WHEN QUOTA REACHED
+  const winners = tallies.filter(t => t.count >= quota);
+
+  if (winners.length > 0) {
+    const rng = seededRandom(DEFAULT_SEED);
+
+    for (const winner of winners) {
+      confirmedWinners.push(winner.candidate_id);
+
+      const winnerBallots = allocation.get(winner.candidate_id)!;
+      const surplusVote = winner.count - quota;
+
+      if (surplusVote > 0) {
+        const shuffledVote = [...winnerBallots].sort(() => rng() - 0.5);
+        const transferBallots = shuffledVote.slice(0, surplusVote);
+
+        for (const ballot of transferBallots) {
+          ballot.currentIndex++;
+        }
+      }
+
+      candidates.delete(winner.candidate_id);
+    }
+
+    return resolveCountingRound(candidates, ballots, seats, rounds, confirmedWinners);
   }
 
-  const leaderboard = computeIRVRound(candidates, votes);
-  const roundTallies = leaderboard.map(t => ({ ...t }));
-  rounds.push({ tallies: roundTallies, runoff: false });
+  // 🔹 ELIMINATION PHASE
+  const lowestVoteCount = tallies[tallies.length - 1].count;
+  const lowestRankedCandidates = tallies.filter(t => t.count === lowestVoteCount);
 
-  // Check if someone has majority (>50%)
-  const totalVotes = leaderboard.reduce((sum, t) => sum + t.count, 0);
-  const majorityThreshold = totalVotes / 2;
-  const confirmedWinners = leaderboard
-    .filter(t => t.count > majorityThreshold)
-    .map(t => t.candidate_id);
+  const candidateSet = lowestRankedCandidates.map(l => l.candidate_id).sort().join(",");
 
-  if (confirmedWinners.length >= seats) {
-    // Winner(s) found
-    return confirmedWinners.slice(0, seats);
-  }
-
-  // Identify candidate(s) with fewest votes
-  const minCount = leaderboard[leaderboard.length - 1].count;
-  const lowestCandidates = leaderboard.filter(t => t.count === minCount);
-
-  const openSeats = seats - confirmedWinners.length;
-
-  // Generate tie key for lowest candidates
-  const tieKey = lowestCandidates.map(t => t.candidate_id).sort().join(",");
-
-  // Check previous rounds for repeated tie
-  const repeatedTie = rounds
+  const consecutiveTie = rounds
     .slice(0, -1)
     .some(r => {
       if (!r.runoff) return false;
-      const roundTieKey = r.tallies
-        .filter(t => lowestCandidates.some(l => l.candidate_id === t.candidate_id))
+
+      const prevCandidateSet = r.tallies
+        .filter(t => lowestRankedCandidates.some(l => l.candidate_id === t.candidate_id))
         .map(t => t.candidate_id)
         .sort()
         .join(",");
-      return roundTieKey === tieKey;
+
+      return prevCandidateSet === candidateSet;
     });
 
-  if (repeatedTie) {
-    // Secondary tiebreaker: remove random lowest candidate
-    const rng = seededRandom(DEFAULT_SEED);
-    const shuffled = lowestCandidates
-      .map(t => t.candidate_id)
-      .sort(() => rng() - 0.5);
-    const eliminated = shuffled[0]; // remove one candidate
-    const remainingCandidates = candidates.filter(c => c.candidate_id !== eliminated);
+  let eliminated: ElectionCandidate["candidate_id"];
 
-    return [
-      ...confirmedWinners,
-      ...resolveRunoff(remainingCandidates, votes, openSeats, rounds),
-    ];
+  if (lowestRankedCandidates.length > 1 && consecutiveTie) {
+    // Secondary tiebreaker: deterministic seeded random
+    const rng = seededRandom(DEFAULT_SEED);
+    eliminated = lowestRankedCandidates
+      .map(l => l.candidate_id)
+      .sort(() => rng() - 0.5)[0];
+  } else if (lowestRankedCandidates.length > 1) {
+    rounds[rounds.length - 1].runoff = true;
+    return resolveCountingRound(
+      new Set(lowestRankedCandidates.map(l => l.candidate_id)),
+      ballots,
+      1,
+      rounds,
+      confirmedWinners
+    );
+  } else {
+    eliminated = lowestRankedCandidates[0].candidate_id;
   }
 
-  // Eliminate lowest candidate(s) (all tied for lowest)
-  const remainingCandidates = candidates.filter(
-    c => !lowestCandidates.some(l => l.candidate_id === c.candidate_id)
+  candidates.delete(eliminated);
+
+  return resolveCountingRound(
+    candidates,
+    ballots,
+    seats,
+    rounds,
+    confirmedWinners
   );
-
-  // Mark this round as runoff because elimination happened
-  rounds[rounds.length - 1].runoff = true;
-
-  return [
-    ...confirmedWinners,
-    ...resolveRunoff(remainingCandidates, votes, openSeats, rounds),
-  ];
 }
 
-// IRV VotingRule
-export const irv: VotingRule = {
+export const rankedChoice: VotingRule = {
   computeResult(
     candidates: ElectionCandidate[],
     votes: Vote[],
@@ -119,8 +154,25 @@ export const irv: VotingRule = {
     const seats = config.numWinners ?? 1;
     const rounds: ElectionRound[] = [];
 
-    const winners = resolveRunoff(candidates, votes, seats, rounds);
+    const candidateSet = new Set(
+      candidates.map(c => c.candidate_id)
+    );
+
+    const ballots: Ballot[] = votes.map(v => ({
+      preferences: v.candidate_ids,
+      currentIndex: 0,
+    }));
+
+    const winners = resolveCountingRound(
+      candidateSet,
+      ballots,
+      seats,
+      rounds
+    );
 
     return { winners, rounds };
   },
 };
+
+export const irv = rankedChoice; //Instant-Runoff Voting
+export const stv = rankedChoice; //Single Transferable Voting

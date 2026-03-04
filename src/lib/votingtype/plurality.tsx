@@ -8,7 +8,7 @@ import { VotingRule,
 
 const DEFAULT_SEED = "default-seed";
 
-function computePluralityRound(
+function allocateVotes(
   candidates: ElectionCandidate[],
   votes: Vote[]
 ): Tally[] {
@@ -29,13 +29,13 @@ function computePluralityRound(
     });
 }
 
-function resolveRunoff(
+function resolveCountingRound(
   candidates: ElectionCandidate[],
   votes: Vote[],
   seats: number,
   rounds: ElectionRound[]
 ): ElectionCandidate["candidate_id"][] {
-  const leaderboard = computePluralityRound(candidates, votes);
+  const leaderboard = allocateVotes(candidates, votes);
   const leadingCandidates = leaderboard.slice(0, seats);
   const threshold = leadingCandidates[leadingCandidates.length - 1]?.count ?? 0;
 
@@ -46,37 +46,32 @@ function resolveRunoff(
   const contestedCandidates = leaderboard.filter(t => t.count === threshold);
   const openSeats = seats - confirmedWinners.length;
 
-  // Check if tie affects seat boundary
-  const runoffRequired = contestedCandidates.length > openSeats;
+  const tiebreakerCondition = contestedCandidates.length > openSeats;
 
-  // Push the current round
-  rounds.push({ tallies: leaderboard, runoff: runoffRequired });
+  rounds.push({ tallies: leaderboard, runoff: tiebreakerCondition });
 
-  // If no tie at boundary → return winners
-  if (!runoffRequired) {
+  if (!tiebreakerCondition) {
     return [
       ...confirmedWinners,
       ...contestedCandidates.slice(0, openSeats).map(t => t.candidate_id),
     ];
   }
 
-  // Generate a key for the tied candidate set
-  const tieGroupKey = contestedCandidates.map(t => t.candidate_id).sort().join(",");
+  const candidateSet = contestedCandidates.map(t => t.candidate_id).sort().join(",");
 
-  // Check previous rounds for repeated tie of the same candidate set
-  const tieSeenPrev = rounds
-    .slice(0, -1) // exclude current round
+  const consecutiveTie = rounds
+    .slice(0, -1)
     .some(r => {
       if (!r.runoff) return false;
-      const roundTieGroupKey = r.tallies
+      const prevCandidateSet = r.tallies
         .filter(t => contestedCandidates.some(tc => tc.candidate_id === t.candidate_id))
         .map(t => t.candidate_id)
         .sort()
         .join(",");
-      return roundTieGroupKey === tieGroupKey;
+      return prevCandidateSet === candidateSet;
     });
 
-  if (tieSeenPrev) {
+  if (consecutiveTie) {
     // Secondary tiebreaker: deterministic seeded random
     const rng = seededRandom(DEFAULT_SEED);
     return [
@@ -88,7 +83,6 @@ function resolveRunoff(
     ];
   }
 
-  // Runoff among tied candidates only
   const runoffCandidates = candidates.filter(c =>
     contestedCandidates.some(t => t.candidate_id === c.candidate_id)
   );
@@ -97,8 +91,7 @@ function resolveRunoff(
     runoffCandidates.some(c => c.candidate_id === v.candidate_ids[0])
   );
 
-  // Recursive runoff
-  const runoffWinners = resolveRunoff(runoffCandidates, runoffVotes, openSeats, rounds);
+  const runoffWinners = resolveCountingRound(runoffCandidates, runoffVotes, openSeats, rounds);
 
   return [...confirmedWinners, ...runoffWinners];
 }
@@ -112,7 +105,7 @@ export const plurality: VotingRule = {
     const seats = config.numWinners ?? 1;
     const rounds: ElectionRound[] = [];
 
-    const winners = resolveRunoff(candidates, votes, seats, rounds);
+    const winners = resolveCountingRound(candidates, votes, seats, rounds);
 
     return { winners, rounds };
   },
