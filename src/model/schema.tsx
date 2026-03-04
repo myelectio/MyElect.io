@@ -62,13 +62,48 @@ export class VotingToken{
     ){}
 }
 
-export class Vote{
+export abstract class Vote{
     constructor(
         public vote_id: number,
         public token_hash: string,
         public election_id: number,
         public position_id: number,
-        public candidate_ids: number[],
         public voted_at: Date,
     ){}
+}
+
+export class CategoricalVote extends Vote {
+  constructor(
+    vote_id: number,
+    token_hash: string,
+    election_id: number,
+    position_id: number,
+    public candidate_id: number,
+    voted_at: Date
+  ) {
+    super(vote_id, token_hash, election_id, position_id, voted_at);
+  }
+}
+
+export class OrdinalVote extends Vote {
+  public currentIndex: number = 0;
+
+  constructor(
+    vote_id: number,
+    token_hash: string,
+    election_id: number,
+    position_id: number,
+    public candidate_ids: number[],
+    voted_at: Date
+  ) {
+    super(vote_id, token_hash, election_id, position_id, voted_at);
+  }
+
+  getCurrentCandidate(): number | null {
+    return this.candidate_ids[this.currentIndex] ?? null;
+  }
+
+  advance(): void {
+    this.currentIndex++;
+  }
 }

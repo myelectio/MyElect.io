@@ -1,4 +1,4 @@
-import { ElectionCandidate, Vote } from "@/model/schema";
+import { ElectionCandidate, CategoricalVote } from "@/model/schema";
 import { VotingRule,
   Tally,
   ElectionRound,
@@ -10,16 +10,15 @@ const DEFAULT_SEED = "default-seed";
 
 function allocateVotes(
   candidates: ElectionCandidate[],
-  votes: Vote[]
+  votes: CategoricalVote[]
 ): Tally[] {
   const tallies = new Map<ElectionCandidate["candidate_id"], number>();
   for (const { candidate_id } of candidates) tallies.set(candidate_id, 0);
 
   for (const vote of votes) {
-    if (vote.candidate_ids.length !== 1) continue;
-    const id = vote.candidate_ids[0];
+    const id = vote.candidate_id;
     if (!tallies.has(id)) continue;
-    tallies.set(id, tallies.get(id)! + 1);
+    tallies.set(id, (tallies.get(id) ?? 0) + 1);
   }
 
   return Array.from(tallies, ([candidate_id, count]) => ({ candidate_id, count }))
@@ -31,7 +30,7 @@ function allocateVotes(
 
 function resolveCountingRound(
   candidates: ElectionCandidate[],
-  votes: Vote[],
+  votes: CategoricalVote[],
   seats: number,
   rounds: ElectionRound[]
 ): ElectionCandidate["candidate_id"][] {
@@ -88,7 +87,7 @@ function resolveCountingRound(
   );
 
   const runoffVotes = votes.filter(v =>
-    runoffCandidates.some(c => c.candidate_id === v.candidate_ids[0])
+    runoffCandidates.some(c => c.candidate_id === v.candidate_id)
   );
 
   const runoffWinners = resolveCountingRound(runoffCandidates, runoffVotes, openSeats, rounds);
@@ -99,7 +98,7 @@ function resolveCountingRound(
 export const plurality: VotingRule = {
   computeResult(
     candidates: ElectionCandidate[],
-    votes: Vote[],
+    votes: CategoricalVote[],
     config: { numWinners: number }
   ): ElectionResult {
     const seats = config.numWinners ?? 1;
