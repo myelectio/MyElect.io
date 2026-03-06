@@ -23,7 +23,7 @@ export type ElectionResult = {
 // ---------------------------
 export interface VotingRule {
 	computeResult(
-		candidates: Election["election_candidates"],
+		candidates: ElectionCandidate[],
 		votes: Vote[],
 		config: {
 			numWinners: number;
@@ -52,7 +52,7 @@ export function seededRandom(seed: string) {
 // ---------------------------
 export function runElection(
 	strategy: VotingRule,
-	candidates: Election["election_candidates"],
+	candidates: ElectionCandidate[],
 	votes: Vote[],
 	config: {
 		numWinners: number;
