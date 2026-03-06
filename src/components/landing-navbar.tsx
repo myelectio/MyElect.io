@@ -11,10 +11,22 @@ export function LandingNavbar() {
 				</Link>
 				<nav className="hidden gap-6 text-sm text-muted-foreground sm:flex">
 					<Link
+						href="#voting-methods"
+						className="transition-colors hover:text-foreground"
+					>
+						Voting methods
+					</Link>
+					<Link
 						href="#features"
 						className="transition-colors hover:text-foreground"
 					>
 						Features
+					</Link>
+					<Link
+						href="#who-its-for"
+						className="transition-colors hover:text-foreground"
+					>
+						Who it's for
 					</Link>
 					<Link
 						href="#how-it-works"
