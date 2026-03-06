@@ -1,30 +1,18 @@
-import Image from "next/image";
-import monashLogo from "@/assets/monash-logo-mono.svg";
-import { Button } from "@/components/ui/button";
-import {
-	Card,
-	CardHeader,
-	CardTitle,
-	CardDescription,
-	CardContent,
-	CardFooter,
-} from "@/components/ui/card";
+import Link from "next/link";
+import { LoginForm } from "@/components/login-form";
 
 export default function LoginPage() {
 	return (
-		<main className="mx-auto h-full">
-			<Card className="w-full max-w-sm">
-				<CardHeader>
-					<CardTitle>Sign in</CardTitle>
-					<CardDescription>Use your Monash Account</CardDescription>
-				</CardHeader>
-				<CardContent>
-					<Image src={monashLogo} alt="Monash logo" />
-				</CardContent>
-				<CardFooter className="flex-col gap-2">
-					<Button className="w-full">Sign in with Google</Button>
-				</CardFooter>
-			</Card>
-		</main>
+		<div className="flex min-h-svh flex-col items-center justify-center gap-6 bg-muted p-6 md:p-10">
+			<div className="flex w-full max-w-sm flex-col gap-6">
+				<Link
+					href="/"
+					className="flex items-center gap-2 self-center font-medium"
+				>
+					MyElect.io
+				</Link>
+				<LoginForm />
+			</div>
+		</div>
 	);
 }

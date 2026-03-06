@@ -3,13 +3,6 @@
 	"files": {
 		"includes": ["**", "!.next", "!.open-next", "!cloudflare-env.d.ts"]
 	},
-	"assist": {
-		"actions": {
-			"source": {
-				"organizeImports": "on"
-			}
-		}
-	},
 	"css": {
 		"parser": {
 			"tailwindDirectives": true
