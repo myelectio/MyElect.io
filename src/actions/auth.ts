@@ -17,40 +17,40 @@ export async function createSession(idToken: string) {
     );
   }
 
-  const db = getD1();
+  // const db = getD1();
 
-  // Upsert user
-  await db
-    .prepare(
-      `
-    INSERT INTO users (uid, email, full_name)
-    VALUES (?, ?, ?)
-    ON CONFLICT (uid) DO NOTHING
-  `,
-    )
-    .bind(decoded.uid, decoded.email, decoded.name ?? null)
-    .run();
+  // // Upsert user
+  // await db
+  //   .prepare(
+  //     `
+  //   INSERT INTO users (uid, email, full_name)
+  //   VALUES (?, ?, ?)
+  //   ON CONFLICT (uid) DO NOTHING
+  // `,
+  //   )
+  //   .bind(decoded.uid, decoded.email, decoded.name ?? null)
+  //   .run();
 
-  // Assign voter role if first time
-  const existing = await db
-    .prepare(
-      `
-    SELECT role FROM user_roles WHERE uid = ?
-  `,
-    )
-    .bind(decoded.uid)
-    .all();
+  // // Assign voter role if first time
+  // const existing = await db
+  //   .prepare(
+  //     `
+  //   SELECT role FROM user_roles WHERE uid = ?
+  // `,
+  //   )
+  //   .bind(decoded.uid)
+  //   .all();
 
-  if (existing.results.length === 0) {
-    await db
-      .prepare(
-        `
-      INSERT INTO user_roles (uid, role) VALUES (?, 'voter')
-    `,
-      )
-      .bind(decoded.uid)
-      .run();
-  }
+  // if (existing.results.length === 0) {
+  //   await db
+  //     .prepare(
+  //       `
+  //     INSERT INTO user_roles (uid, role) VALUES (?, 'voter')
+  //   `,
+  //     )
+  //     .bind(decoded.uid)
+  //     .run();
+  // }
 
   // Create session cookie
   const expiresIn = 60 * 60 * 24 * 5 * 1000; // 5 days
@@ -58,7 +58,7 @@ export async function createSession(idToken: string) {
     expiresIn,
   });
 
-  cookies().set("session", sessionCookie, {
+  (await cookies()).set("session", sessionCookie, {
     httpOnly: true,
     secure: true,
     maxAge: expiresIn,
@@ -67,5 +67,5 @@ export async function createSession(idToken: string) {
 }
 
 export async function destroySession() {
-  cookies().delete("session");
+  (await cookies()).delete("session");
 }

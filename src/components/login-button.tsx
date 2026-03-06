@@ -3,7 +3,7 @@
 import { createSession } from "@/actions/auth";
 import { Button } from "@/components/ui/button";
 import { signInWithGoogle } from "@/lib/firebase/auth";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 
 interface LoginButtonProps {
@@ -12,6 +12,7 @@ interface LoginButtonProps {
 
 export default function LoginButton({ onError }: LoginButtonProps) {
 	const router = useRouter();
+	const searchParams = useSearchParams();
 	const [loading, setLoading] = useState(false);
 
 	async function handleSignIn() {
@@ -19,7 +20,8 @@ export default function LoginButton({ onError }: LoginButtonProps) {
 		try {
 			const idToken = await signInWithGoogle();
 			await createSession(idToken);
-			router.push("/dashboard/voter");
+			const callbackUrl = searchParams.get("callbackUrl") ?? "/dashboard";
+			router.push(decodeURIComponent(callbackUrl));
 		} catch (err: unknown) {
 			const message =
 				err instanceof Error
