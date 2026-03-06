@@ -1,6 +1,5 @@
 import {
 	IconAdjustments,
-	IconChartBar,
 	IconClipboardList,
 	IconShieldCheck,
 } from "@tabler/icons-react";
@@ -23,7 +22,7 @@ export function LandingFeatures() {
 						Every feature is designed around fairness and transparency.
 					</p>
 				</div>
-				<div className="grid grid-cols-1 gap-4 *:data-[slot=card]:bg-gradient-to-t *:data-[slot=card]:from-primary/5 *:data-[slot=card]:to-card *:data-[slot=card]:shadow-xs sm:grid-cols-2 lg:grid-cols-4 dark:*:data-[slot=card]:bg-card">
+				<div className="grid grid-cols-1 gap-4 *:data-[slot=card]:bg-gradient-to-t *:data-[slot=card]:from-primary/5 *:data-[slot=card]:to-card *:data-[slot=card]:shadow-xs sm:grid-cols-3 dark:*:data-[slot=card]:bg-card">
 					<Card>
 						<CardHeader>
 							<IconShieldCheck className="size-6 text-primary" />
@@ -36,21 +35,6 @@ export function LandingFeatures() {
 						</CardHeader>
 						<CardFooter className="text-sm text-muted-foreground">
 							Monash accounts only
-						</CardFooter>
-					</Card>
-					<Card>
-						<CardHeader>
-							<IconChartBar className="size-6 text-primary" />
-							<CardTitle className="text-base font-semibold">
-								Real-time results
-							</CardTitle>
-							<CardDescription>
-								Watch results update live as votes come in during the election
-								window.
-							</CardDescription>
-						</CardHeader>
-						<CardFooter className="text-sm text-muted-foreground">
-							Live dashboard
 						</CardFooter>
 					</Card>
 					<Card>
@@ -75,7 +59,7 @@ export function LandingFeatures() {
 								Flexible formats
 							</CardTitle>
 							<CardDescription>
-								Preferential, single-vote, or multi-choice — configure the rules
+								Preferential, single-vote, or multi-choice, configure the rules
 								you need.
 							</CardDescription>
 						</CardHeader>
