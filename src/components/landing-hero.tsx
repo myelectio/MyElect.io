@@ -9,8 +9,8 @@ export function LandingHero() {
 		<section className="flex flex-col items-center justify-center gap-6 px-6 py-24 text-center md:py-32">
 			<Badge variant="secondary">Now available for Monash clubs & societies</Badge>
 			<h1 className="max-w-2xl text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">
-				Run fair elections,{" "}
-				<span className="text-muted-foreground">digitally.</span>
+				Run Fair Elections,{" "}
+				<span className="text-muted-foreground">Digitally.</span>
 			</h1>
 			<p className="max-w-xl text-balance text-muted-foreground sm:text-lg">
 				MyElect.io makes it easy to create, manage, and audit elections for your

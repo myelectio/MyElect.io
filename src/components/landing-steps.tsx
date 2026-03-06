@@ -17,7 +17,7 @@ const steps = [
 		step: "02",
 		title: "Invite voters",
 		description:
-			"Voters authenticate with their Monash Google account — no extra sign-up required.",
+			"Voters authenticate with their Monash Google account, no extra sign-up required.",
 	},
 	{
 		step: "03",
