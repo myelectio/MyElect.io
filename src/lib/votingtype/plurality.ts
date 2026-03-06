@@ -112,6 +112,9 @@ export const plurality: VotingRule = {
 		votes: CategoricalVote[],
 		config: { numWinners: number },
 	): ElectionResult {
+		if (votes.length === 0) {
+			return { winners: [], rounds: [] };
+		}
 		const seats = config.numWinners ?? 1;
 		const rounds: ElectionRound[] = [];
 
