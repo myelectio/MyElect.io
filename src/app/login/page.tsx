@@ -1,7 +1,15 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { LoginForm } from "@/components/login-form";
+import { getServerAuth } from "@/lib/firebase/server-app";
+import { getSearchParam } from "@/lib/utils";
 
-export default function LoginPage() {
+export default async function LoginPage({ searchParams }: PageProps<"/login">) {
+	const continueUrl = getSearchParam(await searchParams, "continue");
+	const { currentUser } = await getServerAuth();
+
+	if (currentUser) redirect(continueUrl ?? "/");
+
 	return (
 		<div className="flex min-h-svh flex-col items-center justify-center gap-6 bg-muted p-6 md:p-10">
 			<div className="flex w-full max-w-sm flex-col gap-6">

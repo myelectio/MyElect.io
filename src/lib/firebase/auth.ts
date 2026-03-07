@@ -8,6 +8,11 @@ import {
 } from "firebase/auth";
 import { auth } from "@/lib/firebase/client-app";
 
+export const provider = new GoogleAuthProvider();
+provider.setCustomParameters({
+	hd: "monash.edu", // Hosted domain
+});
+
 export function onAuthStateChanged(cb: NextOrObserver<User>) {
 	return _onAuthStateChanged(auth, cb);
 }
@@ -17,13 +22,6 @@ export function onIdTokenChanged(cb: NextOrObserver<User>) {
 }
 
 export async function signInWithGoogle() {
-	const provider = new GoogleAuthProvider();
-	provider.setCustomParameters({
-		hd: "monash.edu", // Hosted domain
-	});
-	provider.addScope("profile");
-	provider.addScope("email");
-
 	try {
 		await signInWithPopup(auth, provider);
 	} catch (error) {

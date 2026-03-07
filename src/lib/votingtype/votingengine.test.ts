@@ -1,12 +1,12 @@
 // votingengine.test.ts
-import { describe, it, expect, vi } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+import type { ElectionCandidate, Vote } from "@/model/schema";
 import {
-	seededRandom,
 	computePluralityRound,
 	runElection,
+	seededRandom,
 	type VotingRule,
 } from "./votingengine";
-import type { ElectionCandidate, Vote } from "@/model/schema";
 
 describe("Voting Engine Utilities", () => {
 	describe("seededRandom", () => {

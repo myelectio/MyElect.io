@@ -89,7 +89,13 @@ function SidebarProvider({
 			}
 
 			// This sets the cookie to keep the sidebar state.
-			document.cookie = `${SIDEBAR_COOKIE_NAME}=${openState}; path=/; max-age=${SIDEBAR_COOKIE_MAX_AGE}`;
+			cookieStore.set({
+				expires: SIDEBAR_COOKIE_MAX_AGE,
+				name: SIDEBAR_COOKIE_NAME,
+				path: "/",
+				value: JSON.stringify(openState),
+			});
+			// document.cookie = `${SIDEBAR_COOKIE_NAME}=${openState}; path=/; max-age=${SIDEBAR_COOKIE_MAX_AGE}`;
 		},
 		[setOpenProp, open],
 	);
