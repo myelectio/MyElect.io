@@ -17,8 +17,8 @@ function allocateVotes(
 	for (const { candidate_id } of candidates) tallies.set(candidate_id, 0);
 
 	for (const vote of votes) {
-		if (vote.candidate_ids.length !== 1) continue;
 		const id = vote.candidate_ids[0];
+		if (id == null) continue;
 		if (!tallies.has(id)) continue;
 		tallies.set(id, tallies.get(id)! + 1);
 	}

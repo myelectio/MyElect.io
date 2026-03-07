@@ -1,13 +1,11 @@
 "use client";
 
 import {
-	type Icon,
-	IconDots,
-	IconFolder,
-	IconShare3,
-	IconTrash,
-} from "@tabler/icons-react";
-
+	FolderIcon,
+	MoreHorizontalIcon,
+	ShareIcon,
+	Trash2Icon,
+} from "lucide-react";
 import {
 	DropdownMenu,
 	DropdownMenuContent,
@@ -31,49 +29,48 @@ export function NavDocuments({
 	items: {
 		name: string;
 		url: string;
-		icon: Icon;
+		icon: React.ReactNode;
 	}[];
 }) {
 	const { isMobile } = useSidebar();
-
 	return (
 		<SidebarGroup className="group-data-[collapsible=icon]:hidden">
 			<SidebarGroupLabel>Documents</SidebarGroupLabel>
 			<SidebarMenu>
 				{items.map((item) => (
 					<SidebarMenuItem key={item.name}>
-						<SidebarMenuButton asChild>
-							<a href={item.url}>
-								<item.icon />
-								<span>{item.name}</span>
-							</a>
+						<SidebarMenuButton render={<a href={item.url} />}>
+							{item.icon}
+							<span>{item.name}</span>
 						</SidebarMenuButton>
 						<DropdownMenu>
-							<DropdownMenuTrigger asChild>
-								<SidebarMenuAction
-									showOnHover
-									className="rounded-sm data-[state=open]:bg-accent"
-								>
-									<IconDots />
-									<span className="sr-only">More</span>
-								</SidebarMenuAction>
+							<DropdownMenuTrigger
+								render={
+									<SidebarMenuAction
+										showOnHover
+										className="aria-expanded:bg-muted"
+									/>
+								}
+							>
+								<MoreHorizontalIcon />
+								<span className="sr-only">More</span>
 							</DropdownMenuTrigger>
 							<DropdownMenuContent
-								className="w-24 rounded-lg"
+								className="w-24"
 								side={isMobile ? "bottom" : "right"}
 								align={isMobile ? "end" : "start"}
 							>
 								<DropdownMenuItem>
-									<IconFolder />
+									<FolderIcon />
 									<span>Open</span>
 								</DropdownMenuItem>
 								<DropdownMenuItem>
-									<IconShare3 />
+									<ShareIcon />
 									<span>Share</span>
 								</DropdownMenuItem>
 								<DropdownMenuSeparator />
 								<DropdownMenuItem variant="destructive">
-									<IconTrash />
+									<Trash2Icon />
 									<span>Delete</span>
 								</DropdownMenuItem>
 							</DropdownMenuContent>
@@ -82,7 +79,7 @@ export function NavDocuments({
 				))}
 				<SidebarMenuItem>
 					<SidebarMenuButton className="text-sidebar-foreground/70">
-						<IconDots className="text-sidebar-foreground/70" />
+						<MoreHorizontalIcon className="text-sidebar-foreground/70" />
 						<span>More</span>
 					</SidebarMenuButton>
 				</SidebarMenuItem>
