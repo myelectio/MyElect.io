@@ -2,7 +2,7 @@ import { describe, expect, test } from "vitest";
 import type { ElectionCandidate, Vote } from "@/model/schema";
 import { plurality } from "./plurality";
 import { rankedChoice } from "./preferential";
-import { runElection } from "./votingengine";
+import { runElection } from "./engine";
 
 // Mock Data
 const candidates: ElectionCandidate[] = [
