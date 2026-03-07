@@ -47,30 +47,6 @@ export function seededRandom(seed: string) {
 	};
 }
 
-// Compute a single plurality round
-export function computePluralityRound(
-	candidates: ElectionCandidate[],
-	votes: Vote[],
-): Tally[] {
-	const tallies = new Map<ElectionCandidate["candidate_id"], number>();
-	for (const { candidate_id } of candidates) tallies.set(candidate_id, 0);
-
-	for (const vote of votes) {
-		if (vote.candidate_ids.length !== 1) continue;
-		const id = vote.candidate_ids[0];
-		if (!tallies.has(id)) continue;
-		tallies.set(id, tallies.get(id)! + 1);
-	}
-
-	return Array.from(tallies, ([candidate_id, count]) => ({
-		candidate_id,
-		count,
-	})).toSorted((a, b) => {
-		if (b.count !== a.count) return b.count - a.count;
-		return a.candidate_id - b.candidate_id;
-	});
-}
-
 // ---------------------------
 // Core Runner
 // ---------------------------

@@ -1,4 +1,4 @@
-import type { ElectionCandidate, Vote } from "@/model/schema";
+import type { ElectionCandidate, OrdinalVote } from "@/model/schema";
 import {
 	type ElectionResult,
 	type ElectionRound,
@@ -9,33 +9,32 @@ import {
 
 const DEFAULT_SEED = "default-seed";
 
-type Ballot = {
-	preferences: number[];
-	currentIndex: number;
-};
-
 function computeQuota(totalVotes: number, seats: number): number {
+	if (seats <= 1) return Math.floor(totalVotes / 2) + 1;
 	return Math.floor(totalVotes / (seats + 1)) + 1;
 }
 
-function allocateBallots(
+function allocateVotes(
 	candidates: Set<ElectionCandidate["candidate_id"]>,
-	ballots: Ballot[],
-): Map<ElectionCandidate["candidate_id"], Ballot[]> {
-	const allocation = new Map<ElectionCandidate["candidate_id"], Ballot[]>();
+	votes: OrdinalVote[],
+): Map<ElectionCandidate["candidate_id"], OrdinalVote[]> {
+	const allocation = new Map<
+		ElectionCandidate["candidate_id"],
+		OrdinalVote[]
+	>();
 	for (const c of candidates) allocation.set(c, []);
 
-	for (const ballot of ballots) {
+	for (const vote of votes) {
 		while (
-			ballot.currentIndex < ballot.preferences.length &&
-			!candidates.has(ballot.preferences[ballot.currentIndex])
+			vote.currentIndex < vote.candidate_ids.length &&
+			!candidates.has(vote.candidate_ids[vote.currentIndex])
 		) {
-			ballot.currentIndex++;
+			vote.currentIndex++;
 		}
 
-		if (ballot.currentIndex < ballot.preferences.length) {
-			const candidate = ballot.preferences[ballot.currentIndex];
-			allocation.get(candidate)?.push(ballot);
+		const candidate = vote.candidate_ids[vote.currentIndex];
+		if (candidate !== undefined) {
+			allocation.get(candidate)?.push(vote);
 		}
 	}
 
@@ -44,26 +43,26 @@ function allocateBallots(
 
 function resolveCountingRound(
 	candidates: Set<ElectionCandidate["candidate_id"]>,
-	ballots: Ballot[],
+	votes: OrdinalVote[],
 	seats: number,
 	rounds: ElectionRound[],
 	confirmedWinners: ElectionCandidate["candidate_id"][] = [],
 ): ElectionCandidate["candidate_id"][] {
-	if (confirmedWinners.length >= seats) return confirmedWinners;
-	if (candidates.size === 0) return confirmedWinners;
+	if (confirmedWinners.length >= seats || candidates.size === 0)
+		return confirmedWinners;
 
-	const allocation = allocateBallots(candidates, ballots);
+	const allocation = allocateVotes(candidates, votes);
 
 	const tallies: Tally[] = Array.from(allocation.entries())
-		.map(([candidate_id, ballots]) => ({
+		.map(([candidate_id, votes]) => ({
 			candidate_id,
-			count: ballots.length,
+			count: votes.length,
 		}))
 		.toSorted((a, b) => b.count - a.count);
 
 	rounds.push({ tallies, runoff: false });
 
-	const totalVotes = ballots.length;
+	const totalVotes = votes.length;
 	const quota = computeQuota(totalVotes, seats);
 
 	// 🔹 ELECTION PHASE WHEN QUOTA REACHED
@@ -75,15 +74,15 @@ function resolveCountingRound(
 		for (const winner of winners) {
 			confirmedWinners.push(winner.candidate_id);
 
-			const winnerBallots = allocation.get(winner.candidate_id)!;
+			const winnerVotes = allocation.get(winner.candidate_id)!;
 			const surplusVote = winner.count - quota;
 
 			if (surplusVote > 0) {
-				const shuffledVote = [...winnerBallots].sort(() => rng() - 0.5);
-				const transferBallots = shuffledVote.slice(0, surplusVote);
+				const shuffledVote = [...winnerVotes].sort(() => rng() - 0.5);
+				const transferVotes = shuffledVote.slice(0, surplusVote);
 
-				for (const ballot of transferBallots) {
-					ballot.currentIndex++;
+				for (const vote of transferVotes) {
+					vote.currentIndex++;
 				}
 			}
 
@@ -92,7 +91,7 @@ function resolveCountingRound(
 
 		return resolveCountingRound(
 			candidates,
-			ballots,
+			votes,
 			seats,
 			rounds,
 			confirmedWinners,
@@ -109,10 +108,8 @@ function resolveCountingRound(
 		.map((l) => l.candidate_id)
 		.sort()
 		.join(",");
-
 	const consecutiveTie = rounds.slice(0, -1).some((r) => {
 		if (!r.runoff) return false;
-
 		const prevCandidateSet = r.tallies
 			.filter((t) =>
 				lowestRankedCandidates.some((l) => l.candidate_id === t.candidate_id),
@@ -120,7 +117,6 @@ function resolveCountingRound(
 			.map((t) => t.candidate_id)
 			.sort()
 			.join(",");
-
 		return prevCandidateSet === candidateSet;
 	});
 
@@ -136,7 +132,7 @@ function resolveCountingRound(
 		rounds[rounds.length - 1].runoff = true;
 		return resolveCountingRound(
 			new Set(lowestRankedCandidates.map((l) => l.candidate_id)),
-			ballots,
+			votes,
 			1,
 			rounds,
 			confirmedWinners,
@@ -149,7 +145,7 @@ function resolveCountingRound(
 
 	return resolveCountingRound(
 		candidates,
-		ballots,
+		votes,
 		seats,
 		rounds,
 		confirmedWinners,
@@ -159,7 +155,7 @@ function resolveCountingRound(
 export const rankedChoice: VotingRule = {
 	computeResult(
 		candidates: ElectionCandidate[],
-		votes: Vote[],
+		votes: OrdinalVote[],
 		config: { numWinners: number },
 	): ElectionResult {
 		const seats = config.numWinners ?? 1;
@@ -167,12 +163,7 @@ export const rankedChoice: VotingRule = {
 
 		const candidateSet = new Set(candidates.map((c) => c.candidate_id));
 
-		const ballots: Ballot[] = votes.map((v) => ({
-			preferences: v.candidate_ids,
-			currentIndex: 0,
-		}));
-
-		const winners = resolveCountingRound(candidateSet, ballots, seats, rounds);
+		const winners = resolveCountingRound(candidateSet, votes, seats, rounds);
 
 		return { winners, rounds };
 	},
