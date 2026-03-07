@@ -36,11 +36,11 @@ export function LandingNavbar() {
 					</Link>
 				</nav>
 				<div className="flex items-center gap-2">
-					<Button variant="outline" size="sm" asChild>
-						<Link href="/login">Sign in</Link>
+					<Button variant="outline" size="sm" render={<Link href="/login" />}>
+						Sign in
 					</Button>
-					<Button size="sm" asChild>
-						<Link href="/login">Get started</Link>
+					<Button size="sm" render={<Link href="/login" />}>
+						Get started
 					</Button>
 				</div>
 			</div>

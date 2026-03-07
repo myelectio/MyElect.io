@@ -7,7 +7,9 @@ import { Button } from "@/components/ui/button";
 export function LandingHero() {
 	return (
 		<section className="flex flex-col items-center justify-center gap-6 px-6 py-24 text-center md:py-32">
-			<Badge variant="secondary">Now available for Monash clubs & societies</Badge>
+			<Badge variant="secondary">
+				Now available for Monash clubs & societies
+			</Badge>
 			<h1 className="max-w-2xl text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">
 				Run Fair Elections,{" "}
 				<span className="text-muted-foreground">Digitally.</span>
@@ -17,14 +19,16 @@ export function LandingHero() {
 				student organisation. Secure, transparent, and Monash-verified.
 			</p>
 			<div className="flex flex-wrap justify-center gap-3">
-				<Button size="lg" asChild>
-					<Link href="/login">
-						Start an election
-						<IconArrowRight />
-					</Link>
+				<Button size="lg" render={<Link href="/login" />}>
+					Start an election
+					<IconArrowRight />
 				</Button>
-				<Button size="lg" variant="outline" asChild>
-					<Link href="#how-it-works">See how it works</Link>
+				<Button
+					size="lg"
+					variant="outline"
+					render={<Link href="#how-it-works" />}
+				>
+					See how it works
 				</Button>
 			</div>
 		</section>

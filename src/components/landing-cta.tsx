@@ -1,6 +1,5 @@
-import Link from "next/link";
 import { IconArrowRight } from "@tabler/icons-react";
-
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 
 export function LandingCTA() {
@@ -14,11 +13,9 @@ export function LandingCTA() {
 					Join Monash student organisations already running elections on
 					MyElect.io.
 				</p>
-				<Button size="lg" asChild>
-					<Link href="/login">
-						Get started for free
-						<IconArrowRight />
-					</Link>
+				<Button size="lg" render={<Link href="/login" />}>
+					Get started for free
+					<IconArrowRight />
 				</Button>
 			</div>
 		</section>
