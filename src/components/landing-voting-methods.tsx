@@ -3,7 +3,6 @@ import {
 	IconSortAscending,
 	IconTrophy,
 } from "@tabler/icons-react";
-
 import {
 	Card,
 	CardDescription,
@@ -49,12 +48,14 @@ export function LandingVotingMethods() {
 						positions.
 					</p>
 				</div>
-				<div className="grid grid-cols-1 gap-4 *:data-[slot=card]:bg-gradient-to-t *:data-[slot=card]:from-primary/5 *:data-[slot=card]:to-card *:data-[slot=card]:shadow-xs sm:grid-cols-3 dark:*:data-[slot=card]:bg-card">
+				<div className="grid grid-cols-1 gap-4 *:data-[slot=card]:bg-linear-to-t *:data-[slot=card]:from-primary/5 *:data-[slot=card]:to-card *:data-[slot=card]:shadow-xs sm:grid-cols-3 dark:*:data-[slot=card]:bg-card">
 					{methods.map(({ icon: Icon, title, description, bestFor }) => (
 						<Card key={title}>
 							<CardHeader>
 								<Icon className="size-6 text-primary" />
-								<CardTitle className="text-base font-semibold">{title}</CardTitle>
+								<CardTitle className="text-base font-semibold">
+									{title}
+								</CardTitle>
 								<CardDescription>{description}</CardDescription>
 							</CardHeader>
 							<CardFooter className="text-sm text-muted-foreground">

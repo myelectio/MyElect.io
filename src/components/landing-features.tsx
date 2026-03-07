@@ -3,7 +3,6 @@ import {
 	IconClipboardList,
 	IconShieldCheck,
 } from "@tabler/icons-react";
-
 import {
 	Card,
 	CardDescription,
@@ -22,7 +21,7 @@ export function LandingFeatures() {
 						Every feature is designed around fairness and transparency.
 					</p>
 				</div>
-				<div className="grid grid-cols-1 gap-4 *:data-[slot=card]:bg-gradient-to-t *:data-[slot=card]:from-primary/5 *:data-[slot=card]:to-card *:data-[slot=card]:shadow-xs sm:grid-cols-3 dark:*:data-[slot=card]:bg-card">
+				<div className="grid grid-cols-1 gap-4 *:data-[slot=card]:bg-linear-to-t *:data-[slot=card]:from-primary/5 *:data-[slot=card]:to-card *:data-[slot=card]:shadow-xs sm:grid-cols-3 dark:*:data-[slot=card]:bg-card">
 					<Card>
 						<CardHeader>
 							<IconShieldCheck className="size-6 text-primary" />

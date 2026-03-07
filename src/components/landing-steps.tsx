@@ -44,7 +44,9 @@ export function LandingSteps() {
 								<Badge variant="secondary" className="w-fit font-mono">
 									{step}
 								</Badge>
-								<CardTitle className="text-base font-semibold">{title}</CardTitle>
+								<CardTitle className="text-base font-semibold">
+									{title}
+								</CardTitle>
 								<CardDescription>{description}</CardDescription>
 							</CardHeader>
 						</Card>

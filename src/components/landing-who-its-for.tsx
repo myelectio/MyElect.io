@@ -4,7 +4,6 @@ import {
 	IconSoccerField,
 	IconUsersGroup,
 } from "@tabler/icons-react";
-
 import {
 	Card,
 	CardDescription,
@@ -57,7 +56,9 @@ export function LandingWhoItsFor() {
 						<Card key={title}>
 							<CardHeader>
 								<Icon className="size-6 text-primary" />
-								<CardTitle className="text-base font-semibold">{title}</CardTitle>
+								<CardTitle className="text-base font-semibold">
+									{title}
+								</CardTitle>
 								<CardDescription>{description}</CardDescription>
 							</CardHeader>
 						</Card>
