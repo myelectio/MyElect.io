@@ -1,0 +1,47 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+  runtime  = "cloudflare"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Course {
+  code  String @id
+  title String
+  users User[]
+}
+
+enum Location {
+  CLAYTON
+}
+
+model User {
+  id         Int      @id
+  email      String   @unique
+  firstName  String
+  lastName   String
+  course     Course   @relation(fields: [courseCode], references: [code])
+  courseCode String
+  location   Location
+}
+
+model Club {
+  id    Int    @id
+  title String
+}
+
+model Election {
+  id          Int      @id @default(autoincrement())
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  title       String
+  description String
+  startedAt   DateTime
+  endedAt     DateTime
+}

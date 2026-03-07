@@ -25,7 +25,7 @@ export class Election {
 		public election_desc: string,
 		public election_starttime: Date,
 		public election_endtime: Date,
-		public election_status: ElectionStatus,
+		public election_status: ElectionStatus, // derived from starttime and endtime
 		public election_created_by: number,
 		public election_created_at: Date,
 		public election_candidates: ElectionCandidate[],
