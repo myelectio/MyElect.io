@@ -1,3 +1,5 @@
+"use client";
+
 import {
 	Card,
 	CardContent,
@@ -5,7 +7,7 @@ import {
 	CardHeader,
 	CardTitle,
 } from "@/components/ui/card";
-import { Field, FieldDescription, FieldGroup } from "@/components/ui/field";
+import { FieldDescription } from "@/components/ui/field";
 import { cn } from "@/lib/utils";
 import LoginButton from "./login-button";
 
@@ -21,13 +23,15 @@ export function LoginForm({
 					<CardDescription>Sign in with your Monash account</CardDescription>
 				</CardHeader>
 				<CardContent>
-					<form>
-						<FieldGroup>
-							<Field>
-								<LoginButton />
-							</Field>
-						</FieldGroup>
-					</form>
+					<div className="flex flex-col gap-4">
+						<LoginButton />
+
+						<p className="text-center text-xs text-muted-foreground">
+							Only <span className="font-medium">@monash.edu</span> or{" "}
+							<span className="font-medium">@student.monash.edu</span> accounts
+							are allowed.
+						</p>
+					</div>
 				</CardContent>
 			</Card>
 			<FieldDescription className="px-6 text-center">
