@@ -14,6 +14,7 @@ import {
 	DropdownMenuGroup,
 	DropdownMenuItem,
 	DropdownMenuLabel,
+	DropdownMenuLinkItem,
 	DropdownMenuSeparator,
 	DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
@@ -93,10 +94,10 @@ export function NavUser({
 							</DropdownMenuItem>
 						</DropdownMenuGroup>
 						<DropdownMenuSeparator />
-						<DropdownMenuItem>
+						<DropdownMenuLinkItem href="/logout">
 							<LogOutIcon />
 							Log out
-						</DropdownMenuItem>
+						</DropdownMenuLinkItem>
 					</DropdownMenuContent>
 				</DropdownMenu>
 			</SidebarMenuItem>
