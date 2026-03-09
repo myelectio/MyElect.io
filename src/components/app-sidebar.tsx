@@ -1,24 +1,21 @@
 "use client";
 
+import { IconDashboard, IconListDetails } from "@tabler/icons-react";
 import {
-	IconCamera,
-	IconChartBar,
-	IconDashboard,
-	IconDatabase,
-	IconFileAi,
-	IconFileDescription,
-	IconFileWord,
-	IconFolder,
-	IconHelp,
-	IconInnerShadowTop,
-	IconListDetails,
-	IconReport,
-	IconSearch,
-	IconSettings,
-	IconUsers,
-} from "@tabler/icons-react";
-import type * as React from "react";
-
+	CameraIcon,
+	ChartBarIcon,
+	CircleHelpIcon,
+	CommandIcon,
+	DatabaseIcon,
+	FileChartColumnIcon,
+	FileIcon,
+	FileTextIcon,
+	FolderIcon,
+	SearchIcon,
+	Settings2Icon,
+	UsersIcon,
+} from "lucide-react";
+import Link from "next/link";
 import { NavDocuments } from "@/components/nav-documents";
 import { NavMain } from "@/components/nav-main";
 import { NavSecondary } from "@/components/nav-secondary";
@@ -42,34 +39,34 @@ const data = {
 	navMain: [
 		{
 			title: "Dashboard",
-			url: "#",
-			icon: IconDashboard,
+			url: "/dashboard",
+			icon: <IconDashboard />,
 		},
 		{
-			title: "Lifecycle",
-			url: "#",
-			icon: IconListDetails,
+			title: "Admin Dashboard",
+			url: "/adminDashboard",
+			icon: <IconListDetails />,
 		},
 		{
 			title: "Analytics",
 			url: "#",
-			icon: IconChartBar,
+			icon: <ChartBarIcon />,
 		},
 		{
 			title: "Projects",
 			url: "#",
-			icon: IconFolder,
+			icon: <FolderIcon />,
 		},
 		{
 			title: "Team",
 			url: "#",
-			icon: IconUsers,
+			icon: <UsersIcon />,
 		},
 	],
 	navClouds: [
 		{
 			title: "Capture",
-			icon: IconCamera,
+			icon: <CameraIcon />,
 			isActive: true,
 			url: "#",
 			items: [
@@ -85,7 +82,7 @@ const data = {
 		},
 		{
 			title: "Proposal",
-			icon: IconFileDescription,
+			icon: <FileTextIcon />,
 			url: "#",
 			items: [
 				{
@@ -100,7 +97,7 @@ const data = {
 		},
 		{
 			title: "Prompts",
-			icon: IconFileAi,
+			icon: <FileTextIcon />,
 			url: "#",
 			items: [
 				{
@@ -118,38 +115,37 @@ const data = {
 		{
 			title: "Settings",
 			url: "#",
-			icon: IconSettings,
+			icon: <Settings2Icon />,
 		},
 		{
 			title: "Get Help",
 			url: "#",
-			icon: IconHelp,
+			icon: <CircleHelpIcon />,
 		},
 		{
 			title: "Search",
 			url: "#",
-			icon: IconSearch,
+			icon: <SearchIcon />,
 		},
 	],
 	documents: [
 		{
 			name: "Data Library",
 			url: "#",
-			icon: IconDatabase,
+			icon: <DatabaseIcon />,
 		},
 		{
 			name: "Reports",
 			url: "#",
-			icon: IconReport,
+			icon: <FileChartColumnIcon />,
 		},
 		{
 			name: "Word Assistant",
 			url: "#",
-			icon: IconFileWord,
+			icon: <FileIcon />,
 		},
 	],
 };
-
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
 	return (
 		<Sidebar collapsible="offcanvas" {...props}>
@@ -157,13 +153,11 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
 				<SidebarMenu>
 					<SidebarMenuItem>
 						<SidebarMenuButton
-							asChild
 							className="data-[slot=sidebar-menu-button]:p-1.5!"
+							render={<Link href="#" />}
 						>
-							<a href="#">
-								<IconInnerShadowTop className="size-5!" />
-								<span className="text-base font-semibold">MyElect.io</span>
-							</a>
+							<CommandIcon className="size-5!" />
+							<span className="text-base font-semibold">MyElect.io</span>
 						</SidebarMenuButton>
 					</SidebarMenuItem>
 				</SidebarMenu>

@@ -1,4 +1,4 @@
-import type { Election, ElectionCandidate, Vote } from "@/model/schema";
+import type { ElectionCandidate, Vote } from "@/model/schema";
 
 // ---------------------------
 // Types

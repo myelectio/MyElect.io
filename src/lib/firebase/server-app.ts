@@ -2,16 +2,27 @@ import "server-only";
 
 import { initializeServerApp } from "firebase/app";
 import { getAuth } from "firebase/auth";
-import { cookies } from "next/headers";
+import { cache } from "react";
+import { getSession } from "../session";
 import firebaseConfig from "./config";
 
-export async function getAuthenticatedAppForUser() {
-	const firebaseServerApp = initializeServerApp(firebaseConfig, {
-		authIdToken: (await cookies()).get("__session")?.value,
-	});
+const _getServerApp = cache((authIdToken: string | undefined) =>
+	initializeServerApp(firebaseConfig, { authIdToken }),
+);
+
+export async function getServerApp() {
+	return _getServerApp(await getSession());
+}
+
+const _getServerAuth = cache(async (authIdToken: string | undefined) => {
+	const firebaseServerApp = _getServerApp(authIdToken);
 
 	const auth = getAuth(firebaseServerApp);
 	await auth.authStateReady();
 
-	return { firebaseServerApp, currentUser: auth.currentUser };
+	return auth;
+});
+
+export async function getServerAuth() {
+	return await _getServerAuth(await getSession());
 }
