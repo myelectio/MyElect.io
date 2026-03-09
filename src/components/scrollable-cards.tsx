@@ -8,12 +8,13 @@ import {
 	CardHeader,
 	CardTitle,
 } from "@/components/ui/card";
+import Link from "next/link";
 
 export function ScrollableCards() {
 	return (
 		<div className="overflow-x-auto px-4 lg:px-6">
 			<div className="flex gap-4 w-max">
-				<a href="/statistic/studentCouncil">
+				<Link href="/statistic/studentCouncil">
 					<Card className="@container/card min-w-65">
 						<CardHeader>
 							<CardDescription>University</CardDescription>
@@ -40,7 +41,7 @@ export function ScrollableCards() {
 							</div>
 						</CardFooter>
 					</Card>
-				</a>
+				</Link>
 				<Card className="@container/card min-w-65">
 					<CardHeader>
 						<CardDescription>Faculty</CardDescription>

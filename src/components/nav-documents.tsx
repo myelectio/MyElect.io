@@ -6,6 +6,7 @@ import {
 	ShareIcon,
 	Trash2Icon,
 } from "lucide-react";
+import Link from "next/link";
 import {
 	DropdownMenu,
 	DropdownMenuContent,
@@ -39,14 +40,10 @@ export function NavDocuments({
 			<SidebarMenu>
 				{items.map((item) => (
 					<SidebarMenuItem key={item.name}>
-						<SidebarMenuButton
-							render={
-								<a href={item.url}>
-									{item.icon}
-									<span>{item.name}</span>
-								</a>
-							}
-						/>
+						<SidebarMenuButton render={<Link href={item.url} />}>
+							{item.icon}
+							<span>{item.name}</span>
+						</SidebarMenuButton>
 						<DropdownMenu>
 							<DropdownMenuTrigger
 								render={

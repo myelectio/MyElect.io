@@ -7,7 +7,7 @@ import { LandingSteps } from "@/components/landing-steps";
 import { LandingVotingMethods } from "@/components/landing-voting-methods";
 import { LandingWhoItsFor } from "@/components/landing-who-its-for";
 
-export default function LandingPage() {
+export default function AboutPage() {
 	return (
 		<div className="flex min-h-svh flex-col bg-background">
 			<LandingNavbar />

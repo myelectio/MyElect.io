@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import {
 	SidebarGroup,
 	SidebarGroupContent,
@@ -24,14 +25,10 @@ export function NavSecondary({
 				<SidebarMenu>
 					{items.map((item) => (
 						<SidebarMenuItem key={item.title}>
-							<SidebarMenuButton
-								render={
-									<a href={item.url}>
-										{item.icon}
-										<span>{item.title}</span>
-									</a>
-								}
-							/>
+							<SidebarMenuButton render={<Link href={item.url} />}>
+								{item.icon}
+								<span>{item.title}</span>
+							</SidebarMenuButton>
 						</SidebarMenuItem>
 					))}
 				</SidebarMenu>

@@ -18,13 +18,14 @@ export function LandingHero() {
 				student organisation. Secure, transparent, and Monash-verified.
 			</p>
 			<div className="flex flex-wrap justify-center gap-3">
-				<Button size="lg" render={<Link href="/login" />}>
+				<Button size="lg" nativeButton={false} render={<Link href="/login" />}>
 					Start an election
 					<IconArrowRight />
 				</Button>
 				<Button
 					size="lg"
 					variant="outline"
+					nativeButton={false}
 					render={<Link href="#how-it-works" />}
 				>
 					See how it works

@@ -13,7 +13,7 @@ export function LandingCTA() {
 					Join Monash student organisations already running elections on
 					MyElect.io.
 				</p>
-				<Button size="lg" render={<Link href="/login" />}>
+				<Button size="lg" nativeButton={false} render={<Link href="/login" />}>
 					Get started for free
 					<IconArrowRight />
 				</Button>

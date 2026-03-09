@@ -44,7 +44,7 @@ const data = {
 		},
 		{
 			title: "Admin Dashboard",
-			url: "/adminDashboard",
+			url: "/dashboard/admin",
 			icon: <IconListDetails />,
 		},
 		{
@@ -146,6 +146,7 @@ const data = {
 		},
 	],
 };
+
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
 	return (
 		<Sidebar collapsible="offcanvas" {...props}>
