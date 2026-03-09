@@ -14,7 +14,7 @@ export function ScrollableCards() {
 	return (
 		<div className="overflow-x-auto px-4 lg:px-6">
 			<div className="flex gap-4 w-max">
-				<Link href="/statistic/studentCouncil">
+				<Link href="/voting-event">
 					<Card className="@container/card min-w-65">
 						<CardHeader>
 							<CardDescription>University</CardDescription>
