@@ -44,4 +44,5 @@ next-env.d.ts
 # OpenNext
 .open-next
 
+# Prisma
 /src/generated/prisma

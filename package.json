@@ -2,16 +2,16 @@
 	"name": "myelect.io",
 	"private": true,
 	"scripts": {
-		"build": "next build",
-		"dev": "next dev",
-		"start": "next start",
+		"dev": "pnpm run prisma:generate && next dev",
 		"test": "vitest",
 		"lint": "biome check",
 		"format": "biome format --write",
-		"preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
-		"deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
-		"upload": "opennextjs-cloudflare build && opennextjs-cloudflare upload",
-		"cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts"
+		"build": "pnpm run prisma:generate && opennextjs-cloudflare build",
+		"preview": "opennextjs-cloudflare preview",
+		"deploy": "opennextjs-cloudflare deploy",
+		"upload": "opennextjs-cloudflare upload",
+		"cloudflare:generate": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
+		"prisma:generate": "prisma generate"
 	},
 	"dependencies": {
 		"@base-ui/react": "^1.2.0",
