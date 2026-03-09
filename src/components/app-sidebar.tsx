@@ -1,5 +1,6 @@
 "use client";
 
+import { IconDashboard, IconListDetails } from "@tabler/icons-react";
 import {
 	CameraIcon,
 	ChartBarIcon,
@@ -10,8 +11,6 @@ import {
 	FileIcon,
 	FileTextIcon,
 	FolderIcon,
-	LayoutDashboardIcon,
-	ListIcon,
 	SearchIcon,
 	Settings2Icon,
 	UsersIcon,
@@ -40,13 +39,13 @@ const data = {
 	navMain: [
 		{
 			title: "Dashboard",
-			url: "#",
-			icon: <LayoutDashboardIcon />,
+			url: "/dashboard",
+			icon: <IconDashboard />,
 		},
 		{
-			title: "Lifecycle",
-			url: "#",
-			icon: <ListIcon />,
+			title: "Admin Dashboard",
+			url: "/adminDashboard",
+			icon: <IconListDetails />,
 		},
 		{
 			title: "Analytics",
