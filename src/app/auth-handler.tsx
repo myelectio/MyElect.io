@@ -14,10 +14,7 @@ export default function AuthHandler({ initialUid }: { initialUid?: string }) {
 			} else {
 				await deleteSession();
 			}
-			if (initialUid === user?.uid) {
-				return;
-			}
-			window.location.reload();
+			if (initialUid !== user?.uid) location.reload();
 		});
 	}, [initialUid]);
 

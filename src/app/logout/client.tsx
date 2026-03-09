@@ -9,7 +9,7 @@ export default function ClientLogout() {
 			await auth.authStateReady();
 			await auth.signOut();
 		})();
-	});
+	}, []);
 
 	return null;
 }
