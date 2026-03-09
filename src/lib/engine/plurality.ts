@@ -5,7 +5,7 @@ import {
 	seededRandom,
 	type Tally,
 	type VotingRule,
-} from "./votingengine";
+} from "./engine";
 
 const DEFAULT_SEED = "default-seed";
 

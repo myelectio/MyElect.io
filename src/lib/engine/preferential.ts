@@ -5,12 +5,11 @@ import {
 	seededRandom,
 	type Tally,
 	type VotingRule,
-} from "./votingengine";
+} from "./engine";
 
 const DEFAULT_SEED = "default-seed";
 
 function computeQuota(totalVotes: number, seats: number): number {
-	if (seats <= 1) return Math.floor(totalVotes / 2) + 1;
 	return Math.floor(totalVotes / (seats + 1)) + 1;
 }
 

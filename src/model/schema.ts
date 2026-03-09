@@ -15,6 +15,21 @@ export class User {
 		public user_firstname: string,
 		public user_lastname: string,
 		public user_created_at: Date,
+		public user_faculty: string,
+		public user_course: string,
+		public user_course_startdate: Date,
+	) {}
+}
+
+export class Club {
+	constructor(
+		public club_id: number,
+		public club_name: string,
+		public club_desc: string,
+		public club_icon: string,
+		public club_admin_id: number,
+		public club_members: number[],
+		public club_created_at: Date,
 	) {}
 }
 
