@@ -1,12 +1,12 @@
 "use client";
 
 import { TextForm } from "@/components/text-form";
-import { TextFormSmall } from "@/components/text-form-small";
 import { Field, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { ContinueButton } from "@/components/continue-button";
+import { TextFormSmall } from "@/components/text-form-small";
 
 export default function Page() {
 	const [positions, setPositions] = useState([{ name: "", candidateCount: 1 }]);
@@ -93,10 +93,7 @@ export default function Page() {
 									</h3>
 
 									<div className="flex flex-row gap-4">
-										<TextFormSmall
-											label="Candidate Name"
-											placeholder="e.g. John Doe"
-										/>
+										<TextFormSmall label="Name" placeholder="e.g. John Doe" />
 										<TextFormSmall
 											label="Student ID"
 											placeholder="e.g. S123456"

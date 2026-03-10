@@ -11,25 +11,21 @@ export default function Page() {
 	return (
 		<div className="">
 			<div className="px-6 lg:px-8">
-				<h1 className="text-3xl font-bold">Create New Voting Event</h1>
-				<p className="text-muted-foreground">
+				<h1 className="text-3xl font-bold mb-4">Create New Voting Event</h1>
+				<p className="text-muted-foreground mb-4">
 					Use the form below to create a new voting event for your organisation.
 				</p>
-			</div>
-
-			{/* Event Details */}
-			<div className="p-6 lg:p-8">
 				<h2 className="text-xl font-semibold ">Event Details</h2>
 
 				{/* Basic Info */}
 				<div className="flex flex-row gap-4 md:flex-row">
 					<TextFormSmall
-						label="Club Name"
-						placeholder="e.g. Monash Computing Association"
-					/>
-					<TextFormSmall
 						label="Voting Event Name"
 						placeholder="e.g. 2026 Executive Election"
+					/>
+					<TextFormSmall
+						label="Club Name"
+						placeholder="e.g. Monash Computing Association"
 					/>
 					{/* <TextFormSmall
 						label="Voting Type"
