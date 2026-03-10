@@ -54,11 +54,17 @@ export function OrganisationList() {
 				<tbody>
 					{data.organisations.map((organisation) => (
 						<tr key={organisation.id} className="border-t">
-							<td className="p-3 font-medium">{organisation.organisation}</td>
+							<td className="p-3 font-medium">
+								<Link
+									key={organisation.id}
+									href={`/dashboard/organisations/${organisation.id}`}
+								>
+									{organisation.organisation}
+								</Link>
+							</td>
 							<td className="p-3">{organisation.role}</td>
 							<td className="p-3">{organisation.joined}</td>
 						</tr>
-						// </Link>
 					))}
 				</tbody>
 			</table>
