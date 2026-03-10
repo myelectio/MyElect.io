@@ -1,5 +1,7 @@
 import { ProfileCard } from "@/components/profile-card";
-import { ScrollableCards } from "@/components/scrollable-cards";
+import { DashboardEventCards } from "@/components/dashboard-event-card";
+import { Link } from "lucide-react";
+import { OrganisationList } from "@/components/organisation-list";
 
 export default function Page() {
 	return (
@@ -7,32 +9,14 @@ export default function Page() {
 			<h1 className="text-3xl font-bold px-6 lg:px-8">My Profile</h1>{" "}
 			<ProfileCard />
 			<h2 className="text-2xl font-bold px-6 lg:px-8">Your Organisations</h2>
-			<div className="px-6 lg:px-8">
-				<table className="w-full border rounded-lg overflow-hidden">
-					<thead className="bg-muted">
-						<tr className="text-left">
-							<th className="p-3">Organisation</th>
-							<th className="p-3">Role</th>
-							<th className="p-3">Joined</th>
-						</tr>
-					</thead>
-					<tbody>
-						<tr className="border-t">
-							<td className="p-3 font-medium">PPIA Monash University</td>
-							<td className="p-3">Voter</td>
-							<td className="p-3">2025</td>
-						</tr>
-
-						<tr className="border-t">
-							<td className="p-3 font-medium">Monash Association of Coding</td>
-							<td className="p-3">Admin</td>
-							<td className="p-3">2024</td>
-						</tr>
-					</tbody>
-				</table>
+			<OrganisationList />
+			<div className="flex my-6 border-t p-6 lg:p-8">
+				<h1 className="flex-1 text-3xl font-bold">Voting Events</h1>
+				<a href="/dashboard/history">
+					<text className="flex-1 underline text-end">See History</text>
+				</a>
 			</div>
-			<h1 className="text-3xl font-bold px-6 lg:px-8">Voting Events</h1>{" "}
-			<ScrollableCards />
+			<DashboardEventCards />
 		</>
 	);
 }
