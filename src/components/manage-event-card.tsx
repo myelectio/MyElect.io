@@ -23,7 +23,7 @@ export function ManageEventCards({
 			badge: "default",
 			label: "Ongoing",
 			footer: "Voting currently in progress",
-			link: "/dashboard/elections/monitor",
+			link: "/statistic",
 		},
 		Upcoming: {
 			icon: <IconClock className="size-4" />,
@@ -37,7 +37,7 @@ export function ManageEventCards({
 			badge: "outline",
 			label: "Closed",
 			footer: "Voting finished. View results.",
-			link: "/dashboard/elections/results",
+			link: "/statistic",
 		},
 	}[status];
 

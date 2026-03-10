@@ -9,7 +9,7 @@ export function TextForm({
 	placeholder?: string;
 }) {
 	return (
-		<Field className="px-4 py-2 w-full">
+		<Field className="">
 			{label && <FieldLabel>{label}</FieldLabel>}
 
 			<Textarea

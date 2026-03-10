@@ -7,6 +7,11 @@ import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { ContinueButton } from "@/components/continue-button";
 import { TextFormSmall } from "@/components/text-form-small";
+import { BackButton } from "@/components/back-button";
+import {
+	ConfirmationButton,
+	DialogDemo,
+} from "@/components/confirmation-button";
 
 export default function Page() {
 	const [positions, setPositions] = useState([{ name: "", candidateCount: 1 }]);
@@ -27,6 +32,22 @@ export default function Page() {
 		setPositions([...positions, { name: "", candidateCount: 1 }]);
 	}
 
+	function addCandidate(posIndex: number) {
+		const updated = [...positions];
+		updated[posIndex].candidateCount += 1;
+		setPositions(updated);
+	}
+
+	function removeCandidate(posIndex: number, candidateIndex: number) {
+		const updated = [...positions];
+
+		if (updated[posIndex].candidateCount > 1) {
+			updated[posIndex].candidateCount -= 1;
+		}
+
+		setPositions(updated);
+	}
+
 	function removePosition(index: number) {
 		const updated = positions.filter((_, i) => i !== index);
 		setPositions(updated);
@@ -35,11 +56,18 @@ export default function Page() {
 	return (
 		<div>
 			<div className="p-6 lg:p-8 ">
-				<h1 className="text-xl font-bold">Candidate Information</h1>
-				<p className="text-muted-foreground mb-4">
-					Declare positions and their candidates for this election.
-				</p>
+				<div className="relative py-6 mb-4">
+					<div className="absolute left-0">
+						<BackButton link="/dashboard/elections/new" />
+					</div>
 
+					<div className="text-center mb-4">
+						<h1 className="text-2xl font-bold">Candidate Information</h1>
+						<p className="text-muted-foreground mb-4">
+							Declare positions and their candidates for this election.
+						</p>
+					</div>
+				</div>
 				{positions.map((position, posIndex) => (
 					<div
 						key={posIndex}
@@ -53,12 +81,12 @@ export default function Page() {
 								size="sm"
 								onClick={() => removePosition(posIndex)}
 							>
-								Remove
+								Remove Position
 							</Button>
 						</div>
 
 						{/* Position Name */}
-						<Field className="max-w-xs">
+						<Field className="max-w-xs mb-4">
 							<FieldLabel>Position Name</FieldLabel>
 							<Input
 								type="text"
@@ -68,31 +96,29 @@ export default function Page() {
 							/>
 						</Field>
 
-						{/* Number of Candidates */}
-						<Field className="max-w-xs py-2">
-							<FieldLabel>Number of Candidates</FieldLabel>
-							<Input
-								type="number"
-								min={1}
-								value={position.candidateCount}
-								onChange={(e) =>
-									updateCandidateCount(posIndex, Number(e.target.value))
-								}
-							/>
-						</Field>
-
 						{/* Candidate Forms */}
 						{Array.from({ length: position.candidateCount }).map(
 							(_, candidateIndex) => (
 								<div
 									key={candidateIndex}
-									className="border rounded-md p-4 space-y-4"
+									className="border rounded-md p-4 space-y-4 mb-4"
 								>
-									<h3 className="font-medium">
-										Candidate {candidateIndex + 1}
-									</h3>
+									<div className="flex flex-row items-center justify-between">
+										<h3 className="font-medium">
+											Candidate {candidateIndex + 1}
+										</h3>
 
-									<div className="flex flex-row gap-4">
+										{/* <ConfirmationButton
+											buttonName="Candidate"
+											clickFunc={() =>
+												removeCandidate(posIndex, candidateIndex)
+											}
+										/> */}
+
+										<DialogDemo></DialogDemo>
+									</div>
+
+									<div className="flex flex-row gap-4 mb-4">
 										<TextFormSmall label="Name" placeholder="e.g. John Doe" />
 										<TextFormSmall
 											label="Student ID"
@@ -108,11 +134,17 @@ export default function Page() {
 								</div>
 							),
 						)}
+
+						<div className="flex flex-row items-center justify-between p-2">
+							<Button onClick={() => addCandidate(posIndex)}>
+								+ Add Another Candidate
+							</Button>
+						</div>
 					</div>
 				))}
 				<div className="flex flex-row items-center justify-between">
 					<Button onClick={addPosition}>+ Add Another Position</Button>
-					<ContinueButton link="/dashboard/elections/new/preview" />
+					<ContinueButton link="/dashboard/elections/new/summary" />
 				</div>
 			</div>
 		</div>

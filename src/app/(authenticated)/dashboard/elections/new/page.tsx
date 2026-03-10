@@ -1,5 +1,6 @@
 "use client";
 
+import { BackButton } from "@/components/back-button";
 import { ContinueButton } from "@/components/continue-button";
 import { TextForm } from "@/components/text-form";
 import { TextFormSmall } from "@/components/text-form-small";
@@ -11,14 +12,24 @@ export default function Page() {
 	return (
 		<div className="">
 			<div className="px-6 lg:px-8">
-				<h1 className="text-3xl font-bold mb-4">Create New Voting Event</h1>
-				<p className="text-muted-foreground mb-4">
-					Use the form below to create a new voting event for your organisation.
-				</p>
-				<h2 className="text-xl font-semibold ">Event Details</h2>
+				<div className="relative py-6 mb-4">
+					<div className="absolute left-0">
+						<BackButton link="/dashboard/admin" />
+					</div>
+
+					<div className="text-center">
+						<h1 className="text-3xl font-bold mb-2">Create New Voting Event</h1>
+						<p className="text-muted-foreground">
+							Use the form below to create a new voting event for your
+							organisation.
+						</p>
+					</div>
+				</div>
+
+				<h2 className="text-xl font-semibold mb-4">Event Details</h2>
 
 				{/* Basic Info */}
-				<div className="flex flex-row gap-4 md:flex-row">
+				<div className="flex flex-row gap-4 md:flex-row mb-4">
 					<TextFormSmall
 						label="Voting Event Name"
 						placeholder="e.g. 2026 Executive Election"
@@ -34,7 +45,7 @@ export default function Page() {
 				</div>
 
 				{/* Description */}
-				<div>
+				<div className="mb-4">
 					<TextForm
 						label="Event Description"
 						placeholder="Write details about this voting event..."
@@ -56,20 +67,12 @@ export default function Page() {
 
 			{/* Event Rule */}
 			<div className="p-6 lg:p-8">
-				<h2 className="text-xl font-semibold ">Event Rule</h2>
+				<h2 className="text-xl font-semibold mb-4">Event Rule</h2>
 
 				<TextForm
 					label="Eligibility Criteria"
-					placeholder="e.g. 
-    - Only current members of the club are eligible to vote.
-    - Voters must have a valid student ID and be enrolled in at least one course at the university."
-				/>
-
-				<TextForm
-					label="Voting Rules"
-					placeholder="e.g. 
-    - Votes cannot be changed after submission.
-    - Each position allows one selection."
+					placeholder="e.g.  - Only current members of the club are eligible to vote.
+    	- Voters must have a valid student ID and be enrolled in at least one course at the university."
 				/>
 			</div>
 			<ContinueButton link="/dashboard/elections/new/candidate" />

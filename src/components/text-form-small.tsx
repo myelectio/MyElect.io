@@ -1,5 +1,17 @@
-import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
-import { Textarea } from "@/components/ui/textarea";
+import {
+	Field,
+	FieldDescription,
+	FieldGroup,
+	FieldLabel,
+} from "@/components/ui/field";
+import {
+	InputGroup,
+	InputGroupAddon,
+	InputGroupButton,
+	InputGroupInput,
+	InputGroupText,
+	InputGroupTextarea,
+} from "@/components/ui/input-group";
 
 export function TextFormSmall({
 	label,
@@ -9,13 +21,17 @@ export function TextFormSmall({
 	placeholder?: string;
 }) {
 	return (
-		<Field className="px-4 py-2 w-full">
-			{label && <FieldLabel>{label}</FieldLabel>}
-
-			<Textarea
-				id="textarea-message"
-				placeholder={placeholder ?? "Type your message here."}
-			/>
-		</Field>
+		<FieldGroup className="max-w-sm">
+			<Field className="max-w-sm">
+				<FieldLabel htmlFor="inline-end-input">{label}</FieldLabel>
+				<InputGroup>
+					<InputGroupInput
+						id="inline-end-input"
+						type="text"
+						placeholder={placeholder}
+					/>
+				</InputGroup>
+			</Field>
+		</FieldGroup>
 	);
 }
