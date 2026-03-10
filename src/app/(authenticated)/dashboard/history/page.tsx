@@ -1,4 +1,4 @@
-import { AddEventCards } from "@/components/add-event";
+import { AddEventCards } from "@/components/manage-event-card";
 import { HistoryPage } from "@/components/history-page";
 
 export default function Page() {

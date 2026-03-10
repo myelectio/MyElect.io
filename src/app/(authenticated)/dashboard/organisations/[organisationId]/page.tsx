@@ -1,4 +1,3 @@
-import { AddEventCards } from "@/components/add-event";
 import { HistoryPage } from "@/components/history-page";
 import { OrganisationPage } from "@/components/organisation-page";
 
