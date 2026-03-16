@@ -1,5 +1,4 @@
 import { IconCalendar, IconClock12, IconClockCheck } from "@tabler/icons-react";
-import { Badge } from "@/components/ui/badge";
 import {
 	Card,
 	CardAction,
