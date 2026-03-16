@@ -1,7 +1,6 @@
 "use client";
 
-import { BackButton } from "@/components/back-button";
-import { ContinueButton } from "@/components/continue-button";
+import { StandardButton } from "@/components/standard-button";
 import { TextForm } from "@/components/text-form";
 import { TextFormSmall } from "@/components/text-form-small";
 import { useState } from "react";
@@ -11,10 +10,10 @@ export default function Page() {
 
 	return (
 		<div className="">
-			<div className="px-6 lg:px-8">
-				<div className="relative py-6 mb-4">
+			<div className="px-4 lg:px-6 ">
+				<div className="relative py-2 mb-4">
 					<div className="absolute left-0">
-						<BackButton link="/dashboard/admin" />
+						<StandardButtonon link="/dashboard/admin" />
 					</div>
 
 					<div className="text-center">
@@ -71,11 +70,11 @@ export default function Page() {
 
 				<TextForm
 					label="Eligibility Criteria"
-					placeholder="e.g.  - Only current members of the club are eligible to vote.
-    	- Voters must have a valid student ID and be enrolled in at least one course at the university."
+					placeholder="e.g.  1. Only current members of the club are eligible to vote.
+    	2. Voters must have a valid student ID and be enrolled in at least one course at the university."
 				/>
 			</div>
-			<ContinueButton link="/dashboard/elections/new/candidate" />
+			<StandardButton link="/dashboard/elections/new/candidate" />
 		</div>
 	);
 }

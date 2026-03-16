@@ -5,26 +5,16 @@ import { Field, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
-import { ContinueButton } from "@/components/continue-button";
+import { StandardButton } from "@/components/standard-button";
 import { TextFormSmall } from "@/components/text-form-small";
-import { BackButton } from "@/components/back-button";
-import {
-	ConfirmationButton,
-	DialogDemo,
-} from "@/components/confirmation-button";
+import { ConfirmationButton } from "@/components/confirmation-button";
 
 export default function Page() {
-	const [positions, setPositions] = useState([{ name: "", candidateCount: 1 }]);
+	const [positions, setPositions] = useState([{ name: "", candidateCount: 0 }]);
 
 	function updatePositionName(index: number, value: string) {
 		const updated = [...positions];
 		updated[index].name = value;
-		setPositions(updated);
-	}
-
-	function updateCandidateCount(index: number, value: number) {
-		const updated = [...positions];
-		updated[index].candidateCount = value;
 		setPositions(updated);
 	}
 
@@ -41,7 +31,7 @@ export default function Page() {
 	function removeCandidate(posIndex: number, candidateIndex: number) {
 		const updated = [...positions];
 
-		if (updated[posIndex].candidateCount > 1) {
+		if (updated[posIndex].candidateCount > 0) {
 			updated[posIndex].candidateCount -= 1;
 		}
 
@@ -55,10 +45,10 @@ export default function Page() {
 
 	return (
 		<div>
-			<div className="p-6 lg:p-8 ">
-				<div className="relative py-6 mb-4">
+			<div className="px-4 lg:px-6 ">
+				<div className="relative py-2 mb-4">
 					<div className="absolute left-0">
-						<BackButton link="/dashboard/elections/new" />
+						<StandardButton label="Back" link="/dashboard/elections/new" />
 					</div>
 
 					<div className="text-center mb-4">
@@ -76,13 +66,10 @@ export default function Page() {
 						<div className="flex flex-row items-center justify-between">
 							<h2 className="font-semibold">Position {posIndex + 1}</h2>
 
-							<Button
-								variant="destructive"
-								size="sm"
-								onClick={() => removePosition(posIndex)}
-							>
-								Remove Position
-							</Button>
+							<ConfirmationButton
+								label="position"
+								clickFunction={() => removePosition(posIndex)}
+							/>
 						</div>
 
 						{/* Position Name */}
@@ -108,14 +95,12 @@ export default function Page() {
 											Candidate {candidateIndex + 1}
 										</h3>
 
-										{/* <ConfirmationButton
-											buttonName="Candidate"
-											clickFunc={() =>
+										<ConfirmationButton
+											label="Candidate"
+											clickFunction={() =>
 												removeCandidate(posIndex, candidateIndex)
 											}
-										/> */}
-
-										<DialogDemo></DialogDemo>
+										/>
 									</div>
 
 									<div className="flex flex-row gap-4 mb-4">
@@ -137,14 +122,14 @@ export default function Page() {
 
 						<div className="flex flex-row items-center justify-between p-2">
 							<Button onClick={() => addCandidate(posIndex)}>
-								+ Add Another Candidate
+								+ Add Candidate
 							</Button>
 						</div>
 					</div>
 				))}
 				<div className="flex flex-row items-center justify-between">
-					<Button onClick={addPosition}>+ Add Another Position</Button>
-					<ContinueButton link="/dashboard/elections/new/summary" />
+					<Button onClick={addPosition}>+ Add Position</Button>
+					<StandardButton link="/dashboard/elections/new/summary" />
 				</div>
 			</div>
 		</div>

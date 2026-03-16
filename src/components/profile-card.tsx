@@ -13,6 +13,29 @@ import {
 	CardHeader,
 	CardTitle,
 } from "@/components/ui/card";
+import { ProfileSmallCard } from "./profile-small-card";
+
+const studentDetail = [
+	{
+		items: [
+			{ label: "Student ID", value: "12345678" },
+			{ label: "Date of Birth", value: "1 Jan 2000" },
+			{ label: "Gender", value: "Female" },
+		],
+	},
+	{
+		items: [
+			{ label: "Faculty", value: "Information Technology" },
+			{ label: "Year", value: "1st Sem - 2nd Year" },
+			{ label: "Course", value: "Computer Science" },
+			{
+				label: "Email",
+				value: "namasaya@student.monash.edu",
+			},
+			{ label: "Phone Number", value: "+61 1234 5678" },
+		],
+	},
+];
 
 export function ProfileCard() {
 	return (
@@ -28,62 +51,7 @@ export function ProfileCard() {
 						<CardDescription></CardDescription>
 					</CardHeader>
 				</Card>
-				<Card className="@container/card">
-					<CardHeader>
-						<CardTitle className="text font-semibold py-2">
-							Student Details
-						</CardTitle>
-						<CardDescription>
-							<div className="flex gap-2">
-								<IconUser className="size-4" /> Student ID: 12345678
-							</div>
-						</CardDescription>
-						<CardDescription>
-							<div className="flex gap-2">
-								<IconCalendar className="size-4" /> Date of Birth: 1 Jan 2000
-							</div>
-						</CardDescription>
-						<CardDescription>
-							<div className="flex gap-2">
-								<IconCircle className="size-4" /> Gender : Female
-							</div>
-						</CardDescription>
-						<CardDescription>
-							<div className="flex gap-2">
-								<IconPhone className="size-4" /> Phone Number : +61 1234 5678
-							</div>
-						</CardDescription>
-					</CardHeader>
-				</Card>
-				<Card className="@container/card">
-					<CardHeader>
-						<CardTitle className="text font-semibold py-2">
-							Study Details
-						</CardTitle>
-						<CardDescription>
-							<div className="flex gap-2">
-								<IconSchool className="size-4" /> Faculty : Information
-								Technology
-							</div>
-						</CardDescription>
-						<CardDescription>
-							<div className="flex gap-2">
-								<IconUser className="size-4" /> Year: 1st Sem - 2nd Year
-							</div>
-						</CardDescription>
-						<CardDescription>
-							<div className="flex gap-2">
-								<IconPencil className="size-4" /> Course: Computer Science
-							</div>
-						</CardDescription>
-						<CardDescription>
-							<div className="flex gap-2">
-								<IconMail className="size-4" /> Email :
-								namasaya@student.monash.edu
-							</div>
-						</CardDescription>
-					</CardHeader>
-				</Card>
+				<ProfileSmallCard data={studentDetail} />
 			</div>
 			{/* <CardHeader>
 						<CardDescription>University</CardDescription>
