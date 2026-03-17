@@ -1,46 +1,73 @@
 "use client";
 
+import { useState } from "react";
+import { ConfirmationButton } from "@/components/confirmation-button";
+import { StandardButton } from "@/components/standard-button";
 import { TextForm } from "@/components/text-form";
+import { TextFormSmall } from "@/components/text-form-small";
+import { Button } from "@/components/ui/button";
 import { Field, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
-import { useState } from "react";
-import { StandardButton } from "@/components/standard-button";
-import { TextFormSmall } from "@/components/text-form-small";
-import { ConfirmationButton } from "@/components/confirmation-button";
 
 export default function Page() {
-	const [positions, setPositions] = useState([{ name: "", candidateCount: 0 }]);
+	const [positions, setPositions] = useState([
+		{ id: 0, name: "", candidateIds: [0] },
+	]);
 
-	function updatePositionName(index: number, value: string) {
-		const updated = [...positions];
-		updated[index].name = value;
-		setPositions(updated);
+	function updatePositionName(positionId: number, name: string) {
+		setPositions((positions) =>
+			positions.map((position) => {
+				if (position.id !== positionId) return position;
+
+				return {
+					...position,
+					name,
+				};
+			}),
+		);
 	}
 
 	function addPosition() {
-		setPositions([...positions, { name: "", candidateCount: 1 }]);
+		setPositions((positions) => {
+			const id = (positions.at(-1) ?? { id: -1 }).id + 1;
+
+			return [...positions, { id, name: "", candidateIds: [0] }];
+		});
 	}
 
-	function addCandidate(posIndex: number) {
-		const updated = [...positions];
-		updated[posIndex].candidateCount += 1;
-		setPositions(updated);
+	function addCandidate(positionId: number) {
+		setPositions((positions) =>
+			positions.map((position) => {
+				if (position.id !== positionId) return position;
+
+				const candidateId = (position.candidateIds.at(-1) ?? -1) + 1;
+				return {
+					...position,
+					candidateIds: [...position.candidateIds, candidateId],
+				};
+			}),
+		);
 	}
 
-	function removeCandidate(posIndex: number, candidateIndex: number) {
-		const updated = [...positions];
+	function removeCandidate(positionId: number, candidateId: number) {
+		setPositions((positions) =>
+			positions.map((position) => {
+				if (position.id !== positionId) return position;
 
-		if (updated[posIndex].candidateCount > 0) {
-			updated[posIndex].candidateCount -= 1;
-		}
-
-		setPositions(updated);
+				return {
+					...position,
+					candidateIds: position.candidateIds.filter(
+						(id) => id !== candidateId,
+					),
+				};
+			}),
+		);
 	}
 
-	function removePosition(index: number) {
-		const updated = positions.filter((_, i) => i !== index);
-		setPositions(updated);
+	function removePosition(positionId: number) {
+		setPositions((positions) =>
+			positions.filter((position) => position.id !== positionId),
+		);
 	}
 
 	return (
@@ -58,17 +85,17 @@ export default function Page() {
 						</p>
 					</div>
 				</div>
-				{positions.map((position, posIndex) => (
+				{positions.map((position, positionIndex) => (
 					<div
-						key={posIndex}
+						key={position.id}
 						className="border rounded-lg p-6 my-6 space-y-4 mb-4"
 					>
 						<div className="flex flex-row items-center justify-between">
-							<h2 className="font-semibold">Position {posIndex + 1}</h2>
+							<h2 className="font-semibold">Position {positionIndex + 1}</h2>
 
 							<ConfirmationButton
 								label="position"
-								clickFunction={() => removePosition(posIndex)}
+								clickFunction={() => removePosition(position.id)}
 							/>
 						</div>
 
@@ -79,49 +106,47 @@ export default function Page() {
 								type="text"
 								placeholder="e.g. President"
 								value={position.name}
-								onChange={(e) => updatePositionName(posIndex, e.target.value)}
+								onChange={(e) =>
+									updatePositionName(position.id, e.target.value)
+								}
 							/>
 						</Field>
 
 						{/* Candidate Forms */}
-						{Array.from({ length: position.candidateCount }).map(
-							(_, candidateIndex) => (
-								<div
-									key={candidateIndex}
-									className="border rounded-md p-4 space-y-4 mb-4"
-								>
-									<div className="flex flex-row items-center justify-between">
-										<h3 className="font-medium">
-											Candidate {candidateIndex + 1}
-										</h3>
+						{position.candidateIds.map((candidateId) => (
+							<div
+								key={candidateId}
+								className="border rounded-md p-4 space-y-4 mb-4"
+							>
+								<div className="flex flex-row items-center justify-between">
+									<h3 className="font-medium">Candidate {candidateId + 1}</h3>
 
-										<ConfirmationButton
-											label="Candidate"
-											clickFunction={() =>
-												removeCandidate(posIndex, candidateIndex)
-											}
-										/>
-									</div>
-
-									<div className="flex flex-row gap-4 mb-4">
-										<TextFormSmall label="Name" placeholder="e.g. John Doe" />
-										<TextFormSmall
-											label="Student ID"
-											placeholder="e.g. S123456"
-										/>
-										<TextFormSmall label="Faculty" placeholder="e.g. FIT" />
-									</div>
-
-									<TextForm
-										label="Candidate Short Bio"
-										placeholder="Write details about this candidate..."
+									<ConfirmationButton
+										label="Candidate"
+										clickFunction={() =>
+											removeCandidate(position.id, candidateId)
+										}
 									/>
 								</div>
-							),
-						)}
+
+								<div className="flex flex-row gap-4 mb-4">
+									<TextFormSmall label="Name" placeholder="e.g. John Doe" />
+									<TextFormSmall
+										label="Student ID"
+										placeholder="e.g. S123456"
+									/>
+									<TextFormSmall label="Faculty" placeholder="e.g. FIT" />
+								</div>
+
+								<TextForm
+									label="Candidate Short Bio"
+									placeholder="Write details about this candidate..."
+								/>
+							</div>
+						))}
 
 						<div className="flex flex-row items-center justify-between p-2">
-							<Button onClick={() => addCandidate(posIndex)}>
+							<Button onClick={() => addCandidate(position.id)}>
 								+ Add Candidate
 							</Button>
 						</div>

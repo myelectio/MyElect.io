@@ -11,7 +11,7 @@ export interface UserRole {
 	club_id: string | null;
 }
 
-export async function getUserRoles(uid: string): Promise<UserRole[]> {
+export async function getUserRoles(_uid: string): Promise<UserRole[]> {
 	// const db = getD1();
 	// const result = await db
 	// 	.prepare(`SELECT role, club_id FROM user_roles WHERE uid = ?`)

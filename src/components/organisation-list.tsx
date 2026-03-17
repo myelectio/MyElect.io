@@ -1,20 +1,3 @@
-import { IconCalendar, IconClock12, IconClockCheck } from "@tabler/icons-react";
-import { Badge } from "@/components/ui/badge";
-import {
-	Card,
-	CardAction,
-	CardDescription,
-	CardFooter,
-	CardHeader,
-	CardTitle,
-} from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import {
-	HoverCard,
-	HoverCardContent,
-	HoverCardTrigger,
-} from "@/components/ui/hover-card";
-
 import Link from "next/link";
 
 const data = {

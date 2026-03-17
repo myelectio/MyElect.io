@@ -126,8 +126,9 @@ export function CandidateSelection({
 		// Preferential
 		if (preferences.length === 0)
 			return "Select candidates in your order of preference";
-		const first = candidates.find((c) => c.code === preferences[0])!;
+		const first = candidates.find((c) => c.code === preferences[0]);
 		const allRanked = preferences.length === candidates.length;
+		if (!first) throw new Error();
 		return (
 			<>
 				You have ranked{" "}

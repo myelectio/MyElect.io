@@ -4,7 +4,6 @@ import "./globals.css";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { getServerAuth } from "@/lib/firebase/server-app";
 import AuthHandler from "./auth-handler";
-import Head from "next/head";
 
 // const geistSans = Geist({
 // 	variable: "--font-geist-sans",
@@ -26,7 +25,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
 
 	return (
 		<html lang="en">
-			<Head>
+			<head>
 				<link rel="preconnect" href="https://fonts.googleapis.com" />
 				<link
 					rel="preconnect"
@@ -37,7 +36,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
 					href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@100..900&family=Geist:wght@100..900&display=swap"
 					rel="stylesheet"
 				/>
-			</Head>
+			</head>
 			<body
 				className={`antialiased`}
 				style={
@@ -47,7 +46,11 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
 					} as React.CSSProperties
 				}
 			>
-				<AuthHandler initialUid={currentUser?.uid} />
+				{currentUser?.uid !== undefined ? (
+					<AuthHandler initialUid={currentUser.uid} />
+				) : (
+					<AuthHandler />
+				)}
 				<TooltipProvider>{children}</TooltipProvider>
 			</body>
 		</html>

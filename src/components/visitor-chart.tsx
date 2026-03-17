@@ -173,7 +173,7 @@ export function VisitorChart() {
 				<CardAction>
 					<ToggleGroup
 						value={[timeRange]}
-						onValueChange={([value]) => setTimeRange(value)}
+						onValueChange={([value]) => value && setTimeRange(value)}
 						variant="outline"
 						className="hidden *:data-[slot=toggle-group-item]:px-4! @[767px]/card:flex"
 					>

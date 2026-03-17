@@ -1,7 +1,7 @@
 "use client";
 
-import { StandardButton } from "@/components/standard-button";
 import { ProfileSmallCard } from "@/components/profile-small-card";
+import { StandardButton } from "@/components/standard-button";
 
 const candidateDetail = [
 	{
@@ -99,8 +99,8 @@ export default function Page() {
 					<ProfileSmallCard data={eventDetail} />
 				</div>
 				<div className="col-span-6 space-y-4 mb-4">
-					{candidateDetail.map((data, posIndex) => (
-						<div key={posIndex}>
+					{candidateDetail.map((data) => (
+						<div key={data.position}>
 							<h3 className="text-xl font-semibold px-2 mb-4">
 								{data.position}
 							</h3>

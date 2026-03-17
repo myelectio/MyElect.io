@@ -1,5 +1,6 @@
-import { IconTrendingUp, IconClock, IconCheck } from "@tabler/icons-react";
-
+import { IconCheck, IconClock } from "@tabler/icons-react";
+import Link from "next/link";
+import type { ComponentProps } from "react";
 import { Badge } from "@/components/ui/badge";
 import {
 	Card,
@@ -9,8 +10,6 @@ import {
 	CardHeader,
 	CardTitle,
 } from "@/components/ui/card";
-
-import Link from "next/link";
 
 export function ManageEventCards({
 	status,
@@ -53,7 +52,11 @@ export function ManageEventCards({
 						</CardTitle>
 
 						<CardAction>
-							<Badge variant={config.badge as any}>
+							<Badge
+								variant={
+									config.badge as ComponentProps<typeof Badge>["variant"]
+								}
+							>
 								{config.icon}
 								{config.label}
 							</Badge>

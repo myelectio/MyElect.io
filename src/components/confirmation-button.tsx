@@ -9,15 +9,12 @@ import {
 	DialogTitle,
 	DialogTrigger,
 } from "@/components/ui/dialog";
-import { Field, FieldGroup } from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 
 export function ConfirmationButton({
 	label,
 	clickFunction,
 }: {
-	label: String;
+	label: string;
 	clickFunction: () => void;
 }) {
 	return (

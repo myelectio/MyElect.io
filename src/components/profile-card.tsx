@@ -1,12 +1,4 @@
-import {
-	IconCalendar,
-	IconCircle,
-	IconMail,
-	IconPencil,
-	IconPhone,
-	IconSchool,
-	IconUser,
-} from "@tabler/icons-react";
+import { IconUser } from "@tabler/icons-react";
 import {
 	Card,
 	CardDescription,

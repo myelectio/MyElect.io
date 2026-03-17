@@ -1,6 +1,8 @@
 "use client";
 
-import * as React from "react";
+import { format } from "date-fns";
+import { ChevronDownIcon } from "lucide-react";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
@@ -10,12 +12,10 @@ import {
 	PopoverContent,
 	PopoverTrigger,
 } from "@/components/ui/popover";
-import { format } from "date-fns";
-import { ChevronDownIcon } from "lucide-react";
 
 export function DatePickerTime() {
-	const [open, setOpen] = React.useState(false);
-	const [date, setDate] = React.useState<Date | undefined>(undefined);
+	const [open, setOpen] = useState(false);
+	const [date, setDate] = useState<Date | undefined>(undefined);
 
 	return (
 		<FieldGroup className="mx-auto max-w-xs flex-row">
@@ -37,7 +37,7 @@ export function DatePickerTime() {
 							mode="single"
 							selected={date}
 							captionLayout="dropdown"
-							defaultMonth={date}
+							defaultMonth={date ?? new Date()}
 							onSelect={(date) => {
 								setDate(date);
 								setOpen(false);

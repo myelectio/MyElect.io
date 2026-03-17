@@ -2,7 +2,7 @@
 
 import { Menu as MenuPrimitive } from "@base-ui/react/menu";
 import { CheckIcon, ChevronRightIcon } from "lucide-react";
-import Link from "next/link";
+import Link, { type LinkProps } from "next/link";
 import { cn } from "@/lib/utils";
 
 function DropdownMenu({ ...props }: MenuPrimitive.Root.Props) {
@@ -105,7 +105,7 @@ function DropdownMenuLinkItem({
 	variant = "default",
 	...props
 }: MenuPrimitive.LinkItem.Props &
-	Required<Pick<MenuPrimitive.LinkItem.Props, "href">> & {
+	Required<Pick<LinkProps, "href">> & {
 		inset?: boolean;
 		variant?: "default" | "destructive";
 	}) {

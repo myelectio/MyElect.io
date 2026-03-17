@@ -1,4 +1,3 @@
-import { HistoryPage } from "@/components/history-page";
 import { OrganisationPage } from "@/components/organisation-page";
 
 export default function Page() {

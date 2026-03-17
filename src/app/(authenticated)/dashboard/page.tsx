@@ -1,7 +1,6 @@
-import { ProfileCard } from "@/components/profile-card";
 import { DashboardEventCards } from "@/components/dashboard-event-card";
-import { Link } from "lucide-react";
 import { OrganisationList } from "@/components/organisation-list";
+import { ProfileCard } from "@/components/profile-card";
 
 export default function Page() {
 	return (

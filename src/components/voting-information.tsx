@@ -1,27 +1,18 @@
-import { IconCalendar, IconClock12, IconClockCheck } from "@tabler/icons-react";
-import {
-	Card,
-	CardAction,
-	CardDescription,
-	CardFooter,
-	CardHeader,
-	CardTitle,
-} from "@/components/ui/card";
-import Link from "next/link";
+import { Card, CardDescription, CardHeader } from "@/components/ui/card";
 
-const data = {
-	events: [
-		{
-			id: "12345",
-			title: "Student Council Election 2026",
-			description: "University",
-			status: "Ongoing",
-			startDate: "10 March 2026",
-			endDate: "15 May 2026",
-			votingEndsIn: "3 days",
-		},
-	],
-};
+// const data = {
+// 	events: [
+// 		{
+// 			id: "12345",
+// 			title: "Student Council Election 2026",
+// 			description: "University",
+// 			status: "Ongoing",
+// 			startDate: "10 March 2026",
+// 			endDate: "15 May 2026",
+// 			votingEndsIn: "3 days",
+// 		},
+// 	],
+// };
 
 export function VotingInfoCard() {
 	return (
@@ -47,7 +38,7 @@ export function VotingInfoCard() {
 							<br />
 							<div>
 								<h3 className="font-semibold">Voting Period</h3>
-								<p>10 March 2026 – 15 May 2026</p>
+								<p>10 March 2026&ndash;15 May 2026</p>
 							</div>
 							<br />
 

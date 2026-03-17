@@ -7,7 +7,10 @@ import { getSession } from "../session";
 import firebaseConfig from "./config";
 
 const _getServerApp = cache((authIdToken: string | undefined) =>
-	initializeServerApp(firebaseConfig, { authIdToken }),
+	initializeServerApp(
+		firebaseConfig,
+		authIdToken !== undefined ? { authIdToken } : {},
+	),
 );
 
 export async function getServerApp() {

@@ -1,11 +1,8 @@
 packages: []
-
-onlyBuiltDependencies:
-  - '@firebase/util'
-  - '@prisma/engines'
-  - esbuild
-  - msw
-  - prisma
-  - protobufjs
-  - sharp
-  - workerd
+allowBuilds:
+  '@firebase/util': true
+  esbuild: true
+  msw: true
+  protobufjs: true
+  sharp: true
+  workerd: true
