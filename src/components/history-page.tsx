@@ -1,4 +1,5 @@
 import { IconCalendar, IconClock12, IconClockCheck } from "@tabler/icons-react";
+import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import {
 	Card,
@@ -8,14 +9,11 @@ import {
 	CardHeader,
 	CardTitle,
 } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
 import {
 	HoverCard,
 	HoverCardContent,
 	HoverCardTrigger,
 } from "@/components/ui/hover-card";
-
-import Link from "next/link";
 
 const data = {
 	events: [
@@ -95,11 +93,14 @@ export function HistoryPage() {
 										</CardAction>
 									</CardHeader>
 
-									<HoverCard openDelay={10} closeDelay={100}>
-										<HoverCardTrigger asChild>
-											<CardTitle className="text-xl font-semibold tabular-nums @[250px]/card:text-2xl px-6 lg:px-8">
-												{event.title}
-											</CardTitle>
+									<HoverCard>
+										<HoverCardTrigger
+											delay={10}
+											closeDelay={100}
+											render={<CardTitle />}
+											className="text-xl font-semibold tabular-nums @[250px]/card:text-2xl px-6 lg:px-8"
+										>
+											{event.title}
 										</HoverCardTrigger>
 
 										<HoverCardContent className="flex w-64 flex-col gap-0.5 p-3 lg:p-5">

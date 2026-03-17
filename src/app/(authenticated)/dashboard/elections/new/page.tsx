@@ -1,19 +1,14 @@
-"use client";
-
 import { StandardButton } from "@/components/standard-button";
 import { TextForm } from "@/components/text-form";
 import { TextFormSmall } from "@/components/text-form-small";
-import { useState } from "react";
 
 export default function Page() {
-	const [candidateCount, setCandidateCount] = useState(1);
-
 	return (
 		<div className="">
 			<div className="px-4 lg:px-6 ">
 				<div className="relative py-2 mb-4">
 					<div className="absolute left-0">
-						<StandardButtonon link="/dashboard/admin" />
+						<StandardButton link="/dashboard/admin" />
 					</div>
 
 					<div className="text-center">
