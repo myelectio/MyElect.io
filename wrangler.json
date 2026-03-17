@@ -45,7 +45,8 @@
 	},
 	"kv_namespaces": [
 		{
-			"binding": "NEXT_INC_CACHE_KV"
+			"binding": "NEXT_INC_CACHE_KV",
+			"id": "0cb531285a374bc7ad8c405bf1f0892f"
 		}
 	],
 	"services": [
