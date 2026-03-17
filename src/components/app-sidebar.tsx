@@ -1,20 +1,7 @@
 "use client";
 
 import { IconDashboard, IconListDetails } from "@tabler/icons-react";
-import {
-	CameraIcon,
-	ChartBarIcon,
-	CircleHelpIcon,
-	CommandIcon,
-	DatabaseIcon,
-	FileChartColumnIcon,
-	FileIcon,
-	FileTextIcon,
-	FolderIcon,
-	SearchIcon,
-	Settings2Icon,
-	UsersIcon,
-} from "lucide-react";
+import { AccessibilityIcon, CircleHelpIcon, CommandIcon } from "lucide-react";
 import Link from "next/link";
 import { NavDocuments } from "@/components/nav-documents";
 import { NavMain } from "@/components/nav-main";
@@ -42,113 +29,40 @@ const data = {
 			url: "/dashboard",
 			icon: <IconDashboard />,
 		},
+	],
+	navManagedClubs: [
 		{
-			title: "Admin Dashboard",
+			title: "CCA",
 			url: "/dashboard/admin",
 			icon: <IconListDetails />,
 		},
 		{
-			title: "Analytics",
-			url: "#",
-			icon: <ChartBarIcon />,
+			title: "MAC",
+			url: "/dashboard/admin",
+			icon: <IconListDetails />,
 		},
 		{
-			title: "Projects",
-			url: "#",
-			icon: <FolderIcon />,
-		},
-		{
-			title: "Team",
-			url: "#",
-			icon: <UsersIcon />,
-		},
-	],
-	navClouds: [
-		{
-			title: "Capture",
-			icon: <CameraIcon />,
-			isActive: true,
-			url: "#",
-			items: [
-				{
-					title: "Active Proposals",
-					url: "#",
-				},
-				{
-					title: "Archived",
-					url: "#",
-				},
-			],
-		},
-		{
-			title: "Proposal",
-			icon: <FileTextIcon />,
-			url: "#",
-			items: [
-				{
-					title: "Active Proposals",
-					url: "#",
-				},
-				{
-					title: "Archived",
-					url: "#",
-				},
-			],
-		},
-		{
-			title: "Prompts",
-			icon: <FileTextIcon />,
-			url: "#",
-			items: [
-				{
-					title: "Active Proposals",
-					url: "#",
-				},
-				{
-					title: "Archived",
-					url: "#",
-				},
-			],
+			title: "WIRED",
+			url: "/dashboard/admin",
+			icon: <IconListDetails />,
 		},
 	],
 	navSecondary: [
 		{
-			title: "Settings",
-			url: "#",
-			icon: <Settings2Icon />,
+			title: "Accessibility",
+			url: "/dashboard/accessibility",
+			icon: <AccessibilityIcon />,
 		},
 		{
 			title: "Get Help",
 			url: "#",
 			icon: <CircleHelpIcon />,
 		},
-		{
-			title: "Search",
-			url: "#",
-			icon: <SearchIcon />,
-		},
-	],
-	documents: [
-		{
-			name: "Data Library",
-			url: "#",
-			icon: <DatabaseIcon />,
-		},
-		{
-			name: "Reports",
-			url: "#",
-			icon: <FileChartColumnIcon />,
-		},
-		{
-			name: "Word Assistant",
-			url: "#",
-			icon: <FileIcon />,
-		},
 	],
 };
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
-	const isAdmin = false; // TODO
+	const isAdmin = true; // TODO
 	const isSuperAdmin = false; // TODO
 	return (
 		<Sidebar collapsible="offcanvas" {...props}>
@@ -167,9 +81,8 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
 			</SidebarHeader>
 			<SidebarContent>
 				<NavMain items={data.navMain} />
-				{isAdmin && <NavMain items={data.navMain} />}
+				{isAdmin && <NavDocuments items={data.navManagedClubs} />}
 				{isSuperAdmin && <NavMain items={data.navMain} />}
-				<NavDocuments items={data.documents} />
 				<NavSecondary items={data.navSecondary} className="mt-auto" />
 			</SidebarContent>
 			<SidebarFooter>

@@ -1,24 +1,10 @@
 "use client";
 
-import {
-	FolderIcon,
-	MoreHorizontalIcon,
-	ShareIcon,
-	Trash2Icon,
-} from "lucide-react";
 import Link from "next/link";
-import {
-	DropdownMenu,
-	DropdownMenuContent,
-	DropdownMenuItem,
-	DropdownMenuSeparator,
-	DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 import {
 	SidebarGroup,
 	SidebarGroupLabel,
 	SidebarMenu,
-	SidebarMenuAction,
 	SidebarMenuButton,
 	SidebarMenuItem,
 	useSidebar,
@@ -28,62 +14,23 @@ export function NavDocuments({
 	items,
 }: {
 	items: {
-		name: string;
+		title: string;
 		url: string;
 		icon: React.ReactNode;
 	}[];
 }) {
-	const { isMobile } = useSidebar();
 	return (
 		<SidebarGroup className="group-data-[collapsible=icon]:hidden">
-			<SidebarGroupLabel>Documents</SidebarGroupLabel>
+			<SidebarGroupLabel>Managed Clubs</SidebarGroupLabel>
 			<SidebarMenu>
 				{items.map((item) => (
-					<SidebarMenuItem key={item.name}>
+					<SidebarMenuItem key={item.title}>
 						<SidebarMenuButton render={<Link href={item.url} />}>
 							{item.icon}
-							<span>{item.name}</span>
+							<span>{item.title}</span>
 						</SidebarMenuButton>
-						<DropdownMenu>
-							<DropdownMenuTrigger
-								render={
-									<SidebarMenuAction
-										showOnHover
-										className="aria-expanded:bg-muted"
-									/>
-								}
-							>
-								<MoreHorizontalIcon />
-								<span className="sr-only">More</span>
-							</DropdownMenuTrigger>
-							<DropdownMenuContent
-								className="w-24"
-								side={isMobile ? "bottom" : "right"}
-								align={isMobile ? "end" : "start"}
-							>
-								<DropdownMenuItem>
-									<FolderIcon />
-									<span>Open</span>
-								</DropdownMenuItem>
-								<DropdownMenuItem>
-									<ShareIcon />
-									<span>Share</span>
-								</DropdownMenuItem>
-								<DropdownMenuSeparator />
-								<DropdownMenuItem variant="destructive">
-									<Trash2Icon />
-									<span>Delete</span>
-								</DropdownMenuItem>
-							</DropdownMenuContent>
-						</DropdownMenu>
 					</SidebarMenuItem>
 				))}
-				<SidebarMenuItem>
-					<SidebarMenuButton className="text-sidebar-foreground/70">
-						<MoreHorizontalIcon className="text-sidebar-foreground/70" />
-						<span>More</span>
-					</SidebarMenuButton>
-				</SidebarMenuItem>
 			</SidebarMenu>
 		</SidebarGroup>
 	);

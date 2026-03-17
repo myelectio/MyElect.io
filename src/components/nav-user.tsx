@@ -3,7 +3,6 @@
 import {
 	BellIcon,
 	CircleUserRoundIcon,
-	CreditCardIcon,
 	EllipsisVerticalIcon,
 	LogOutIcon,
 } from "lucide-react";
@@ -13,7 +12,6 @@ import {
 	DropdownMenuContent,
 	DropdownMenuGroup,
 	DropdownMenuItem,
-	DropdownMenuLabel,
 	DropdownMenuLinkItem,
 	DropdownMenuSeparator,
 	DropdownMenuTrigger,
@@ -63,31 +61,10 @@ export function NavUser({
 						sideOffset={4}
 					>
 						<DropdownMenuGroup>
-							<DropdownMenuLabel className="p-0 font-normal">
-								<div className="flex items-center gap-2 px-1 py-1.5 text-start text-sm">
-									<Avatar className="size-8">
-										<AvatarImage src={user.avatar} alt={user.name} />
-										<AvatarFallback className="rounded-lg">CN</AvatarFallback>
-									</Avatar>
-									<div className="grid flex-1 text-start text-sm leading-tight">
-										<span className="truncate font-medium">{user.name}</span>
-										<span className="truncate text-xs text-muted-foreground">
-											{user.email}
-										</span>
-									</div>
-								</div>
-							</DropdownMenuLabel>
-						</DropdownMenuGroup>
-						<DropdownMenuSeparator />
-						<DropdownMenuGroup>
-							<DropdownMenuItem>
+							<DropdownMenuLinkItem href="/dashboard/profile">
 								<CircleUserRoundIcon />
-								Account
-							</DropdownMenuItem>
-							<DropdownMenuItem>
-								<CreditCardIcon />
-								Billing
-							</DropdownMenuItem>
+								Profile
+							</DropdownMenuLinkItem>
 							<DropdownMenuItem>
 								<BellIcon />
 								Notifications
