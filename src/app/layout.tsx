@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { AccessibilityProvider } from "@/components/accessibility-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { getServerAuth } from "@/lib/firebase/server-app";
 import AuthHandler from "./auth-handler";
-import { AccessibilityProvider } from "@/components/accessibility-provider";
 
 const geistSans = Geist({
 	variable: "--font-geist-sans",

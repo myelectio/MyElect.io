@@ -2,16 +2,16 @@
 
 import {
 	createContext,
+	type ReactNode,
+	useCallback,
 	useContext,
 	useEffect,
 	useState,
-	useCallback,
-	type ReactNode,
 } from "react";
 import {
 	type AccessibilitySettings,
-	defaultSettings,
 	applyAccessibilitySettings,
+	defaultSettings,
 } from "@/lib/accessibility";
 
 interface AccessibilityContextValue {
