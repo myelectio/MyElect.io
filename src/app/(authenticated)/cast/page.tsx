@@ -22,15 +22,13 @@ export default function CastPage() {
 					</div>
 				</div>
 			</div>
-			<div className="bg-muted dark:brightness-[0.2] dark:grayscale overflow-y-auto px-8">
-				<div className="flex flex-col mt-8 items-center mb-32 lg:mb-8">
-					<CandidateSelection
-						votingMethod={votingMethod}
-						onConfirm={(vote) => {
-							console.log(vote);
-						}}
-					/>
-				</div>
+			<div className="bg-muted overflow-y-auto relative">
+				<CandidateSelection
+					votingMethod={votingMethod}
+					onConfirm={(vote) => {
+						console.log(vote);
+					}}
+				/>
 			</div>
 		</div>
 	);
