@@ -1,0 +1,60 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "www",
+	"account_id": "088a770d7c76713725aac5d9d098fb23",
+	"compatibility_date": "2021-11-02",
+	"compatibility_flags": [
+		"global_fetch_strictly_public",
+		"nodejs_compat_v2",
+		"streams_enable_constructors",
+		"transformstream_enable_standard_constructor"
+	],
+	"main": ".open-next/worker.js",
+	"migrations": [
+		{
+			"tag": "v1",
+			"new_sqlite_classes": [
+				"BucketCachePurge",
+				"DOQueueHandler",
+				"DOShardedTagCache"
+			]
+		}
+	],
+	"assets": {
+		"directory": ".open-next/assets",
+		"binding": "ASSETS"
+	},
+	"observability": {
+		"enabled": true
+	},
+	"durable_objects": {
+		"bindings": [
+			{
+				"name": "NEXT_CACHE_DO_PURGE",
+				"class_name": "BucketCachePurge"
+			},
+			{
+				"name": "NEXT_CACHE_DO_QUEUE",
+				"class_name": "DOQueueHandler"
+			},
+			{
+				"name": "NEXT_TAG_CACHE_DO_SHARDED",
+				"class_name": "DOShardedTagCache"
+			}
+		]
+	},
+	"kv_namespaces": [
+		{
+			"binding": "NEXT_INC_CACHE_KV"
+		}
+	],
+	"services": [
+		{
+			"binding": "WORKER_SELF_REFERENCE",
+			"service": "www"
+		}
+	],
+	"images": {
+		"binding": "IMAGES"
+	}
+}
