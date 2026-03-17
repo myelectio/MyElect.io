@@ -22,6 +22,7 @@
 		"@dnd-kit/utilities": "^3.2.2",
 		"@firebase-oss/ui-core": "7.0.2-beta",
 		"@firebase-oss/ui-react": "7.0.2-beta",
+		"@fontsource/opendyslexic": "^5.2.5",
 		"@opennextjs/cloudflare": "^1.17.1",
 		"@tabler/icons-react": "^3.40.0",
 		"@tanstack/react-table": "^8.21.3",
