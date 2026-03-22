@@ -75,7 +75,7 @@ export default function Page() {
 			<div className="px-4 lg:px-6 ">
 				<div className="relative py-2 mb-4">
 					<div className="absolute left-0">
-						<StandardButton label="Back" link="/dashboard/elections/new" />
+						<StandardButton label="Back" link="/elections/new" />
 					</div>
 
 					<div className="text-center mb-4">
@@ -154,7 +154,7 @@ export default function Page() {
 				))}
 				<div className="flex flex-row items-center justify-between">
 					<Button onClick={addPosition}>+ Add Position</Button>
-					<StandardButton link="/dashboard/elections/new/summary" />
+					<StandardButton link="/elections/new/summary" />
 				</div>
 			</div>
 		</div>

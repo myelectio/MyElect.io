@@ -33,24 +33,24 @@ const data = {
 	navManagedClubs: [
 		{
 			title: "CCA",
-			url: "/dashboard/admin",
+			url: "/clubs/1",
 			icon: <IconListDetails />,
 		},
 		{
 			title: "MAC",
-			url: "/dashboard/admin",
+			url: "/clubs/2",
 			icon: <IconListDetails />,
 		},
 		{
 			title: "WIRED",
-			url: "/dashboard/admin",
+			url: "/clubs/3",
 			icon: <IconListDetails />,
 		},
 	],
 	navSecondary: [
 		{
 			title: "Accessibility",
-			url: "/dashboard/accessibility",
+			url: "/accessibility",
 			icon: <AccessibilityIcon />,
 		},
 		{

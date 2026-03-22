@@ -3,7 +3,7 @@ import { ElectionsSection } from "@/components/elections-section";
 
 export default function DashboardPage() {
 	return (
-		<div className="p-8">
+		<div>
 			<div className="mb-8">
 				<ElectionsSection />
 			</div>

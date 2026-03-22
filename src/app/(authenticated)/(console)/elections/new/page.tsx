@@ -8,7 +8,7 @@ export default function Page() {
 			<div className="px-4 lg:px-6 ">
 				<div className="relative py-2 mb-4">
 					<div className="absolute left-0">
-						<StandardButton link="/dashboard/admin" />
+						<StandardButton link="/admin" />
 					</div>
 
 					<div className="text-center">
@@ -69,7 +69,7 @@ export default function Page() {
     	2. Voters must have a valid student ID and be enrolled in at least one course at the university."
 				/>
 			</div>
-			<StandardButton link="/dashboard/elections/new/candidate" />
+			<StandardButton link="/elections/new/candidate" />
 		</div>
 	);
 }

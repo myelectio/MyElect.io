@@ -29,7 +29,7 @@ export function ManageEventCards({
 			badge: "secondary",
 			label: "Upcoming",
 			footer: "Prepare candidates and voting rules",
-			link: "/dashboard/elections/edit",
+			link: "/elections/edit",
 		},
 		Closed: {
 			icon: <IconCheck className="size-4" />,

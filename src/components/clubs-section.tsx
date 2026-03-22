@@ -9,7 +9,7 @@ import {
 } from "./ui/table";
 
 const data = {
-	organisations: [
+	clubs: [
 		{
 			id: "1",
 			organisation: "Computing and Commerce Association",
@@ -19,13 +19,13 @@ const data = {
 		{
 			id: "2",
 			organisation: "Monash Association of Coding",
-			role: "Admin",
+			role: "Club Admin",
 			joined: "2024",
 		},
 		{
 			id: "3",
 			organisation: "WIRED",
-			role: "Member",
+			role: "Voter",
 			joined: "2023",
 		},
 	],
@@ -34,7 +34,7 @@ const data = {
 export function ClubsSection() {
 	return (
 		<>
-			<h2 className="text-2xl font-bold mb-2">Your Clubs</h2>
+			<h3 className="text-2xl font-semibold tracking-tight mb-4">Your Clubs</h3>
 			<ClubsTable />
 		</>
 	);
@@ -45,24 +45,24 @@ function ClubsTable() {
 			<Table>
 				<TableHeader>
 					<TableRow>
-						<TableHead>Organisation</TableHead>
+						<TableHead>Club</TableHead>
 						<TableHead>Role</TableHead>
 						<TableHead>Joined</TableHead>
 					</TableRow>
 				</TableHeader>
 				<TableBody>
-					{data.organisations.map((organisation) => (
-						<TableRow key={organisation.id}>
+					{data.clubs.map((club) => (
+						<TableRow key={club.id}>
 							<TableCell>
 								<Link
-									key={organisation.id}
-									href={`/dashboard/organisations/${organisation.id}`}
+									key={club.id}
+									href={`/clubs/${club.id}`}
 								>
-									{organisation.organisation}
+									{club.organisation}
 								</Link>
 							</TableCell>
-							<TableCell>{organisation.role}</TableCell>
-							<TableCell>{organisation.joined}</TableCell>
+							<TableCell>{club.role}</TableCell>
+							<TableCell>{club.joined}</TableCell>
 						</TableRow>
 					))}
 				</TableBody>

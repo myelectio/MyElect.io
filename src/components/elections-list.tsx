@@ -73,14 +73,14 @@ const data = {
 	],
 };
 
-export function HistoryPage() {
+export function ElectionsList() {
 	return (
 		<div className="px-4 lg:px-6">
 			<div className="gap-4">
 				{data.events.map((event) => {
 					if (event.status === "Closed") {
 						return (
-							<Link key={event.id} href={`/dashboard/elections/${event.id}`}>
+							<Link key={event.id} href={`/elections/${event.id}`}>
 								<Card className="@container/card min-w-65">
 									<CardHeader>
 										<CardDescription>{event.level}</CardDescription>

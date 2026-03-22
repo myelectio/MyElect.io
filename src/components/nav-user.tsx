@@ -61,7 +61,7 @@ export function NavUser({
 						sideOffset={4}
 					>
 						<DropdownMenuGroup>
-							<DropdownMenuLinkItem href="/dashboard/profile">
+							<DropdownMenuLinkItem href="/profile">
 								<CircleUserRoundIcon />
 								Profile
 							</DropdownMenuLinkItem>

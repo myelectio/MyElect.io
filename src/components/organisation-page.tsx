@@ -85,7 +85,7 @@ export function OrganisationPage() {
 							event.level === "Organisation - PPIA"
 						) {
 							return (
-								<Link key={event.id} href={`/dashboard/elections/${event.id}`}>
+								<Link key={event.id} href={`/elections/${event.id}`}>
 									<Card className="@container/card min-w-65">
 										<CardHeader>
 											<CardDescription>{event.level}</CardDescription>
@@ -142,7 +142,7 @@ export function OrganisationPage() {
 							event.level === "Organisation - PPIA"
 						) {
 							return (
-								<Link key={event.id} href={`/dashboard/elections/${event.id}`}>
+								<Link key={event.id} href={`/elections/${event.id}`}>
 									<Card className="@container/card min-w-65">
 										<CardHeader>
 											<CardDescription>{event.level}</CardDescription>
@@ -199,7 +199,7 @@ export function OrganisationPage() {
 							event.level === "Organisation - PPIA"
 						) {
 							return (
-								<Link key={event.id} href={`/dashboard/elections/${event.id}`}>
+								<Link key={event.id} href={`/elections/${event.id}`}>
 									<Card className="@container/card min-w-65">
 										<CardHeader>
 											<CardDescription>{event.level}</CardDescription>

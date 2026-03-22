@@ -80,12 +80,15 @@ const data = {
 export function ElectionsSection() {
 	return (
 		<>
-			<div className="flex mb-2">
-				<h2 className="flex-1 text-2xl font-bold mb-2">Elections</h2>
-				<Button variant="ghost" render={<Link href="/dashboard/history" />}>
-					See History
+			<div className="flex mb-4">
+				<h3 className="flex-1 text-2xl font-semibold tracking-tight">
+					Your Elections
+				</h3>
+				<Button variant="ghost">
+					<Link href="/elections">See all elections</Link>
 				</Button>
 			</div>
+
 			<ElectionsCardList />
 		</>
 	);
@@ -102,12 +105,11 @@ function ElectionsCardList() {
 				{data.events.map((event) => {
 					if (event.status === "Ongoing" || event.status === "Upcoming")
 						return (
-							<CarouselItem className="basis-2/5 pl-1 min-w-65 grid">
-								<Link
-									key={event.id}
-									href={`/dashboard/elections/${event.id}`}
-									className="grid"
-								>
+							<CarouselItem
+								className="basis-2/5 pl-1 min-w-65 grid"
+								key={event.id}
+							>
+								<Link href={`/elections/${event.id}`} className="grid">
 									<div className="p-1 grid">
 										<Card className="@container/card">
 											<CardHeader>
@@ -120,7 +122,7 @@ function ElectionsCardList() {
 												</CardAction>
 											</CardHeader>
 											<CardContent className="flex-1">
-												<CardTitle className="text-xl font-semibold">
+												<CardTitle className="text-xl font-semibold tracking-tight">
 													{event.title}
 												</CardTitle>
 											</CardContent>

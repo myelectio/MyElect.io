@@ -77,7 +77,7 @@ export default function Page() {
 					<div className="absolute left-0">
 						<StandardButton
 							label="Back"
-							link="/dashboard/elections/new/candidate"
+							link="/elections/new/candidate"
 						/>
 					</div>
 
@@ -93,7 +93,7 @@ export default function Page() {
 						<h3 className="text-xl font-semibold px-2">Event Detail</h3>
 						<StandardButton
 							label="Edit Event Detail"
-							link="/dashboard/elections/new"
+							link="/elections/new"
 						/>
 					</div>
 					<ProfileSmallCard data={eventDetail} />
@@ -121,7 +121,7 @@ export default function Page() {
 				</div>
 			</div>
 
-			<StandardButton label="Save" link="/dashboard/admin" />
+			<StandardButton label="Save" link="/admin" />
 		</div>
 	);
 }
