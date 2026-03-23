@@ -1,3 +1,8 @@
+export enum VotingMethod {
+	Plurality,
+	Preferential,
+}
+
 enum UserRole {
 	Committee,
 	Voter,
