@@ -11,7 +11,7 @@ export function Heading({
 		<form className={cn("flex flex-col gap-6", className)} {...props}>
 			<div className="flex flex-col items-start gap-1 text-start">
 				<Image src={monashLogo} alt="Election icon" />
-				<h1 className="text-3xl font-bold">%ELECTION_TITLE%</h1>
+				<h2 className="text-3xl font-bold">%ELECTION_TITLE%</h2>
 				<p>%ELECTION_OWNER%</p>
 				<p className="text-sm text-balance text-muted-foreground">
 					%CASTING_RULE%

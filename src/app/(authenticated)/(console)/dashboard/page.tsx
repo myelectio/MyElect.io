@@ -8,7 +8,7 @@ export default function DashboardPage() {
 	const userId = "1";
 	const userMemberships = memberships
 		.filter((m) => m.userId === userId)
-		.map((m) => ({ ...m, club: clubs.find((c) => c.id === m.clubId) }));
+		.map((m) => ({ ...m, club: clubs.find((c) => c.id === m.clubId)! }));
 	const userClubIds = userMemberships.map((m) => m.clubId);
 	const userElections = elections.filter((e) => userClubIds.includes(e.clubId));
 	return (

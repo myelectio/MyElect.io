@@ -1,5 +1,6 @@
 import Link from "next/link";
 import ElectionCard from "@/components/election-card";
+import { Button } from "@/components/ui/button";
 import { clubs } from "@/data/clubs";
 import { elections } from "@/data/elections";
 
@@ -24,14 +25,19 @@ export default async function ClubPage({
 
 	return (
 		<div className="flex flex-col gap-y-4">
-			<div>
-				<h3 className="text-3xl font-semibold tracking-tight mb-2">
-					{" "}
-					{club.name}'s Elections
-				</h3>
-				<p className="text-sm text-muted-foreground">
-					See all elections that is managed by this club.
-				</p>
+			<div className="flex mb-4">
+				<div className="flex-1">
+					<h2 className="text-3xl font-semibold tracking-tight mb-2">
+						{" "}
+						{club.name}'s Elections
+					</h2>
+					<p className="text-sm text-muted-foreground">
+						See all elections that is managed by this club.
+					</p>
+				</div>
+				<Button>
+					<Link href="/elections/new">Add new election</Link>
+				</Button>
 			</div>
 
 			{sections.map((s) => (
@@ -44,7 +50,11 @@ export default async function ClubPage({
 							</Link>
 						);
 					})}
-					{!s.elections.length && <div className="text-sm text-muted-foreground">No elections found.</div>}
+					{!s.elections.length && (
+						<div className="text-sm text-muted-foreground">
+							No elections found.
+						</div>
+					)}
 				</div>
 			))}
 		</div>

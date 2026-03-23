@@ -59,7 +59,7 @@ export default function AccessibilityPage() {
 						<IconArrowLeft /> Back
 					</Button>
 					<div>
-						<h1 className="text-3xl font-semibold">Accessibility</h1>
+						<h2 className="text-3xl font-semibold">Accessibility</h2>
 						<p className="text-muted-foreground mt-1">
 							Customise your experience. Changes apply instantly.
 						</p>

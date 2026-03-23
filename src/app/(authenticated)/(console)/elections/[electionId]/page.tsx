@@ -12,7 +12,7 @@ export default async function VotingInformation({
 	const election = elections.find((e) => e.id === electionId)!;
 	return (
 		<div className="flex flex-col gap-y-4">
-			<h3 className="text-3xl font-semibold tracking-tight">Election</h3>
+			<h2 className="text-3xl font-semibold tracking-tight">Election</h2>
 			<ElectionCard election={election}></ElectionCard>
 			<ElectionInfoCard />
 			<div>

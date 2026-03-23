@@ -1,4 +1,6 @@
 import Link from "next/link";
+import type { clubs } from "@/data/clubs";
+import type { memberships } from "@/data/memberships";
 import {
 	Table,
 	TableBody,
@@ -7,8 +9,6 @@ import {
 	TableHeader,
 	TableRow,
 } from "../../../../components/ui/table";
-import type { memberships } from "@/data/memberships";
-import type { clubs } from "@/data/clubs";
 
 type Membership = (typeof memberships)[0]&{club:typeof clubs[0]};
 
@@ -16,9 +16,9 @@ export function ClubsSection({ memberships }: { memberships: Membership[] }) {
 	return (
 		<>
 			<div className="mb-4">
-				<h3 className="text-3xl font-semibold tracking-tight mb-2">
+				<h2 className="text-3xl font-semibold tracking-tight mb-2">
 					Your Clubs
-				</h3>
+				</h2>
 				<p className="text-sm text-muted-foreground">
 					See all clubs that you are registered in.
 				</p>

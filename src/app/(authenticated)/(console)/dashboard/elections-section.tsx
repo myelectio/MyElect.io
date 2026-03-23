@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { elections } from "@/data/elections";
+import type { elections } from "@/data/elections";
 import ElectionCard from "../../../../components/election-card";
 import { Button } from "../../../../components/ui/button";
 import {
@@ -17,14 +17,14 @@ export function ElectionsSection({ elections }: { elections: Election[] }) {
 		<>
 			<div className="flex mb-4">
 				<div className="flex-1">
-					<h3 className="text-3xl font-semibold tracking-tight mb-2">
+					<h2 className="text-3xl font-semibold tracking-tight mb-2">
 						Your Elections
-					</h3>
+					</h2>
 					<p className="text-sm text-muted-foreground">
 						See all elections that you are participating in.
 					</p>
 				</div>
-				<Button variant="ghost">
+				<Button variant="outline">
 					<Link href="/elections">See all elections</Link>
 				</Button>
 			</div>

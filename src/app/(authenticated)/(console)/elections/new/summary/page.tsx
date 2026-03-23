@@ -79,7 +79,7 @@ export default function Page() {
 					</div>
 
 					<div className="text-center">
-						<h1 className="text-3xl font-bold mb-2">Voting Event Summary</h1>
+						<h2 className="text-3xl font-bold mb-2">Voting Event Summary</h2>
 					</div>
 				</div>
 			</div>
