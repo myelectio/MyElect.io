@@ -4,8 +4,8 @@ import { format } from "date-fns";
 import { enAU } from "date-fns/locale";
 import { ChevronDownIcon } from "lucide-react";
 import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
 import React from "react";
-import { useSearchParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
@@ -30,13 +30,50 @@ const items = [
 ];
 
 export default function NewElectionPage() {
+  const router = useRouter();
   const searchParams = useSearchParams();
   const clubName = searchParams.get("club") ?? "";
 
+  const [electionName, setElectionName] = React.useState("");
+  const [club, setClub] = React.useState(clubName);
+  const [method, setMethod] = React.useState("");
   const [startDateOpen, setStartDateOpen] = React.useState(false);
   const [startDate, setStartDate] = React.useState<Date | undefined>(undefined);
+  const [startTime, setStartTime] = React.useState("00:00");
   const [endDateOpen, setEndDateOpen] = React.useState(false);
   const [endDate, setEndDate] = React.useState<Date | undefined>(undefined);
+  const [endTime, setEndTime] = React.useState("00:00");
+
+  // Load existing data if coming back from candidate page
+  React.useEffect(() => {
+    const saved = localStorage.getItem("newElectionForm");
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      setElectionName(parsed.electionName ?? "");
+      setClub(parsed.club ?? clubName);
+      setMethod(parsed.method ?? "");
+      setStartTime(parsed.startTime ?? "00:00");
+      setEndTime(parsed.endTime ?? "00:00");
+      if (parsed.startDate) setStartDate(new Date(parsed.startDate));
+      if (parsed.endDate) setEndDate(new Date(parsed.endDate));
+    }
+  }, [clubName]);
+
+  const handleNext = () => {
+    localStorage.setItem(
+      "newElectionForm",
+      JSON.stringify({
+        electionName,
+        club,
+        method,
+        startDate: startDate?.toISOString(),
+        startTime,
+        endDate: endDate?.toISOString(),
+        endTime,
+      }),
+    );
+    router.push("/elections/new/candidate");
+  };
 
   return (
     <div className="flex flex-col gap-y-4">
@@ -50,30 +87,38 @@ export default function NewElectionPage() {
       </div>
 
       <div className="flex flex-col gap-y-4">
-        <h4 className="text-xl font-semibold">Election Details</h4>
+        <h4 className="text-xl font-semibold py-4">Election Details</h4>
 
-        <Field>
+        <Field className="py-2">
           <FieldLabel htmlFor="name">Election Name</FieldLabel>
           <Input
             id="name"
             name="name"
             placeholder="e.g. 2026 Executive Election"
+            value={electionName}
+            onChange={(e) => setElectionName(e.target.value)}
           />
         </Field>
 
-        <Field>
+        <Field className="py-2">
           <FieldLabel htmlFor="club">Club Name</FieldLabel>
           <Input
             id="club"
             name="club"
-            defaultValue={clubName}
+            value={club}
+            onChange={(e) => setClub(e.target.value)}
             placeholder="e.g. Monash Computing Association"
           />
         </Field>
 
-        <Field>
+        <Field className="py-2">
           <FieldLabel htmlFor="method">Election Method</FieldLabel>
-          <Select items={items}>
+          <Select
+            items={items}
+            value={method}
+            onValueChange={(value) => setMethod(value ?? "")}
+          >
+            {" "}
             <SelectTrigger>
               <SelectValue placeholder="Select the method for this election" />
             </SelectTrigger>
@@ -89,7 +134,7 @@ export default function NewElectionPage() {
           </Select>
         </Field>
 
-        <FieldGroup className="flex-row">
+        <FieldGroup className="flex-row py-2">
           <Field>
             <FieldLabel htmlFor="start-date">
               Election Start Date and Time
@@ -132,13 +177,14 @@ export default function NewElectionPage() {
               type="time"
               id="start-time"
               step="1"
-              defaultValue="00:00"
+              value={startTime}
+              onChange={(e) => setStartTime(e.target.value)}
               className="appearance-none bg-background [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-calendar-picker-indicator]:appearance-none"
             />
           </Field>
         </FieldGroup>
 
-        <FieldGroup className="flex-row">
+        <FieldGroup className="flex-row py-2">
           <Field>
             <FieldLabel htmlFor="end-date">
               Election End Date and Time
@@ -181,15 +227,16 @@ export default function NewElectionPage() {
               type="time"
               id="end-time"
               step="1"
-              defaultValue="00:00"
+              value={endTime}
+              onChange={(e) => setEndTime(e.target.value)}
               className="appearance-none bg-background [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-calendar-picker-indicator]:appearance-none"
             />
           </Field>
         </FieldGroup>
 
         <div>
-          <Button>
-            <Link href="/elections/new/candidate">Next</Link>
+          <Button type="button" onClick={handleNext}>
+            Next
           </Button>
         </div>
       </div>
