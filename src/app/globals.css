@@ -149,7 +149,8 @@
 }
 
 /* Dyslexic font */
-.font-dyslexic, .font-dyslexic * {
+.font-dyslexic,
+.font-dyslexic * {
 	font-family: var(--font-opendyslexic);
 	--font-sans: var(--font-opendyslexic);
 	--font-mono: var(--font-opendyslexic);

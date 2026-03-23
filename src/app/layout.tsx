@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import localFont from 'next/font/local'
+import localFont from "next/font/local";
 import { AccessibilityProvider } from "@/components/accessibility-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { getServerAuth } from "@/lib/firebase/server-app";
@@ -20,18 +20,18 @@ const geistMono = Geist_Mono({
 const opendyslexic = localFont({
 	src: [
 		{
-			path:  "../../node_modules/@fontsource/opendyslexic/files/opendyslexic-latin-400-normal.woff2",
+			path: "../../node_modules/@fontsource/opendyslexic/files/opendyslexic-latin-400-normal.woff2",
 			weight: "400",
-			style: "normal"
+			style: "normal",
 		},
 		{
 			path: "../../node_modules/@fontsource/opendyslexic/files/opendyslexic-latin-700-normal.woff2",
 			weight: "700",
-			style: "normal"
-		}
+			style: "normal",
+		},
 	],
-	variable: "--font-opendyslexic"
-})
+	variable: "--font-opendyslexic",
+});
 
 export const metadata: Metadata = {
 	title: "MyElect.io",
@@ -43,7 +43,9 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
 
 	return (
 		<html lang="en">
-			<body className={`${geistSans.variable} ${geistMono.variable} ${opendyslexic.variable} antialiased`}>
+			<body
+				className={`${geistSans.variable} ${geistMono.variable} ${opendyslexic.variable} antialiased`}
+			>
 				{currentUser?.uid !== undefined ? (
 					<AuthHandler initialUid={currentUser.uid} />
 				) : (

@@ -1,6 +1,7 @@
 "use client";
 
 import { IconCalendar, IconClock12, IconClockCheck } from "@tabler/icons-react";
+import { clubs } from "@/data/clubs";
 import { Badge } from "./ui/badge";
 import {
 	Card,
@@ -11,7 +12,6 @@ import {
 	CardHeader,
 	CardTitle,
 } from "./ui/card";
-import { clubs } from "@/data/clubs";
 
 type ElectionCardProps = {
 	election: {

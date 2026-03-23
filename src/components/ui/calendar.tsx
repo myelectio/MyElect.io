@@ -6,7 +6,7 @@ import {
 	ChevronLeftIcon,
 	ChevronRightIcon,
 } from "lucide-react";
-import { useEffect, useRef } from "react";
+import { type ComponentProps, useEffect, useRef } from "react";
 import {
 	type DayButton,
 	DayPicker,
@@ -44,7 +44,7 @@ function Calendar({
 			locale={locale}
 			formatters={{
 				formatMonthDropdown: (date) =>
-					date.toLocaleString(locale?.id, { month: "short" }),
+					date.toLocaleString(locale?.code, { month: "short" }),
 				...formatters,
 			}}
 			classNames={{
@@ -196,7 +196,7 @@ function CalendarDayButton({
 	modifiers,
 	locale,
 	...props
-}: React.ComponentProps<typeof DayButton> & { locale?: Partial<Locale> }) {
+}: ComponentProps<typeof DayButton> & { locale?: Partial<Locale> }) {
 	const defaultClassNames = getDefaultClassNames();
 
 	const ref = useRef<HTMLButtonElement>(null);
@@ -208,7 +208,7 @@ function CalendarDayButton({
 		<Button
 			variant="ghost"
 			size="icon"
-			data-day={day.date.toLocaleDateString(locale?.id)}
+			data-day={day.date.toLocaleDateString(locale?.code)}
 			data-selected-single={
 				modifiers["selected"] &&
 				!modifiers["range_start"] &&

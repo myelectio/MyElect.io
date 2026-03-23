@@ -10,7 +10,7 @@ import {
 	TableRow,
 } from "../../../../components/ui/table";
 
-type Membership = (typeof memberships)[0]&{club:typeof clubs[0]};
+type Membership = (typeof memberships)[0] & { club: (typeof clubs)[0] };
 
 export function ClubsSection({ memberships }: { memberships: Membership[] }) {
 	return (
@@ -43,7 +43,10 @@ function ClubsTable({ memberships }: { memberships: Membership[] }) {
 					{memberships.map((membership) => (
 						<TableRow key={membership.clubId}>
 							<TableCell>
-								<Link key={membership.clubId} href={`/clubs/${membership.clubId}`}>
+								<Link
+									key={membership.clubId}
+									href={`/clubs/${membership.clubId}`}
+								>
 									{membership.club.name}
 								</Link>
 							</TableCell>

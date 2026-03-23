@@ -4,7 +4,9 @@ export default function ElectionsPage() {
 	return (
 		<>
 			<div className="mb-8">
-				<h2 className="text-3xl font-semibold tracking-tight mb-2">All Elections</h2>
+				<h2 className="text-3xl font-semibold tracking-tight mb-2">
+					All Elections
+				</h2>
 				<p className="text-sm text-muted-foreground">
 					Look back at your past voting events.
 				</p>
