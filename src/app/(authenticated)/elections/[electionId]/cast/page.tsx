@@ -1,7 +1,7 @@
 "use client";
 
 import { IconArrowLeft } from "@tabler/icons-react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { CandidateSelection } from "@/components/candidate-selection";
 import { ElectionInfo } from "@/components/election-info";
 import { Button } from "@/components/ui/button";
@@ -10,6 +10,7 @@ import { VotingMethod } from "@/model/schema";
 export default function CastPage() {
 	// TODO: replace with real election data from DB
 	const votingMethod: VotingMethod = VotingMethod.Preferential;
+	const { electionId } = useParams<{ electionId: string }>();
 	const router = useRouter();
 	const searchParams = useSearchParams();
 
@@ -60,7 +61,7 @@ export default function CastPage() {
 							const voteParam = Array.isArray(vote) ? vote.join(",") : vote;
 							const methodParam = VotingMethod[votingMethod].toLowerCase();
 							router.push(
-								`/cast/confirmation?method=${methodParam}&vote=${encodeURIComponent(voteParam)}`,
+								`/elections/${electionId}/cast/confirmation?method=${methodParam}&vote=${encodeURIComponent(voteParam)}`,
 							);
 						}}
 					/>
