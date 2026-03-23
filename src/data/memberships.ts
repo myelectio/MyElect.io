@@ -1,4 +1,4 @@
-export const userClubs = [
+export const memberships = [
   {
     userId: "1",
     clubId: "1",
