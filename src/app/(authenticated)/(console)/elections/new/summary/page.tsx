@@ -75,10 +75,7 @@ export default function Page() {
 			<div className="relative py-2 mb-4">
 				<div className="relative py-6 mb-4">
 					<div className="absolute left-0">
-						<StandardButton
-							label="Back"
-							link="/elections/new/candidate"
-						/>
+						<StandardButton label="Back" link="/elections/new/candidate" />
 					</div>
 
 					<div className="text-center">
@@ -91,10 +88,7 @@ export default function Page() {
 				<div className="col-span-4 space-y-4">
 					<div className="flex flex-row justify-between">
 						<h3 className="text-xl font-semibold px-2">Event Detail</h3>
-						<StandardButton
-							label="Edit Event Detail"
-							link="/elections/new"
-						/>
+						<StandardButton label="Edit Event Detail" link="/elections/new" />
 					</div>
 					<ProfileSmallCard data={eventDetail} />
 				</div>

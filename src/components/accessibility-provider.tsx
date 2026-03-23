@@ -36,24 +36,6 @@ export function AccessibilityProvider({ children }: { children: ReactNode }) {
 		useState<AccessibilitySettings>(defaultSettings);
 	const [isSaving, setIsSaving] = useState(false);
 
-	// Fetch from API on mount
-	useEffect(() => {
-		async function fetchSettings() {
-			try {
-				const res = await fetch("/api/accessibility");
-				if (res.ok) {
-					const data = await res.json();
-					setSettings(data);
-					setSavedSettings(data);
-					applyAccessibilitySettings(data);
-				}
-			} catch {
-				// Fall back to defaults silently
-			}
-		}
-		fetchSettings();
-	}, []);
-
 	// Apply instantly whenever settings change
 	useEffect(() => {
 		applyAccessibilitySettings(settings);

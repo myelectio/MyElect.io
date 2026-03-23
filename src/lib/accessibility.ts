@@ -19,26 +19,26 @@ export const defaultSettings: AccessibilitySettings = {
 };
 
 export function applyAccessibilitySettings(settings: AccessibilitySettings) {
-	const html = document.documentElement;
+	const body = document.documentElement;
 
 	// Dyslexic font
-	html.classList.toggle("font-dyslexic", settings.dyslexicFont);
+	body.classList.toggle("font-dyslexic", settings.dyslexicFont);
 
 	// Font size via CSS variable
-	html.style.setProperty("--a11y-font-size", `${settings.fontSize}%`);
+	body.style.setProperty("--a11y-font-size", `${settings.fontSize}%`);
 
 	// Reduce motion
-	html.classList.toggle("reduce-motion", settings.reduceMotion);
+	body.classList.toggle("reduce-motion", settings.reduceMotion);
 
 	// High contrast
-	html.classList.toggle("high-contrast", settings.highContrast);
+	body.classList.toggle("high-contrast", settings.highContrast);
 
 	// Cursor size
-	html.classList.toggle("cursor-large", settings.cursorSize);
+	body.classList.toggle("cursor-large", settings.cursorSize);
 
 	// Line spacing
-	html.classList.toggle("line-spacing", settings.lineSpacing);
+	body.classList.toggle("line-spacing", settings.lineSpacing);
 
 	// Word spacing
-	html.classList.toggle("word-spacing", settings.wordSpacing);
+	body.classList.toggle("word-spacing", settings.wordSpacing);
 }

@@ -1,7 +1,7 @@
-import { Button } from "@/components/ui/button";
-import { ElectionInfoCard } from "@/components/election-information";
 import { IconFileCheck } from "@tabler/icons-react";
 import Link from "next/link";
+import { ElectionInfoCard } from "@/components/election-information";
+import { Button } from "@/components/ui/button";
 
 export default async function VotingInformation({
 	params,

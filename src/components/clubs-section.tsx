@@ -39,6 +39,7 @@ export function ClubsSection() {
 		</>
 	);
 }
+
 function ClubsTable() {
 	return (
 		<div className="rounded-md border">
@@ -54,10 +55,7 @@ function ClubsTable() {
 					{data.clubs.map((club) => (
 						<TableRow key={club.id}>
 							<TableCell>
-								<Link
-									key={club.id}
-									href={`/clubs/${club.id}`}
-								>
+								<Link key={club.id} href={`/clubs/${club.id}`}>
 									{club.organisation}
 								</Link>
 							</TableCell>
