@@ -3,7 +3,7 @@ import monashLogo from "@/assets/monash-logo-mono.svg";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 
-export function ElectionInfo({
+export function Heading({
 	className,
 	...props
 }: React.ComponentProps<"form">) {

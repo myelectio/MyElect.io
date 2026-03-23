@@ -16,6 +16,7 @@ import {
 	SidebarMenuButton,
 	SidebarMenuItem,
 } from "@/components/ui/sidebar";
+import { clubs } from "@/data/clubs";
 
 const data = {
 	user: {
@@ -30,23 +31,11 @@ const data = {
 			icon: <IconDashboard />,
 		},
 	],
-	navManagedClubs: [
-		{
-			title: "CCA",
-			url: "/clubs/1",
-			icon: <IconListDetails />,
-		},
-		{
-			title: "MAC",
-			url: "/clubs/2",
-			icon: <IconListDetails />,
-		},
-		{
-			title: "WIRED",
-			url: "/clubs/3",
-			icon: <IconListDetails />,
-		},
-	],
+	navManagedClubs: clubs.map((c) => ({
+		title: c.shortName,
+		url: `/clubs/${c.id}`,
+		icon: <IconListDetails />,
+	})),
 	navSecondary: [
 		{
 			title: "Accessibility",

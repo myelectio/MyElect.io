@@ -1,5 +1,5 @@
-import { ClubsSection } from "@/components/clubs-section";
-import { ElectionsSection } from "@/components/elections-section";
+import { ClubsSection } from "@/app/(authenticated)/(console)/dashboard/clubs-section";
+import { ElectionsSection } from "@/app/(authenticated)/(console)/dashboard/elections-section";
 
 export default function DashboardPage() {
 	return (

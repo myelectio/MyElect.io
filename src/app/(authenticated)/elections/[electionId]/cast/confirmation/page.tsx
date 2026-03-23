@@ -41,7 +41,7 @@ export default function ConfirmationPage() {
 			: [voteRaw.trim()];
 	// TODO: replace candidates lookup with real election candidates fetched from DB by electionId
 	const voteNames = voteCodes.map(
-		(code) => candidates.find((c) => c.code === code)?.name ?? "Unknown",
+		(code) => candidates.find((c) => c.id === code)?.name ?? "Unknown",
 	);
 
 	if (voteNames.some((name) => name === "Unknown")) {

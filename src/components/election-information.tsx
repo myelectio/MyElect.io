@@ -27,12 +27,6 @@ export function ElectionInfoCard() {
 						</div>
 						<br />
 						<div>
-							<h3 className="font-semibold">Voting Period</h3>
-							<p>10 March 2026&ndash;15 May 2026</p>
-						</div>
-						<br />
-
-						<div>
 							<h3 className="font-semibold">Voting Rules</h3>
 							<ul className="list-disc ml-5">
 								<li>Each voter may vote once.</li>
@@ -41,7 +35,6 @@ export function ElectionInfoCard() {
 							</ul>
 						</div>
 						<br />
-
 						<div>
 							<h3 className="font-semibold">Privacy</h3>
 							<ul className="list-disc ml-5">

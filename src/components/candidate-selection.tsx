@@ -56,7 +56,7 @@ export function CandidateSelection({
 	// Summary bar text
 	function renderSummary() {
 		if (votingMethod === VotingMethod.Plurality) {
-			const candidate = candidates.find((c) => c.code === selected);
+			const candidate = candidates.find((c) => c.id === selected);
 			return candidate ? (
 				<>
 					You will cast your vote for{" "}
@@ -72,7 +72,7 @@ export function CandidateSelection({
 		// Preferential
 		if (preferences.length === 0)
 			return "Select candidates in your order of preference";
-		const first = candidates.find((c) => c.code === preferences[0])!;
+		const first = candidates.find((c) => c.id === preferences[0])!;
 		const allRanked = preferences.length === candidates.length;
 		return (
 			<>
@@ -98,17 +98,17 @@ export function CandidateSelection({
 					{candidates.map((candidate) => {
 						const isSelected =
 							votingMethod === VotingMethod.Plurality &&
-							selected === candidate.code;
+							selected === candidate.id;
 						const rank =
 							votingMethod === VotingMethod.Preferential
-								? preferences.indexOf(candidate.code) + 1 || null
+								? preferences.indexOf(candidate.id) + 1 || null
 								: null;
 						const isRanked = rank !== null;
 						const isHighlighted = isSelected || isRanked;
 
 						return (
 							<div
-								key={candidate.code}
+								key={candidate.id}
 								className={cn(
 									"px-4 mb-4 last:mb-0 rounded-lg border bg-card flex items-start gap-4",
 									isHighlighted && "border-primary",
@@ -119,8 +119,8 @@ export function CandidateSelection({
 									type="button"
 									onClick={() =>
 										votingMethod === VotingMethod.Plurality
-											? handleSingleSelect(candidate.code)
-											: handlePreferentialPress(candidate.code)
+											? handleSingleSelect(candidate.id)
+											: handlePreferentialPress(candidate.id)
 									}
 									className={cn(
 										"mt-3 w-8 h-8 rounded-full border-2 text-xs font-bold flex items-center justify-center shrink-0 transition-colors",
@@ -146,7 +146,7 @@ export function CandidateSelection({
 									) : null}
 								</button>
 
-								<AccordionItem value={candidate.code} className="w-full my-2">
+								<AccordionItem value={candidate.id} className="w-full my-2">
 									<div className="flex items-center">
 										<span
 											className={cn(

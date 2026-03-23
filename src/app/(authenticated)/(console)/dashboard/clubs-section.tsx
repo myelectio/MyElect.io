@@ -6,30 +6,8 @@ import {
 	TableHead,
 	TableHeader,
 	TableRow,
-} from "./ui/table";
-
-const data = {
-	clubs: [
-		{
-			id: "1",
-			organisation: "Computing and Commerce Association",
-			role: "Voter",
-			joined: "2025",
-		},
-		{
-			id: "2",
-			organisation: "Monash Association of Coding",
-			role: "Club Admin",
-			joined: "2024",
-		},
-		{
-			id: "3",
-			organisation: "WIRED",
-			role: "Voter",
-			joined: "2023",
-		},
-	],
-};
+} from "../../../../components/ui/table";
+import { clubs } from "@/data/clubs";
 
 export function ClubsSection() {
 	return (
@@ -52,11 +30,11 @@ function ClubsTable() {
 					</TableRow>
 				</TableHeader>
 				<TableBody>
-					{data.clubs.map((club) => (
+					{clubs.map((club) => (
 						<TableRow key={club.id}>
 							<TableCell>
 								<Link key={club.id} href={`/clubs/${club.id}`}>
-									{club.organisation}
+									{club.name}
 								</Link>
 							</TableCell>
 							<TableCell>{club.role}</TableCell>

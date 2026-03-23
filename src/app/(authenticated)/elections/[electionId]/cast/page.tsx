@@ -3,9 +3,9 @@
 import { IconArrowLeft } from "@tabler/icons-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { CandidateSelection } from "@/components/candidate-selection";
-import { ElectionInfo } from "@/components/election-info";
 import { Button } from "@/components/ui/button";
 import { VotingMethod } from "@/model/schema";
+import { Heading } from "./heading";
 
 export default function CastPage() {
 	// TODO: replace with real election data from DB
@@ -46,7 +46,7 @@ export default function CastPage() {
 				</div>
 				<div className="flex flex-1 items-center justify-center">
 					<div className="w-full max-w-md">
-						<ElectionInfo />
+						<Heading />
 					</div>
 				</div>
 			</div>
