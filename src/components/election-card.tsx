@@ -46,7 +46,7 @@ export default function ElectionCard({ election }: ElectionCardProps) {
 			<CardFooter className="flex-col items-start gap-1.5 text-sm">
 				<div className="line-clamp-1 flex gap-2 font-medium">
 					<IconCalendar className="size-4" />
-					{election.startDate} - {election.endDate}
+					{election.startDate}–{election.endDate}
 				</div>
 				<div className="line-clamp-1 flex gap-2 font-medium">
 					<IconClock12 className="size-4" />
