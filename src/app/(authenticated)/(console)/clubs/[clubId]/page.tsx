@@ -23,20 +23,20 @@ export default async function ClubPage({
 	];
 
 	return (
-		<div className="flex flex-col gap-y-8">
+		<div className="flex flex-col gap-y-4">
 			<div>
-				<h3 className="text-2xl font-semibold tracking-tight mb-2">
+				<h3 className="text-3xl font-semibold tracking-tight mb-2">
 					{" "}
 					{club.name}'s Elections
 				</h3>
 				<p className="text-sm text-muted-foreground">
-					See all the voting elections that is managed by this club.
+					See all elections that is managed by this club.
 				</p>
 			</div>
 
 			{sections.map((s) => (
 				<div key={s.title} className="flex flex-col gap-y-4">
-					<h4 className="text-1xl font-semibold tracking-tight">{s.title}</h4>
+					<h4 className="text-2xl font-semibold tracking-tight">{s.title}</h4>
 					{s.elections.map((election) => {
 						return (
 							<Link key={election.id} href={`/elections/${election.id}`}>

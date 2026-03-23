@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { clubs } from "@/data/clubs";
 import {
 	Table,
 	TableBody,
@@ -7,12 +8,18 @@ import {
 	TableHeader,
 	TableRow,
 } from "../../../../components/ui/table";
-import { clubs } from "@/data/clubs";
 
 export function ClubsSection() {
 	return (
 		<>
-			<h3 className="text-2xl font-semibold tracking-tight mb-4">Your Clubs</h3>
+			<div className="mb-4">
+				<h3 className="text-3xl font-semibold tracking-tight mb-2">
+					Your Clubs
+				</h3>
+				<p className="text-sm text-muted-foreground">
+					See all clubs that you are registered in.
+				</p>
+			</div>
 			<ClubsTable />
 		</>
 	);

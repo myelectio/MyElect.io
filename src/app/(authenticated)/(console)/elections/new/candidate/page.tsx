@@ -79,7 +79,7 @@ export default function Page() {
 					</div>
 
 					<div className="text-center mb-4">
-						<h1 className="text-2xl font-bold">Candidate Information</h1>
+						<h1 className="text-3xl font-bold">Candidate Information</h1>
 						<p className="text-muted-foreground mb-4">
 							Declare positions and their candidates for this election.
 						</p>

@@ -56,7 +56,7 @@ export function ProfileCard() {
 					</CardHeader>
 
 					<CardHeader>
-						<CardTitle className="text-xl font-semibold tabular-nums @[250px]/card:text-2xl">
+						<CardTitle className="text-xl font-semibold tabular-nums @[250px]/card:text-3xl">
 							Student Council Election 2026
 						</CardTitle>
 					</CardHeader>

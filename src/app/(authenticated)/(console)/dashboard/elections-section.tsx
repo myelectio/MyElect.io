@@ -14,9 +14,14 @@ export function ElectionsSection() {
 	return (
 		<>
 			<div className="flex mb-4">
-				<h3 className="flex-1 text-2xl font-semibold tracking-tight">
-					Your Elections
-				</h3>
+				<div className="flex-1">
+					<h3 className="text-3xl font-semibold tracking-tight mb-2">
+						Your Elections
+					</h3>
+					<p className="text-sm text-muted-foreground">
+						See all elections that you are participating in.
+					</p>
+				</div>
 				<Button variant="ghost">
 					<Link href="/elections">See all elections</Link>
 				</Button>

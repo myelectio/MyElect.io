@@ -47,7 +47,7 @@ export function ManageEventCards({
 					<CardHeader>
 						<CardDescription>PPIA Monash University</CardDescription>
 
-						<CardTitle className="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl">
+						<CardTitle className="text-3xl font-semibold tabular-nums @[250px]/card:text-3xl">
 							PPIA 2026 Election
 						</CardTitle>
 
