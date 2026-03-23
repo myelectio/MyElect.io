@@ -2,7 +2,7 @@
 
 import { IconAlertTriangle, IconCheck } from "@tabler/icons-react";
 import Link from "next/link";
-import { redirect, useSearchParams } from "next/navigation";
+import { redirect, useParams, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
@@ -22,6 +22,7 @@ const VALID_METHODS = Object.values(VotingMethod)
 	.map((v) => v.toLowerCase());
 
 export default function ConfirmationPage() {
+	const { electionId } = useParams<{ electionId: string }>();
 	const searchParams = useSearchParams();
 	const method = searchParams.get("method");
 	const voteRaw = searchParams.get("vote");
@@ -124,7 +125,7 @@ export default function ConfirmationPage() {
 						variant="outline"
 						render={
 							<Link
-								href={`/cast?restore=${encodeURIComponent(voteRaw)}&method=${method}`}
+								href={`/elections/${electionId}/cast?restore=${encodeURIComponent(voteRaw)}&method=${method}`}
 							/>
 						}
 						nativeButton={false}
