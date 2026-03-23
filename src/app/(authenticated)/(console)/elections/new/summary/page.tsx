@@ -1,121 +1,112 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { ProfileSmallCard } from "@/components/profile-small-card";
 import { StandardButton } from "@/components/standard-button";
 
-const candidateDetail = [
-	{
-		position: "President",
-		candidates: [
-			{
-				items: [
-					{ label: "Name", value: "John Doe" },
-					{ label: "Student ID", value: "S123456" },
-					{ label: "Faculty", value: "FIT" },
-					{
-						label: "Bio",
-						value: "Passionate about student engagement and tech innovation.",
-					},
-				],
-			},
-			{
-				items: [
-					{ label: "Name", value: "Jane Tan" },
-					{ label: "Student ID", value: "S654321" },
-					{ label: "Faculty", value: "Business" },
-					{
-						label: "Bio",
-						value: "Focused on improving student opportunities and networking.",
-					},
-				],
-			},
-		],
-	},
-	{
-		position: "Treasurer",
-		candidates: [
-			{
-				items: [
-					{ label: "Name", value: "John Doe" },
-					{ label: "Student ID", value: "S123456" },
-					{ label: "Faculty", value: "FIT" },
-					{
-						label: "Bio",
-						value: "Passionate about student engagement and tech innovation.",
-					},
-				],
-			},
-			{
-				items: [
-					{ label: "Name", value: "Jane Tan" },
-					{ label: "Student ID", value: "S654321" },
-					{ label: "Faculty", value: "Business" },
-					{
-						label: "Bio",
-						value: "Focused on improving student opportunities and networking.",
-					},
-				],
-			},
-		],
-	},
-];
+type Candidate = {
+  id: number;
+  name: string;
+  studentId: string;
+  faculty: string;
+  bio: string;
+};
 
-const eventDetail = [
-	{
-		items: [
-			{ label: "Club Name", value: "Monash Computing Association" },
-			{ label: "Event Name", value: "2026 Executive Election" },
-		],
-	},
-];
+type Position = {
+  id: number;
+  name: string;
+  candidates: Candidate[];
+};
+
+type ElectionForm = {
+  eventName: string;
+  clubName: string;
+  description: string;
+  startDate: string;
+  endDate: string;
+  resultAnnouncement: string;
+  eligibilityCriteria: string;
+};
 
 export default function Page() {
-	return (
-		<div className="px-4 lg:px-6">
-			<div className="relative py-2 mb-4">
-				<div className="relative py-6 mb-4">
-					<div className="absolute left-0">
-						<StandardButton label="Back" link="/elections/new/candidate" />
-					</div>
+  const [electionForm, setElectionForm] = useState<ElectionForm | null>(null);
+  const [positions, setPositions] = useState<Position[]>([]);
 
-					<div className="text-center">
-						<h2 className="text-3xl font-bold mb-2">Voting Event Summary</h2>
-					</div>
-				</div>
-			</div>
+  useEffect(() => {
+    const savedForm = localStorage.getItem("newElectionForm");
+    const savedPositions = localStorage.getItem("newElectionPositions");
+    if (savedForm) setElectionForm(JSON.parse(savedForm));
+    if (savedPositions) setPositions(JSON.parse(savedPositions));
+  }, []);
 
-			<div className="grid grid-cols-10 gap-4">
-				<div className="col-span-4 space-y-4">
-					<div className="flex flex-row justify-between">
-						<h3 className="text-xl font-semibold px-2">Event Detail</h3>
-						<StandardButton label="Edit Event Detail" link="/elections/new" />
-					</div>
-					<ProfileSmallCard data={eventDetail} />
-				</div>
-				<div className="col-span-6 space-y-4 mb-4">
-					{candidateDetail.map((data) => (
-						<div key={data.position}>
-							<h3 className="text-xl font-semibold px-2 mb-4">
-								{data.position}
-							</h3>
+  if (!electionForm) return <p>Loading...</p>;
 
-							<ProfileSmallCard data={data.candidates} />
-							{/* {candidate.items.map((item, cIndex) => (
-								<div key={cIndex} className="pl-4">
-									<p>
-										<strong>{candidate.name}</strong>
-									</p>
-									<p>Student ID: {candidate.studentId}</p>
-									<p>Faculty: {candidate.faculty}</p>
-									<p className="text-muted-foreground">{candidate.bio}</p>
-								</div>
-							))} */}
-						</div>
-					))}
-				</div>
-			</div>
+  const eventDetail = [
+    {
+      id: "event-detail",
+      items: [
+        { label: "Club Name", value: electionForm.clubName },
+        { label: "Event Name", value: electionForm.eventName },
+        { label: "Description", value: electionForm.description },
+        { label: "Start Date", value: electionForm.startDate },
+        { label: "End Date", value: electionForm.endDate },
+        {
+          label: "Result Announcement",
+          value: electionForm.resultAnnouncement,
+        },
+        { label: "Eligibility", value: electionForm.eligibilityCriteria },
+      ],
+    },
+  ];
 
-			<StandardButton label="Save" link="/admin" />
-		</div>
-	);
+  const candidateDetail = positions.map((position) => ({
+    position: position.name || `Position ${position.id + 1}`,
+    candidates: position.candidates.map((c) => ({
+      items: [
+        { label: "Name", value: c.name },
+        { label: "Student ID", value: c.studentId },
+        { label: "Faculty", value: c.faculty },
+        { label: "Bio", value: c.bio },
+      ],
+    })),
+  }));
+
+  return (
+    <div className="px-4 lg:px-6">
+      <div className="relative py-2 mb-4">
+        <div className="relative py-6 mb-4">
+          <div className="absolute left-0">
+            <StandardButton label="Back" link="/elections/new/candidate" />
+          </div>
+
+          <div className="text-center">
+            <h2 className="text-3xl font-bold mb-2">Voting Event Summary</h2>
+          </div>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-10 gap-4">
+        <div className="col-span-4 space-y-4">
+          <div className="flex flex-row justify-between">
+            <h3 className="text-xl font-semibold px-2">Event Detail</h3>
+            <StandardButton label="Edit Event Detail" link="/elections/new" />
+          </div>
+          <ProfileSmallCard data={eventDetail} />
+        </div>
+
+        <div className="col-span-6 space-y-4 mb-4">
+          {candidateDetail.map((data) => (
+            <div key={data.position}>
+              <h3 className="text-xl font-semibold px-2 mb-4">
+                {data.position}
+              </h3>
+              <ProfileSmallCard data={data.candidates} />
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <StandardButton label="Save" link="/admin" />
+    </div>
+  );
 }

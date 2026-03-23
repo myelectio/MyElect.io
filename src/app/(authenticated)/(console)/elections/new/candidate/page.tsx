@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import { ConfirmationButton } from "@/components/confirmation-button";
 import { StandardButton } from "@/components/standard-button";
 import { TextForm } from "@/components/text-form";
@@ -9,154 +10,253 @@ import { Button } from "@/components/ui/button";
 import { Field, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 
+type Candidate = {
+  id: number;
+  name: string;
+  studentId: string;
+  faculty: string;
+  bio: string;
+};
+
+type Position = {
+  id: number;
+  name: string;
+  candidates: Candidate[];
+};
+
+type ElectionForm = {
+  eventName: string;
+  clubName: string;
+  description: string;
+  startDate: string;
+  endDate: string;
+  resultAnnouncement: string;
+  eligibilityCriteria: string;
+};
+
 export default function Page() {
-	const [positions, setPositions] = useState([
-		{ id: 0, name: "", candidateIds: [0] },
-	]);
+  const router = useRouter();
+  const [positions, setPositions] = useState<Position[]>([
+    {
+      id: 0,
+      name: "",
+      candidates: [{ id: 0, name: "", studentId: "", faculty: "", bio: "" }],
+    },
+  ]);
 
-	function updatePositionName(positionId: number, name: string) {
-		setPositions((positions) =>
-			positions.map((position) => {
-				if (position.id !== positionId) return position;
+  const [electionForm, setElectionForm] = useState<ElectionForm | null>(null);
 
-				return {
-					...position,
-					name,
-				};
-			}),
-		);
-	}
+  useEffect(() => {
+    const savedForm = localStorage.getItem("newElectionForm");
+    const savedPositions = localStorage.getItem("newElectionPositions");
+    if (savedForm) {
+      const parsed = JSON.parse(savedForm);
+      setElectionForm(parsed);
+      console.log("📋 Election Form:", parsed);
+    }
+    if (savedPositions) {
+      const parsed = JSON.parse(savedPositions);
+      setPositions(parsed);
+      console.log("🏛️ Positions:", parsed);
+    }
+  }, []);
 
-	function addPosition() {
-		setPositions((positions) => {
-			const id = (positions.at(-1) ?? { id: -1 }).id + 1;
+  useEffect(() => {
+    console.log("🔄 electionForm updated:", electionForm);
+  }, [electionForm]);
 
-			return [...positions, { id, name: "", candidateIds: [0] }];
-		});
-	}
+  useEffect(() => {
+    console.log("🔄 positions updated:", positions);
+  }, [positions]);
 
-	function addCandidate(positionId: number) {
-		setPositions((positions) =>
-			positions.map((position) => {
-				if (position.id !== positionId) return position;
+  const handleNext = () => {
+    localStorage.setItem("newElectionPositions", JSON.stringify(positions));
+    localStorage.setItem("newElectionForm", JSON.stringify(electionForm));
+    router.push("/elections/new/summary");
+  };
 
-				const candidateId = (position.candidateIds.at(-1) ?? -1) + 1;
-				return {
-					...position,
-					candidateIds: [...position.candidateIds, candidateId],
-				};
-			}),
-		);
-	}
+  function updatePositionName(positionId: number, name: string) {
+    setPositions((prev) =>
+      prev.map((p) => (p.id !== positionId ? p : { ...p, name })),
+    );
+  }
 
-	function removeCandidate(positionId: number, candidateId: number) {
-		setPositions((positions) =>
-			positions.map((position) => {
-				if (position.id !== positionId) return position;
+  function updateCandidate(
+    positionId: number,
+    candidateId: number,
+    field: keyof Omit<Candidate, "id">,
+    value: string,
+  ) {
+    setPositions((prev) =>
+      prev.map((p) => {
+        if (p.id !== positionId) return p;
+        return {
+          ...p,
+          candidates: p.candidates.map((c) =>
+            c.id !== candidateId ? c : { ...c, [field]: value },
+          ),
+        };
+      }),
+    );
+  }
 
-				return {
-					...position,
-					candidateIds: position.candidateIds.filter(
-						(id) => id !== candidateId,
-					),
-				};
-			}),
-		);
-	}
+  function addPosition() {
+    setPositions((prev) => {
+      const id = (prev.at(-1)?.id ?? -1) + 1;
+      return [
+        ...prev,
+        {
+          id,
+          name: "",
+          candidates: [
+            { id: 0, name: "", studentId: "", faculty: "", bio: "" },
+          ],
+        },
+      ];
+    });
+  }
 
-	function removePosition(positionId: number) {
-		setPositions((positions) =>
-			positions.filter((position) => position.id !== positionId),
-		);
-	}
+  function addCandidate(positionId: number) {
+    setPositions((prev) =>
+      prev.map((p) => {
+        if (p.id !== positionId) return p;
+        const id = (p.candidates.at(-1)?.id ?? -1) + 1;
+        return {
+          ...p,
+          candidates: [
+            ...p.candidates,
+            { id, name: "", studentId: "", faculty: "", bio: "" },
+          ],
+        };
+      }),
+    );
+  }
 
-	return (
-		<div>
-			<div className="px-4 lg:px-6 ">
-				<div className="relative py-2 mb-4">
-					<div className="absolute left-0">
-						<StandardButton label="Back" link="/elections/new" />
-					</div>
+  function removeCandidate(positionId: number, candidateId: number) {
+    setPositions((prev) =>
+      prev.map((p) => {
+        if (p.id !== positionId) return p;
+        return {
+          ...p,
+          candidates: p.candidates.filter((c) => c.id !== candidateId),
+        };
+      }),
+    );
+  }
 
-					<div className="text-center mb-4">
-						<h2 className="text-3xl font-bold">Candidate Information</h2>
-						<p className="text-muted-foreground mb-4">
-							Declare positions and their candidates for this election.
-						</p>
-					</div>
-				</div>
-				{positions.map((position, positionIndex) => (
-					<div
-						key={position.id}
-						className="border rounded-lg p-6 my-6 space-y-4 mb-4"
-					>
-						<div className="flex flex-row items-center justify-between">
-							<h2 className="font-semibold">Position {positionIndex + 1}</h2>
+  function removePosition(positionId: number) {
+    setPositions((prev) => prev.filter((p) => p.id !== positionId));
+  }
 
-							<ConfirmationButton
-								label="position"
-								clickFunction={() => removePosition(position.id)}
-							/>
-						</div>
+  return (
+    <div>
+      <div className="px-4 lg:px-6 ">
+        <div className="relative py-2 mb-4">
+          <div className="absolute left-0">
+            <StandardButton label="Back" link="/elections/new" />
+          </div>
 
-						{/* Position Name */}
-						<Field className="max-w-xs mb-4">
-							<FieldLabel>Position Name</FieldLabel>
-							<Input
-								type="text"
-								placeholder="e.g. President"
-								value={position.name}
-								onChange={(e) =>
-									updatePositionName(position.id, e.target.value)
-								}
-							/>
-						</Field>
+          <div className="text-center mb-4">
+            <h2 className="text-3xl font-bold">Candidate Information</h2>
+            <p className="text-muted-foreground mb-4">
+              Declare positions and their candidates for this election.
+            </p>
+          </div>
+        </div>
+        {positions.map((position, positionIndex) => (
+          <div
+            key={position.id}
+            className="border rounded-lg p-6 my-6 space-y-4 mb-4"
+          >
+            <div className="flex flex-row items-center justify-between">
+              <h2 className="font-semibold">Position {positionIndex + 1}</h2>
 
-						{/* Candidate Forms */}
-						{position.candidateIds.map((candidateId) => (
-							<div
-								key={candidateId}
-								className="border rounded-md p-4 space-y-4 mb-4"
-							>
-								<div className="flex flex-row items-center justify-between">
-									<h3 className="font-medium">Candidate {candidateId + 1}</h3>
+              <ConfirmationButton
+                label="position"
+                clickFunction={() => removePosition(position.id)}
+              />
+            </div>
 
-									<ConfirmationButton
-										label="Candidate"
-										clickFunction={() =>
-											removeCandidate(position.id, candidateId)
-										}
-									/>
-								</div>
+            <Field className="max-w-xs mb-4">
+              <FieldLabel>Position Name</FieldLabel>
+              <Input
+                type="text"
+                placeholder="e.g. President"
+                value={position.name}
+                onChange={(e) =>
+                  updatePositionName(position.id, e.target.value)
+                }
+              />
+            </Field>
 
-								<div className="flex flex-row gap-4 mb-4">
-									<TextFormSmall label="Name" placeholder="e.g. John Doe" />
-									<TextFormSmall
-										label="Student ID"
-										placeholder="e.g. S123456"
-									/>
-									<TextFormSmall label="Faculty" placeholder="e.g. FIT" />
-								</div>
+            {position.candidates.map((candidate) => (
+              <div
+                key={candidate.id}
+                className="border rounded-md p-4 space-y-4 mb-4"
+              >
+                <div className="flex flex-row items-center justify-between">
+                  <h3 className="font-medium">Candidate {candidate.id + 1}</h3>
+                  <ConfirmationButton
+                    label="Candidate"
+                    clickFunction={() =>
+                      removeCandidate(position.id, candidate.id)
+                    }
+                  />
+                </div>
 
-								<TextForm
-									label="Candidate Short Bio"
-									placeholder="Write details about this candidate..."
-								/>
-							</div>
-						))}
+                <div className="flex flex-row gap-4 mb-4">
+                  <TextFormSmall
+                    label="Name"
+                    placeholder="e.g. John Doe"
+                    value={candidate.name}
+                    onChange={(v) =>
+                      updateCandidate(position.id, candidate.id, "name", v)
+                    }
+                  />
+                  <TextFormSmall
+                    label="Student ID"
+                    placeholder="e.g. S123456"
+                    value={candidate.studentId}
+                    onChange={(v) =>
+                      updateCandidate(position.id, candidate.id, "studentId", v)
+                    }
+                  />
+                  <TextFormSmall
+                    label="Faculty"
+                    placeholder="e.g. FIT"
+                    value={candidate.faculty}
+                    onChange={(v) =>
+                      updateCandidate(position.id, candidate.id, "faculty", v)
+                    }
+                  />
+                </div>
 
-						<div className="flex flex-row items-center justify-between p-2">
-							<Button onClick={() => addCandidate(position.id)}>
-								+ Add Candidate
-							</Button>
-						</div>
-					</div>
-				))}
-				<div className="flex flex-row items-center justify-between">
-					<Button onClick={addPosition}>+ Add Position</Button>
-					<StandardButton link="/elections/new/summary" />
-				</div>
-			</div>
-		</div>
-	);
+                <TextForm
+                  label="Candidate Short Bio"
+                  placeholder="Write details about this candidate..."
+                  value={candidate.bio}
+                  onChange={(v) =>
+                    updateCandidate(position.id, candidate.id, "bio", v)
+                  }
+                />
+              </div>
+            ))}
+
+            <div className="flex flex-row items-center justify-between p-2">
+              <Button type="button" onClick={() => addCandidate(position.id)}>
+                + Add Candidate
+              </Button>
+            </div>
+          </div>
+        ))}
+
+        <div className="flex flex-row items-center justify-between">
+          <Button type="button" onClick={addPosition}>
+            + Add Position
+          </Button>
+          <StandardButton link="/elections/new/summary" onClick={handleNext} />
+        </div>
+      </div>
+    </div>
+  );
 }
