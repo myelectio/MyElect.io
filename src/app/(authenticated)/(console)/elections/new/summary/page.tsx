@@ -19,13 +19,13 @@ type Position = {
 };
 
 type ElectionForm = {
-  eventName: string;
-  clubName: string;
-  description: string;
+  electionName: string;
+  club: string;
+  method: string;
   startDate: string;
+  startTime: string;
   endDate: string;
-  resultAnnouncement: string;
-  eligibilityCriteria: string;
+  endTime: string;
 };
 
 export default function Page() {
@@ -45,16 +45,13 @@ export default function Page() {
     {
       id: "event-detail",
       items: [
-        { label: "Club Name", value: electionForm.clubName },
-        { label: "Event Name", value: electionForm.eventName },
-        { label: "Description", value: electionForm.description },
+        { label: "Club Name", value: electionForm.club },
+        { label: "Election Name", value: electionForm.electionName },
+        { label: "Method", value: electionForm.method },
         { label: "Start Date", value: electionForm.startDate },
+        { label: "Start Time", value: electionForm.startTime },
         { label: "End Date", value: electionForm.endDate },
-        {
-          label: "Result Announcement",
-          value: electionForm.resultAnnouncement,
-        },
-        { label: "Eligibility", value: electionForm.eligibilityCriteria },
+        { label: "End Time", value: electionForm.endTime },
       ],
     },
   ];
@@ -78,7 +75,6 @@ export default function Page() {
           <div className="absolute left-0">
             <StandardButton label="Back" link="/elections/new/candidate" />
           </div>
-
           <div className="text-center">
             <h2 className="text-3xl font-bold mb-2">Voting Event Summary</h2>
           </div>
@@ -97,9 +93,15 @@ export default function Page() {
         <div className="col-span-6 space-y-4 mb-4">
           {candidateDetail.map((data) => (
             <div key={data.position}>
-              <h3 className="text-xl font-semibold px-2 mb-4">
-                {data.position}
-              </h3>
+              <div className="flex flex-row justify-between">
+                <h3 className="text-xl font-semibold px-2 mb-4">
+                  {data.position}
+                </h3>{" "}
+                <StandardButton
+                  label="Edit Candidate Detail"
+                  link="/elections/new/candidate"
+                />
+              </div>
               <ProfileSmallCard data={data.candidates} />
             </div>
           ))}
