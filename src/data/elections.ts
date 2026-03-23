@@ -1,6 +1,6 @@
 export const elections = [
   {
-    id: "1",
+    id: "cca-2026-executives",
     title: "2026 Executives Election",
     clubId: "1",
     status: "Ongoing",
@@ -9,7 +9,7 @@ export const elections = [
     votingEndsIn: "5 days remaining",
   },
   {
-    id: "1",
+    id: "cca-2026-first-year-rep",
     title: "2026 First Year Representatives Election",
     clubId: "1",
     status: "Closed",
@@ -18,7 +18,7 @@ export const elections = [
     votingEndsIn: "5 days remaining",
   },
   {
-    id: "2",
+    id: "mac-2026-executives",
     title: "2026 Executives Election",
     clubId: "2",
     status: "Ongoing",
@@ -27,7 +27,7 @@ export const elections = [
     votingEndsIn: "5 days remaining",
   },
   {
-    id: "3",
+    id: "sama-2026-executives",
     title: "2026 Executives Election",
     clubId: "3",
     status: "Ongoing",
@@ -36,7 +36,7 @@ export const elections = [
     votingEndsIn: "1 day remaining",
   },
   {
-    id: "4",
+    id: "mega-2026-executives",
     title: "2026 Executives Election",
     clubId: "4",
     status: "Upcoming",
@@ -45,7 +45,7 @@ export const elections = [
     votingEndsIn: "Not opened yet",
   },
   {
-    id: "5",
+    id: "unit-2026-executives",
     title: "2026 Executives Election",
     clubId: "5",
     status: "Upcoming",
