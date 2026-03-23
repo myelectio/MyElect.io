@@ -25,13 +25,13 @@ type Position = {
 };
 
 type ElectionForm = {
-  eventName: string;
-  clubName: string;
-  description: string;
+  electionName: string;
+  club: string;
+  method: string;
   startDate: string;
+  startTime: string;
   endDate: string;
-  resultAnnouncement: string;
-  eligibilityCriteria: string;
+  endTime: string;
 };
 
 export default function Page() {
@@ -49,16 +49,8 @@ export default function Page() {
   useEffect(() => {
     const savedForm = localStorage.getItem("newElectionForm");
     const savedPositions = localStorage.getItem("newElectionPositions");
-    if (savedForm) {
-      const parsed = JSON.parse(savedForm);
-      setElectionForm(parsed);
-      console.log("📋 Election Form:", parsed);
-    }
-    if (savedPositions) {
-      const parsed = JSON.parse(savedPositions);
-      setPositions(parsed);
-      console.log("🏛️ Positions:", parsed);
-    }
+    if (savedForm) setElectionForm(JSON.parse(savedForm));
+    if (savedPositions) setPositions(JSON.parse(savedPositions));
   }, []);
 
   useEffect(() => {
@@ -254,7 +246,9 @@ export default function Page() {
           <Button type="button" onClick={addPosition}>
             + Add Position
           </Button>
-          <StandardButton link="/elections/new/summary" onClick={handleNext} />
+          <Button type="button" onClick={handleNext}>
+            Next
+          </Button>
         </div>
       </div>
     </div>
