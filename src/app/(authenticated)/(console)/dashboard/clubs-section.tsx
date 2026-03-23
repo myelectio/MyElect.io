@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { clubs } from "@/data/clubs";
 import {
 	Table,
 	TableBody,
@@ -8,8 +7,12 @@ import {
 	TableHeader,
 	TableRow,
 } from "../../../../components/ui/table";
+import type { memberships } from "@/data/memberships";
+import type { clubs } from "@/data/clubs";
 
-export function ClubsSection() {
+type Membership = (typeof memberships)[0]&{club:typeof clubs[0]};
+
+export function ClubsSection({ memberships }: { memberships: Membership[] }) {
 	return (
 		<>
 			<div className="mb-4">
@@ -20,12 +23,12 @@ export function ClubsSection() {
 					See all clubs that you are registered in.
 				</p>
 			</div>
-			<ClubsTable />
+			<ClubsTable memberships={memberships} />
 		</>
 	);
 }
 
-function ClubsTable() {
+function ClubsTable({ memberships }: { memberships: Membership[] }) {
 	return (
 		<div className="rounded-md border">
 			<Table>
@@ -37,15 +40,15 @@ function ClubsTable() {
 					</TableRow>
 				</TableHeader>
 				<TableBody>
-					{clubs.map((club) => (
-						<TableRow key={club.id}>
+					{memberships.map((membership) => (
+						<TableRow key={membership.clubId}>
 							<TableCell>
-								<Link key={club.id} href={`/clubs/${club.id}`}>
-									{club.name}
+								<Link key={membership.clubId} href={`/clubs/${membership.clubId}`}>
+									{membership.club.name}
 								</Link>
 							</TableCell>
-							<TableCell>{club.role}</TableCell>
-							<TableCell>{club.joined}</TableCell>
+							<TableCell>{membership.role}</TableCell>
+							<TableCell>{membership.joined}</TableCell>
 						</TableRow>
 					))}
 				</TableBody>

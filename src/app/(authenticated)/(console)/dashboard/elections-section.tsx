@@ -10,7 +10,9 @@ import {
 	CarouselPrevious,
 } from "../../../../components/ui/carousel";
 
-export function ElectionsSection() {
+type Election = (typeof elections)[0];
+
+export function ElectionsSection({ elections }: { elections: Election[] }) {
 	return (
 		<>
 			<div className="flex mb-4">
@@ -26,11 +28,11 @@ export function ElectionsSection() {
 					<Link href="/elections">See all elections</Link>
 				</Button>
 			</div>
-			<ElectionCardCarousel />
+			<ElectionCardCarousel elections={elections} />
 		</>
 	);
 }
-function ElectionCardCarousel() {
+function ElectionCardCarousel({ elections }: { elections: Election[] }) {
 	return (
 		<Carousel
 			opts={{
