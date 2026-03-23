@@ -35,7 +35,7 @@ export default async function ClubPage({
             See all elections that is managed by this club.
           </p>
         </div>
-        <Link href="/elections/new">
+        <Link href={`/elections/new?club=${club.name}`}>
           <Button>Add new election</Button>
         </Link>
       </div>

@@ -5,6 +5,7 @@ import { enAU } from "date-fns/locale";
 import { ChevronDownIcon } from "lucide-react";
 import Link from "next/link";
 import React from "react";
+import { useSearchParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
@@ -29,6 +30,9 @@ const items = [
 ];
 
 export default function NewElectionPage() {
+  const searchParams = useSearchParams();
+  const clubName = searchParams.get("club") ?? "";
+
   const [startDateOpen, setStartDateOpen] = React.useState(false);
   const [startDate, setStartDate] = React.useState<Date | undefined>(undefined);
   const [endDateOpen, setEndDateOpen] = React.useState(false);
@@ -54,6 +58,16 @@ export default function NewElectionPage() {
             id="name"
             name="name"
             placeholder="e.g. 2026 Executive Election"
+          />
+        </Field>
+
+        <Field>
+          <FieldLabel htmlFor="club">Club Name</FieldLabel>
+          <Input
+            id="club"
+            name="club"
+            defaultValue={clubName}
+            placeholder="e.g. Monash Computing Association"
           />
         </Field>
 
@@ -127,7 +141,7 @@ export default function NewElectionPage() {
         <FieldGroup className="flex-row">
           <Field>
             <FieldLabel htmlFor="end-date">
-              Election Start Date and Time
+              Election End Date and Time
             </FieldLabel>
             <Popover open={endDateOpen} onOpenChange={setEndDateOpen}>
               <PopoverTrigger
