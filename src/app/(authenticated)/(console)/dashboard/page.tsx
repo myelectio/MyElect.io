@@ -12,13 +12,14 @@ export default function DashboardPage() {
 	const userClubIds = userMemberships.map((m) => m.clubId);
 	const userElections = elections.filter((e) => userClubIds.includes(e.clubId));
 	return (
-		<div>
-			<div className="mb-8">
-				<ElectionsSection elections={userElections} />
+		<div className="flex flex-col gap-y-4">
+			<div className="mb-4">
+				<h2 className="text-3xl font-semibold tracking-tight mb-2">
+					Welcome, {userId}!
+				</h2>
 			</div>
-			<div>
-				<ClubsSection memberships={userMemberships} />
-			</div>
+			<ElectionsSection elections={userElections} />
+			<ClubsSection memberships={userMemberships} />
 		</div>
 	);
 }

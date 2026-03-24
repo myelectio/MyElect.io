@@ -9,15 +9,6 @@ export const elections = [
 		votingEndsIn: "5 days remaining",
 	},
 	{
-		id: "1",
-		title: "2026 First Year Representatives Election",
-		clubId: "1",
-		status: "Closed",
-		startDate: "23 Mar 2025",
-		endDate: "29 Mar 2025",
-		votingEndsIn: "5 days remaining",
-	},
-	{
 		id: "2",
 		title: "2026 Executives Election",
 		clubId: "2",
@@ -52,5 +43,14 @@ export const elections = [
 		startDate: "1 Dec 2026",
 		endDate: "30 Dec 2026",
 		votingEndsIn: "Not opened yet",
+	},
+	{
+		id: "6",
+		title: "2026 First Year Representatives Election",
+		clubId: "1",
+		status: "Ongoing",
+		startDate: "23 Mar 2026",
+		endDate: "29 Mar 2026",
+		votingEndsIn: "5 days remaining",
 	},
 ];
