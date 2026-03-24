@@ -12,21 +12,17 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { TextForm } from "@/components/text-form";
 import { clubs } from "@/data/clubs";
+import { Textarea } from "@/components/ui/textarea";
 
 export default function RequestAccessPage() {
   const [club, setClub] = useState("");
   const [role, setRole] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
-  const roleItems = [
-    { label: "Club Admin", value: "club-admin" },
-    { label: "Viewer", value: "viewer" },
-  ];
-
   const handleSubmit = () => {
     // TODO: send to backend
+    setRole("Admin");
     setSubmitted(true);
   };
 
@@ -93,10 +89,8 @@ export default function RequestAccessPage() {
         </Field>
 
         <Field className="py-2">
-          <TextForm
-            label="Reason for Access"
-            placeholder="Briefly explain why you need access to manage this club's elections..."
-          />
+          <FieldLabel>Reason for Access</FieldLabel>
+          <Textarea placeholder="Briefly explain why you need access to manage this club's elections..." />
         </Field>
 
         <div className="pt-2">
