@@ -22,9 +22,13 @@ export default function ClubsSection({ clubs }: { clubs: Club[] }) {
 						You have access to these clubs.
 					</p>
 				</div>
-				<Button variant="outline">
-					<IconSitemap />
-					<Link href="/clubs">See all clubs</Link>
+
+				<Button
+					variant="outline"
+					render={<Link href="/clubs" />}
+					nativeButton={false}
+				>
+					<IconSitemap /> See all clubs
 				</Button>
 			</div>
 			<div className="grid grid-cols-1 lg:grid-cols-3 gap-4">

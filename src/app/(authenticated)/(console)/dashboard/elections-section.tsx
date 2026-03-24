@@ -25,9 +25,12 @@ export function ElectionsSection({ elections }: { elections: Election[] }) {
 						See all elections that you are participating in.
 					</p>
 				</div>
-				<Button variant="outline">
-					<IconFileCheck />
-					<Link href="/elections">See all elections</Link>
+				<Button
+					variant="outline"
+					render={<Link href="/elections" />}
+					nativeButton={false}
+				>
+					<IconFileCheck /> See all elections
 				</Button>
 			</div>
 			<ElectionCardCarousel elections={elections} />
