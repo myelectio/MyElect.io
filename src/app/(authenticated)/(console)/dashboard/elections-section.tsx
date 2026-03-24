@@ -9,6 +9,7 @@ import {
 	CarouselNext,
 	CarouselPrevious,
 } from "../../../../components/ui/carousel";
+import { IconFileCheck } from "@tabler/icons-react";
 
 type Election = (typeof elections)[0];
 
@@ -25,6 +26,7 @@ export function ElectionsSection({ elections }: { elections: Election[] }) {
 					</p>
 				</div>
 				<Button variant="outline">
+					<IconFileCheck />
 					<Link href="/elections">See all elections</Link>
 				</Button>
 			</div>

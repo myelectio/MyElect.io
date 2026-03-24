@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import {
 	Card,
 	CardContent,
@@ -7,19 +8,24 @@ import {
 } from "@/components/ui/card";
 import { Club } from "@/data/clubs";
 import { elections } from "@/data/elections";
+import { IconSitemap } from "@tabler/icons-react";
 import Link from "next/link";
 
 export default function ClubsSection({ clubs }: { clubs: Club[] }) {
 	<h2 className="text-xl font-semibold">Managed Clubs</h2>;
 	return (
 		<div>
-			<div className="mb-4">
-				<h3 className="text-2xl font-semibold tracking-tight mb-2">
-					Your Clubs
-				</h3>
-				<p className="text-sm text-muted-foreground">
-					You have access to these clubs.
-				</p>
+			<div className="flex mb-4">
+				<div className="flex-1">
+					<h3 className="text-2xl font-semibold tracking-tight mb-2">Clubs</h3>
+					<p className="text-sm text-muted-foreground">
+						You have access to these clubs.
+					</p>
+				</div>
+				<Button variant="outline">
+					<IconSitemap />
+					<Link href="/clubs">See all clubs</Link>
+				</Button>
 			</div>
 			<div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
 				{clubs.map((club) => {
