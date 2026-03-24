@@ -11,7 +11,7 @@ import { clubs } from "@/data/clubs";
 import { getServerAuth } from "@/lib/firebase/server-app";
 import { IconEye, IconPlus } from "@tabler/icons-react";
 
-export default async function ClubsManagementPage() {
+export default async function ClubManagementPage() {
 	const { currentUser } = await getServerAuth();
 	if (!currentUser) throw new Error();
 
@@ -34,11 +34,11 @@ export default async function ClubsManagementPage() {
 				<div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
 					<Card>
 						<CardHeader>
-							<CardTitle className="text-base">Club Management</CardTitle>
-							<CardDescription>Add, edit, or deactivate clubs.</CardDescription>
+							<CardTitle className="text-base">Club Creation</CardTitle>
+							<CardDescription>Create a new club.</CardDescription>
 						</CardHeader>
 						<CardContent className="items-end">
-							<Button render={<Link href="/clubs/new" />}>
+							<Button render={<Link href="/clubs/new" />} nativeButton={false}>
 								<IconPlus />
 								New Club
 							</Button>
@@ -52,9 +52,12 @@ export default async function ClubsManagementPage() {
 							</CardDescription>
 						</CardHeader>
 						<CardContent className="items-end">
-							<Button render={<Link href="/clubs/requests" />}>
+							<Button
+								render={<Link href="/clubs/requests" />}
+								nativeButton={false}
+							>
 								<IconEye />
-								Review Requests
+								See Requests
 							</Button>
 						</CardContent>
 					</Card>
