@@ -1,8 +1,8 @@
 "use client";
 
 import {
-	IconBuildingCommunity,
 	IconDashboard,
+	IconFileCheck,
 	IconListDetails,
 	IconLock,
 	IconUsers,
@@ -22,7 +22,6 @@ import {
 	SidebarMenuButton,
 	SidebarMenuItem,
 } from "@/components/ui/sidebar";
-import { clubs } from "@/data/clubs";
 
 const data = {
 	user: {
@@ -36,6 +35,11 @@ const data = {
 			url: "/dashboard",
 			icon: <IconDashboard />,
 		},
+		{
+			title: "Elections",
+			url: "/elections",
+			icon: <IconFileCheck />,
+		},
 	],
 	navReqAccess: [
 		{
@@ -46,18 +50,13 @@ const data = {
 	],
 	navSuperAdmin: [
 		{
-			title: "Overview",
-			url: "/super-admin",
-			icon: <IconDashboard />,
-		},
-		{
 			title: "Manage Clubs",
-			url: "/super-admin/clubs",
+			url: "/clubs",
 			icon: <IconListDetails />,
 		},
 		{
 			title: "Manage Users",
-			url: "/super-admin/users",
+			url: "/users",
 			icon: <IconUsers />,
 		},
 	],
@@ -69,14 +68,14 @@ const data = {
 		},
 		{
 			title: "Get Help",
-			url: "#",
+			url: "/help",
 			icon: <CircleHelpIcon />,
 		},
 	],
 };
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
-	const isAdmin = false; // TODO
+	const isAdmin = true; // TODO
 	const isSuperAdmin = true; // TODO
 	return (
 		<Sidebar collapsible="offcanvas" {...props}>
@@ -85,7 +84,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
 					<SidebarMenuItem>
 						<SidebarMenuButton
 							className="data-[slot=sidebar-menu-button]:p-1.5!"
-							render={<Link href="#" />}
+							render={<Link href="/" />}
 						>
 							<CommandIcon className="size-5!" />
 							<span className="text-base font-semibold">MyElect.io</span>
@@ -97,6 +96,9 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
 				<NavMain items={data.navMain} />
 				{!isAdmin && !isSuperAdmin && (
 					<NavDocuments items={data.navReqAccess} label="Access" />
+				)}
+				{isSuperAdmin && (
+					<NavDocuments items={data.navSuperAdmin} label="Super Admin" />
 				)}
 				<NavSecondary items={data.navSecondary} className="mt-auto" />
 			</SidebarContent>
