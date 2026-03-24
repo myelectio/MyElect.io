@@ -2,13 +2,13 @@ import { ElectionCards } from "@/app/(authenticated)/(console)/elections/electio
 
 export default function ElectionsPage() {
 	return (
-		<div className="flex flex-col gap-y-4">
+		<div className="flex flex-col gap-y-8">
 			<div>
 				<h2 className="text-3xl font-semibold tracking-tight mb-2">
 					All Elections
 				</h2>
 				<p className="text-sm text-muted-foreground">
-					Look back at your past voting events.
+					See all ongoing, past, and upcoming elections.
 				</p>
 			</div>
 			<ElectionCards />
