@@ -14,17 +14,17 @@ type Membership = (typeof memberships)[0] & { club: (typeof clubs)[0] };
 
 export function ClubsSection({ memberships }: { memberships: Membership[] }) {
 	return (
-		<>
+		<div>
 			<div className="mb-4">
-				<h2 className="text-3xl font-semibold tracking-tight mb-2">
+				<h3 className="text-2xl font-semibold tracking-tight mb-2">
 					Your Clubs
-				</h2>
+				</h3>
 				<p className="text-sm text-muted-foreground">
 					See all clubs that you are registered in.
 				</p>
 			</div>
 			<ClubsTable memberships={memberships} />
-		</>
+		</div>
 	);
 }
 

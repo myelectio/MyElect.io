@@ -2,8 +2,8 @@ import { ElectionCards } from "@/app/(authenticated)/(console)/elections/electio
 
 export default function ElectionsPage() {
 	return (
-		<>
-			<div className="mb-8">
+		<div className="flex flex-col gap-y-4">
+			<div>
 				<h2 className="text-3xl font-semibold tracking-tight mb-2">
 					All Elections
 				</h2>
@@ -12,6 +12,6 @@ export default function ElectionsPage() {
 				</p>
 			</div>
 			<ElectionCards />
-		</>
+		</div>
 	);
 }

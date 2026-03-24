@@ -14,12 +14,12 @@ type Election = (typeof elections)[0];
 
 export function ElectionsSection({ elections }: { elections: Election[] }) {
 	return (
-		<>
+		<div>
 			<div className="flex mb-4">
 				<div className="flex-1">
-					<h2 className="text-3xl font-semibold tracking-tight mb-2">
+					<h3 className="text-2xl font-semibold tracking-tight mb-2">
 						Your Elections
-					</h2>
+					</h3>
 					<p className="text-sm text-muted-foreground">
 						See all elections that you are participating in.
 					</p>
@@ -29,7 +29,7 @@ export function ElectionsSection({ elections }: { elections: Election[] }) {
 				</Button>
 			</div>
 			<ElectionCardCarousel elections={elections} />
-		</>
+		</div>
 	);
 }
 function ElectionCardCarousel({ elections }: { elections: Election[] }) {
