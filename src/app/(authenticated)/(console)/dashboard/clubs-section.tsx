@@ -44,7 +44,9 @@ export default function ClubsSection({ clubs }: { clubs: Club[] }) {
 						<Link key={club.id} href={`/clubs/${club.id}`}>
 							<Card className="hover:bg-muted/50 transition-colors">
 								<CardHeader>
-									<CardTitle className="text-lg">{club.shortName}</CardTitle>
+									<CardTitle className="text-xl font-semibold tracking-tight">
+										{club.shortName}
+									</CardTitle>
 									<CardDescription>{club.name}</CardDescription>
 								</CardHeader>
 								<CardContent className="flex gap-2 text-xs">
