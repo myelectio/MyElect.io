@@ -1,18 +1,16 @@
-import Link from "next/link";
-import type { clubs } from "@/data/clubs";
-import type { memberships } from "@/data/memberships";
 import {
-	Table,
-	TableBody,
-	TableCell,
-	TableHead,
-	TableHeader,
-	TableRow,
-} from "../../../../components/ui/table";
+	Card,
+	CardContent,
+	CardDescription,
+	CardHeader,
+	CardTitle,
+} from "@/components/ui/card";
+import { Club } from "@/data/clubs";
+import { elections } from "@/data/elections";
+import Link from "next/link";
 
-type Membership = (typeof memberships)[0] & { club: (typeof clubs)[0] };
-
-export function ClubsSection({ memberships }: { memberships: Membership[] }) {
+export default function ClubsSection({ clubs }: { clubs: Club[] }) {
+	<h2 className="text-xl font-semibold">Managed Clubs</h2>;
 	return (
 		<div>
 			<div className="mb-4">
@@ -20,42 +18,45 @@ export function ClubsSection({ memberships }: { memberships: Membership[] }) {
 					Your Clubs
 				</h3>
 				<p className="text-sm text-muted-foreground">
-					See all clubs that you are registered in.
+					You have access to these clubs.
 				</p>
 			</div>
-			<ClubsTable memberships={memberships} />
-		</div>
-	);
-}
+			<div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+				{clubs.map((club) => {
+					const clubElections = elections.filter((e) => e.clubId === club.id);
+					const ongoing = clubElections.filter(
+						(e) => e.status === "Ongoing",
+					).length;
+					const upcoming = clubElections.filter(
+						(e) => e.status === "Upcoming",
+					).length;
+					const past = clubElections.filter(
+						(e) => e.status === "Closed",
+					).length;
 
-function ClubsTable({ memberships }: { memberships: Membership[] }) {
-	return (
-		<div className="rounded-md border">
-			<Table>
-				<TableHeader>
-					<TableRow>
-						<TableHead>Club</TableHead>
-						<TableHead>Role</TableHead>
-						<TableHead>Joined</TableHead>
-					</TableRow>
-				</TableHeader>
-				<TableBody>
-					{memberships.map((membership) => (
-						<TableRow key={membership.clubId}>
-							<TableCell>
-								<Link
-									key={membership.clubId}
-									href={`/clubs/${membership.clubId}`}
-								>
-									{membership.club.name}
-								</Link>
-							</TableCell>
-							<TableCell>{membership.role}</TableCell>
-							<TableCell>{membership.joined}</TableCell>
-						</TableRow>
-					))}
-				</TableBody>
-			</Table>
+					return (
+						<Link key={club.id} href={`/clubs/${club.id}`}>
+							<Card className="hover:bg-muted/50 transition-colors">
+								<CardHeader>
+									<CardTitle className="text-lg">{club.shortName}</CardTitle>
+									<CardDescription>{club.name}</CardDescription>
+								</CardHeader>
+								<CardContent className="flex gap-2 text-xs">
+									<span className="bg-green-100 text-green-700 px-2 py-0.5 rounded-full">
+										Ongoing: {ongoing}
+									</span>
+									<span className="bg-yellow-100 text-yellow-700 px-2 py-0.5 rounded-full">
+										Upcoming: {upcoming}
+									</span>
+									<span className="bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">
+										Past: {past}
+									</span>
+								</CardContent>
+							</Card>
+						</Link>
+					);
+				})}
+			</div>
 		</div>
 	);
 }

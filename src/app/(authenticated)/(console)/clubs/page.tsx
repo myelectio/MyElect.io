@@ -71,15 +71,10 @@ export default async function SuperAdminDashboardPage() {
 							<Link href="/super-admin/clubs/new">
 								<Button size="sm">+ New Club</Button>
 							</Link>
-							<Link href="/super-admin/clubs">
-								<Button size="sm" variant="outline">
-									View All
-								</Button>
-							</Link>
 						</CardContent>
 					</Card>
 
-					<Card>
+					{/* <Card>
 						<CardHeader>
 							<CardTitle className="text-base">Admin Management</CardTitle>
 							<CardDescription>
@@ -96,7 +91,7 @@ export default async function SuperAdminDashboardPage() {
 								</Button>
 							</Link>
 						</CardContent>
-					</Card>
+					</Card> */}
 
 					<Card>
 						<CardHeader>

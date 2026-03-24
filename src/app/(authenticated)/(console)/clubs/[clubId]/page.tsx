@@ -1,70 +1,116 @@
+import { IconEdit, IconTrash, IconUserPlus } from "@tabler/icons-react";
 import Link from "next/link";
-import ElectionCard from "@/components/election-card";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import {
+	Card,
+	CardContent,
+	CardDescription,
+	CardHeader,
+	CardTitle,
+} from "@/components/ui/card";
+import { admins } from "@/data/admin";
 import { clubs } from "@/data/clubs";
-import { elections } from "@/data/elections";
 
-const statusOrder = ["Ongoing", "Upcoming", "Closed"] as const;
-
-const sectionTitleMap: Record<string, string> = {
-	Ongoing: "Ongoing Elections",
-	Upcoming: "Upcoming Elections",
-	Closed: "Past Elections",
-};
-
-export default async function ClubPage({
+export default async function SuperAdminClubPage({
 	params,
-}: PageProps<"/clubs/[clubId]">) {
+}: PageProps<"/super-admin/clubs/[clubId]">) {
 	const { clubId } = await params;
-	const club = clubs.find((e) => e.id === clubId)!;
-	const clubElections = elections.filter((e) => e.clubId === clubId);
-
-	const sections = statusOrder.map((status) => ({
-		title: sectionTitleMap[status],
-		elections: clubElections.filter((e) => e.status === status),
-	}));
+	const club = clubs.find((c) => c.id === clubId)!;
+	const clubAdmins = admins.filter((a) => a.clubId === clubId);
 
 	return (
-		<div className="flex flex-col gap-y-4">
-			<div className="flex mb-4">
-				<div className="flex-1">
-					<h2 className="text-3xl font-semibold tracking-tight mb-2">
-						{club.name}'s Elections
-					</h2>
-					<p className="text-sm text-muted-foreground">
-						See all elections that is managed by this club.
-					</p>
+		<div className="px-6 lg:px-8 py-6 space-y-8">
+			{/* Header */}
+			<div className="flex items-center justify-between">
+				<div>
+					<Link
+						href="/super-admin/clubs"
+						className="text-sm text-muted-foreground hover:underline"
+					>
+						← Back to Clubs
+					</Link>
+					<h1 className="text-3xl font-bold mt-1 py-2">{club.shortName}</h1>
+					<p className="text-muted-foreground">{club.name}</p>
 				</div>
-				<Link href={`/elections/new?club=${club.name}`}>
-					<Button>Add new election</Button>
-				</Link>
+				<div className="flex gap-2">
+					<Link href={`/super-admin/clubs/${clubId}/edit`}>
+						<Button variant="outline">
+							<IconEdit className="size-4 mr-1" /> Edit Club
+						</Button>
+					</Link>
+					<Button variant="destructive">
+						<IconTrash className="size-4 mr-1" />
+						{club.active ? "Deactivate" : "Activate"}
+					</Button>
+				</div>
 			</div>
 
-			{sections.map((section) => (
-				<div key={section.title} className="flex flex-col gap-y-4">
-					<h4 className="text-2xl font-semibold tracking-tight py-4">
-						{section.title}
-					</h4>
-					{section.elections.length === 0 ? (
-						<p className="text-sm text-muted-foreground">No elections found.</p>
-					) : (
-						section.elections.map((election) =>
-							election.status === "Closed" ? (
-								<Link
-									key={election.id}
-									href={`/elections/${election.id}/result`}
-								>
-									<ElectionCard election={election} />
-								</Link>
-							) : (
-								<Link key={election.id} href={`/elections/${election.id}`}>
-									<ElectionCard election={election} />
-								</Link>
-							),
-						)
-					)}
+			{/* Club Info */}
+			<Card>
+				<CardHeader>
+					<CardTitle>Club Details</CardTitle>
+				</CardHeader>
+				<CardContent className="space-y-2 text-sm">
+					<div className="flex gap-2 py-2">
+						<span className="font-medium w-32">Full Name</span>
+						<span>{club.name}</span>
+					</div>
+					<div className="flex gap-2 py-2">
+						<span className="font-medium w-32">Short Name</span>
+						<span>{club.shortName}</span>
+					</div>
+					<div className="flex gap-2 py-2">
+						<span className="font-medium w-32">Status</span>
+						<Badge
+							className={
+								club.active
+									? "bg-green-100 text-green-700"
+									: "bg-red-100 text-red-700"
+							}
+						>
+							{club.active ? "Active" : "Inactive"}
+						</Badge>
+					</div>
+				</CardContent>
+			</Card>
+
+			{/* Admins */}
+			<div className="space-y-4">
+				<div className="flex items-center justify-between">
+					<h2 className="text-xl font-semibold">Admins</h2>
+					<Link href={`/super-admin/clubs/${clubId}/admins/new`}>
+						<Button size="sm">
+							<IconUserPlus className="size-4 mr-1" /> Add Admin
+						</Button>
+					</Link>
 				</div>
-			))}
+
+				{clubAdmins.length === 0 ? (
+					<p className="text-sm text-muted-foreground">
+						No admins assigned to this club yet.
+					</p>
+				) : (
+					<div className="flex flex-col gap-3">
+						{clubAdmins.map((admin) => (
+							<Card key={admin.id}>
+								<CardHeader className="flex flex-row items-center justify-between py-3">
+									<div>
+										<CardTitle className="text-base">{admin.name}</CardTitle>
+										<CardDescription>{admin.email}</CardDescription>
+									</div>
+									<div className="flex items-center gap-2">
+										<Badge variant="outline">{admin.role}</Badge>
+										<Button variant="destructive" size="sm">
+											<IconTrash className="size-4" />
+										</Button>
+									</div>
+								</CardHeader>
+							</Card>
+						))}
+					</div>
+				)}
+			</div>
 		</div>
 	);
 }

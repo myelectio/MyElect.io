@@ -37,18 +37,6 @@ const data = {
 			icon: <IconDashboard />,
 		},
 	],
-	navManagedClubs: [
-		{
-			title: "Overview",
-			url: "/admin",
-			icon: <IconBuildingCommunity />,
-		},
-		...clubs.map((c) => ({
-			title: c.shortName,
-			url: `/clubs/${c.id}`,
-			icon: <IconListDetails />,
-		})),
-	],
 	navReqAccess: [
 		{
 			title: "Request Access",
@@ -88,8 +76,8 @@ const data = {
 };
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
-	const isAdmin = true; // TODO
-	const isSuperAdmin = false; // TODO
+	const isAdmin = false; // TODO
+	const isSuperAdmin = true; // TODO
 	return (
 		<Sidebar collapsible="offcanvas" {...props}>
 			<SidebarHeader>
@@ -107,12 +95,6 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
 			</SidebarHeader>
 			<SidebarContent>
 				<NavMain items={data.navMain} />
-				{isAdmin && !isSuperAdmin && (
-					<NavDocuments items={data.navManagedClubs} />
-				)}
-				{isSuperAdmin && (
-					<NavDocuments items={data.navSuperAdmin} label="Super Admin" />
-				)}
 				{!isAdmin && !isSuperAdmin && (
 					<NavDocuments items={data.navReqAccess} label="Access" />
 				)}
