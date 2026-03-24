@@ -3,6 +3,7 @@ import ElectionCard from "@/components/election-card";
 import { Button } from "@/components/ui/button";
 import { clubs } from "@/data/clubs";
 import { elections } from "@/data/elections";
+import { IconPlus } from "@tabler/icons-react";
 
 const statusOrder = ["Ongoing", "Upcoming", "Closed"] as const;
 
@@ -25,8 +26,9 @@ export default async function ClubPage({
 	}));
 
 	return (
-		<div className="flex flex-col gap-y-4">
-			<div className="flex mb-4">
+		<div className="flex flex-col gap-y-8">
+			{/* Heading */}
+			<div className="flex">
 				<div className="flex-1">
 					<h2 className="text-3xl font-semibold tracking-tight mb-2">
 						{club.name}'s Elections
@@ -35,14 +37,16 @@ export default async function ClubPage({
 						See all elections that is managed by this club.
 					</p>
 				</div>
-				<Link href={`/elections/new?club=${club.name}`}>
-					<Button>Add new election</Button>
-				</Link>
+				<Button render={<Link href="/elections/new" />} nativeButton={false}>
+					<IconPlus />
+					Create new election
+				</Button>
 			</div>
 
+			{/* Ongoing, Upcoming, and Past Elections */}
 			{sections.map((section) => (
 				<div key={section.title} className="flex flex-col gap-y-4">
-					<h4 className="text-2xl font-semibold tracking-tight py-4">
+					<h4 className="text-2xl font-semibold tracking-tight">
 						{section.title}
 					</h4>
 					{section.elections.length === 0 ? (
