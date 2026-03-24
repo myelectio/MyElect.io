@@ -1,76 +1,76 @@
 "use client";
 
-import { IconTrash, IconUserPlus } from "@tabler/icons-react";
-import Link from "next/link";
+import {
+	IconCancel,
+	IconPlus,
+	IconTrash,
+	IconUserPlus,
+} from "@tabler/icons-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Field, FieldLabel } from "@/components/ui/field";
+import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 
-export default function NewClubPage() {
+export default function CreateNewClubPage() {
 	const router = useRouter();
 	const [form, setForm] = useState({
-		name: "",
+		fullName: "",
 		shortName: "",
 		description: "",
-		contactEmail: "",
+		clubEmail: "",
 	});
-	const [adminEmails, setAdminEmails] = useState<string[]>([""]);
+	const [adminEmails, setAdminEmails] = useState([
+		{ id: crypto.randomUUID(), value: "" },
+	]);
 
 	const handleChange =
 		(field: string) => (e: React.ChangeEvent<HTMLInputElement>) => {
 			setForm((prev) => ({ ...prev, [field]: e.target.value }));
 		};
 
-	const handleAdminEmailChange = (email: string, value: string) => {
-		setAdminEmails((prev) => prev.map((e) => (e === email ? value : e)));
+	const handleAdminEmailChange = (id: string, value: string) => {
+		setAdminEmails((prev) =>
+			prev.map((e) => (e.id === id ? { ...e, value } : e)),
+		);
 	};
 
 	const addAdminEmail = () => {
-		setAdminEmails((prev) => [...prev, ""]);
+		setAdminEmails((prev) => [...prev, { id: crypto.randomUUID(), value: "" }]);
 	};
 
-	const removeAdminEmail = (email: string) => {
-		setAdminEmails((prev) => prev.filter((e) => e !== email));
+	const removeAdminEmail = (id: string) => {
+		setAdminEmails((prev) => prev.filter((e) => e.id !== id));
 	};
 
 	const handleSubmit = () => {
 		// TODO: save to backend
 		console.log("New club:", { ...form, adminEmails });
-		router.push("/super-admin/clubs");
+		router.push("/clubs");
 	};
 
 	return (
-		<div className="px-6 lg:px-8 py-6 space-y-6">
+		<div className="flex flex-col gap-y-8">
 			<div>
-				<Link
-					href="/super-admin/clubs"
-					className="text-sm text-muted-foreground hover:underline"
-				>
-					← Back to Clubs
-				</Link>
-				<h1 className="text-3xl font-bold mt-2">New Club</h1>
-				<p className="text-muted-foreground mt-1">
-					Add a new club to the platform.
+				<h2 className="text-3xl font-semibold track-tight mb-2">New Club</h2>
+				<p className="text-sm text-muted-foreground">
+					Add a new club into this platform.
 				</p>
 			</div>
 
-			<div className="flex flex-col gap-y-2 max-w-lg">
-				<Field className="py-2">
-					<FieldLabel htmlFor="name">Full Club Name</FieldLabel>
+			<div className="flex flex-col gap-y-4">
+				<Field>
+					<FieldLabel htmlFor="full-name">Club Full Name</FieldLabel>
 					<Input
-						id="name"
+						id="full-name"
 						placeholder="e.g. Computing and Commerce Association"
-						value={form.name}
-						onChange={handleChange("name")}
+						value={form.fullName}
+						onChange={handleChange("fullName")}
 					/>
 				</Field>
-
-				<Field className="py-2">
+				<Field>
 					<FieldLabel htmlFor="short-name">
-						Short Name / Abbreviation
+						Club Short Name/Abbreviation
 					</FieldLabel>
 					<Input
 						id="short-name"
@@ -79,72 +79,56 @@ export default function NewClubPage() {
 						onChange={handleChange("shortName")}
 					/>
 				</Field>
-
-				<Field className="py-2">
-					<FieldLabel htmlFor="contact-email">Contact Email</FieldLabel>
+				<Field>
+					<FieldLabel htmlFor="contact-email">Club Email</FieldLabel>
 					<Input
-						id="contact-email"
+						id="club-email"
 						type="email"
-						placeholder="e.g. cca@monash.edu"
-						value={form.contactEmail}
-						onChange={handleChange("contactEmail")}
+						placeholder="e.g. cca@monashclubs.org"
+						value={form.clubEmail}
+						onChange={handleChange("clubEmail")}
 					/>
 				</Field>
-
-				<Field className="py-2">
-					<FieldLabel>Description</FieldLabel>
-					<Textarea
-						placeholder="Brief description of the club..."
-						value={form.description}
-						onChange={(e) =>
-							setForm((prev) => ({ ...prev, description: e.target.value }))
-						}
-					/>
-				</Field>
-
-				{/* Registered Admins */}
-				<div className="py-2 space-y-3">
-					<FieldLabel>Registered Admins</FieldLabel>
-					{adminEmails.map((email) => (
-						<div key={email} className="flex gap-2 items-center">
+				<FieldGroup className="gap-y-2">
+					<FieldLabel>Registered Admin(s)</FieldLabel>
+					{adminEmails.map((entry) => (
+						<div key={entry.id} className="flex gap-2 items-center">
 							<Input
 								type="email"
-								placeholder="e.g. admin@student.monash.edu"
-								value={email}
-								onChange={(e) => handleAdminEmailChange(email, e.target.value)}
+								placeholder="e.g. abcd0001@student.monash.edu"
+								value={entry.value}
+								onChange={(e) =>
+									handleAdminEmailChange(entry.id, e.target.value)
+								}
 							/>
 							{adminEmails.length > 1 && (
 								<Button
 									type="button"
 									variant="destructive"
-									size="sm"
-									onClick={() => removeAdminEmail(email)}
+									onClick={() => removeAdminEmail(entry.id)}
 								>
 									<IconTrash className="size-4" />
 								</Button>
 							)}
 						</div>
 					))}
-					<Button
-						type="button"
-						variant="outline"
-						size="sm"
-						onClick={addAdminEmail}
-					>
+					<Button type="button" variant="outline" onClick={addAdminEmail}>
 						<IconUserPlus className="size-4 mr-1" />
-						Add Admin Email
+						Add more email
 					</Button>
-				</div>
+				</FieldGroup>
 
 				<div className="flex gap-2 pt-4">
 					<Button type="button" onClick={handleSubmit}>
+						<IconPlus />
 						Create Club
 					</Button>
 					<Button
 						type="button"
 						variant="outline"
-						onClick={() => router.push("/super-admin/clubs")}
+						onClick={() => router.push("/clubs")}
 					>
+						<IconCancel />
 						Cancel
 					</Button>
 				</div>
