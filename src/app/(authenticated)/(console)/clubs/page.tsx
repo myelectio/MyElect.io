@@ -1,4 +1,3 @@
-import { IconBuildingCommunity } from "@tabler/icons-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import {
@@ -9,71 +8,56 @@ import {
 	CardTitle,
 } from "@/components/ui/card";
 import { clubs } from "@/data/clubs";
-// import { elections } from "@/data/elections";
 import { getServerAuth } from "@/lib/firebase/server-app";
-// import { getUserRoles } from "@/lib/roles";
+import { IconEye, IconPlus } from "@tabler/icons-react";
 
-export default async function SuperAdminDashboardPage() {
+export default async function ClubsManagementPage() {
 	const { currentUser } = await getServerAuth();
 	if (!currentUser) throw new Error();
 
-	// const roles = await getUserRoles(currentUser.uid);
-	// if (!isSuperAdmin(roles)) redirect("/unauthorized");
-
-	const stats = [
-		{
-			label: "Total Clubs",
-			value: clubs.length,
-			icon: IconBuildingCommunity,
-			color: "text-blue-500",
-		},
-	];
-
 	return (
-		<div className="px-6 lg:px-8 py-6 space-y-8">
-			{/* Header */}
+		<div className="flex flex-col gap-y-8">
+			{/* Heading */}
 			<div className="flex items-center justify-between">
 				<div>
-					<h1 className="text-3xl font-bold">Super Admin Dashboard</h1>
-					<p className="text-muted-foreground mt-1">
-						Manage clubs, admins, and platform-wide settings.
+					<h2 className="text-3xl font-semibold tracking-tight mb-2">
+						Club Management
+					</h2>
+					<p className="text-sm text-muted-foreground">
+						Manage clubs and admins.
 					</p>
 				</div>
 			</div>
-
-			{/* Stats */}
-			<div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-				{stats.map((stat) => (
-					<Card key={stat.label}>
-						<CardHeader className="flex flex-row items-center justify-between pb-2">
-							<CardDescription>{stat.label}</CardDescription>
-							<stat.icon className={`size-5 ${stat.color}`} />
-						</CardHeader>
-						<CardContent>
-							<p className="text-3xl font-bold">{stat.value}</p>
-						</CardContent>
-					</Card>
-				))}
-			</div>
-
 			{/* Quick Actions */}
 			<div className="space-y-4">
-				<h2 className="text-xl font-semibold">Quick Actions</h2>
-				<div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+				<h3 className="text-xl font-semibold tracking-tight">Quick Actions</h3>
+				<div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
 					<Card>
 						<CardHeader>
 							<CardTitle className="text-base">Club Management</CardTitle>
-							<CardDescription>
-								Add, edit, or deactivate clubs on the platform.
-							</CardDescription>
+							<CardDescription>Add, edit, or deactivate clubs.</CardDescription>
 						</CardHeader>
-						<CardContent className="flex gap-2">
-							<Link href="/super-admin/clubs/new">
-								<Button size="sm">+ New Club</Button>
-							</Link>
+						<CardContent className="items-end">
+							<Button render={<Link href="/clubs/new" />}>
+								<IconPlus />
+								New Club
+							</Button>
 						</CardContent>
 					</Card>
-
+					<Card>
+						<CardHeader>
+							<CardTitle className="text-base">Access Requests</CardTitle>
+							<CardDescription>
+								Review and approve pending access requests.
+							</CardDescription>
+						</CardHeader>
+						<CardContent className="items-end">
+							<Button render={<Link href="/clubs/requests" />}>
+								<IconEye />
+								Review Requests
+							</Button>
+						</CardContent>
+					</Card>
 					{/* <Card>
 						<CardHeader>
 							<CardTitle className="text-base">Admin Management</CardTitle>
@@ -92,56 +76,26 @@ export default async function SuperAdminDashboardPage() {
 							</Link>
 						</CardContent>
 					</Card> */}
-
-					<Card>
-						<CardHeader>
-							<CardTitle className="text-base">Access Requests</CardTitle>
-							<CardDescription>
-								Review and approve pending access requests.
-							</CardDescription>
-						</CardHeader>
-						<CardContent className="flex gap-2">
-							<Link href="/super-admin/requests">
-								<Button size="sm">View Requests</Button>
-							</Link>
-						</CardContent>
-					</Card>
 				</div>
 			</div>
 
 			{/* Clubs Overview */}
 			<div className="space-y-4">
 				<div className="flex items-center justify-between">
-					<h2 className="text-xl font-semibold">Clubs Overview</h2>
-					<Link href="/super-admin/clubs">
-						<Button variant="outline" size="sm">
-							View All
-						</Button>
-					</Link>
+					<h3 className="text-xl font-semibold tracking-tight">
+						Clubs Overview
+					</h3>
 				</div>
 				<div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
 					{clubs.map((club) => {
-						// const clubElections = elections.filter((e) => e.clubId === club.id);
-						// const ongoing = clubElections.filter(
-						//   (e) => e.status === "Ongoing",
-						// ).length;
-						// const upcoming = clubElections.filter(
-						//   (e) => e.status === "Upcoming",
-						// ).length;
-						// const past = clubElections.filter(
-						// 	(e) => e.status === "Closed",
-						// ).length;
 						return (
-							<Link key={club.id} href={`/super-admin/clubs/${club.id}`}>
+							<Link key={club.id} href={`/clubs/${club.id}`} className="grid">
 								<Card className="hover:bg-muted/50 transition-colors">
 									<CardHeader>
 										<CardTitle className="text-lg">{club.shortName}</CardTitle>
 										<CardDescription>{club.name}</CardDescription>
 									</CardHeader>
-									<CardContent className="flex gap-2 text-xs">
-										<span className="bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full">
-											{/* adminCount */} admins
-										</span>
+									<CardContent className="mt-auto gap-4 text-xs">
 										<span
 											className={`px-2 py-0.5 rounded-full ${
 												club.active
