@@ -1,9 +1,16 @@
-import { IconCalendar, IconClockOff, IconGraph } from "@tabler/icons-react";
+import {
+	IconCalendar,
+	IconClockOff,
+	IconGraph,
+	IconTrophy,
+} from "@tabler/icons-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { clubs } from "@/data/clubs";
 import { elections } from "@/data/elections";
+// TODO: Replace with server action — getElectionResult(electionId)
+import { results } from "@/data/results";
 import { getServerAuth } from "@/lib/firebase/server-app";
 
 export default async function ElectionClosedPage({
@@ -18,6 +25,8 @@ export default async function ElectionClosedPage({
 	//   const roles = await getUserRoles(currentUser.uid);
 	//   const admin = isClubAdmin(roles);
 	const admin = true;
+
+	const result = results.find((r) => r.electionId === electionId);
 
 	return (
 		<div className="flex flex-col max-w-2xl mx-auto text-center gap-y-8">
@@ -70,6 +79,45 @@ export default async function ElectionClosedPage({
 					</div>
 				</CardContent>
 			</Card>
+
+			{/* Results */}
+			{result && (
+				<div className="space-y-4">
+					<h2 className="text-xl font-semibold">Results</h2>
+					<div className="space-y-3">
+						{result.positions.map((position) => {
+							const winner = position.candidates.find((c) => c.isWinner)!;
+							const totalVotes = position.candidates.reduce(
+								(sum, c) => sum + c.votes,
+								0,
+							);
+							return (
+								<Card key={position.positionId}>
+									<CardHeader className="pb-2">
+										<CardTitle className="text-sm text-muted-foreground font-medium">
+											{position.positionTitle}
+										</CardTitle>
+									</CardHeader>
+									<CardContent>
+										<div className="flex items-center gap-3">
+											<div className="bg-primary/10 text-primary rounded-full p-2">
+												<IconTrophy className="size-5" />
+											</div>
+											<div className="flex-1">
+												<p className="font-semibold text-base">{winner.name}</p>
+												<p className="text-sm text-muted-foreground">
+													{winner.votes} votes &middot;{" "}
+													{Math.round((winner.votes / totalVotes) * 100)}%
+												</p>
+											</div>
+										</div>
+									</CardContent>
+								</Card>
+							);
+						})}
+					</div>
+				</div>
+			)}
 
 			{/* Actions */}
 			<div className="justify-center">
