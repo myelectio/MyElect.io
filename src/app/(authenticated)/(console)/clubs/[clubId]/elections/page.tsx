@@ -1,9 +1,9 @@
+import { IconPlus } from "@tabler/icons-react";
 import Link from "next/link";
 import ElectionCard from "@/components/election-card";
 import { Button } from "@/components/ui/button";
 import { clubs } from "@/data/clubs";
 import { elections } from "@/data/elections";
-import { IconPlus } from "@tabler/icons-react";
 
 const statusOrder = ["Ongoing", "Upcoming", "Closed"] as const;
 
@@ -37,7 +37,7 @@ export default async function ClubPage({
 						See all elections that is managed by this club.
 					</p>
 				</div>
-				<Button render={<Link href="/elections/new" />} nativeButton={false}>
+				<Button nativeButton={false} render={<Link href="/elections/new" />}>
 					<IconPlus />
 					Create new election
 				</Button>

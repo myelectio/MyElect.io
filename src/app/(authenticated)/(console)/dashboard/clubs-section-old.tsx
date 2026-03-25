@@ -1,6 +1,4 @@
 import Link from "next/link";
-import type { clubs } from "@/data/clubs";
-import type { memberships } from "@/data/memberships";
 import {
 	Table,
 	TableBody,
@@ -8,11 +6,17 @@ import {
 	TableHead,
 	TableHeader,
 	TableRow,
-} from "../../../../components/ui/table";
+} from "@/components/ui/table";
+import type { Club } from "@/data/clubs";
+import type { Membership } from "@/data/memberships";
 
-type Membership = (typeof memberships)[0] & { club: (typeof clubs)[0] };
+type MembershipWithClub = Membership & { club: Club };
 
-export function ClubsSectionOld({ memberships }: { memberships: Membership[] }) {
+export function ClubsSectionOld({
+	memberships,
+}: {
+	memberships: MembershipWithClub[];
+}) {
 	return (
 		<div>
 			<div className="mb-4">
@@ -28,7 +32,7 @@ export function ClubsSectionOld({ memberships }: { memberships: Membership[] }) 
 	);
 }
 
-function ClubsTable({ memberships }: { memberships: Membership[] }) {
+function ClubsTable({ memberships }: { memberships: MembershipWithClub[] }) {
 	return (
 		<div className="rounded-md border">
 			<Table>

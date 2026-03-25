@@ -1,6 +1,7 @@
 import { IconArrowRight } from "@tabler/icons-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { APP_NAME } from "@/lib/config";
 
 export function LandingCTA() {
 	return (
@@ -11,7 +12,7 @@ export function LandingCTA() {
 				</h2>
 				<p className="text-balance text-muted-foreground sm:text-lg">
 					Join Monash student organisations already running elections on
-					MyElect.io.
+					{APP_NAME}.
 				</p>
 				<Button size="lg" nativeButton={false} render={<Link href="/login" />}>
 					Get started for free

@@ -79,7 +79,7 @@ export default function ConfirmationPage() {
 						</CardDescription>
 					</CardHeader>
 					<CardFooter className="justify-center">
-						<Button render={<Link href="/dashboard" />} nativeButton={false}>
+						<Button nativeButton={false} render={<Link href="/dashboard" />}>
 							Return to dashboard
 						</Button>
 					</CardFooter>

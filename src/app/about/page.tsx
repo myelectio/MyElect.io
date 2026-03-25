@@ -1,11 +1,11 @@
-import { LandingCTA } from "@/components/landing-cta";
-import { LandingFeatures } from "@/components/landing-features";
-import { LandingFooter } from "@/components/landing-footer";
-import { LandingHero } from "@/components/landing-hero";
-import { LandingNavbar } from "@/components/landing-navbar";
-import { LandingSteps } from "@/components/landing-steps";
-import { LandingVotingMethods } from "@/components/landing-voting-methods";
-import { LandingWhoItsFor } from "@/components/landing-who-its-for";
+import { LandingCTA } from "./landing-cta";
+import { LandingFeatures } from "./landing-features";
+import { LandingFooter } from "./landing-footer";
+import { LandingHero } from "./landing-hero";
+import { LandingNavbar } from "./landing-navbar";
+import { LandingSteps } from "./landing-steps";
+import { LandingVotingMethods } from "./landing-voting-methods";
+import { LandingWhoItsFor } from "./landing-who-its-for";
 
 export default function AboutPage() {
 	return (

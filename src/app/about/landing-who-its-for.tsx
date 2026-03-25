@@ -10,6 +10,7 @@ import {
 	CardHeader,
 	CardTitle,
 } from "@/components/ui/card";
+import { APP_NAME } from "@/lib/config";
 
 const audiences = [
 	{
@@ -47,7 +48,7 @@ export function LandingWhoItsFor() {
 						Built for every Monash club
 					</h2>
 					<p className="mt-2 text-muted-foreground">
-						Whether you have 10 members or 500, MyElect.io scales to your
+						Whether you have 10 members or 500, {APP_NAME} scales to your
 						organisation.
 					</p>
 				</div>

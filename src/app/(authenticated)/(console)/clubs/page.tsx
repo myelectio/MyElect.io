@@ -1,3 +1,4 @@
+import { IconEye, IconPlus } from "@tabler/icons-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import {
@@ -9,7 +10,6 @@ import {
 } from "@/components/ui/card";
 import { clubs } from "@/data/clubs";
 import { getServerAuth } from "@/lib/firebase/server-app";
-import { IconEye, IconPlus } from "@tabler/icons-react";
 
 export default async function ClubManagementPage() {
 	const { currentUser } = await getServerAuth();
@@ -38,7 +38,7 @@ export default async function ClubManagementPage() {
 							<CardDescription>Create a new club.</CardDescription>
 						</CardHeader>
 						<CardContent className="items-end">
-							<Button render={<Link href="/clubs/new" />} nativeButton={false}>
+							<Button nativeButton={false} render={<Link href="/clubs/new" />}>
 								<IconPlus />
 								New Club
 							</Button>
@@ -53,8 +53,8 @@ export default async function ClubManagementPage() {
 						</CardHeader>
 						<CardContent className="items-end">
 							<Button
-								render={<Link href="/clubs/requests" />}
 								nativeButton={false}
+								render={<Link href="/clubs/requests" />}
 							>
 								<IconEye />
 								See Requests

@@ -2,6 +2,7 @@ import { IconArrowRight } from "@tabler/icons-react";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { APP_NAME } from "@/lib/config";
 
 export function LandingHero() {
 	return (
@@ -14,7 +15,7 @@ export function LandingHero() {
 				<span className="text-muted-foreground">Digitally.</span>
 			</h1>
 			<p className="max-w-xl text-balance text-muted-foreground sm:text-lg">
-				MyElect.io makes it easy to create, manage, and audit elections for your
+				{APP_NAME} makes it easy to create, manage, and audit elections for your
 				student organisation. Secure, transparent, and Monash-verified.
 			</p>
 			<div className="flex flex-wrap justify-center gap-3">

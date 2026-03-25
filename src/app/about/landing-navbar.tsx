@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { APP_NAME } from "@/lib/config";
 
 export function LandingNavbar() {
 	return (
 		<header className="sticky top-0 z-50 border-b bg-background/80 backdrop-blur-sm">
 			<div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
 				<Link href="/" className="font-semibold text-foreground">
-					MyElect.io
+					{APP_NAME}
 				</Link>
 				<nav className="hidden gap-6 text-sm text-muted-foreground sm:flex">
 					<Link

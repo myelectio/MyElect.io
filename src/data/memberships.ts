@@ -1,3 +1,5 @@
+export type Membership = (typeof memberships)[0];
+
 export const memberships = [
 	{
 		userId: "1",

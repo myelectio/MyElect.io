@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import localFont from "next/font/local";
 import { AccessibilityProvider } from "@/components/accessibility-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { APP_NAME } from "@/lib/config";
 import { getServerAuth } from "@/lib/firebase/server-app";
 import AuthHandler from "./auth-handler";
 import "./globals.css";
@@ -34,8 +35,8 @@ const opendyslexic = localFont({
 });
 
 export const metadata: Metadata = {
-	title: "MyElect.io",
-	description: "MyElect.io",
+	title: APP_NAME,
+	description: APP_NAME,
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {

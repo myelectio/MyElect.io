@@ -1,7 +1,6 @@
 "use client";
 
 import { IconCheck } from "@tabler/icons-react";
-import { useRouter } from "next/navigation";
 import { useAccessibility } from "@/components/accessibility-provider";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
@@ -38,7 +37,6 @@ function SettingRow({
 }
 
 export default function AccessibilityPage() {
-	const router = useRouter();
 	const { settings, updateSetting, saveSettings, isSaving, isDirty } =
 		useAccessibility();
 

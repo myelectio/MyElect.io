@@ -1,10 +1,14 @@
+import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
 import type { NextConfig } from "next";
 
-const nextConfig: NextConfig = {
-	/* config options here */
+export default {
+	rewrites: () => [
+		{
+			source: "/",
+			destination: "/about",
+		},
+	],
 	reactCompiler: true,
-};
+} satisfies NextConfig;
 
-export default nextConfig;
-
-import("@opennextjs/cloudflare").then((m) => m.initOpenNextCloudflareForDev());
+initOpenNextCloudflareForDev();

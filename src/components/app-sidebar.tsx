@@ -22,6 +22,7 @@ import {
 	SidebarMenuButton,
 	SidebarMenuItem,
 } from "@/components/ui/sidebar";
+import { APP_NAME } from "@/lib/config";
 
 const data = {
 	user: {
@@ -87,7 +88,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
 							render={<Link href="/" />}
 						>
 							<CommandIcon className="size-5!" />
-							<span className="text-base font-semibold">MyElect.io</span>
+							<span className="text-base font-semibold">{APP_NAME}</span>
 						</SidebarMenuButton>
 					</SidebarMenuItem>
 				</SidebarMenu>

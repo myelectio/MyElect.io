@@ -1,3 +1,5 @@
+import { IconSitemap } from "@tabler/icons-react";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import {
 	Card,
@@ -6,10 +8,8 @@ import {
 	CardHeader,
 	CardTitle,
 } from "@/components/ui/card";
-import { Club } from "@/data/clubs";
+import type { Club } from "@/data/clubs";
 import { elections } from "@/data/elections";
-import { IconSitemap } from "@tabler/icons-react";
-import Link from "next/link";
 
 export default function ClubsSection({ clubs }: { clubs: Club[] }) {
 	<h2 className="text-xl font-semibold">Managed Clubs</h2>;
@@ -25,8 +25,8 @@ export default function ClubsSection({ clubs }: { clubs: Club[] }) {
 
 				<Button
 					variant="outline"
-					render={<Link href="/clubs" />}
 					nativeButton={false}
+					render={<Link href="/clubs" />}
 				>
 					<IconSitemap /> See all clubs
 				</Button>

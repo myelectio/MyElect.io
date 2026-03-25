@@ -12,10 +12,5 @@ export default async function LogoutPage({
 		redirect(continueUrl ?? "/");
 	}
 
-	return (
-		<>
-			<ClientLogout />
-			Signing out...
-		</>
-	);
+	return <ClientLogout />;
 }

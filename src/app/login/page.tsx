@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { LoginForm } from "@/components/login-form";
+import { APP_NAME } from "@/lib/config";
 import { getServerAuth } from "@/lib/firebase/server-app";
 import { getSearchParam } from "@/lib/utils";
 
@@ -17,7 +18,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
 					href="/"
 					className="flex items-center gap-2 self-center font-medium"
 				>
-					MyElect.io
+					{APP_NAME}
 				</Link>
 				<LoginForm />
 			</div>

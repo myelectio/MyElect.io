@@ -78,8 +78,8 @@ export default async function ElectionClosedPage({
 				</Link> */}
 				{admin && (
 					<Button
-						render={<Link href={`/elections/${electionId}/statistics`} />}
 						nativeButton={false}
+						render={<Link href={`/elections/${electionId}/statistics`} />}
 					>
 						<IconGraph />
 						View statistics

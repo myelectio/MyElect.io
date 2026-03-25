@@ -30,11 +30,13 @@ export default async function SuperAdminClubPage({
 					<p className="text-sm text-muted-foreground">{club.name}</p>
 				</div>
 				<div className="flex gap-2">
-					<Link href={`/super-admin/clubs/${clubId}/edit`}>
-						<Button variant="outline">
-							<IconEdit className="size-4 mr-1" /> Edit Club
-						</Button>
-					</Link>
+					<Button
+						variant="outline"
+						nativeButton={false}
+						render={<Link href={`/clubs/${clubId}/edit`} />}
+					>
+						<IconEdit className="size-4 mr-1" /> Edit Club
+					</Button>
 					<Button variant="destructive">
 						<IconUserOff className="size-4 mr-1" />
 						{club.active ? "Deactivate" : "Activate"}
@@ -75,11 +77,12 @@ export default async function SuperAdminClubPage({
 			<div className="flex flex-col gap-y-4">
 				<div className="flex items-center justify-between">
 					<h3 className="text-xl font-semibold tracking-tight">Club Admins</h3>
-					<Link href={`/super-admin/clubs/${clubId}/admins/new`}>
-						<Button>
-							<IconUserPlus className="size-4 mr-1" /> Add Admin
-						</Button>
-					</Link>
+					<Button
+						nativeButton={false}
+						render={<Link href={`/clubs/${clubId}/admins/new`} />}
+					>
+						<IconUserPlus className="size-4 mr-1" /> Add Admin
+					</Button>
 				</div>
 
 				{clubAdmins.length === 0 ? (

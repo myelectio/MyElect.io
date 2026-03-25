@@ -1,6 +1,6 @@
 import Link from "next/link";
+import ElectionCard from "@/components/election-card";
 import { elections } from "@/data/elections";
-import ElectionCard from "../../../../components/election-card";
 
 export function ElectionCards() {
 	return (
@@ -9,7 +9,7 @@ export function ElectionCards() {
 				{elections.map((election) => {
 					return (
 						<Link key={election.id} href={`/elections/${election.id}`}>
-							<ElectionCard election={election}></ElectionCard>
+							<ElectionCard election={election} />
 						</Link>
 					);
 				})}

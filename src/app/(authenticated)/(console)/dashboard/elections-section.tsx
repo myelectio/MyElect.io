@@ -1,17 +1,15 @@
+import { IconFileCheck } from "@tabler/icons-react";
 import Link from "next/link";
-import type { elections } from "@/data/elections";
-import ElectionCard from "../../../../components/election-card";
-import { Button } from "../../../../components/ui/button";
+import ElectionCard from "@/components/election-card";
+import { Button } from "@/components/ui/button";
 import {
 	Carousel,
 	CarouselContent,
 	CarouselItem,
 	CarouselNext,
 	CarouselPrevious,
-} from "../../../../components/ui/carousel";
-import { IconFileCheck } from "@tabler/icons-react";
-
-type Election = (typeof elections)[0];
+} from "@/components/ui/carousel";
+import type { Election } from "@/data/elections";
 
 export function ElectionsSection({ elections }: { elections: Election[] }) {
 	return (
@@ -27,8 +25,8 @@ export function ElectionsSection({ elections }: { elections: Election[] }) {
 				</div>
 				<Button
 					variant="outline"
-					render={<Link href="/elections" />}
 					nativeButton={false}
+					render={<Link href="/elections" />}
 				>
 					<IconFileCheck /> See all elections
 				</Button>
@@ -53,10 +51,8 @@ function ElectionCardCarousel({ elections }: { elections: Election[] }) {
 								className="basis-2/5 pl-0 min-w-65 grid"
 								key={election.id}
 							>
-								<Link href={`/elections/${election.id}`} className="grid">
-									<div className="p-2 grid">
-										<ElectionCard election={election}></ElectionCard>
-									</div>
+								<Link href={`/elections/${election.id}`} className="p-2 grid">
+									<ElectionCard election={election} />
 								</Link>
 							</CarouselItem>
 						);
