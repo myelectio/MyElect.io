@@ -7,7 +7,9 @@
 			"persistent": true
 		},
 		"test": {},
-		"build": {},
+		"build": {
+			"dependsOn": ["^build", "generate"]
+		},
 		"preview": {
 			"cache": false,
 			"dependsOn": ["build"],
@@ -21,6 +23,7 @@
 		"upload": {
 			"dependsOn": ["build"],
 			"env": ["CLOUDFLARE_API_TOKEN"]
-		}
+		},
+		"generate": {}
 	}
 }

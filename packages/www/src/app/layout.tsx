@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import localFont from "next/font/local";
-import { AccessibilityProvider } from "@/components/accessibility-provider";
-import { TooltipProvider } from "@/components/ui/tooltip";
 import { APP_NAME } from "@/lib/config";
 import { getServerAuth } from "@/lib/firebase/server-app";
 import AuthHandler from "./auth-handler";
+import Providers from "./providers";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -52,9 +51,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
 				) : (
 					<AuthHandler />
 				)}
-				<TooltipProvider>
-					<AccessibilityProvider>{children}</AccessibilityProvider>
-				</TooltipProvider>
+				<Providers>{children}</Providers>
 			</body>
 		</html>
 	);

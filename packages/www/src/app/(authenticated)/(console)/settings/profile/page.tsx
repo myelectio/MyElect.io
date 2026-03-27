@@ -5,16 +5,20 @@ import {
 	InputGroupInput,
 	InputGroupText,
 } from "@/components/ui/input-group";
+import getApi from "@/lib/api";
 
-export default function ProfilePage() {
+export default async function ProfilePage() {
+	const api = await getApi();
+	const profile = await api.settings.getProfile();
+
 	return (
 		<main className="px-5">
 			<FieldGroup className="grid grid-cols-2">
 				<Field>
 					<InputGroup className="h-auto">
 						<InputGroupInput
-							id="full-name"
-							value="Daniel Tirwandez Putra Siahaan"
+							id="name"
+							value={`${profile.firstName} ${profile.lastName}`}
 							readOnly
 						/>
 						<InputGroupAddon align="block-start">
@@ -24,7 +28,7 @@ export default function ProfilePage() {
 				</Field>
 				<Field>
 					<InputGroup className="h-auto">
-						<InputGroupInput id="student-id" value="34039805" readOnly />
+						<InputGroupInput id="id" value={profile.id} readOnly />
 						<InputGroupAddon align="block-start">
 							<InputGroupText>Monash Student ID</InputGroupText>
 						</InputGroupAddon>
@@ -32,11 +36,7 @@ export default function ProfilePage() {
 				</Field>
 				<Field>
 					<InputGroup className="h-auto">
-						<InputGroupInput
-							id="email-address"
-							value="dsia0002@student.monash.edu"
-							readOnly
-						/>
+						<InputGroupInput id="email" value={profile.email} readOnly />
 						<InputGroupAddon align="block-start">
 							<InputGroupText>Monash Email Address</InputGroupText>
 						</InputGroupAddon>
@@ -66,26 +66,34 @@ export default function ProfilePage() {
 						</InputGroupAddon>
 					</InputGroup>
 				</Field>
-				<Field>
-					<InputGroup className="h-auto">
-						<InputGroupInput id="main-campus" value="Clayton" readOnly />
-						<InputGroupAddon align="block-start">
-							<InputGroupText>Main Campus</InputGroupText>
-						</InputGroupAddon>
-					</InputGroup>
-				</Field>
-				<Field>
-					<InputGroup className="h-auto">
-						<InputGroupInput
-							id="course-start-date"
-							value="24 July 2023"
-							readOnly
-						/>
-						<InputGroupAddon align="block-start">
-							<InputGroupText>Course Start Date</InputGroupText>
-						</InputGroupAddon>
-					</InputGroup>
-				</Field>
+				{profile.courseLocation && (
+					<Field>
+						<InputGroup className="h-auto">
+							<InputGroupInput
+								id="main-campus"
+								value={profile.courseLocation}
+								readOnly
+							/>
+							<InputGroupAddon align="block-start">
+								<InputGroupText>Main Campus</InputGroupText>
+							</InputGroupAddon>
+						</InputGroup>
+					</Field>
+				)}
+				{profile.courseStartDate && (
+					<Field>
+						<InputGroup className="h-auto">
+							<InputGroupInput
+								id="course-start-date"
+								value={profile.courseStartDate.toDateString()}
+								readOnly
+							/>
+							<InputGroupAddon align="block-start">
+								<InputGroupText>Course Start Date</InputGroupText>
+							</InputGroupAddon>
+						</InputGroup>
+					</Field>
+				)}
 				<Field>
 					<InputGroup className="h-auto">
 						<InputGroupInput

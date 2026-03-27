@@ -3,17 +3,17 @@
 	"extends": ["//"],
 	"tasks": {
 		"build": {
-			"dependsOn": ["generate"],
+			"dependsOn": ["^build", "generate"],
 			"outputs": [".next/**"]
 		},
 		"preview": {
-			"dependsOn": ["generate"]
+			"dependsOn": ["^build", "generate"]
 		},
 		"deploy": {
-			"dependsOn": ["generate"]
+			"dependsOn": ["^build", "generate"]
 		},
 		"upload": {
-			"dependsOn": ["generate"]
+			"dependsOn": ["^build", "generate"]
 		},
 		"generate": {
 			"inputs": ["wrangler.json"],

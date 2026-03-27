@@ -1,0 +1,52 @@
+{
+	"name": "@myelect.io/client",
+	"description": "Client-side library for MyElect.io",
+	"homepage": "https://github.com/myelectio/MyElect.io#readme",
+	"bugs": "https://github.com/myelectio/MyElect.io/issues",
+	"contributors": [
+		{
+			"name": "Daniel Tirwandez Putra Siahaan"
+		},
+		{
+			"name": "Mumtaz Aziz",
+			"email": "developer@mumtazaziz.com",
+			"url": "https://mumtazaziz.com"
+		},
+		{
+			"name": "Naila Atifa Asrif"
+		},
+		{
+			"name": "Rafie Azfa Zakya"
+		},
+		{
+			"name": "Theodore Alvin Tanjaya"
+		}
+	],
+	"files": [
+		"dist"
+	],
+	"main": "dist/index.js",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js",
+			"require": "./dist/index.cjs"
+		}
+	},
+	"types": "dist/index.d.ts",
+	"type": "module",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/myelectio/MyElect.io.git",
+		"directory": "packages/client"
+	},
+	"scripts": {
+		"build": "vite build",
+		"openapitools:generate": "openapi-generator-cli generate -i https://api.myelectio.workers.dev/openapi.json -g typescript-fetch -o src"
+	},
+	"devDependencies": {
+		"@openapitools/openapi-generator-cli": "^2.31.0",
+		"vite": "^8.0.3",
+		"vite-plugin-dts": "^4.5.4"
+	}
+}

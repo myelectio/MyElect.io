@@ -1,6 +1,31 @@
 {
-	"name": "myelect.io",
-	"private": true,
+	"name": "@myelect.io/www",
+	"homepage": "https://github.com/myelectio/MyElect.io#readme",
+	"bugs": "https://github.com/myelectio/MyElect.io/issues",
+	"contributors": [
+		{
+			"name": "Daniel Tirwandez Putra Siahaan"
+		},
+		{
+			"name": "Mumtaz Aziz",
+			"email": "developer@mumtazaziz.com",
+			"url": "https://mumtazaziz.com"
+		},
+		{
+			"name": "Naila Atifa Asrif"
+		},
+		{
+			"name": "Rafie Azfa Zakya"
+		},
+		{
+			"name": "Theodore Alvin Tanjaya"
+		}
+	],
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/myelectio/MyElect.io.git",
+		"directory": "packages/www"
+	},
 	"scripts": {
 		"dev": "next dev",
 		"test": "vitest",
@@ -19,8 +44,10 @@
 		"@firebase-oss/ui-core": "7.0.2-beta",
 		"@firebase-oss/ui-react": "7.0.2-beta",
 		"@fontsource/opendyslexic": "^5.2.5",
+		"@myelect.io/client": "workspace:*",
 		"@opennextjs/cloudflare": "^1.17.1",
 		"@tabler/icons-react": "^3.40.0",
+		"@tanstack/react-query": "^5.95.2",
 		"@tanstack/react-table": "^8.21.3",
 		"class-variance-authority": "^0.7.1",
 		"clsx": "^2.1.1",
@@ -55,5 +82,6 @@
 		"vitest": "^4.1.0",
 		"wrangler": "^4.76.0"
 	},
-	"packageManager": "pnpm@10.32.1+sha512.a706938f0e89ac1456b6563eab4edf1d1faf3368d1191fc5c59790e96dc918e4456ab2e67d613de1043d2e8c81f87303e6b40d4ffeca9df15ef1ad567348f2be"
+	"packageManager": "pnpm@10.32.1+sha512.a706938f0e89ac1456b6563eab4edf1d1faf3368d1191fc5c59790e96dc918e4456ab2e67d613de1043d2e8c81f87303e6b40d4ffeca9df15ef1ad567348f2be",
+	"private": true
 }

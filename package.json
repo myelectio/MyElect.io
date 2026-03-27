@@ -1,8 +1,33 @@
 {
+	"homepage": "https://github.com/myelectio/MyElect.io#readme",
+	"bugs": "https://github.com/myelectio/MyElect.io/issues",
+	"contributors": [
+		{
+			"name": "Daniel Tirwandez Putra Siahaan"
+		},
+		{
+			"name": "Mumtaz Aziz",
+			"email": "developer@mumtazaziz.com",
+			"url": "https://mumtazaziz.com"
+		},
+		{
+			"name": "Naila Atifa Asrif"
+		},
+		{
+			"name": "Rafie Azfa Zakya"
+		},
+		{
+			"name": "Theodore Alvin Tanjaya"
+		}
+	],
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/myelectio/MyElect.io.git"
+	},
 	"scripts": {
 		"dev": "turbo run dev --ui=tui",
-		"format": "biome format --write",
 		"lint": "biome check",
+		"format": "biome format --write",
 		"build": "turbo run build",
 		"preview": "turbo run preview --ui=tui",
 		"deploy": "turbo run deploy",
