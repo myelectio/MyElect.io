@@ -61,7 +61,8 @@
 		},
 		{
 			"binding": "API",
-			"service": "api"
+			"service": "api",
+			"remote": true
 		}
 	],
 	"images": {

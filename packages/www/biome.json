@@ -4,8 +4,9 @@
 	"files": {
 		"includes": [
 			"**",
-			"!.next",
-			"!.open-next",
+			"!.next/**/*",
+			"!.open-next/**/*",
+			"!.wrangler/**/*",
 			"!cloudflare-env.d.ts",
 			"!next-env.d.ts"
 		]

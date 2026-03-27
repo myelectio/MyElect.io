@@ -31,7 +31,8 @@
 		"build": "turbo run build",
 		"preview": "turbo run preview --ui=tui",
 		"deploy": "turbo run deploy",
-		"upload": "turbo run upload"
+		"upload": "turbo run upload",
+		"generate": "turbo run generate"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "^2.4.9",

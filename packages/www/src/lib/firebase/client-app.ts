@@ -1,4 +1,4 @@
-"use client";
+import "client-only";
 
 import { initializeApp } from "firebase/app";
 import { getAuth } from "firebase/auth";

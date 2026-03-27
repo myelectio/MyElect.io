@@ -23,6 +23,7 @@ import {
 	useSidebar,
 } from "@/components/ui/sidebar";
 import useProfile from "@/hooks/use-profile";
+import { Skeleton } from "./ui/skeleton";
 
 export function NavUser({
 	user,
@@ -34,10 +35,9 @@ export function NavUser({
 	const { data: profile, error, isPending } = useProfile();
 	const { isMobile } = useSidebar();
 
-	if (isPending) return <>Loading...</>; // TODO
 	if (error) return <>Error: {error.message}</>; // TODO
 
-	const profileName = `${profile.firstName} ${profile.lastName}`;
+	const profileName = `${profile?.firstName} ${profile?.lastName}`;
 	return (
 		<SidebarMenu>
 			<SidebarMenuItem>
@@ -53,9 +53,13 @@ export function NavUser({
 						</Avatar>
 						<div className="grid flex-1 text-start text-sm leading-tight">
 							<span className="truncate font-medium">{profileName}</span>
-							<span className="truncate text-xs text-foreground/70">
-								{profile.email}
-							</span>
+							{isPending ? (
+								<Skeleton className="h-3 w-50" />
+							) : (
+								<span className="truncate text-xs text-foreground/70">
+									{profile?.email}
+								</span>
+							)}
 						</div>
 						<EllipsisVerticalIcon className="ms-auto size-4" />
 					</DropdownMenuTrigger>

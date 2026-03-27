@@ -5,7 +5,7 @@ import {
 	InputGroupInput,
 	InputGroupText,
 } from "@/components/ui/input-group";
-import getApi from "@/lib/api";
+import getApi from "@/lib/api/server";
 
 export default async function ProfilePage() {
 	const api = await getApi();
