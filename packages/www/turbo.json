@@ -1,0 +1,23 @@
+{
+	"$schema": "../../node_modules/turbo/schema.json",
+	"extends": ["//"],
+	"tasks": {
+		"build": {
+			"dependsOn": ["generate"],
+			"outputs": [".next/**"]
+		},
+		"preview": {
+			"dependsOn": ["generate"]
+		},
+		"deploy": {
+			"dependsOn": ["generate"]
+		},
+		"upload": {
+			"dependsOn": ["generate"]
+		},
+		"generate": {
+			"inputs": ["wrangler.json"],
+			"outputs": ["cloudflare-env.d.ts"]
+		}
+	}
+}

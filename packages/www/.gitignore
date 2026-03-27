@@ -1,0 +1,12 @@
+# Next.js
+/.next/
+/next-env.d.ts
+
+# Environment Variables
+.dev.vars*
+
+# OpenNext
+/.open-next/
+
+# Wrangler
+/.wrangler/

@@ -1,11 +1,3 @@
 {
-	"$schema": "node_modules/@biomejs/biome/configuration_schema.json",
-	"files": {
-		"includes": ["**", "!.next", "!.open-next", "!cloudflare-env.d.ts"]
-	},
-	"css": {
-		"parser": {
-			"tailwindDirectives": true
-		}
-	}
+	"$schema": "node_modules/@biomejs/biome/configuration_schema.json"
 }

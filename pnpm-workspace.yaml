@@ -1,4 +1,5 @@
-packages: []
+packages:
+  - packages/*
 allowBuilds:
   '@firebase/util': true
   esbuild: true
