@@ -9,7 +9,7 @@
   ```
 - Install project dependencies using **pnpm**.
   ```sh
-  $ pnpm install
+  $ pnpm i
   ```
 
 ## Development
