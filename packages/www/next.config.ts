@@ -16,6 +16,7 @@ export default async (phase: string): Promise<NextConfig> => {
 		});
 
 	return {
+		output: "standalone",
 		rewrites: () => rewrites,
 		reactCompiler: true,
 	};

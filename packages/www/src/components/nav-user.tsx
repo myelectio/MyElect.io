@@ -52,7 +52,11 @@ export function NavUser({
 							<AvatarFallback className="rounded-lg">CN</AvatarFallback>
 						</Avatar>
 						<div className="grid flex-1 text-start text-sm leading-tight">
-							<span className="truncate font-medium">{profileName}</span>
+							{isPending ? (
+								<Skeleton className="h-3.5 w-30" />
+							) : (
+								<span className="truncate font-medium">{profileName}</span>
+							)}
 							{isPending ? (
 								<Skeleton className="h-3 w-50" />
 							) : (

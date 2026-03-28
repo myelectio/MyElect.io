@@ -7,12 +7,8 @@ export default defineConfig({
 			entry: {
 				index: "src/index.ts",
 			},
-			formats: ["es", "cjs"],
+			formats: ["cjs", "es"],
 		},
 	},
-	plugins: [
-		dts({
-			// rollupTypes: true,
-		}),
-	],
+	plugins: [dts()],
 });

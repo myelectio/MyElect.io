@@ -5,10 +5,10 @@ import {
 	InputGroupInput,
 	InputGroupText,
 } from "@/components/ui/input-group";
-import getApi from "@/lib/api/server";
+import getServerApi from "@/lib/api/server";
 
 export default async function ProfilePage() {
-	const api = await getApi();
+	const api = await getServerApi();
 	const profile = await api.settings.getProfile();
 
 	return (

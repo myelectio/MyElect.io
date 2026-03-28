@@ -6,17 +6,29 @@
 			"dependsOn": ["^build", "generate"]
 		},
 		"build": {
-			"dependsOn": ["^build", "generate"],
-			"outputs": [".next/**"]
+			"inputs": [
+				"cloudflare-env.d.ts",
+				"next.config.ts",
+				"public/**",
+				"src/**",
+				"postcss.config.mjs",
+				"tsconfig.json"
+			],
+			"outputs": [".next/**", "!.next/cache/**", "!.next/dev/**"]
+		},
+		"build:cloudflare": {
+			"dependsOn": ["build"],
+			"inputs": [".next/standalone/**"],
+			"outputs": [".open-next/**"]
 		},
 		"preview": {
-			"dependsOn": ["^build", "generate"]
+			"dependsOn": ["build:cloudflare"]
 		},
 		"deploy": {
-			"dependsOn": ["^build", "generate"]
+			"dependsOn": ["build:cloudflare"]
 		},
 		"upload": {
-			"dependsOn": ["^build", "generate"]
+			"dependsOn": ["build:cloudflare"]
 		},
 		"generate": {
 			"inputs": ["wrangler.json"],
