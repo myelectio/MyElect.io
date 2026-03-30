@@ -38,6 +38,7 @@ export function NavUser({
 	if (error) return <>Error: {error.message}</>; // TODO
 
 	const profileName = `${profile?.firstName} ${profile?.lastName}`;
+	const profileInitials = `${profile?.firstName?.[0] ?? ""}${profile?.lastName?.[0] ?? ""}`;
 	return (
 		<SidebarMenu>
 			<SidebarMenuItem>
@@ -49,7 +50,9 @@ export function NavUser({
 					>
 						<Avatar className="size-8 rounded-lg grayscale">
 							<AvatarImage src={user.avatar} alt={profileName} />
-							<AvatarFallback className="rounded-lg">CN</AvatarFallback>
+							<AvatarFallback className="rounded-lg">
+								{profileInitials}
+							</AvatarFallback>
 						</Avatar>
 						<div className="grid flex-1 text-start text-sm leading-tight">
 							<span className="truncate font-medium">{profileName}</span>
