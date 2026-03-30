@@ -9,7 +9,7 @@ import {
 	CardHeader,
 	CardTitle,
 } from "@/components/ui/card";
-import { admins } from "@/data/admin";
+import { users } from "@/data/users";
 import { clubs } from "@/data/clubs";
 
 export default async function SuperAdminClubPage({
@@ -18,7 +18,7 @@ export default async function SuperAdminClubPage({
 	const { clubId } = await params;
 	const club = clubs.find((c) => c.id === clubId);
 	if (!club) throw new Error(); // TODO
-	const clubAdmins = admins.filter((a) => a.clubId === clubId);
+	const clubAdmins = users.filter((a) => a.clubId === clubId);
 
 	return (
 		<div className="flex flex-col gap-y-8">
