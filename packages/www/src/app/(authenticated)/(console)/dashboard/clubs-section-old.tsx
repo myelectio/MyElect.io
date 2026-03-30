@@ -39,8 +39,7 @@ function ClubsTable({ memberships }: { memberships: MembershipWithClub[] }) {
 				<TableHeader>
 					<TableRow>
 						<TableHead>Club</TableHead>
-						<TableHead>Role</TableHead>
-						<TableHead>Joined</TableHead>
+						<TableHead>Years</TableHead>
 					</TableRow>
 				</TableHeader>
 				<TableBody>
@@ -54,8 +53,7 @@ function ClubsTable({ memberships }: { memberships: MembershipWithClub[] }) {
 									{membership.club.name}
 								</Link>
 							</TableCell>
-							<TableCell>{membership.role}</TableCell>
-							<TableCell>{membership.joined}</TableCell>
+							<TableCell>{membership.years.join(", ")}</TableCell>
 						</TableRow>
 					))}
 				</TableBody>

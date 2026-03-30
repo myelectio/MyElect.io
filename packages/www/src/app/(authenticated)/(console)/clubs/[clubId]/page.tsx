@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/card";
 import { users } from "@/data/users";
 import { clubs } from "@/data/clubs";
+import { clubAdmins } from "@/data/club-admins";
 
 export default async function SuperAdminClubPage({
 	params,
@@ -18,7 +19,12 @@ export default async function SuperAdminClubPage({
 	const { clubId } = await params;
 	const club = clubs.find((c) => c.id === clubId);
 	if (!club) throw new Error(); // TODO
-	const clubAdmins = users.filter((a) => a.clubId === clubId);
+	const admins = clubAdmins
+		.filter((a) => a.clubId === clubId)
+		.flatMap((a) => {
+			const user = users.find((u) => u.id === a.userId);
+			return user ? [{ ...user, role: a.role }] : [];
+		});
 
 	return (
 		<div className="flex flex-col gap-y-8">
@@ -86,13 +92,13 @@ export default async function SuperAdminClubPage({
 					</Button>
 				</div>
 
-				{clubAdmins.length === 0 ? (
+				{admins.length === 0 ? (
 					<p className="text-sm text-muted-foreground">
 						No admins assigned to this club yet.
 					</p>
 				) : (
 					<div className="flex flex-col gap-y-2">
-						{clubAdmins.map((admin) => (
+						{admins.map((admin) => (
 							<Card key={admin.id}>
 								<CardHeader className="flex flex-row items-center justify-between">
 									<div>
