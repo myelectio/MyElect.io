@@ -7,10 +7,10 @@ import { getSession } from "../session";
 import getApi from "./internal";
 
 const getConfiguration = cache(async (accessToken: string) => {
-	const { env } = await getCloudflareContext();
+	const { env } = await getCloudflareContext({ async: true });
 	return new Configuration({
 		accessToken,
-		fetchApi: env.API.fetch,
+		fetchApi: env.API.fetch.bind(env.API),
 	});
 });
 

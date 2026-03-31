@@ -25,19 +25,18 @@ import {
 import useProfile from "@/hooks/use-profile";
 import { Skeleton } from "./ui/skeleton";
 
-export function NavUser({
-	user,
-}: {
-	user: {
-		avatar: string;
-	};
-}) {
-	const { data: profile, error, isPending } = useProfile();
+export function NavUser() {
 	const { isMobile } = useSidebar();
+	const { data: profile, error, isPending } = useProfile();
 
 	if (error) return <>Error: {error.message}</>; // TODO
 
-	const profileName = `${profile?.firstName} ${profile?.lastName}`;
+	const profileName = isPending
+		? undefined
+		: `${profile.firstName} ${profile.lastName}`;
+	const profileInitials = isPending
+		? undefined
+		: `${profile.firstName[0]}${profile.lastName[0]}`;
 	return (
 		<SidebarMenu>
 			<SidebarMenuItem>
@@ -47,9 +46,13 @@ export function NavUser({
 							<SidebarMenuButton size="lg" className="aria-expanded:bg-muted" />
 						}
 					>
-						<Avatar className="size-8 rounded-lg grayscale">
-							<AvatarImage src={user.avatar} alt={profileName} />
-							<AvatarFallback className="rounded-lg">CN</AvatarFallback>
+						<Avatar className="size-8 rounded-lg">
+							{!isPending && (
+								<AvatarImage src={profile.avatar} alt={profileName} />
+							)}
+							<AvatarFallback className="rounded-lg">
+								{!isPending && profileInitials}
+							</AvatarFallback>
 						</Avatar>
 						<div className="grid flex-1 text-start text-sm leading-tight">
 							{isPending ? (
@@ -61,7 +64,7 @@ export function NavUser({
 								<Skeleton className="h-3 w-50" />
 							) : (
 								<span className="truncate text-xs text-foreground/70">
-									{profile?.email}
+									{profile.email}
 								</span>
 							)}
 						</div>
