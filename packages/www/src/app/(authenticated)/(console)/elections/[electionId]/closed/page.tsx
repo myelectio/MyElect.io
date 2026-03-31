@@ -11,7 +11,6 @@ import { clubs } from "@/data/clubs";
 import { elections } from "@/data/elections";
 // TODO: Replace with server action — getElectionResult(electionId)
 import { results } from "@/data/results";
-import { getServerAuth } from "@/lib/firebase/server-app";
 
 export default async function ElectionClosedPage({
 	params,
@@ -22,8 +21,6 @@ export default async function ElectionClosedPage({
 	const club = clubs.find((c) => c.id === election.clubId);
 	if (!club) throw new Error(); // TODO
 
-	const { currentUser } = await getServerAuth();
-	if (!currentUser) throw new Error();
 	//   const roles = await getUserRoles(currentUser.uid);
 	//   const admin = isClubAdmin(roles);
 	const admin = true;

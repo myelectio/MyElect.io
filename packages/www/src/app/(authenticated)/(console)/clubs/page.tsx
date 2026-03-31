@@ -9,12 +9,8 @@ import {
 	CardTitle,
 } from "@/components/ui/card";
 import { clubs } from "@/data/clubs";
-import { getServerAuth } from "@/lib/firebase/server-app";
 
 export default async function ClubManagementPage() {
-	const { currentUser } = await getServerAuth();
-	if (!currentUser) throw new Error();
-
 	return (
 		<div className="flex flex-col gap-y-8">
 			{/* Heading */}
