@@ -67,6 +67,12 @@ export interface GetProfile200Response {
      * @memberof GetProfile200Response
      */
     courseStartDate?: Date | null;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof GetProfile200Response
+     */
+    isSuperAdmin: boolean;
 }
 
 /**
@@ -77,6 +83,7 @@ export function instanceOfGetProfile200Response(value: object): value is GetProf
     if (!('email' in value) || value['email'] === undefined) return false;
     if (!('firstName' in value) || value['firstName'] === undefined) return false;
     if (!('lastName' in value) || value['lastName'] === undefined) return false;
+    if (!('isSuperAdmin' in value) || value['isSuperAdmin'] === undefined) return false;
     return true;
 }
 
@@ -98,6 +105,7 @@ export function GetProfile200ResponseFromJSONTyped(json: any, ignoreDiscriminato
         'courseMode': json['courseMode'] == null ? undefined : json['courseMode'],
         'courseLocation': json['courseLocation'] == null ? undefined : json['courseLocation'],
         'courseStartDate': json['courseStartDate'] == null ? undefined : (new Date(json['courseStartDate'])),
+        'isSuperAdmin': json['isSuperAdmin'],
     };
 }
 
@@ -120,6 +128,7 @@ export function GetProfile200ResponseToJSONTyped(value?: GetProfile200Response |
         'courseMode': value['courseMode'],
         'courseLocation': value['courseLocation'],
         'courseStartDate': value['courseStartDate'] == null ? value['courseStartDate'] : value['courseStartDate'].toISOString(),
+        'isSuperAdmin': value['isSuperAdmin'],
     };
 }
 

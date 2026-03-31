@@ -14,6 +14,7 @@ Name | Type
 `courseMode` | string
 `courseLocation` | string
 `courseStartDate` | Date
+`isSuperAdmin` | boolean
 
 ## Example
 
@@ -30,6 +31,7 @@ const example = {
   "courseMode": null,
   "courseLocation": null,
   "courseStartDate": null,
+  "isSuperAdmin": null,
 } satisfies GetProfile200Response
 
 console.log(example)
