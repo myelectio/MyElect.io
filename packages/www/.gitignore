@@ -10,3 +10,4 @@
 
 # Wrangler
 /.wrangler/
+/cloudflare-env.d.ts

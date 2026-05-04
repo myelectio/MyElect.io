@@ -10,7 +10,9 @@ const getConfiguration = cache(async (accessToken: string) => {
 	const { env } = await getCloudflareContext({ async: true });
 	return new Configuration({
 		accessToken,
-		fetchApi: env.API.fetch.bind(env.API),
+		...(process.env.NODE_ENV === "production" && {
+			fetchApi: env.API.fetch.bind(env.API),
+		}),
 	});
 });
 

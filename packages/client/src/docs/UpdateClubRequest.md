@@ -8,6 +8,8 @@ Name | Type
 ------------ | -------------
 `name` | string
 `category` | string
+`shortName` | string
+`status` | string
 
 ## Example
 
@@ -18,6 +20,8 @@ import type { UpdateClubRequest } from ''
 const example = {
   "name": null,
   "category": null,
+  "shortName": null,
+  "status": null,
 } satisfies UpdateClubRequest
 
 console.log(example)

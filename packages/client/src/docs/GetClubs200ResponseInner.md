@@ -9,6 +9,8 @@ Name | Type
 `id` | number
 `name` | string
 `category` | string
+`shortName` | string
+`status` | string
 
 ## Example
 
@@ -20,6 +22,8 @@ const example = {
   "id": null,
   "name": null,
   "category": null,
+  "shortName": null,
+  "status": null,
 } satisfies GetClubs200ResponseInner
 
 console.log(example)

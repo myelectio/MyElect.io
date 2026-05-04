@@ -1,5 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-export * from './ClubsApi';
-export * from './ElectionsApi';
-export * from './SettingsApi';
+export * from "./ClubsApi";
+export * from "./ElectionsApi";
+export * from "./NotificationsApi";
+export * from "./SettingsApi";

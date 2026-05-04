@@ -165,10 +165,10 @@ html {
 .reduce-motion *,
 .reduce-motion *::before,
 .reduce-motion *::after {
-	animation-duration: 0.01ms !important;
-	animation-iteration-count: 1 !important;
-	transition-duration: 0.01ms !important;
-	scroll-behavior: auto !important;
+	animation-duration: 0.01ms;
+	animation-iteration-count: 1;
+	transition-duration: 0.01ms;
+	scroll-behavior: auto;
 }
 
 /* High contrast */
@@ -181,18 +181,18 @@ html {
 	cursor:
 		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M5 2l20 12-8 2-4 8z' fill='black' stroke='white' stroke-width='2'/%3E%3C/svg%3E")
 		0 0,
-		auto !important;
+		auto;
 }
 
 /* Line spacing */
 .line-spacing,
 .line-spacing * {
-	line-height: 2 !important;
+	line-height: 2;
 }
 
 /* Word spacing */
 .word-spacing,
 .word-spacing * {
-	word-spacing: 0.25em !important;
-	letter-spacing: 0.05em !important;
+	word-spacing: 0.25em;
+	letter-spacing: 0.05em;
 }

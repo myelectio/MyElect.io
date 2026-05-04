@@ -10,7 +10,7 @@ All URIs are relative to *http://localhost*
 
 ## getProfile
 
-> GetProfile200Response getProfile()
+> GetEscalations200ResponseInnerStudent getProfile()
 
 Get profile
 
@@ -51,7 +51,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-[**GetProfile200Response**](GetProfile200Response.md)
+[**GetEscalations200ResponseInnerStudent**](GetEscalations200ResponseInnerStudent.md)
 
 ### Authorization
 

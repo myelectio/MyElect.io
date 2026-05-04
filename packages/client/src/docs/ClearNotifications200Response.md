@@ -1,26 +1,22 @@
 
-# CreateElectionsRequest
+# ClearNotifications200Response
 
 
 ## Properties
 
 Name | Type
 ------------ | -------------
-`title` | string
-`description` | string
-`clubId` | number
+`message` | string
 
 ## Example
 
 ```typescript
-import type { CreateElectionsRequest } from ''
+import type { ClearNotifications200Response } from ''
 
 // TODO: Update the object below with actual values
 const example = {
-  "title": null,
-  "description": null,
-  "clubId": null,
-} satisfies CreateElectionsRequest
+  "message": null,
+} satisfies ClearNotifications200Response
 
 console.log(example)
 
@@ -29,7 +25,7 @@ const exampleJSON: string = JSON.stringify(example)
 console.log(exampleJSON)
 
 // Parse the JSON string back to an object
-const exampleParsed = JSON.parse(exampleJSON) as CreateElectionsRequest
+const exampleParsed = JSON.parse(exampleJSON) as ClearNotifications200Response
 console.log(exampleParsed)
 ```
 

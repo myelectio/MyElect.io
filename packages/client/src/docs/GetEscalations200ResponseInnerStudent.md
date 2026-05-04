@@ -1,5 +1,5 @@
 
-# GetProfile200Response
+# GetEscalations200ResponseInnerStudent
 
 
 ## Properties
@@ -19,7 +19,7 @@ Name | Type
 ## Example
 
 ```typescript
-import type { GetProfile200Response } from ''
+import type { GetEscalations200ResponseInnerStudent } from ''
 
 // TODO: Update the object below with actual values
 const example = {
@@ -32,7 +32,7 @@ const example = {
   "courseLocation": null,
   "courseStartDate": null,
   "isSuperAdmin": null,
-} satisfies GetProfile200Response
+} satisfies GetEscalations200ResponseInnerStudent
 
 console.log(example)
 
@@ -41,7 +41,7 @@ const exampleJSON: string = JSON.stringify(example)
 console.log(exampleJSON)
 
 // Parse the JSON string back to an object
-const exampleParsed = JSON.parse(exampleJSON) as GetProfile200Response
+const exampleParsed = JSON.parse(exampleJSON) as GetEscalations200ResponseInnerStudent
 console.log(exampleParsed)
 ```
 
