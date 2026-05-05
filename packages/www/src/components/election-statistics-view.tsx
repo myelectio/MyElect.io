@@ -64,7 +64,7 @@ export async function ElectionStatisticsView({
 
 			{result ? (
 				<>
-					<div className="grid gap-4 md:grid-cols-3">
+					<div className="grid grid-cols-3 gap-4">
 						<Card size="sm">
 							<CardHeader>
 								<CardDescription>Eligible voters</CardDescription>

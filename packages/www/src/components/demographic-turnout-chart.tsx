@@ -1,6 +1,13 @@
 "use client";
 
-import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts";
+import {
+	Bar,
+	BarChart,
+	CartesianGrid,
+	LabelList,
+	XAxis,
+	YAxis,
+} from "recharts";
 import {
 	type ChartConfig,
 	ChartContainer,
@@ -44,7 +51,7 @@ export function DemographicTurnoutChart({
 		<div className="space-y-4">
 			<ChartContainer
 				config={chartConfig}
-				className="aspect-auto h-[260px] w-full"
+				className="aspect-auto h-65 w-full"
 			>
 				<BarChart
 					accessibilityLayer
@@ -74,12 +81,28 @@ export function DemographicTurnoutChart({
 						dataKey="eligibleVoters"
 						fill="var(--color-eligibleVoters)"
 						radius={[0, 4, 4, 0]}
-					/>
+					>
+						<LabelList
+							dataKey="eligibleVoters"
+							position="right"
+							offset={6}
+							className="fill-foreground"
+							fontSize={12}
+						/>
+					</Bar>
 					<Bar
 						dataKey="actualVoters"
 						fill="var(--color-actualVoters)"
 						radius={[0, 4, 4, 0]}
-					/>
+					>
+						<LabelList
+							dataKey="actualVoters"
+							position="right"
+							offset={6}
+							className="fill-foreground"
+							fontSize={12}
+						/>
+					</Bar>
 				</BarChart>
 			</ChartContainer>
 			<div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
