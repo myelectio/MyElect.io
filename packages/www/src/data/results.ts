@@ -690,6 +690,37 @@ export const results: ElectionResult[] = [
 		actualVoters: 151,
 		demographics: [
 			{
+				key: "faculty",
+				label: "Faculty",
+				description: "Turnout by voters' primary faculty.",
+				buckets: [
+					{
+						id: "it",
+						label: "IT",
+						eligibleVoters: 70,
+						actualVoters: 52,
+					},
+					{
+						id: "business",
+						label: "Business",
+						eligibleVoters: 60,
+						actualVoters: 39,
+					},
+					{
+						id: "engineering",
+						label: "Engineering",
+						eligibleVoters: 50,
+						actualVoters: 35,
+					},
+					{
+						id: "arts",
+						label: "Arts",
+						eligibleVoters: 40,
+						actualVoters: 25,
+					},
+				],
+			},
+			{
 				key: "yearLevel",
 				label: "Year Level",
 				description: "Turnout by current study year.",
@@ -749,6 +780,37 @@ export const results: ElectionResult[] = [
 		eligibleVoters: 148,
 		actualVoters: 96,
 		demographics: [
+			{
+				key: "faculty",
+				label: "Faculty",
+				description: "Turnout by voters' primary faculty.",
+				buckets: [
+					{
+						id: "it",
+						label: "IT",
+						eligibleVoters: 52,
+						actualVoters: 35,
+					},
+					{
+						id: "business",
+						label: "Business",
+						eligibleVoters: 38,
+						actualVoters: 25,
+					},
+					{
+						id: "engineering",
+						label: "Engineering",
+						eligibleVoters: 32,
+						actualVoters: 20,
+					},
+					{
+						id: "arts",
+						label: "Arts",
+						eligibleVoters: 26,
+						actualVoters: 16,
+					},
+				],
+			},
 			{
 				key: "campus",
 				label: "Campus",
