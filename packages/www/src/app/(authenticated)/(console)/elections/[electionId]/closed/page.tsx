@@ -8,9 +8,10 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { clubs } from "@/data/clubs";
-import { elections } from "@/data/elections";
-// TODO: Replace with server action — getElectionResult(electionId)
+import { elections, hasElectionEnded } from "@/data/elections";
 import { results } from "@/data/results";
+import { getServerAuth } from "@/lib/firebase/server-app";
+import { canManageElectionStatistics, getUserRoles } from "@/lib/roles";
 
 export default async function ElectionClosedPage({
 	params,
@@ -21,11 +22,14 @@ export default async function ElectionClosedPage({
 	const club = clubs.find((c) => c.id === election.clubId);
 	if (!club) throw new Error(); // TODO
 
-	//   const roles = await getUserRoles(currentUser.uid);
-	//   const admin = isClubAdmin(roles);
-	const admin = true;
-
-	const result = results.find((r) => r.electionId === electionId);
+	const { currentUser } = await getServerAuth();
+	const userRoles = currentUser ? await getUserRoles(currentUser.uid) : [];
+	const result = results.find((item) => item.electionId === electionId);
+	const electionEnded = hasElectionEnded(election);
+	const canManageStatistics = canManageElectionStatistics(
+		userRoles,
+		election.clubId,
+	);
 
 	return (
 		<div className="flex flex-col max-w-2xl mx-auto text-center gap-y-8">
@@ -120,17 +124,27 @@ export default async function ElectionClosedPage({
 			)}
 
 			{/* Actions */}
-			<div className="justify-center">
+			<div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
 				{/* <Link href={`/clubs/${election.clubId}`}>
 					<Button variant="outline">Back to Club</Button>
 				</Link> */}
-				{admin && (
+				{electionEnded && result && (
 					<Button
+						nativeButton={false}
+						render={<Link href={`/elections/${electionId}/result`} />}
+					>
+						<IconTrophy />
+						View result
+					</Button>
+				)}
+				{canManageStatistics && (
+					<Button
+						variant="outline"
 						nativeButton={false}
 						render={<Link href={`/elections/${electionId}/statistics`} />}
 					>
 						<IconGraph />
-						View statistics
+						View demographics
 					</Button>
 				)}
 				{/* <Link href="/admin">

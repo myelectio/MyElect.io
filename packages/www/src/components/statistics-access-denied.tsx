@@ -1,0 +1,37 @@
+import { IconLock } from "@tabler/icons-react";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+
+export function StatisticsAccessDenied({
+	backHref,
+	backLabel = "Back to election",
+}: {
+	backHref: string;
+	backLabel?: string;
+}) {
+	return (
+		<Card>
+			<CardContent className="flex flex-col items-center gap-4 py-12 text-center">
+				<div className="rounded-full bg-muted p-4 text-muted-foreground">
+					<IconLock className="size-8" />
+				</div>
+				<div className="max-w-md space-y-2">
+					<h1 className="text-2xl font-semibold tracking-tight">
+						Statistics are not available
+					</h1>
+					<p className="text-sm text-muted-foreground">
+						Election demographic statistics are restricted to the club admin.
+					</p>
+				</div>
+				<Button
+					variant="outline"
+					nativeButton={false}
+					render={<Link href={backHref} />}
+				>
+					{backLabel}
+				</Button>
+			</CardContent>
+		</Card>
+	);
+}
