@@ -1,3 +1,4 @@
+import type { Club } from "@myelect.io/client";
 import { IconSitemap } from "@tabler/icons-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -8,7 +9,6 @@ import {
 	CardHeader,
 	CardTitle,
 } from "@/components/ui/card";
-import type { Club } from "@/data/clubs";
 import { elections } from "@/data/elections";
 
 export default function ClubsSection({ clubs }: { clubs: Club[] }) {
@@ -33,7 +33,9 @@ export default function ClubsSection({ clubs }: { clubs: Club[] }) {
 			</div>
 			<div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
 				{clubs.map((club) => {
-					const clubElections = elections.filter((e) => e.clubId === club.id);
+					const clubElections = elections.filter(
+						(e) => e.clubId === `${club.id}`,
+					);
 					const ongoing = clubElections.filter(
 						(e) => e.status === "Ongoing",
 					).length;

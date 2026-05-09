@@ -5,16 +5,22 @@ import {
 	IconUsersGroup,
 } from "@tabler/icons-react";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import ElectionCard from "@/components/election-card";
 import { ElectionInfoCard } from "@/components/election-information";
 import { Button } from "@/components/ui/button";
-import { elections } from "@/data/elections";
+import getServerApi from "@/lib/api/server";
 
 export default async function VotingInformation({
 	params,
 }: PageProps<"/elections/[electionId]">) {
 	const { electionId } = await params;
-	const election = elections.find((e) => e.id === electionId);
+	const api = await getServerApi();
+	const election = await api.elections[":electionId"]
+		.$get({ param: { electionId } })
+		.then((response) =>
+			response.status === 200 ? response.json() : notFound(),
+		);
 	if (!election) throw new Error(); // TODO
 	return (
 		<div className="flex flex-col gap-y-8">

@@ -1,11 +1,12 @@
+import type { ElectionStatus } from "@myelect.io/client";
 import { IconPlus } from "@tabler/icons-react";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import ElectionCard from "@/components/election-card";
 import { Button } from "@/components/ui/button";
-import { clubs } from "@/data/clubs";
-import { elections } from "@/data/elections";
+import getServerApi from "@/lib/api/server";
 
-const statusOrder = ["Ongoing", "Upcoming", "Closed"] as const;
+const statusOrder = ["ACTIVE", "PENDING", "ENDED"] satisfies ElectionStatus[];
 
 const sectionTitleMap: Record<string, string> = {
 	Ongoing: "Ongoing Elections",
@@ -15,11 +16,19 @@ const sectionTitleMap: Record<string, string> = {
 
 export default async function ClubPage({
 	params,
-}: PageProps<"/clubs/[clubId]">) {
+}: PageProps<"/clubs/[clubId]/elections">) {
 	const { clubId } = await params;
-	const club = clubs.find((e) => e.id === clubId);
-	if (!club) throw new Error(); // TODO
-	const clubElections = elections.filter((e) => e.clubId === clubId);
+	const api = await getServerApi();
+	const [club, allElections] = await Promise.all([
+		api.clubs[":clubId"]
+			.$get({ param: { clubId: clubId } })
+			.then((response) =>
+				response.status === 200 ? response.json() : notFound(),
+			),
+		api.elections.$get().then((response) => response.json()),
+	]);
+
+	const clubElections = allElections.filter((e) => `${e.clubId}` === clubId);
 
 	const sections = statusOrder.map((status) => ({
 		title: sectionTitleMap[status],
@@ -54,7 +63,7 @@ export default async function ClubPage({
 						<p className="text-sm text-muted-foreground">No elections found.</p>
 					) : (
 						section.elections.map((election) =>
-							election.status === "Closed" ? (
+							election.status === "ENDED" ? (
 								<Link
 									key={election.id}
 									href={`/elections/${election.id}/result`}

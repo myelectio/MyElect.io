@@ -1,3 +1,4 @@
+import type { Club, Election } from "@myelect.io/client";
 import {
 	IconBuildingCommunity,
 	IconChartBar,
@@ -10,8 +11,6 @@ import {
 	CardDescription,
 	CardHeader,
 } from "@/components/ui/card";
-import type { Club } from "@/data/clubs";
-import type { Election } from "@/data/elections";
 
 export default function StatisticsSection({
 	clubs,
@@ -29,13 +28,13 @@ export default function StatisticsSection({
 		},
 		{
 			label: "Ongoing Elections",
-			value: elections.filter((e) => e.status === "Ongoing").length,
+			value: elections.filter((e) => e.status === "ACTIVE").length,
 			icon: IconChartBar,
 			color: "text-green-500",
 		},
 		{
 			label: "Upcoming Elections",
-			value: elections.filter((e) => e.status === "Upcoming").length,
+			value: elections.filter((e) => e.status === "PENDING").length,
 			icon: IconClock,
 			color: "text-yellow-500",
 		},

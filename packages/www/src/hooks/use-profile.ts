@@ -6,7 +6,7 @@ import { auth } from "@/lib/firebase/client-app";
 
 const getProfile = async () => {
 	const api = await getClientApi();
-	return await api.settings.getProfile();
+	return await api.settings.profile.$get().then((response) => response.json());
 };
 
 const getAvatar = async () => {

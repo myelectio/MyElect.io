@@ -9,7 +9,9 @@ import getServerApi from "@/lib/api/server";
 
 export default async function ProfilePage() {
 	const api = await getServerApi();
-	const profile = await api.settings.getProfile();
+	const profile = await api.settings.profile
+		.$get()
+		.then((response) => response.json());
 
 	return (
 		<main className="px-5">
@@ -85,7 +87,7 @@ export default async function ProfilePage() {
 						<InputGroup className="h-auto">
 							<InputGroupInput
 								id="course-start-date"
-								value={profile.courseStartDate.toDateString()}
+								value={new Date(profile.courseStartDate).toDateString()}
 								readOnly
 							/>
 							<InputGroupAddon align="block-start">

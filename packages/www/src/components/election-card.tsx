@@ -1,5 +1,6 @@
 "use client";
 
+import type { Election } from "@myelect.io/client";
 import { IconCalendar, IconClock12, IconClockCheck } from "@tabler/icons-react";
 import { clubs } from "@/data/clubs";
 import { Badge } from "./ui/badge";
@@ -14,19 +15,11 @@ import {
 } from "./ui/card";
 
 type ElectionCardProps = {
-	election: {
-		id: string;
-		title: string;
-		clubId: string;
-		status: string;
-		startDate: string;
-		endDate: string;
-		votingEndsIn: string;
-	};
+	election: Election;
 };
 
 export default function ElectionCard({ election }: ElectionCardProps) {
-	const club = clubs.find((c) => c.id === election.clubId);
+	const club = clubs.find((c) => c.id === `${election.clubId}`);
 	return (
 		<Card className="@container/card">
 			<CardHeader>
@@ -46,11 +39,11 @@ export default function ElectionCard({ election }: ElectionCardProps) {
 			<CardFooter className="flex-col items-start gap-1.5 text-sm">
 				<div className="line-clamp-1 flex gap-2 font-medium">
 					<IconCalendar className="size-4" />
-					{election.startDate}–{election.endDate}
+					{election.startedAt}&endash;{election.endedAt}
 				</div>
 				<div className="line-clamp-1 flex gap-2 font-medium">
 					<IconClock12 className="size-4" />
-					{election.votingEndsIn}
+					%VOTING_ENDS_IN%
 				</div>
 			</CardFooter>
 		</Card>

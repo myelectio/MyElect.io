@@ -1,20 +1,29 @@
 // TODO: Replace mock data imports with server actions once D1 is wired
 
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { CandidateResultsChart } from "@/components/candidate-results-chart";
 import { ParticipationChart } from "@/components/participation-chart";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { clubs } from "@/data/clubs";
-import { elections } from "@/data/elections";
 import { results } from "@/data/results";
+import getServerApi from "@/lib/api/server";
 
 export default async function ElectionStatisticsPage({
 	params,
 }: PageProps<"/elections/[electionId]/statistics">) {
 	const { electionId } = await params;
-	const election = elections.find((e) => e.id === electionId);
-	const club = clubs.find((c) => c.id === election?.clubId);
+	const api = await getServerApi();
+	const election = await api.elections[":electionId"]
+		.$get({ param: { electionId } })
+		.then((response) =>
+			response.status === 200 ? response.json() : notFound(),
+		);
+	const club = await api.clubs[":clubId"]
+		.$get({ param: { clubId: `${election.clubId}` } })
+		.then((response) =>
+			response.status === 200 ? response.json() : notFound(),
+		);
 	const result = results.find((r) => r.electionId === electionId);
 
 	const participationPct = result

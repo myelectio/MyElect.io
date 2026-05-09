@@ -1,3 +1,4 @@
+import type { Election } from "@myelect.io/client";
 import { IconFileCheck } from "@tabler/icons-react";
 import Link from "next/link";
 import ElectionCard from "@/components/election-card";
@@ -9,7 +10,6 @@ import {
 	CarouselNext,
 	CarouselPrevious,
 } from "@/components/ui/carousel";
-import type { Election } from "@/data/elections";
 
 export function ElectionsSection({ elections }: { elections: Election[] }) {
 	return (
@@ -44,9 +44,9 @@ function ElectionCardCarousel({ elections }: { elections: Election[] }) {
 			className="-mx-6"
 		>
 			<CarouselContent className="ml-4 mr-4">
-				{elections.map((election) => {
-					if (election.status === "Ongoing" || election.status === "Upcoming")
-						return (
+				{elections.map(
+					(election) =>
+						election.status !== "ENDED" && (
 							<CarouselItem
 								className="basis-2/5 pl-0 min-w-65 grid"
 								key={election.id}
@@ -55,9 +55,8 @@ function ElectionCardCarousel({ elections }: { elections: Election[] }) {
 									<ElectionCard election={election} />
 								</Link>
 							</CarouselItem>
-						);
-					return null;
-				})}
+						),
+				)}
 			</CarouselContent>
 			<CarouselPrevious className="ms-14 disabled:opacity-0" />
 			<CarouselNext className="me-14 disabled:opacity-0" />

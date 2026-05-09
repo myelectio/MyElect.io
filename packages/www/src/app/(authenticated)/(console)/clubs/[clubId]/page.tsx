@@ -1,5 +1,12 @@
-import { IconEdit, IconUserOff, IconUserPlus } from "@tabler/icons-react";
+import {
+	IconEdit,
+	IconUser,
+	IconUserOff,
+	IconUserPlus,
+} from "@tabler/icons-react";
+import { refresh } from "next/cache";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -10,15 +17,49 @@ import {
 	CardTitle,
 } from "@/components/ui/card";
 import { admins } from "@/data/admin";
-import { clubs } from "@/data/clubs";
+import getServerApi from "@/lib/api/server";
+
+const toggleClubStatus = async (
+	clubId: number,
+	status: "ACTIVE" | "INACTIVE",
+) => {
+	"use server";
+
+	const api = await getServerApi();
+	await api.clubs[":clubId"].$patch({
+		param: {
+			clubId: `${clubId}`,
+		},
+		json: {
+			status,
+		},
+	});
+
+	refresh();
+};
 
 export default async function SuperAdminClubPage({
 	params,
 }: PageProps<"/clubs/[clubId]">) {
 	const { clubId } = await params;
-	const club = clubs.find((c) => c.id === clubId);
-	if (!club) throw new Error(); // TODO
+	const api = await getServerApi();
+	const club = await api.clubs[":clubId"]
+		.$get({ param: { clubId: clubId } })
+		.then((response) =>
+			response.status === 200 ? response.json() : notFound(),
+		);
 	const clubAdmins = admins.filter((a) => a.clubId === clubId);
+
+	const handleActivate = toggleClubStatus.bind(
+		undefined,
+		parseInt(clubId, 10),
+		"ACTIVE",
+	);
+	const handleDeactivate = toggleClubStatus.bind(
+		undefined,
+		parseInt(clubId, 10),
+		"INACTIVE",
+	);
 
 	return (
 		<div className="flex flex-col gap-y-8">
@@ -38,10 +79,21 @@ export default async function SuperAdminClubPage({
 					>
 						<IconEdit className="size-4 mr-1" /> Edit Club
 					</Button>
-					<Button variant="destructive">
-						<IconUserOff className="size-4 mr-1" />
-						{club.active ? "Deactivate" : "Activate"}
-					</Button>
+					{club.status === "ACTIVE" ? (
+						<form action={handleDeactivate}>
+							<Button type="submit" variant="destructive">
+								<IconUserOff className="size-4 mr-1" />
+								Deactivate
+							</Button>
+						</form>
+					) : (
+						<form action={handleActivate}>
+							<Button type="submit" variant="destructive">
+								<IconUser className="size-4 mr-1" />
+								Activate
+							</Button>
+						</form>
+					)}
 				</div>
 			</div>
 
@@ -62,12 +114,12 @@ export default async function SuperAdminClubPage({
 							<span className="font-medium w-32">Status</span>
 							<Badge
 								className={
-									club.active
+									club.status === "ACTIVE"
 										? "bg-green-100 text-green-700"
 										: "bg-red-100 text-red-700"
 								}
 							>
-								{club.active ? "Active" : "Inactive"}
+								{club.status === "ACTIVE" ? "Active" : "Inactive"}
 							</Badge>
 						</div>
 					</CardContent>

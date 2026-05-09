@@ -1,41 +1,31 @@
-"use client";
-
 import { IconArrowLeft } from "@tabler/icons-react";
-import { useParams, useRouter, useSearchParams } from "next/navigation";
-import { CandidateSelection } from "@/components/candidate-selection";
+import Image from "next/image";
+import { notFound } from "next/navigation";
+import monashLogo from "@/assets/monash-logo-mono.svg";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { VotingMethod } from "@/model/schema";
-import { Heading } from "./heading";
+import getServerApi from "@/lib/api/server";
+import { CastClientPage } from "./client-page";
 
-export default function CastPage() {
-	// TODO: replace with real election data from DB
-	const votingMethod: VotingMethod = VotingMethod.Preferential;
-	const { electionId } = useParams<{ electionId: string }>();
-	const router = useRouter();
-	const searchParams = useSearchParams();
+export default async function Page({
+	params,
+}: PageProps<"/elections/[electionId]/cast">) {
+	const { electionId } = await params;
+	const api = await getServerApi();
 
-	const restoreRaw = searchParams.get("restore");
-	const restoreMethod = searchParams.get("method");
-	let restoreCodes: string[] = [];
-	try {
-		restoreCodes = restoreRaw
-			? decodeURIComponent(restoreRaw)
-					.split(",")
-					.map((c) => c.trim())
-					.filter(Boolean)
-			: [];
-	} catch {
-		restoreCodes = [];
-	}
-
-	const initialSelected =
-		restoreMethod === "plurality" && restoreCodes.length === 1
-			? restoreCodes[0]
-			: undefined;
-	const initialPreferences =
-		restoreMethod === "preferential" && restoreCodes.length > 0
-			? restoreCodes
-			: undefined;
+	const [election, positions, candidates] = await Promise.all([
+		api.elections[":electionId"]
+			.$get({ param: { electionId } })
+			.then((response) =>
+				response.status === 200 ? response.json() : notFound(),
+			),
+		api.elections[":electionId"].positions
+			.$get({ param: { electionId } })
+			.then((response) =>
+				response.status === 200 ? response.json() : notFound(),
+			),
+		Promise.resolve([]), // api.elections.getCandidates({ electionId: electionIdInt }),
+	]);
 
 	return (
 		<div className="grid min-h-svh lg:grid-cols-2 lg:h-svh">
@@ -47,25 +37,36 @@ export default function CastPage() {
 				</div>
 				<div className="flex flex-1 items-center justify-center">
 					<div className="w-full max-w-md">
-						<Heading />
+						<div className="flex flex-col gap-6">
+							<div className="flex flex-col items-start gap-1 text-start">
+								<Image src={monashLogo} alt="Election icon" />
+								<h2 className="text-3xl font-bold">{election.title}</h2>
+								<p>Club #{election.clubId}</p>
+								<p className="text-sm text-balance text-muted-foreground">
+									{election.description}
+								</p>
+								<div className="flex w-full flex-wrap justify-start gap-2">
+									{election.startedAt && (
+										<Badge variant="secondary">
+											Opens at{" "}
+											{new Date(election.startedAt).toLocaleDateString()}
+										</Badge>
+									)}
+									{election.endedAt && (
+										<Badge variant="secondary">
+											Closes at{" "}
+											{new Date(election.endedAt).toLocaleDateString()}
+										</Badge>
+									)}
+									<Badge variant="secondary">{election.status}</Badge>
+								</div>
+							</div>
+						</div>
 					</div>
 				</div>
 			</div>
 			<div className="bg-muted dark:brightness-[0.2] dark:grayscale overflow-y-auto px-8">
-				<div className="flex flex-col mt-8 items-center mb-32 lg:mb-8">
-					<CandidateSelection
-						votingMethod={votingMethod}
-						{...(initialSelected && { initialSelected })}
-						{...(initialPreferences && { initialPreferences })}
-						onConfirm={(vote) => {
-							const voteParam = Array.isArray(vote) ? vote.join(",") : vote;
-							const methodParam = VotingMethod[votingMethod].toLowerCase();
-							router.push(
-								`/elections/${electionId}/cast/confirmation?method=${methodParam}&vote=${encodeURIComponent(voteParam)}`,
-							);
-						}}
-					/>
-				</div>
+				<CastClientPage positions={positions} candidates={candidates} />
 			</div>
 		</div>
 	);
