@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { IconSend } from "@tabler/icons-react";
+import { useForm } from "@tanstack/react-form";
+import { useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Field, FieldLabel } from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
+import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import {
 	Select,
 	SelectContent,
@@ -13,24 +14,37 @@ import {
 	SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { clubs } from "@/data/clubs";
+import useClubs from "@/hooks/use-clubs";
 
-export function RequestAccessClientPage() {
-	//   const [setClub] = useState("");
-	//   const [setRole] = useState("");
+type Props = {
+	onSubmit: (formData: { clubId: string; reason: string }) => void;
+};
+
+export function RequestAccessClientPage({ onSubmit }: Props) {
+	const { data: clubs } = useClubs();
+	const clubIdItems = useMemo(
+		() =>
+			(clubs ?? []).map((club) => ({ label: club.name, value: `${club.id}` })),
+		[clubs],
+	);
+
 	const [submitted, setSubmitted] = useState(false);
 
-	const handleSubmit = () => {
-		// TODO: send to backend
-		// setRole("Admin");
-		setSubmitted(true);
-	};
+	const form = useForm({
+		defaultValues: {
+			clubId: "",
+			reason: "",
+		},
+		onSubmit: async ({ value }) => {
+			await onSubmit(value);
+			setSubmitted(true);
+		},
+	});
 
 	if (submitted) {
 		return (
 			<div className="space-y-4">
-				<h1 className="text-3xl font-bold">Request Submitted</h1>
-				<p className="text-muted-foreground">
+				<p className="text-sm text-muted-foreground">
 					Your access request has been submitted. A super admin will review and
 					approve your request shortly.
 				</p>
@@ -39,66 +53,65 @@ export function RequestAccessClientPage() {
 	}
 
 	return (
-		<div className="space-y-6">
-			<div>
-				<h1 className="text-3xl font-bold">Request Access</h1>
-				<p className="text-muted-foreground mt-1">
-					Submit a request to gain access to manage a club's elections.
-				</p>
-			</div>
-
-			<div className="flex flex-col gap-y-4 max-w-lg">
-				<Field className="py-2">
-					<FieldLabel htmlFor="full-name">Full Name</FieldLabel>
-					<Input id="full-name" placeholder="e.g. John Doe" />
-				</Field>
-
-				<Field className="py-2">
-					<FieldLabel htmlFor="email">University Email</FieldLabel>
-					<Input
-						id="email"
-						type="email"
-						placeholder="e.g. john.doe@student.monash.edu"
-					/>
-				</Field>
-
-				<Field className="py-2">
-					<FieldLabel htmlFor="student-id">Student ID</FieldLabel>
-					<Input id="student-id" placeholder="e.g. S123456" />
-				</Field>
-
-				<Field className="py-2">
-					<FieldLabel>Club</FieldLabel>
-					<Select
-						items={clubs.map((c) => ({ label: c.name, value: c.id }))}
-						// onValueChange={(v) => setClub(v ?? "")}
-					>
-						<SelectTrigger>
-							<SelectValue placeholder="Select a club" />
-						</SelectTrigger>
-						<SelectContent>
-							<SelectGroup>
-								{clubs.map((c) => (
-									<SelectItem key={c.id} value={c.id}>
-										{c.name}
-									</SelectItem>
-								))}
-							</SelectGroup>
-						</SelectContent>
-					</Select>
-				</Field>
-
-				<Field className="py-2">
-					<FieldLabel>Reason for Access</FieldLabel>
-					<Textarea placeholder="Briefly explain why you need access to manage this club's elections..." />
-				</Field>
-
-				<div className="pt-2">
-					<Button type="button" onClick={handleSubmit}>
-						Submit Request
+		<form action={() => form.handleSubmit()}>
+			<form.Field
+				name="clubId"
+				validators={{
+					onBlur: ({ value }) => (value === "" ? "Select a club." : undefined),
+				}}
+			>
+				{(field) => (
+					<Field>
+						<FieldLabel htmlFor={field.name}>Club</FieldLabel>
+						<Select
+							items={clubIdItems}
+							value={field.state.value || null}
+							onValueChange={(value) => field.handleChange(value ?? "")}
+						>
+							<SelectTrigger onBlur={field.handleBlur}>
+								<SelectValue />
+							</SelectTrigger>
+							<SelectContent>
+								<SelectGroup>
+									{clubIdItems.map((item) => (
+										<SelectItem key={item.value} value={item.value}>
+											{item.label}
+										</SelectItem>
+									))}
+								</SelectGroup>
+							</SelectContent>
+						</Select>
+					</Field>
+				)}
+			</form.Field>
+			<form.Field
+				name="reason"
+				validators={{
+					onBlur: ({ value }) => (value === "" ? "Select a club." : undefined),
+				}}
+			>
+				{(field) => (
+					<Field className="mt-2">
+						<FieldLabel htmlFor={field.name}>Reason for Access</FieldLabel>
+						<Textarea
+							id={field.name}
+							name={field.name}
+							value={field.state.value}
+							onChange={(e) => field.handleChange(e.target.value)}
+							placeholder="Briefly explain why you need access to manage this club..."
+							onBlur={field.handleBlur}
+						/>
+					</Field>
+				)}
+			</form.Field>
+			<FieldGroup className="mt-4">
+				<Field orientation="horizontal">
+					<Button type="submit">
+						<IconSend />
+						Submit request
 					</Button>
-				</div>
-			</div>
-		</div>
+				</Field>
+			</FieldGroup>
+		</form>
 	);
 }

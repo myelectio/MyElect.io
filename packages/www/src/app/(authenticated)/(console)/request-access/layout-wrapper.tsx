@@ -1,7 +1,19 @@
+import type { ReactNode } from "react";
+
 export default function RequestAccessLayout({
 	children,
 }: {
-	children: React.ReactNode;
+	children: ReactNode;
 }) {
-	return <div className="px-6 lg:px-8 py-6">{children}</div>;
+	return (
+		<div className="flex flex-col gap-y-8">
+			<div>
+				<h2 className="text-3xl font-semibold track-tight mb-2">Role Escalation Request</h2>
+				<p className="text-sm text-muted-foreground">
+					Submit a request to gain access to manage a club.
+				</p>
+			</div>
+			{children}
+		</div>
+	);
 }
