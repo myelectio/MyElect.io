@@ -3,9 +3,9 @@ import { notFound } from "next/navigation";
 import { ElectionStatisticsView } from "@/components/election-statistics-view";
 import { StatisticsAccessDenied } from "@/components/statistics-access-denied";
 import { Button } from "@/components/ui/button";
-import { elections } from "@/data/elections";
 import { canManageElectionStatistics, ROLES, type UserRole } from "@/lib/roles";
 import { getSearchParam } from "@/lib/utils";
+import getServerApi from "@/lib/api/server";
 
 type DevStatisticsRole = "admin" | "voter" | "super_admin";
 
@@ -78,16 +78,21 @@ export default async function DevElectionStatisticsPage({
 
 	const { electionId } = await params;
 	const role = getDevStatisticsRole(getSearchParam(await searchParams, "role"));
-	const election = elections.find((item) => item.id === electionId);
+	const api = await getServerApi();
+	const election = await api.elections[":electionId"]
+		.$get({ param: { electionId } })
+		.then((response) =>
+			response.status === 200 ? response.json() : notFound(),
+		);
 
 	if (!election) {
 		throw new Error("Election not found.");
 	}
 
-	const userRoles = getDevUserRoles(role, election.clubId);
+	const userRoles = getDevUserRoles(role, `${election.clubId}`);
 	const canManageStatistics = canManageElectionStatistics(
 		userRoles,
-		election.clubId,
+		`${election.clubId}`,
 	);
 
 	return (

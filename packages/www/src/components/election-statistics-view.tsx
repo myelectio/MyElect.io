@@ -11,10 +11,10 @@ import {
 	CardTitle,
 } from "@/components/ui/card";
 import { VotingTimelineChart } from "@/components/voting-timeline-chart";
-import { clubs } from "@/data/clubs";
 import { getElectionStatistics } from "@/data/election-statistics";
-import { elections } from "@/data/elections";
 import { getTurnoutRate } from "@/data/results";
+import getServerApi from "@/lib/api/server";
+import { notFound } from "next/navigation";
 
 export async function ElectionStatisticsView({
 	backHref,
@@ -25,8 +25,17 @@ export async function ElectionStatisticsView({
 	backLabel?: string;
 	electionId: string;
 }) {
-	const election = elections.find((e) => e.id === electionId);
-	const club = clubs.find((c) => c.id === election?.clubId);
+	const api = await getServerApi();
+	const election = await api.elections[":electionId"]
+		.$get({ param: { electionId } })
+		.then((response) =>
+			response.status === 200 ? response.json() : notFound(),
+		);
+	const club = await api.clubs[":clubId"]
+		.$get({ param: { clubId: `${election.clubId}` } })
+		.then((response) =>
+			response.status === 200 ? response.json() : notFound(),
+		);
 	const result = await getElectionStatistics(electionId);
 
 	const participationPct = result

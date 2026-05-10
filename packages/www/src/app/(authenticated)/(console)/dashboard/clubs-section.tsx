@@ -9,9 +9,16 @@ import {
 	CardHeader,
 	CardTitle,
 } from "@/components/ui/card";
-import { elections } from "@/data/elections";
+import getServerApi from "@/lib/api/server";
+import { notFound } from "next/navigation";
 
-export default function ClubsSection({ clubs }: { clubs: Club[] }) {
+export default async function ClubsSection({ clubs }: { clubs: Club[] }) {
+	const api = await getServerApi();
+	const elections = await api.elections
+		.$get()
+		.then((response) =>
+			response.status === 200 ? response.json() : notFound(),
+		);
 	<h2 className="text-xl font-semibold">Managed Clubs</h2>;
 	return (
 		<div>
@@ -33,18 +40,14 @@ export default function ClubsSection({ clubs }: { clubs: Club[] }) {
 			</div>
 			<div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
 				{clubs.map((club) => {
-					const clubElections = elections.filter(
-						(e) => e.clubId === `${club.id}`,
-					);
+					const clubElections = elections.filter((e) => e.clubId === club.id);
 					const ongoing = clubElections.filter(
-						(e) => e.status === "Ongoing",
+						(e) => e.status === "ACTIVE",
 					).length;
 					const upcoming = clubElections.filter(
-						(e) => e.status === "Upcoming",
+						(e) => e.status === "PENDING",
 					).length;
-					const past = clubElections.filter(
-						(e) => e.status === "Closed",
-					).length;
+					const past = clubElections.filter((e) => e.status === "ENDED").length;
 
 					return (
 						<Link key={club.id} href={`/clubs/${club.id}`}>

@@ -2,7 +2,6 @@
 
 import type { Election } from "@myelect.io/client";
 import { IconCalendar, IconClock12, IconClockCheck } from "@tabler/icons-react";
-import { clubs } from "@/data/clubs";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import { Badge } from "./ui/badge";
 import {
@@ -13,13 +12,28 @@ import {
 	CardHeader,
 	CardTitle,
 } from "./ui/card";
+import getClientApi from "@/lib/api/client";
+import { notFound } from "next/navigation";
+import { useQuery } from "@tanstack/react-query";
 
 type ElectionCardProps = {
 	election: Election;
 };
 
 export default function ElectionCard({ election }: ElectionCardProps) {
-	const club = clubs.find((c) => c.id === `${election.clubId}`);
+	const { data: club } = useQuery({
+		queryKey: ["clubs", election.clubId],
+		queryFn: async () => {
+			const api = await getClientApi();
+			const club = await api.clubs[":clubId"]
+				.$get({ param: { clubId: `${election.clubId}` } })
+				.then((response) =>
+					response.status === 200 ? response.json() : notFound(),
+				);
+			return club;
+		},
+	});
+
 	return (
 		<Card className="@container/card">
 			<CardHeader>

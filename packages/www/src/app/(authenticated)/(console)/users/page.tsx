@@ -9,11 +9,18 @@ import {
 	TableRow,
 } from "@/components/ui/table";
 import { accessRequests } from "@/data/access-requests";
-import { clubs } from "@/data/clubs";
 import { memberships } from "@/data/memberships";
 import { users } from "@/data/users";
+import getServerApi from "@/lib/api/server";
+import { notFound } from "next/navigation";
 
 export default async function UserManagementPage() {
+	const api = await getServerApi();
+	const clubs = await api.clubs
+		.$get()
+		.then((response) =>
+			response.status === 200 ? response.json() : notFound(),
+		);
 	return (
 		<div className="flex flex-col gap-y-8">
 			{/* Heading */}
@@ -67,7 +74,7 @@ export default async function UserManagementPage() {
 												<div className="flex flex-col gap-y-0.5">
 													{allEntries.map((entry) => {
 														const club = clubs.find(
-															(c) => c.id === entry.clubId,
+															(c) => `${c.id}` === entry.clubId,
 														);
 														return (
 															<span

@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { ElectionResultView } from "@/components/election-result-view";
 import { Card, CardContent } from "@/components/ui/card";
-import { elections, hasElectionEnded } from "@/data/elections";
+import getServerApi from "@/lib/api/server";
 
 export default async function DevElectionResultPage({
 	params,
@@ -11,7 +11,12 @@ export default async function DevElectionResultPage({
 	}
 
 	const { electionId } = await params;
-	const election = elections.find((item) => item.id === electionId);
+	const api = await getServerApi();
+	const election = await api.elections[":electionId"]
+		.$get({ param: { electionId } })
+		.then((response) =>
+			response.status === 200 ? response.json() : notFound(),
+		);
 
 	if (!election) {
 		throw new Error("Election not found.");
@@ -20,7 +25,7 @@ export default async function DevElectionResultPage({
 	return (
 		<main className="min-h-screen bg-background p-6">
 			<div className="mx-auto max-w-7xl">
-				{hasElectionEnded(election) ? (
+				{election.status === "ENDED" ? (
 					<ElectionResultView
 						backHref="/about"
 						backLabel="Exit preview"
