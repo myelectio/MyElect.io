@@ -1,5 +1,6 @@
 import { IconArrowLeft } from "@tabler/icons-react";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { CandidateResultsChart } from "@/components/candidate-results-chart";
 import { Button } from "@/components/ui/button";
 import {
@@ -9,11 +10,10 @@ import {
 	CardHeader,
 	CardTitle,
 } from "@/components/ui/card";
-import { clubs } from "@/data/clubs";
-import { elections } from "@/data/elections";
 import { results } from "@/data/results";
+import getServerApi from "@/lib/api/server";
 
-export function ElectionResultView({
+export async function ElectionResultView({
 	backHref,
 	backLabel = "Back to election",
 	electionId,
@@ -22,8 +22,21 @@ export function ElectionResultView({
 	backLabel?: string;
 	electionId: string;
 }) {
-	const election = elections.find((item) => item.id === electionId);
-	const club = clubs.find((item) => item.id === election?.clubId);
+	const api = await getServerApi();
+	const election = await api.elections[":electionId"]
+		.$get({
+			param: { electionId },
+		})
+		.then((response) =>
+			response.status === 200 ? response.json() : notFound(),
+		);
+	const club = await api.clubs[":clubId"]
+		.$get({
+			param: { clubId: `${election.clubId}` },
+		})
+		.then((response) =>
+			response.status === 200 ? response.json() : notFound(),
+		);
 	const result = results.find((item) => item.electionId === electionId);
 	const candidateCount =
 		result?.positions.reduce(
@@ -35,8 +48,8 @@ export function ElectionResultView({
 		<div className="space-y-8">
 			<div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
 				<div>
-					<h1 className="text-3xl font-bold">{election?.title}</h1>
-					<p className="mt-1 text-muted-foreground">{club?.name}</p>
+					<h1 className="text-3xl font-bold">{election.title}</h1>
+					<p className="mt-1 text-muted-foreground">{club.name}</p>
 				</div>
 				<Button
 					variant="outline"
