@@ -49,10 +49,7 @@ export function DemographicTurnoutChart({
 
 	return (
 		<div className="space-y-4">
-			<ChartContainer
-				config={chartConfig}
-				className="aspect-auto h-65 w-full"
-			>
+			<ChartContainer config={chartConfig} className="aspect-auto h-65 w-full">
 				<BarChart
 					accessibilityLayer
 					data={chartData}

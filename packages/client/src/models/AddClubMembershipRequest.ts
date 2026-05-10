@@ -12,7 +12,6 @@
  * Do not edit the class manually.
  */
 
-import { mapValues } from '../runtime';
 /**
  * 
  * @export
@@ -53,10 +52,10 @@ export function instanceOfAddClubMembershipRequest(value: object): value is AddC
 }
 
 export function AddClubMembershipRequestFromJSON(json: any): AddClubMembershipRequest {
-    return AddClubMembershipRequestFromJSONTyped(json, false);
+    return AddClubMembershipRequestFromJSONTyped(json);
 }
 
-export function AddClubMembershipRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): AddClubMembershipRequest {
+export function AddClubMembershipRequestFromJSONTyped(json: any): AddClubMembershipRequest {
     if (json == null) {
         return json;
     }
@@ -68,10 +67,10 @@ export function AddClubMembershipRequestFromJSONTyped(json: any, ignoreDiscrimin
 }
 
 export function AddClubMembershipRequestToJSON(json: any): AddClubMembershipRequest {
-    return AddClubMembershipRequestToJSONTyped(json, false);
+    return AddClubMembershipRequestToJSONTyped(json);
 }
 
-export function AddClubMembershipRequestToJSONTyped(value?: AddClubMembershipRequest | null, ignoreDiscriminator: boolean = false): any {
+export function AddClubMembershipRequestToJSONTyped(value?: AddClubMembershipRequest | null): any {
     if (value == null) {
         return value;
     }

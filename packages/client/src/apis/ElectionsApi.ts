@@ -19,10 +19,8 @@ import type {
   GetElections200ResponseInner,
 } from '../models/index';
 import {
-    CreateElectionsRequestFromJSON,
     CreateElectionsRequestToJSON,
     GetElections200ResponseInnerFromJSON,
-    GetElections200ResponseInnerToJSON,
 } from '../models/index';
 
 export interface CreateElectionsOperationRequest {

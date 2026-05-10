@@ -12,7 +12,6 @@
  * Do not edit the class manually.
  */
 
-import { mapValues } from '../runtime';
 /**
  * 
  * @export
@@ -88,10 +87,10 @@ export function instanceOfGetProfile200Response(value: object): value is GetProf
 }
 
 export function GetProfile200ResponseFromJSON(json: any): GetProfile200Response {
-    return GetProfile200ResponseFromJSONTyped(json, false);
+    return GetProfile200ResponseFromJSONTyped(json);
 }
 
-export function GetProfile200ResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): GetProfile200Response {
+export function GetProfile200ResponseFromJSONTyped(json: any): GetProfile200Response {
     if (json == null) {
         return json;
     }

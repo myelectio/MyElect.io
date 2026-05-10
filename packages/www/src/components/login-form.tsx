@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import type { ComponentProps } from "react";
 import {
 	Card,
 	CardContent,
@@ -12,10 +13,7 @@ import { FieldDescription } from "@/components/ui/field";
 import { cn } from "@/lib/utils";
 import LoginButton from "./login-button";
 
-export function LoginForm({
-	className,
-	...props
-}: React.ComponentProps<"div">) {
+export function LoginForm({ className, ...props }: ComponentProps<"div">) {
 	return (
 		<div className={cn("flex flex-col gap-6", className)} {...props}>
 			<Card>

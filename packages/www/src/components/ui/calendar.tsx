@@ -1,4 +1,3 @@
-/** biome-ignore-all lint/complexity/useLiteralKeys: ts(4111) */
 "use client";
 
 import {
@@ -26,8 +25,8 @@ function Calendar({
 	formatters,
 	components,
 	...props
-}: React.ComponentProps<typeof DayPicker> & {
-	buttonVariant?: React.ComponentProps<typeof Button>["variant"];
+}: ComponentProps<typeof DayPicker> & {
+	buttonVariant?: ComponentProps<typeof Button>["variant"];
 }) {
 	const defaultClassNames = getDefaultClassNames();
 
@@ -91,7 +90,7 @@ function Calendar({
 						: "flex items-center gap-1 rounded-(--cell-radius) text-sm [&>svg]:size-3.5 [&>svg]:text-muted-foreground",
 					defaultClassNames.caption_label,
 				),
-				table: "w-full border-collapse",
+				month_grid: "w-full border-collapse",
 				weekdays: cn("flex", defaultClassNames.weekdays),
 				weekday: cn(
 					"flex-1 rounded-(--cell-radius) text-[0.8rem] font-normal text-muted-foreground select-none",
@@ -190,6 +189,7 @@ function Calendar({
 	);
 }
 
+// biome-ignore-start lint/complexity/useLiteralKeys: ts(4111)
 function CalendarDayButton({
 	className,
 	day,
@@ -227,5 +227,7 @@ function CalendarDayButton({
 		/>
 	);
 }
+
+// biome-ignore-end lint/complexity/useLiteralKeys: ts(4111)
 
 export { Calendar, CalendarDayButton };

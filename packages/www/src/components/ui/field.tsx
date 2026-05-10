@@ -1,12 +1,12 @@
 "use client";
 
 import { cva, type VariantProps } from "class-variance-authority";
-import { useMemo } from "react";
+import { type ComponentProps, useMemo } from "react";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
 
-function FieldSet({ className, ...props }: React.ComponentProps<"fieldset">) {
+function FieldSet({ className, ...props }: ComponentProps<"fieldset">) {
 	return (
 		<fieldset
 			data-slot="field-set"
@@ -23,7 +23,7 @@ function FieldLegend({
 	className,
 	variant = "legend",
 	...props
-}: React.ComponentProps<"legend"> & { variant?: "legend" | "label" }) {
+}: ComponentProps<"legend"> & { variant?: "legend" | "label" }) {
 	return (
 		<legend
 			data-slot="field-legend"
@@ -37,7 +37,7 @@ function FieldLegend({
 	);
 }
 
-function FieldGroup({ className, ...props }: React.ComponentProps<"div">) {
+function FieldGroup({ className, ...props }: ComponentProps<"div">) {
 	return (
 		<div
 			data-slot="field-group"
@@ -72,7 +72,7 @@ function Field({
 	className,
 	orientation = "vertical",
 	...props
-}: React.ComponentProps<"fieldset"> & VariantProps<typeof fieldVariants>) {
+}: ComponentProps<"fieldset"> & VariantProps<typeof fieldVariants>) {
 	return (
 		<fieldset
 			// role="group"
@@ -84,7 +84,7 @@ function Field({
 	);
 }
 
-function FieldContent({ className, ...props }: React.ComponentProps<"div">) {
+function FieldContent({ className, ...props }: ComponentProps<"div">) {
 	return (
 		<div
 			data-slot="field-content"
@@ -97,10 +97,7 @@ function FieldContent({ className, ...props }: React.ComponentProps<"div">) {
 	);
 }
 
-function FieldLabel({
-	className,
-	...props
-}: React.ComponentProps<typeof Label>) {
+function FieldLabel({ className, ...props }: ComponentProps<typeof Label>) {
 	return (
 		<Label
 			data-slot="field-label"
@@ -114,7 +111,7 @@ function FieldLabel({
 	);
 }
 
-function FieldTitle({ className, ...props }: React.ComponentProps<"div">) {
+function FieldTitle({ className, ...props }: ComponentProps<"div">) {
 	return (
 		<div
 			data-slot="field-label"
@@ -127,7 +124,7 @@ function FieldTitle({ className, ...props }: React.ComponentProps<"div">) {
 	);
 }
 
-function FieldDescription({ className, ...props }: React.ComponentProps<"p">) {
+function FieldDescription({ className, ...props }: ComponentProps<"p">) {
 	return (
 		<p
 			data-slot="field-description"
@@ -146,9 +143,7 @@ function FieldSeparator({
 	children,
 	className,
 	...props
-}: React.ComponentProps<"div"> & {
-	children?: React.ReactNode;
-}) {
+}: ComponentProps<"div">) {
 	return (
 		<div
 			data-slot="field-separator"
@@ -177,7 +172,7 @@ function FieldError({
 	children,
 	errors,
 	...props
-}: React.ComponentProps<"div"> & {
+}: ComponentProps<"div"> & {
 	errors?: Array<{ message?: string } | undefined>;
 }) {
 	const content = useMemo(() => {

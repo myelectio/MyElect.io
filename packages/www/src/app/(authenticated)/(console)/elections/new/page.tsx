@@ -4,7 +4,7 @@ import { format } from "date-fns";
 import { enAU } from "date-fns/locale";
 import { ChevronDownIcon } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
-import React from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
@@ -33,18 +33,18 @@ export default function NewElectionPage() {
 	const searchParams = useSearchParams();
 	const clubName = searchParams.get("club") ?? "";
 
-	const [electionName, setElectionName] = React.useState("");
-	const [club, setClub] = React.useState(clubName);
-	const [method, setMethod] = React.useState("");
-	const [startDateOpen, setStartDateOpen] = React.useState(false);
-	const [startDate, setStartDate] = React.useState<Date | undefined>(undefined);
-	const [startTime, setStartTime] = React.useState("00:00");
-	const [endDateOpen, setEndDateOpen] = React.useState(false);
-	const [endDate, setEndDate] = React.useState<Date | undefined>(undefined);
-	const [endTime, setEndTime] = React.useState("00:00");
+	const [electionName, setElectionName] = useState("");
+	const [club, setClub] = useState(clubName);
+	const [method, setMethod] = useState("");
+	const [startDateOpen, setStartDateOpen] = useState(false);
+	const [startDate, setStartDate] = useState<Date | undefined>(undefined);
+	const [startTime, setStartTime] = useState("00:00");
+	const [endDateOpen, setEndDateOpen] = useState(false);
+	const [endDate, setEndDate] = useState<Date | undefined>(undefined);
+	const [endTime, setEndTime] = useState("00:00");
 
 	// Load existing data if coming back from candidate page
-	React.useEffect(() => {
+	useEffect(() => {
 		const saved = localStorage.getItem("newElectionForm");
 		if (saved) {
 			const parsed = JSON.parse(saved);

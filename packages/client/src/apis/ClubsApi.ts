@@ -21,13 +21,9 @@ import type {
   UpdateClubRequest,
 } from '../models/index';
 import {
-    AddClubMembershipRequestFromJSON,
     AddClubMembershipRequestToJSON,
     GetClubMemberships200ResponseInnerFromJSON,
-    GetClubMemberships200ResponseInnerToJSON,
     GetClubs200ResponseInnerFromJSON,
-    GetClubs200ResponseInnerToJSON,
-    UpdateClubRequestFromJSON,
     UpdateClubRequestToJSON,
 } from '../models/index';
 

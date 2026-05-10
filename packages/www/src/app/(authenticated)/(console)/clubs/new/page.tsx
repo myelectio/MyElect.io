@@ -7,7 +7,7 @@ import {
 	IconUserPlus,
 } from "@tabler/icons-react";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { type ChangeEvent, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
@@ -25,7 +25,7 @@ export default function CreateNewClubPage() {
 	]);
 
 	const handleChange =
-		(field: string) => (e: React.ChangeEvent<HTMLInputElement>) => {
+		(field: string) => (e: ChangeEvent<HTMLInputElement>) => {
 			setForm((prev) => ({ ...prev, [field]: e.target.value }));
 		};
 

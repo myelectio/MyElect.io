@@ -1,9 +1,10 @@
 import Image from "next/image";
+import type { ComponentProps } from "react";
 import monashLogo from "@/assets/monash-logo-mono.svg";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 
-export function Heading({ className, ...props }: React.ComponentProps<"form">) {
+export function Heading({ className, ...props }: ComponentProps<"form">) {
 	return (
 		<form className={cn("flex flex-col gap-6", className)} {...props}>
 			<div className="flex flex-col items-start gap-1 text-start">

@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { AppSidebar } from "@/components/app-sidebar";
 import { SiteHeader } from "@/components/site-header";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
@@ -9,7 +10,7 @@ export default async function DashboardLayout({ children }: LayoutProps<"/">) {
 				{
 					"--sidebar-width": "calc(var(--spacing) * 72)",
 					"--header-height": "calc(var(--spacing) * 12)",
-				} as React.CSSProperties
+				} as CSSProperties
 			}
 		>
 			<AppSidebar variant="inset" />

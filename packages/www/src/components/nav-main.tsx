@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import type { ReactNode } from "react";
 import {
 	SidebarGroup,
 	SidebarGroupContent,
@@ -16,7 +17,7 @@ export function NavMain({
 	items: {
 		title: string;
 		url: string;
-		icon?: React.ReactNode;
+		icon?: ReactNode;
 	}[];
 }) {
 	const pathname = usePathname();

@@ -12,7 +12,6 @@
  * Do not edit the class manually.
  */
 
-import { mapValues } from '../runtime';
 /**
  * 
  * @export
@@ -41,10 +40,10 @@ export function instanceOfUpdateClubRequest(value: object): value is UpdateClubR
 }
 
 export function UpdateClubRequestFromJSON(json: any): UpdateClubRequest {
-    return UpdateClubRequestFromJSONTyped(json, false);
+    return UpdateClubRequestFromJSONTyped(json);
 }
 
-export function UpdateClubRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): UpdateClubRequest {
+export function UpdateClubRequestFromJSONTyped(json: any): UpdateClubRequest {
     if (json == null) {
         return json;
     }
@@ -56,10 +55,10 @@ export function UpdateClubRequestFromJSONTyped(json: any, ignoreDiscriminator: b
 }
 
 export function UpdateClubRequestToJSON(json: any): UpdateClubRequest {
-    return UpdateClubRequestToJSONTyped(json, false);
+    return UpdateClubRequestToJSONTyped(json);
 }
 
-export function UpdateClubRequestToJSONTyped(value?: UpdateClubRequest | null, ignoreDiscriminator: boolean = false): any {
+export function UpdateClubRequestToJSONTyped(value?: UpdateClubRequest | null): any {
     if (value == null) {
         return value;
     }

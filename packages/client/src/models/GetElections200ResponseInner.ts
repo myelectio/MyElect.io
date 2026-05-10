@@ -12,7 +12,6 @@
  * Do not edit the class manually.
  */
 
-import { mapValues } from '../runtime';
 /**
  * 
  * @export
@@ -101,10 +100,10 @@ export function instanceOfGetElections200ResponseInner(value: object): value is 
 }
 
 export function GetElections200ResponseInnerFromJSON(json: any): GetElections200ResponseInner {
-    return GetElections200ResponseInnerFromJSONTyped(json, false);
+    return GetElections200ResponseInnerFromJSONTyped(json);
 }
 
-export function GetElections200ResponseInnerFromJSONTyped(json: any, ignoreDiscriminator: boolean): GetElections200ResponseInner {
+export function GetElections200ResponseInnerFromJSONTyped(json: any): GetElections200ResponseInner {
     if (json == null) {
         return json;
     }
@@ -123,10 +122,10 @@ export function GetElections200ResponseInnerFromJSONTyped(json: any, ignoreDiscr
 }
 
 export function GetElections200ResponseInnerToJSON(json: any): GetElections200ResponseInner {
-    return GetElections200ResponseInnerToJSONTyped(json, false);
+    return GetElections200ResponseInnerToJSONTyped(json);
 }
 
-export function GetElections200ResponseInnerToJSONTyped(value?: GetElections200ResponseInner | null, ignoreDiscriminator: boolean = false): any {
+export function GetElections200ResponseInnerToJSONTyped(value?: GetElections200ResponseInner | null): any {
     if (value == null) {
         return value;
     }

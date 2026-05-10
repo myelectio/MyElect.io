@@ -12,7 +12,6 @@
  * Do not edit the class manually.
  */
 
-import { mapValues } from '../runtime';
 /**
  * 
  * @export
@@ -60,10 +59,10 @@ export function instanceOfGetClubMemberships200ResponseInner(value: object): val
 }
 
 export function GetClubMemberships200ResponseInnerFromJSON(json: any): GetClubMemberships200ResponseInner {
-    return GetClubMemberships200ResponseInnerFromJSONTyped(json, false);
+    return GetClubMemberships200ResponseInnerFromJSONTyped(json);
 }
 
-export function GetClubMemberships200ResponseInnerFromJSONTyped(json: any, ignoreDiscriminator: boolean): GetClubMemberships200ResponseInner {
+export function GetClubMemberships200ResponseInnerFromJSONTyped(json: any): GetClubMemberships200ResponseInner {
     if (json == null) {
         return json;
     }
@@ -76,10 +75,10 @@ export function GetClubMemberships200ResponseInnerFromJSONTyped(json: any, ignor
 }
 
 export function GetClubMemberships200ResponseInnerToJSON(json: any): GetClubMemberships200ResponseInner {
-    return GetClubMemberships200ResponseInnerToJSONTyped(json, false);
+    return GetClubMemberships200ResponseInnerToJSONTyped(json);
 }
 
-export function GetClubMemberships200ResponseInnerToJSONTyped(value?: GetClubMemberships200ResponseInner | null, ignoreDiscriminator: boolean = false): any {
+export function GetClubMemberships200ResponseInnerToJSONTyped(value?: GetClubMemberships200ResponseInner | null): any {
     if (value == null) {
         return value;
     }

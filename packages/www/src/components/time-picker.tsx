@@ -2,7 +2,7 @@
 
 import { format, isValid, parse } from "date-fns";
 import { ChevronDownIcon } from "lucide-react";
-import * as React from "react";
+import { type ChangeEvent, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
@@ -22,7 +22,7 @@ export function DatePickerTime({
 	value?: string;
 	onChange?: (value: string) => void;
 }) {
-	const [open, setOpen] = React.useState(false);
+	const [open, setOpen] = useState(false);
 
 	const datePart = value?.split(" ")[0] ?? "";
 	const timePart = value?.split(" ")[1] ?? "10:30";
@@ -39,7 +39,7 @@ export function DatePickerTime({
 		setOpen(false);
 	};
 
-	const handleTimeChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+	const handleTimeChange = (e: ChangeEvent<HTMLInputElement>) => {
 		const time = e.target.value.slice(0, 5); // HH:MM
 		onChange?.(`${datePart} ${time}`);
 	};

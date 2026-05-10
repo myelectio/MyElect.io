@@ -1,9 +1,11 @@
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
 import { ChevronRightIcon, MoreHorizontalIcon } from "lucide-react";
+import Link from "next/link";
+import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
 
-function Breadcrumb({ className, ...props }: React.ComponentProps<"nav">) {
+function Breadcrumb({ className, ...props }: ComponentProps<"nav">) {
 	return (
 		<nav
 			aria-label="breadcrumb"
@@ -14,7 +16,7 @@ function Breadcrumb({ className, ...props }: React.ComponentProps<"nav">) {
 	);
 }
 
-function BreadcrumbList({ className, ...props }: React.ComponentProps<"ol">) {
+function BreadcrumbList({ className, ...props }: ComponentProps<"ol">) {
 	return (
 		<ol
 			data-slot="breadcrumb-list"
@@ -27,7 +29,7 @@ function BreadcrumbList({ className, ...props }: React.ComponentProps<"ol">) {
 	);
 }
 
-function BreadcrumbItem({ className, ...props }: React.ComponentProps<"li">) {
+function BreadcrumbItem({ className, ...props }: ComponentProps<"li">) {
 	return (
 		<li
 			data-slot="breadcrumb-item"
@@ -57,14 +59,20 @@ function BreadcrumbLink({
 	});
 }
 
-function BreadcrumbPage({ className, ...props }: React.ComponentProps<"span">) {
+function BreadcrumbPage({
+	href,
+	className,
+	...props
+}: Omit<ComponentProps<typeof Link>, "href"> &
+	Partial<Pick<ComponentProps<typeof Link>, "href">>) {
 	return (
-		<span
+		<Link
 			data-slot="breadcrumb-page"
-			// role="link"
+			role="link"
 			aria-disabled="true"
 			aria-current="page"
 			className={cn("font-normal text-foreground", className)}
+			href={href ?? "#"}
 			{...props}
 		/>
 	);
@@ -74,7 +82,7 @@ function BreadcrumbSeparator({
 	children,
 	className,
 	...props
-}: React.ComponentProps<"li">) {
+}: ComponentProps<"li">) {
 	return (
 		<li
 			data-slot="breadcrumb-separator"
@@ -88,10 +96,7 @@ function BreadcrumbSeparator({
 	);
 }
 
-function BreadcrumbEllipsis({
-	className,
-	...props
-}: React.ComponentProps<"span">) {
+function BreadcrumbEllipsis({ className, ...props }: ComponentProps<"span">) {
 	return (
 		<span
 			data-slot="breadcrumb-ellipsis"

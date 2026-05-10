@@ -9,6 +9,7 @@ import {
 } from "@tabler/icons-react";
 import { AccessibilityIcon, CircleHelpIcon, CommandIcon } from "lucide-react";
 import Link from "next/link";
+import type { ComponentProps } from "react";
 import { NavDocuments } from "@/components/nav-documents";
 import { NavMain } from "@/components/nav-main";
 import { NavSecondary } from "@/components/nav-secondary";
@@ -70,7 +71,7 @@ const data = {
 	],
 };
 
-export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+export function AppSidebar({ ...props }: ComponentProps<typeof Sidebar>) {
 	const isAdmin = true; // TODO
 	const isSuperAdmin = true; // TODO
 	return (

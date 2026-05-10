@@ -12,7 +12,6 @@
  * Do not edit the class manually.
  */
 
-import { mapValues } from '../runtime';
 /**
  * 
  * @export
@@ -50,10 +49,10 @@ export function instanceOfCreateElectionsRequest(value: object): value is Create
 }
 
 export function CreateElectionsRequestFromJSON(json: any): CreateElectionsRequest {
-    return CreateElectionsRequestFromJSONTyped(json, false);
+    return CreateElectionsRequestFromJSONTyped(json);
 }
 
-export function CreateElectionsRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateElectionsRequest {
+export function CreateElectionsRequestFromJSONTyped(json: any): CreateElectionsRequest {
     if (json == null) {
         return json;
     }
@@ -66,10 +65,10 @@ export function CreateElectionsRequestFromJSONTyped(json: any, ignoreDiscriminat
 }
 
 export function CreateElectionsRequestToJSON(json: any): CreateElectionsRequest {
-    return CreateElectionsRequestToJSONTyped(json, false);
+    return CreateElectionsRequestToJSONTyped(json);
 }
 
-export function CreateElectionsRequestToJSONTyped(value?: CreateElectionsRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateElectionsRequestToJSONTyped(value?: CreateElectionsRequest | null): any {
     if (value == null) {
         return value;
     }

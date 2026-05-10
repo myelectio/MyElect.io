@@ -19,7 +19,6 @@ import type {
 } from '../models/index';
 import {
     GetProfile200ResponseFromJSON,
-    GetProfile200ResponseToJSON,
 } from '../models/index';
 
 /**
