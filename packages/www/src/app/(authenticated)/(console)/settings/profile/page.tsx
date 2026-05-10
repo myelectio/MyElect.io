@@ -9,7 +9,9 @@ import getServerApi from "@/lib/api/server";
 
 export default async function ProfilePage() {
 	const api = await getServerApi();
-	const profile = await api.settings.getProfile();
+	const profile = await api.settings.profile
+		.$get()
+		.then((response) => response.json());
 
 	return (
 		<div className="flex flex-col gap-y-8">
@@ -91,21 +93,20 @@ export default async function ProfilePage() {
 							</InputGroup>
 						</Field>
 					)}
-					{/* {profile.courseStartDate && ( */}
-					<Field>
-						<InputGroup className="h-auto">
-							<InputGroupInput
-								id="course-start-date"
-								// value={profile.courseStartDate.toDateString()}
-								value={"24 July 2023"}
-								readOnly
-							/>
-							<InputGroupAddon align="block-start">
-								<InputGroupText>Course Start Date</InputGroupText>
-							</InputGroupAddon>
-						</InputGroup>
-					</Field>
-					{/* )} */}
+					{profile.courseStartDate && (
+						<Field>
+							<InputGroup className="h-auto">
+								<InputGroupInput
+									id="course-start-date"
+									value={new Date(profile.courseStartDate).toDateString()}
+									readOnly
+								/>
+								<InputGroupAddon align="block-start">
+									<InputGroupText>Course Start Date</InputGroupText>
+								</InputGroupAddon>
+							</InputGroup>
+						</Field>
+					)}
 					<Field>
 						<InputGroup className="h-auto">
 							<InputGroupInput

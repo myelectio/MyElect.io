@@ -22,9 +22,6 @@
 			"name": "Theodore Alvin Tanjaya"
 		}
 	],
-	"files": [
-		"dist"
-	],
 	"main": "src/index.ts",
 	"exports": {
 		".": "./src/index.ts"
@@ -35,10 +32,8 @@
 		"url": "https://github.com/myelectio/MyElect.io.git",
 		"directory": "packages/client"
 	},
-	"scripts": {
-		"openapitools:generate": "openapi-generator-cli generate -i https://api.myelectio.workers.dev/openapi.json -g typescript-fetch -o src"
-	},
-	"devDependencies": {
-		"@openapitools/openapi-generator-cli": "^2.32.0"
+	"dependencies": {
+		"hono": "^4.12.18",
+		"zod": "^4.4.3"
 	}
 }

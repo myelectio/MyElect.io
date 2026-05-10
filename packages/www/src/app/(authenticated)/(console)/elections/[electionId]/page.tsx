@@ -6,11 +6,11 @@ import {
 	IconUsersGroup,
 } from "@tabler/icons-react";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import ElectionCard from "@/components/election-card";
 import { ElectionInfoCard } from "@/components/election-information";
 import { Button } from "@/components/ui/button";
-import { elections, hasElectionEnded } from "@/data/elections";
-import { results } from "@/data/results";
+import getServerApi from "@/lib/api/server";
 import { getServerAuth } from "@/lib/firebase/server-app";
 import { canManageElectionStatistics, getUserRoles } from "@/lib/roles";
 
@@ -18,15 +18,19 @@ export default async function VotingInformation({
 	params,
 }: PageProps<"/elections/[electionId]">) {
 	const { electionId } = await params;
-	const election = elections.find((e) => e.id === electionId);
+	const api = await getServerApi();
+	const election = await api.elections[":electionId"]
+		.$get({ param: { electionId } })
+		.then((response) =>
+			response.status === 200 ? response.json() : notFound(),
+		);
 	if (!election) throw new Error(); // TODO
-	const result = results.find((item) => item.electionId === electionId);
 	const { currentUser } = await getServerAuth();
 	const userRoles = currentUser ? await getUserRoles(currentUser.uid) : [];
-	const electionEnded = hasElectionEnded(election);
+	const electionEnded = election.status === "ENDED";
 	const canManageStatistics = canManageElectionStatistics(
 		userRoles,
-		election.clubId,
+		`${election.clubId}`,
 	);
 
 	return (
@@ -48,7 +52,7 @@ export default async function VotingInformation({
 					>
 						<IconEdit /> Edit election
 					</Button>
-					{electionEnded && result && (
+					{electionEnded && (
 						<Button
 							variant="outline"
 							nativeButton={false}

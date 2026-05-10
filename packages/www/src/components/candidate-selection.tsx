@@ -1,5 +1,6 @@
 "use client";
 
+import type { VotingMethod } from "@myelect.io/client";
 import { useState } from "react";
 import {
 	Accordion,
@@ -8,11 +9,16 @@ import {
 	AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
-import { candidates } from "@/data/candidates";
 import { cn } from "@/lib/utils";
-import { VotingMethod } from "@/model/schema";
+
+export interface Candidate {
+	id: string;
+	name: string;
+	bio: string;
+}
 
 interface CandidateSelectionProps {
+	candidates: Candidate[];
 	votingMethod: VotingMethod;
 	onConfirm?: (vote: string | string[]) => void;
 	initialSelected?: string;
@@ -20,6 +26,7 @@ interface CandidateSelectionProps {
 }
 
 export function CandidateSelection({
+	candidates,
 	votingMethod,
 	onConfirm,
 	initialSelected,
@@ -47,15 +54,14 @@ export function CandidateSelection({
 	}
 
 	function handleConfirm() {
-		if (votingMethod === VotingMethod.Plurality && selected)
-			onConfirm?.(selected);
-		if (votingMethod === VotingMethod.Preferential && preferences.length > 0)
+		if (votingMethod === "PLURALITY" && selected) onConfirm?.(selected);
+		if (votingMethod === "PREFERENTIAL" && preferences.length > 0)
 			onConfirm?.(preferences);
 	}
 
 	// Summary bar text
 	function renderSummary() {
-		if (votingMethod === VotingMethod.Plurality) {
+		if (votingMethod === "PLURALITY") {
 			const candidate = candidates.find((c) => c.id === selected);
 			return candidate ? (
 				<>
@@ -86,9 +92,7 @@ export function CandidateSelection({
 	}
 
 	const canConfirm =
-		votingMethod === VotingMethod.Plurality
-			? !!selected
-			: preferences.length > 0;
+		votingMethod === "PLURALITY" ? !!selected : preferences.length > 0;
 
 	return (
 		<>
@@ -96,10 +100,9 @@ export function CandidateSelection({
 				<Accordion className="w-full">
 					{candidates.map((candidate) => {
 						const isSelected =
-							votingMethod === VotingMethod.Plurality &&
-							selected === candidate.id;
+							votingMethod === "PLURALITY" && selected === candidate.id;
 						const rank =
-							votingMethod === VotingMethod.Preferential
+							votingMethod === "PREFERENTIAL"
 								? preferences.indexOf(candidate.id) + 1 || null
 								: null;
 						const isRanked = rank !== null;
@@ -117,7 +120,7 @@ export function CandidateSelection({
 								<button
 									type="button"
 									onClick={() =>
-										votingMethod === VotingMethod.Plurality
+										votingMethod === "PLURALITY"
 											? handleSingleSelect(candidate.id)
 											: handlePreferentialPress(candidate.id)
 									}
@@ -128,7 +131,7 @@ export function CandidateSelection({
 											: "border-muted-foreground/40 text-muted-foreground hover:border-primary hover:text-primary",
 									)}
 									aria-label={
-										votingMethod === VotingMethod.Plurality
+										votingMethod === "PLURALITY"
 											? `Vote for ${candidate.name}`
 											: isRanked
 												? `Remove preference ${rank} for ${candidate.name}`
@@ -136,7 +139,7 @@ export function CandidateSelection({
 									}
 								>
 									{/* Single: dot when selected | Preferential: rank number */}
-									{votingMethod === VotingMethod.Plurality ? (
+									{votingMethod === "PLURALITY" ? (
 										isSelected ? (
 											<span className="w-2 h-2 rounded-full bg-white block" />
 										) : null

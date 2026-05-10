@@ -1,17 +1,42 @@
-import { ElectionCards } from "@/app/(authenticated)/(console)/elections/election-cards";
+import Link from "next/link";
+import ElectionCard from "@/components/election-card";
+import { Button } from "@/components/ui/button";
+import getServerApi from "@/lib/api/server";
 
-export default function ElectionsPage() {
+export default async function ElectionsPage() {
+	const api = await getServerApi();
+	const elections = await api.elections
+		.$get()
+		.then((response) => response.json());
+
 	return (
 		<div className="flex flex-col gap-y-8">
-			<div>
-				<h2 className="text-3xl font-semibold tracking-tight mb-2">
-					All Elections
-				</h2>
-				<p className="text-sm text-muted-foreground">
-					See all ongoing, past, and upcoming elections.
-				</p>
+			<div className="flex w-full">
+				<div className="flex-1">
+					<h2 className="text-3xl font-semibold tracking-tight mb-2">
+						All Elections
+					</h2>
+					<p className="text-sm text-muted-foreground">
+						See all ongoing, past, and upcoming elections.
+					</p>
+				</div>
+				<div>
+					<Button nativeButton={false} render={<Link href="/elections/new" />}>
+						Create election
+					</Button>
+				</div>
 			</div>
-			<ElectionCards />
+			<div className="flex flex-col gap-y-4">
+				{!elections.length ? (
+					<>No elections available.</>
+				) : (
+					elections.map((election) => (
+						<Link key={election.id} href={`/elections/${election.id}`}>
+							<ElectionCard election={election} />
+						</Link>
+					))
+				)}
+			</div>
 		</div>
 	);
 }

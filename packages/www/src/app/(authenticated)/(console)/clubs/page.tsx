@@ -8,9 +8,12 @@ import {
 	CardHeader,
 	CardTitle,
 } from "@/components/ui/card";
-import { clubs } from "@/data/clubs";
+import getServerApi from "@/lib/api/server";
 
 export default async function ClubManagementPage() {
+	const api = await getServerApi();
+	const clubs = await api.clubs.$get().then((response) => response.json());
+
 	return (
 		<div className="flex flex-col gap-y-8">
 			{/* Heading */}
@@ -57,24 +60,6 @@ export default async function ClubManagementPage() {
 							</Button>
 						</CardContent>
 					</Card>
-					{/* <Card>
-						<CardHeader>
-							<CardTitle className="text-base">Admin Management</CardTitle>
-							<CardDescription>
-								Assign or revoke admin roles for club users.
-							</CardDescription>
-						</CardHeader>
-						<CardContent className="flex gap-2">
-							<Link href="/super-admin/users/new">
-								<Button size="sm">+ New Admin</Button>
-							</Link>
-							<Link href="/super-admin/users">
-								<Button size="sm" variant="outline">
-									View All
-								</Button>
-							</Link>
-						</CardContent>
-					</Card> */}
 				</div>
 			</div>
 
@@ -97,12 +82,12 @@ export default async function ClubManagementPage() {
 									<CardContent className="mt-auto gap-4 text-xs">
 										<span
 											className={`px-2 py-0.5 rounded-full ${
-												club.active
+												club.status === "ACTIVE"
 													? "bg-green-100 text-green-700"
 													: "bg-red-100 text-red-700"
 											}`}
 										>
-											{club.active ? "Active" : "Inactive"}
+											{club.status === "ACTIVE" ? "Active" : "Inactive"}
 										</span>
 									</CardContent>
 								</Card>

@@ -48,6 +48,7 @@
 		"@myelect.io/client": "workspace:*",
 		"@opennextjs/cloudflare": "^1.19.8",
 		"@tabler/icons-react": "^3.44.0",
+		"@tanstack/react-form": "^1.29.3",
 		"@tanstack/react-query": "^5.100.9",
 		"@tanstack/react-table": "^8.21.3",
 		"class-variance-authority": "^0.7.1",

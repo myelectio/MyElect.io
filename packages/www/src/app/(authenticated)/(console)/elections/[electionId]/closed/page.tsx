@@ -3,13 +3,13 @@ import {
 	IconClockOff,
 	IconGraph,
 	IconTrophy,
+	// IconTrophy,
 } from "@tabler/icons-react";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { clubs } from "@/data/clubs";
-import { elections, hasElectionEnded } from "@/data/elections";
-import { results } from "@/data/results";
+import getServerApi from "@/lib/api/server";
 import { getServerAuth } from "@/lib/firebase/server-app";
 import { canManageElectionStatistics, getUserRoles } from "@/lib/roles";
 
@@ -17,18 +17,32 @@ export default async function ElectionClosedPage({
 	params,
 }: PageProps<"/elections/[electionId]/closed">) {
 	const { electionId } = await params;
-	const election = elections.find((e) => e.id === electionId);
-	if (!election) throw new Error(); // TODO
-	const club = clubs.find((c) => c.id === election.clubId);
-	if (!club) throw new Error(); // TODO
+	const api = await getServerApi();
+	const election = await api.elections[":electionId"]
+		.$get({
+			param: {
+				electionId,
+			},
+		})
+		.then((response) =>
+			response.status === 200 ? response.json() : notFound(),
+		);
+	const club = await api.clubs[":clubId"]
+		.$get({
+			param: {
+				clubId: `${election.clubId}`,
+			},
+		})
+		.then((response) =>
+			response.status === 200 ? response.json() : notFound(),
+		);
 
 	const { currentUser } = await getServerAuth();
 	const userRoles = currentUser ? await getUserRoles(currentUser.uid) : [];
-	const result = results.find((item) => item.electionId === electionId);
-	const electionEnded = hasElectionEnded(election);
+	const electionEnded = election.status === "ENDED";
 	const canManageStatistics = canManageElectionStatistics(
 		userRoles,
-		election.clubId,
+		`${election.clubId}`,
 	);
 
 	return (
@@ -72,19 +86,25 @@ export default async function ElectionClosedPage({
 						<span className="text-muted-foreground flex items-center gap-1 shrink-0">
 							<IconCalendar className="size-4" /> Start Date
 						</span>
-						<span className="font-medium">{election.startDate}</span>
+						<span className="font-medium">
+							{election.startedAt &&
+								new Date(election.startedAt)?.toLocaleDateString()}
+						</span>
 					</div>
 					<div className="flex justify-between gap-x-16">
 						<span className="text-muted-foreground flex items-center gap-1 shrink-0">
 							<IconCalendar className="size-4" /> End Date
 						</span>
-						<span className="font-medium">{election.endDate}</span>
+						<span className="font-medium">
+							{election.endedAt &&
+								new Date(election.endedAt)?.toLocaleDateString()}
+						</span>
 					</div>
 				</CardContent>
 			</Card>
 
 			{/* Results */}
-			{result && (
+			{/* {result && (
 				<div className="space-y-4">
 					<h2 className="text-xl font-semibold">Results</h2>
 					<div className="space-y-3">
@@ -121,14 +141,14 @@ export default async function ElectionClosedPage({
 						})}
 					</div>
 				</div>
-			)}
+			)} */}
 
 			{/* Actions */}
 			<div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
 				{/* <Link href={`/clubs/${election.clubId}`}>
 					<Button variant="outline">Back to Club</Button>
 				</Link> */}
-				{electionEnded && result && (
+				{electionEnded && (
 					<Button
 						nativeButton={false}
 						render={<Link href={`/elections/${electionId}/result`} />}

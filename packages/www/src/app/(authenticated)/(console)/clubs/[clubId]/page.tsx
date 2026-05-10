@@ -1,5 +1,12 @@
-import { IconEdit, IconUserOff, IconUserPlus } from "@tabler/icons-react";
+import {
+	IconEdit,
+	IconUser,
+	IconUserOff,
+	IconUserPlus,
+} from "@tabler/icons-react";
+import { refresh } from "next/cache";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -9,22 +16,53 @@ import {
 	CardHeader,
 	CardTitle,
 } from "@/components/ui/card";
-import { clubs } from "@/data/clubs";
-import { memberships } from "@/data/memberships";
-import { users } from "@/data/users";
+import getServerApi from "@/lib/api/server";
+
+const toggleClubStatus = async (
+	clubId: number,
+	status: "ACTIVE" | "INACTIVE",
+) => {
+	"use server";
+
+	const api = await getServerApi();
+	await api.clubs[":clubId"].$patch({
+		param: {
+			clubId: `${clubId}`,
+		},
+		json: {
+			status,
+		},
+	});
+
+	refresh();
+};
 
 export default async function SuperAdminClubPage({
 	params,
 }: PageProps<"/clubs/[clubId]">) {
 	const { clubId } = await params;
-	const club = clubs.find((c) => c.id === clubId);
-	if (!club) throw new Error(); // TODO
-	const admins = memberships
-		.filter((a) => a.clubId === clubId && a.role === "club-admin")
-		.flatMap((a) => {
-			const user = users.find((u) => u.id === a.userId);
-			return user ? [{ ...user, role: a.role }] : [];
-		});
+	const api = await getServerApi();
+	const club = await api.clubs[":clubId"]
+		.$get({ param: { clubId: clubId } })
+		.then((response) =>
+			response.status === 200 ? response.json() : notFound(),
+		);
+
+	const clubAdmins = await api.clubs[":clubId"].members
+		.$get({ param: { clubId: clubId } })
+		.then((response) => response.json())
+		.then(({ data }) => data.filter((member) => member.role === "ADMIN"));
+
+	const handleActivate = toggleClubStatus.bind(
+		undefined,
+		parseInt(clubId, 10),
+		"ACTIVE",
+	);
+	const handleDeactivate = toggleClubStatus.bind(
+		undefined,
+		parseInt(clubId, 10),
+		"INACTIVE",
+	);
 
 	return (
 		<div className="flex flex-col gap-y-8">
@@ -44,10 +82,21 @@ export default async function SuperAdminClubPage({
 					>
 						<IconEdit className="size-4 mr-1" /> Edit Club
 					</Button>
-					<Button variant="destructive">
-						<IconUserOff className="size-4 mr-1" />
-						{club.active ? "Deactivate" : "Activate"}
-					</Button>
+					{club.status === "ACTIVE" ? (
+						<form action={handleDeactivate}>
+							<Button type="submit" variant="destructive">
+								<IconUserOff className="size-4 mr-1" />
+								Deactivate
+							</Button>
+						</form>
+					) : (
+						<form action={handleActivate}>
+							<Button type="submit" variant="destructive">
+								<IconUser className="size-4 mr-1" />
+								Activate
+							</Button>
+						</form>
+					)}
 				</div>
 			</div>
 
@@ -68,12 +117,12 @@ export default async function SuperAdminClubPage({
 							<span className="font-medium w-32">Status</span>
 							<Badge
 								className={
-									club.active
+									club.status === "ACTIVE"
 										? "bg-green-100 text-green-700"
 										: "bg-red-100 text-red-700"
 								}
 							>
-								{club.active ? "Active" : "Inactive"}
+								{club.status === "ACTIVE" ? "Active" : "Inactive"}
 							</Badge>
 						</div>
 					</CardContent>
@@ -92,18 +141,20 @@ export default async function SuperAdminClubPage({
 					</Button>
 				</div>
 
-				{admins.length === 0 ? (
+				{!clubAdmins.length ? (
 					<p className="text-sm text-muted-foreground">
 						No admins assigned to this club yet.
 					</p>
 				) : (
 					<div className="flex flex-col gap-y-2">
-						{admins.map((admin) => (
-							<Card key={admin.id}>
+						{clubAdmins.map((admin) => (
+							<Card key={admin.user.email}>
 								<CardHeader className="flex flex-row items-center justify-between">
 									<div>
-										<CardTitle className="text-base">{admin.name}</CardTitle>
-										<CardDescription>{admin.email}</CardDescription>
+										<CardTitle className="text-base">
+											{admin.user.firstName} {admin.user.lastName}
+										</CardTitle>
+										<CardDescription>{admin.user.email}</CardDescription>
 									</div>
 									<div className="flex items-center gap-2">
 										<Badge variant="outline">{admin.role}</Badge>
