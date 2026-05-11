@@ -40,8 +40,8 @@ const data = {
 	],
 	navReqAccess: [
 		{
-			title: "Request Access",
-			url: "/request-access",
+			title: "Role Escalation Requests",
+			url: "/requests",
 			icon: <IconLock />,
 		},
 	],

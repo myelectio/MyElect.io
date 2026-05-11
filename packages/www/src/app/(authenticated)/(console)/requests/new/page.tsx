@@ -1,3 +1,4 @@
+import { redirect } from "next/navigation";
 import getServerApi from "@/lib/api/server";
 import { RequestAccessClientPage } from "./client-page";
 import RequestAccessLayout from "./layout-wrapper";
@@ -10,6 +11,7 @@ const handleSubmit = async (formData: { clubId: string; reason: string }) => {
 		json: { reason: formData.reason },
 	});
 	console.log(response);
+	redirect("/requests");
 };
 
 export default function RequestAccessPage() {

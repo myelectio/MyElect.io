@@ -49,3 +49,18 @@ export const getElection = (api: API, electionId: string) =>
 			response.status === 200 ? response.json() : notFound(),
 		)
 		.then((json) => json.data);
+
+export const getProfile = (api: API) =>
+	api.settings.profile
+		.$get()
+		.then((response) =>
+			response.status === 200 ? response.json() : notFound(),
+		);
+
+export const getEscalationRequests = (api: API) =>
+	api["escalation-requests"]
+		.$get({ query: { status: "PENDING" } })
+		.then((response) =>
+			response.status === 200 ? response.json() : notFound(),
+		)
+		.then((json) => json.data);

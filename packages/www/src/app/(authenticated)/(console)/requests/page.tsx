@@ -1,0 +1,142 @@
+import {
+	IconCancel,
+	IconCheck,
+	IconPlus,
+	IconTrash,
+} from "@tabler/icons-react";
+import { refresh } from "next/cache";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import {
+	Table,
+	TableBody,
+	TableCell,
+	TableHead,
+	TableHeader,
+	TableRow,
+} from "@/components/ui/table";
+import { getEscalationRequests, getProfile } from "@/lib/api/endpoints";
+import getServerApi from "@/lib/api/server";
+
+const toggleRequestStatus = async (
+	escalationRequestId: number,
+	status: "APPROVED" | "REJECTED",
+) => {
+	"use server";
+
+	const api = await getServerApi();
+	await api["escalation-requests"][":escalationRequestId"].$patch({
+		param: {
+			escalationRequestId: `${escalationRequestId}`,
+		},
+		json: {
+			status,
+		},
+	});
+
+	refresh();
+};
+
+export default async function ReviewRequestsPage() {
+	const api = await getServerApi();
+	const profile = await getProfile(api);
+	const escalationRequests = await getEscalationRequests(api);
+
+	return (
+		<div className="flex flex-col gap-y-8">
+			{/* Heading */}
+			<div className="flex w-full">
+				<div className="flex-1">
+					<h2 className="text-3xl font-semibold tracking-tight mb-2">
+						Role Escalation
+					</h2>
+					<p className="text-sm text-muted-foreground">
+						{profile.isSuperAdmin &&
+							"Review all role escalation requests submitted by users."}
+						{!profile.isSuperAdmin &&
+							"View all role escalation requests you submitted."}
+					</p>
+				</div>
+				<div>
+					<Button nativeButton={false} render={<Link href="/requests/new" />}>
+						<IconPlus />
+						Request role escalation
+					</Button>
+				</div>
+			</div>
+			{/* Admins */}
+			{escalationRequests.length === 0 ? (
+				<p className="text-sm text-muted-foreground">No requests made yet.</p>
+			) : (
+				<div className="overflow-hidden rounded-lg border">
+					<Table>
+						<TableHeader className="sticky top-0 z-10 bg-muted">
+							<TableRow>
+								<TableHead>No</TableHead>
+								{profile.isSuperAdmin && <TableHead>User</TableHead>}
+								<TableHead>Requested Club</TableHead>
+								<TableHead>Reason</TableHead>
+								<TableHead className="w-px whitespace-nowrap">Action</TableHead>
+							</TableRow>
+						</TableHeader>
+						<TableBody className="**:data-[slot=table-cell]:first:w-8">
+							{escalationRequests.map((request, index) => (
+								<TableRow key={request.id}>
+									<TableCell className="font-medium">{index + 1}</TableCell>
+									<TableCell className="font-medium">
+										{request.user &&
+											`${request.user.firstName} ${request.user.lastName}`}
+									</TableCell>
+									<TableCell>{request.club.name}</TableCell>
+									<TableCell>{request.reason}</TableCell>
+									<TableCell className="w-px whitespace-nowrap">
+										<div className="flex gap-x-2">
+											{profile.isSuperAdmin && (
+												<>
+													<form
+														action={toggleRequestStatus.bind(
+															undefined,
+															request.id,
+															"APPROVED",
+														)}
+													>
+														<Button size={"sm"} type="submit">
+															Approve
+															<IconCheck />
+														</Button>
+													</form>
+													<form
+														action={toggleRequestStatus.bind(
+															undefined,
+															request.id,
+															"REJECTED",
+														)}
+													>
+														<Button
+															variant="destructive"
+															size={"sm"}
+															type="submit"
+														>
+															Reject
+															<IconCancel />
+														</Button>
+													</form>
+												</>
+											)}
+											{!profile.isSuperAdmin && (
+												<Button variant="destructive" size={"sm"}>
+													Cancel
+													<IconTrash />
+												</Button>
+											)}
+										</div>
+									</TableCell>
+								</TableRow>
+							))}
+						</TableBody>
+					</Table>
+				</div>
+			)}
+		</div>
+	);
+}
