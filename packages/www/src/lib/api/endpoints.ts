@@ -101,3 +101,37 @@ export const getUsers = (api: API) =>
 		.$get()
 		.then((response) => response.json())
 		.then((json) => json.data);
+
+export const getClubMembers = (api: API, clubId: string) =>
+	api.clubs[":clubId"].members
+		.$get({ param: { clubId } })
+		.then((response) =>
+			response.status === 200 ? response.json() : notFound(),
+		)
+		.then((json) => json.data);
+
+export const requestVotingToken = (api: API, electionId: string) =>
+	api.elections[":electionId"].request
+		.$post({ param: { electionId } })
+		.then((response) =>
+			response.status === 200
+				? response.json()
+				: Promise.reject(response.status),
+		)
+		.then((json) => json.data.token);
+
+export const castBallot = (
+	api: API,
+	electionId: string,
+	token: string,
+	votes: {
+		ballotId: number;
+		positionId: number;
+		candidateId: number;
+		preference: number;
+	}[],
+) =>
+	api.elections[":electionId"].cast.$post({
+		param: { electionId },
+		json: { token, votes },
+	});

@@ -12,14 +12,15 @@ type Answer = { positionId: number; candidateId: number };
 
 type AnswerContextValue = {
 	answers: Answer[];
-	addAnswer: (answer: Answer) => void;
-	removeAnswer: (answer: Answer) => void;
+	setPositionAnswers: (
+		positionId: number,
+		orderedCandidateIds: number[],
+	) => void;
 };
 
 const DEFAULT_VALUE: AnswerContextValue = {
 	answers: [],
-	addAnswer: () => {},
-	removeAnswer: () => {},
+	setPositionAnswers: () => {},
 };
 
 const AnswerContext = createContext<AnswerContextValue>(DEFAULT_VALUE);
@@ -29,15 +30,14 @@ export const AnswerProvider = ({ children }: PropsWithChildren) => {
 	const value = useMemo<AnswerContextValue>(
 		() => ({
 			answers,
-			addAnswer: (answer) => setAnswers((prev) => [...prev, answer]),
-			removeAnswer: (answer) =>
-				setAnswers((prev) =>
-					prev.filter(
-						(a) =>
-							a.positionId !== answer.positionId ||
-							a.candidateId !== answer.candidateId,
-					),
-				),
+			setPositionAnswers: (positionId, orderedCandidateIds) =>
+				setAnswers((prev) => [
+					...prev.filter((a) => a.positionId !== positionId),
+					...orderedCandidateIds.map((candidateId) => ({
+						positionId,
+						candidateId,
+					})),
+				]),
 		}),
 		[answers],
 	);
