@@ -46,16 +46,15 @@ export default async function ClubManagementPage() {
 					</Card>
 					<Card>
 						<CardHeader>
-							<CardTitle className="text-base">Role Escalation Requests</CardTitle>
+							<CardTitle className="text-base">
+								Role Escalation Requests
+							</CardTitle>
 							<CardDescription>
 								Review and approve pending role escalation requests requests.
 							</CardDescription>
 						</CardHeader>
 						<CardContent className="items-end">
-							<Button
-								nativeButton={false}
-								render={<Link href="/requests" />}
-							>
+							<Button nativeButton={false} render={<Link href="/requests" />}>
 								<IconEye />
 								View Requests
 							</Button>

@@ -109,6 +109,90 @@ type AppType = _$hono_hono_base0.HonoBase<
 									status: 404;
 							  };
 					};
+			  } & {
+					"/:clubId/members/:userId": {
+						$patch:
+							| {
+									input: {
+										param: {
+											clubId: string;
+											userId: string;
+										};
+									} & {
+										json: {
+											role?: "MEMBER" | "ADMIN" | undefined;
+										};
+									};
+									output: {
+										success: true;
+										data: {
+											clubId: number & _$zod.$brand<"ClubId">;
+											userId: number & _$zod.$brand<"UserId">;
+											role: "MEMBER" | "ADMIN";
+										};
+									};
+									outputFormat: "json";
+									status: 200;
+							  }
+							| {
+									input: {
+										param: {
+											clubId: string;
+											userId: string;
+										};
+									} & {
+										json: {
+											role?: "MEMBER" | "ADMIN" | undefined;
+										};
+									};
+									output: {
+										success: false;
+										error: {
+											message: string;
+										};
+									};
+									outputFormat: "json";
+									status: 404;
+							  };
+					};
+			  } & {
+					"/:clubId/members/:userId": {
+						$delete:
+							| {
+									input: {
+										param: {
+											clubId: string;
+											userId: string;
+										};
+									};
+									output: {
+										success: true;
+										data: {
+											clubId: number & _$zod.$brand<"ClubId">;
+											userId: number & _$zod.$brand<"UserId">;
+											role: "MEMBER" | "ADMIN";
+										};
+									};
+									outputFormat: "json";
+									status: 200;
+							  }
+							| {
+									input: {
+										param: {
+											clubId: string;
+											userId: string;
+										};
+									};
+									output: {
+										success: false;
+										error: {
+											message: string;
+										};
+									};
+									outputFormat: "json";
+									status: 404;
+							  };
+					};
 			  })
 			| _$hono_types0.MergeSchemaPath<
 					{
@@ -298,85 +382,6 @@ type AppType = _$hono_hono_base0.HonoBase<
 			| _$hono_types0.MergeSchemaPath<
 					{
 						"/": {
-							$patch:
-								| {
-										input: {
-											param: {
-												clubId: string;
-												userId: string;
-											};
-										} & {
-											json: {
-												role?: "MEMBER" | "ADMIN" | undefined;
-											};
-										};
-										output: {};
-										outputFormat: string;
-										status: 404;
-								  }
-								| {
-										input: {
-											param: {
-												clubId: string;
-												userId: string;
-											};
-										} & {
-											json: {
-												role?: "MEMBER" | "ADMIN" | undefined;
-											};
-										};
-										output: {
-											success: true;
-											data: {
-												clubId: number & _$zod.$brand<"ClubId">;
-												userId: number & _$zod.$brand<"UserId">;
-												role: "MEMBER" | "ADMIN";
-											};
-										};
-										outputFormat: "json";
-										status: 200;
-								  };
-						};
-					},
-					"/:clubId/members/:studentId"
-			  >
-			| _$hono_types0.MergeSchemaPath<
-					{
-						"/": {
-							$delete:
-								| {
-										input: {
-											param: {
-												clubId: string;
-												userId: string;
-											};
-										};
-										output: {};
-										outputFormat: string;
-										status: 404;
-								  }
-								| {
-										input: {
-											param: {
-												clubId: string;
-												userId: string;
-											};
-										};
-										output: {
-											clubId: number & _$zod.$brand<"ClubId">;
-											userId: number & _$zod.$brand<"UserId">;
-											role: "MEMBER" | "ADMIN";
-										};
-										outputFormat: "json";
-										status: 200;
-								  };
-						};
-					},
-					"/:clubId/members/:studentId"
-			  >
-			| _$hono_types0.MergeSchemaPath<
-					{
-						"/": {
 							$post:
 								| {
 										input: {
@@ -524,6 +529,8 @@ type AppType = _$hono_hono_base0.HonoBase<
 												description: string;
 												title: string;
 												clubId: number;
+												startedAt?: string | number;
+												endedAt?: string | number;
 											};
 										};
 										output: {};
@@ -536,6 +543,8 @@ type AppType = _$hono_hono_base0.HonoBase<
 												description: string;
 												title: string;
 												clubId: number;
+												startedAt?: string | number;
+												endedAt?: string | number;
 											};
 										};
 										output: {
@@ -572,36 +581,8 @@ type AppType = _$hono_hono_base0.HonoBase<
 											json: {
 												description?: string;
 												title?: string;
-											};
-										};
-										output: {};
-										outputFormat: string;
-										status: 404;
-								  }
-								| {
-										input: {
-											param: {
-												electionId: string;
-											};
-										} & {
-											json: {
-												description?: string;
-												title?: string;
-											};
-										};
-										output: {};
-										outputFormat: string;
-										status: 400;
-								  }
-								| {
-										input: {
-											param: {
-												electionId: string;
-											};
-										} & {
-											json: {
-												description?: string;
-												title?: string;
+												startedAt?: string | number;
+												endedAt?: string | number;
 											};
 										};
 										output: {
@@ -620,6 +601,50 @@ type AppType = _$hono_hono_base0.HonoBase<
 										};
 										outputFormat: "json";
 										status: 200;
+								  }
+								| {
+										input: {
+											param: {
+												electionId: string;
+											};
+										} & {
+											json: {
+												description?: string;
+												title?: string;
+												startedAt?: string | number;
+												endedAt?: string | number;
+											};
+										};
+										output: {
+											success: false;
+											error: {
+												message: string;
+											};
+										};
+										outputFormat: "json";
+										status: 400;
+								  }
+								| {
+										input: {
+											param: {
+												electionId: string;
+											};
+										} & {
+											json: {
+												description?: string;
+												title?: string;
+												startedAt?: string | number;
+												endedAt?: string | number;
+											};
+										};
+										output: {
+											success: false;
+											error: {
+												message: string;
+											};
+										};
+										outputFormat: "json";
+										status: 404;
 								  };
 						};
 					},

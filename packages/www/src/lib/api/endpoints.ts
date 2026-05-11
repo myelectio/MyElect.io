@@ -66,4 +66,7 @@ export const getEscalationRequests = (api: API) =>
 		.then((json) => json.data);
 
 export const getUsers = (api: API) =>
-	api.users.$get().then((response) => response.json());
+	api.users
+		.$get()
+		.then((response) => response.json())
+		.then((json) => json.data);
