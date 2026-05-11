@@ -8,10 +8,8 @@ import {
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { getClub, getElection } from "@/lib/api/endpoints";
+import { getClub, getElection, isClubAdminOf } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
-import { getServerAuth } from "@/lib/firebase/server-app";
-import { canManageElectionStatistics, getUserRoles } from "@/lib/roles";
 
 export default async function ElectionClosedPage({
 	params,
@@ -21,13 +19,8 @@ export default async function ElectionClosedPage({
 	const election = await getElection(api, electionId);
 	const club = await getClub(api, `${election.clubId}`);
 
-	const { currentUser } = await getServerAuth();
-	const userRoles = currentUser ? await getUserRoles(currentUser.uid) : [];
 	const electionEnded = election.status === "ENDED";
-	const canManageStatistics = canManageElectionStatistics(
-		userRoles,
-		`${election.clubId}`,
-	);
+	const canManageStatistics = await isClubAdminOf(api, `${election.clubId}`);
 
 	return (
 		<div className="flex flex-col max-w-2xl mx-auto text-center gap-y-8">

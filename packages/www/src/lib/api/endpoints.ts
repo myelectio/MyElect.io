@@ -156,6 +156,40 @@ export const getProfile = (api: API) =>
 			response.status === 200 ? response.json() : notFound(),
 		);
 
+export const getAdminClubs = async (api: API) => {
+	const userId = await getProfile(api).then((profile) => profile.id);
+	const clubs = await api.clubs
+		.$get()
+		.then((response) => response.json())
+		.then((json) => json.data);
+	const memberships = await Promise.all(
+		clubs.map((club) =>
+			api.clubs[":clubId"].members[":userId"]
+				.$get({ param: { clubId: `${club.id}`, userId: `${userId}` } })
+				.then((response) =>
+					response.status === 200
+						? response.json().then((json) => json.data)
+						: null,
+				)
+				.then((membership) => ({ club, membership })),
+		),
+	);
+	return memberships
+		.filter(({ membership }) => membership?.role === "ADMIN")
+		.map(({ club }) => ({ id: club.id, name: club.name }));
+};
+
+export const isClubAdminOf = async (api: API, clubId: string) => {
+	const userId = await getProfile(api).then((profile) => profile.id);
+	return api.clubs[":clubId"].members[":userId"]
+		.$get({ param: { clubId, userId: `${userId}` } })
+		.then((response) =>
+			response.status === 200
+				? response.json().then((json) => json.data.role === "ADMIN")
+				: false,
+		);
+};
+
 export const getEscalationRequests = (api: API) =>
 	api["escalation-requests"]
 		.$get({ query: { status: "PENDING" } })

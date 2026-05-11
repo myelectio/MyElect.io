@@ -1,9 +1,7 @@
 import { ElectionStatisticsView } from "@/components/election-statistics-view";
 import { StatisticsAccessDenied } from "@/components/statistics-access-denied";
-import { getElection } from "@/lib/api/endpoints";
+import { getElection, isClubAdminOf } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
-import { getServerAuth } from "@/lib/firebase/server-app";
-import { canManageElectionStatistics, getUserRoles } from "@/lib/roles";
 
 export default async function ElectionStatisticsPage({
 	params,
@@ -12,10 +10,9 @@ export default async function ElectionStatisticsPage({
 	const api = await getServerApi();
 	const election = await getElection(api, electionId);
 
-	const { currentUser } = await getServerAuth();
-	const userRoles = currentUser ? await getUserRoles(currentUser.uid) : [];
+	const canManageStatistics = await isClubAdminOf(api, `${election.clubId}`);
 
-	if (!canManageElectionStatistics(userRoles, `${election.clubId}`))
+	if (!canManageStatistics)
 		return <StatisticsAccessDenied backHref={`/elections/${electionId}`} />;
 
 	return (

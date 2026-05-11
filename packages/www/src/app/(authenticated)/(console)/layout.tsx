@@ -2,31 +2,20 @@ import type { CSSProperties } from "react";
 import { AppSidebar } from "@/components/app-sidebar";
 import { SiteHeader } from "@/components/site-header";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
-import { getClubs } from "@/lib/api/endpoints";
+import { getAdminClubs, getClubs, getProfile } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
-import { getServerAuth } from "@/lib/firebase/server-app";
-import { getUserRoles, isClubAdmin, isSuperAdmin } from "@/lib/roles";
 
 export default async function ConsoleLayout({ children }: LayoutProps<"/">) {
-	const { currentUser } = await getServerAuth();
-	const userRoles = currentUser ? await getUserRoles(currentUser.uid) : [];
-	const userIsSuperAdmin = isSuperAdmin(userRoles);
-	const userIsClubAdmin = isClubAdmin(userRoles);
+	const api = await getServerApi();
+	const userIsSuperAdmin = await getProfile(api).then(
+		(profile) => profile.isSuperAdmin,
+	);
+	const adminClubs = await getAdminClubs(api);
+	const userIsClubAdmin = adminClubs.length > 0;
 
-	let accessibleClubs: { id: number; name: string }[] = [];
-	if (userRoles.length > 0) {
-		const allClubs = await getClubs(await getServerApi());
-		const accessibleClubIds = new Set(
-			userRoles
-				.filter((r) => r.club_id !== null)
-				.map((r) => r.club_id as string),
-		);
-		accessibleClubs = userIsSuperAdmin
-			? allClubs.map((c) => ({ id: c.id, name: c.name }))
-			: allClubs
-					.filter((c) => accessibleClubIds.has(`${c.id}`))
-					.map((c) => ({ id: c.id, name: c.name }));
-	}
+	const accessibleClubs: { id: number; name: string }[] = userIsSuperAdmin
+		? (await getClubs(api)).map((c) => ({ id: c.id, name: c.name }))
+		: adminClubs;
 
 	return (
 		<SidebarProvider
