@@ -1,6 +1,5 @@
 import { IconArrowLeft } from "@tabler/icons-react";
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import { CandidateResultsChart } from "@/components/candidate-results-chart";
 import { Button } from "@/components/ui/button";
 import {
@@ -11,6 +10,7 @@ import {
 	CardTitle,
 } from "@/components/ui/card";
 import { results } from "@/data/results";
+import { getClub, getElection } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
 
 export async function ElectionResultView({
@@ -23,20 +23,8 @@ export async function ElectionResultView({
 	electionId: string;
 }) {
 	const api = await getServerApi();
-	const election = await api.elections[":electionId"]
-		.$get({
-			param: { electionId },
-		})
-		.then((response) =>
-			response.status === 200 ? response.json() : notFound(),
-		);
-	const club = await api.clubs[":clubId"]
-		.$get({
-			param: { clubId: `${election.clubId}` },
-		})
-		.then((response) =>
-			response.status === 200 ? response.json() : notFound(),
-		);
+	const election = await getElection(api, electionId);
+	const club = await getClub(api, `${election.clubId}`);
 	const result = results.find((item) => item.electionId === electionId);
 	const candidateCount =
 		result?.positions.reduce(

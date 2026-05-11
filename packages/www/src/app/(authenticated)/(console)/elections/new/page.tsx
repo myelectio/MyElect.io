@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import { createElection, getClubs } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
 import NewElectionClientPage from "./client-page";
 
@@ -10,11 +11,8 @@ const handleSubmit = async (json: {
 	"use server";
 
 	const api = await getServerApi();
-	const response = await api.elections.$post({ json });
-	if (response.status !== 201) throw new Error();
-	const body = await response.json();
-	console.log(body);
-	redirect(`/elections/${body.data.id}`);
+	const election = await createElection(api, json);
+	redirect(`/elections/${election.id}`);
 };
 
 export default async function NewElectionPage({
@@ -23,6 +21,7 @@ export default async function NewElectionPage({
 	const searchParams = await searchParamsPromise;
 	// biome-ignore lint/complexity/useLiteralKeys: ts(4111)
 	const defaultClubId = (searchParams["club"] as string | undefined) ?? null;
+	const clubs = await getClubs(await getServerApi());
 
 	return (
 		<div className="flex flex-col gap-y-4">
@@ -38,6 +37,7 @@ export default async function NewElectionPage({
 			<div className="flex flex-col gap-y-4">
 				<h4 className="text-xl font-semibold py-4">Election Details</h4>
 				<NewElectionClientPage
+					clubs={clubs}
 					defaultClubId={defaultClubId}
 					onSubmit={handleSubmit}
 				/>

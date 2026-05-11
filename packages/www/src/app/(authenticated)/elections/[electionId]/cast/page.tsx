@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import monashLogo from "@/assets/monash-logo-mono.svg";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { getElection } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
 import { CastClientPage } from "./client-page";
 
@@ -14,11 +15,7 @@ export default async function Page({
 	const api = await getServerApi();
 
 	const [election, positions, candidates] = await Promise.all([
-		api.elections[":electionId"]
-			.$get({ param: { electionId } })
-			.then((response) =>
-				response.status === 200 ? response.json() : notFound(),
-			),
+		getElection(api, electionId),
 		api.elections[":electionId"].positions
 			.$get({ param: { electionId } })
 			.then((response) =>

@@ -1,4 +1,5 @@
 import { ElectionsSection } from "@/app/(authenticated)/(console)/dashboard/elections-section";
+import { getClubs, getElections } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
 import ClubsSection from "./clubs-section";
 import StatisticsSection from "./statistics-section";
@@ -6,8 +7,8 @@ import StatisticsSection from "./statistics-section";
 export default async function DashboardPage() {
 	const api = await getServerApi();
 	const [clubs, elections] = await Promise.all([
-		api.clubs.$get().then((response) => response.json()),
-		api.elections.$get().then((response) => response.json()),
+		getClubs(api),
+		getElections(api),
 	]);
 
 	return (

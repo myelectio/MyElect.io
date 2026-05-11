@@ -1,9 +1,9 @@
 import type { ElectionStatus } from "@myelect.io/client";
 import { IconPlus } from "@tabler/icons-react";
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import ElectionCard from "@/components/election-card";
 import { Button } from "@/components/ui/button";
+import { getClub, getClubElections } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
 
 const statusOrder = ["ACTIVE", "PENDING", "ENDED"] satisfies ElectionStatus[];
@@ -19,16 +19,10 @@ export default async function ClubPage({
 }: PageProps<"/clubs/[clubId]/elections">) {
 	const { clubId } = await params;
 	const api = await getServerApi();
-	const [club, allElections] = await Promise.all([
-		api.clubs[":clubId"]
-			.$get({ param: { clubId: clubId } })
-			.then((response) =>
-				response.status === 200 ? response.json() : notFound(),
-			),
-		api.elections.$get().then((response) => response.json()),
+	const [club, clubElections] = await Promise.all([
+		getClub(api, clubId),
+		getClubElections(api, clubId),
 	]);
-
-	const clubElections = allElections.filter((e) => `${e.clubId}` === clubId);
 
 	const sections = statusOrder.map((status) => ({
 		title: sectionTitleMap[status],
