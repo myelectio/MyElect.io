@@ -66,11 +66,45 @@ export default function ElectionCard({ election }: ElectionCardProps) {
 			<CardFooter className="flex-col items-start gap-1.5 text-sm">
 				<div className="line-clamp-1 flex gap-2 font-medium">
 					<IconCalendar className="size-4" />
-					{election.startedAt}&endash;{election.endedAt}
+					{new Date(election.startedAt ?? "").toLocaleString(undefined, {
+						dateStyle: "full",
+						timeStyle: "short",
+					})}
+					{" to "}
+					{new Date(election.endedAt ?? "").toLocaleString(undefined, {
+						dateStyle: "full",
+						timeStyle: "short",
+					})}
 				</div>
 				<div className="line-clamp-1 flex gap-2 font-medium">
 					<IconClock12 className="size-4" />
-					%VOTING_ENDS_IN%
+					{(() => {
+						if (election.status === "ENDED") return "Closed";
+						const ref =
+							election.status === "PENDING"
+								? new Date(election.startedAt ?? "").getTime()
+								: new Date(election.endedAt ?? "").getTime();
+						const ms = ref - Date.now();
+						const days = Math.floor(ms / 86400000);
+						const hours = Math.floor((ms % 86400000) / 3600000);
+						const minutes = Math.floor((ms % 3600000) / 60000);
+						const seconds = Math.floor((ms % 60000) / 1000);
+						if (days > 0)
+							return election.status === "PENDING"
+								? `Opens in ${days} days`
+								: `${days} days remaining`;
+						if (hours > 0)
+							return election.status === "PENDING"
+								? `Opens in ${hours} hours`
+								: `${hours} hours remaining`;
+						if (minutes > 0)
+							return election.status === "PENDING"
+								? `Opens in ${minutes} minutes`
+								: `${minutes} minutes remaining`;
+						return election.status === "PENDING"
+							? `Opens in ${seconds} seconds`
+							: `${seconds} seconds remaining`;
+					})()}
 				</div>
 			</CardFooter>
 		</Card>
