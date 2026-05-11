@@ -62,6 +62,7 @@
 		"react": "^19.2.6",
 		"react-day-picker": "^10.0.0",
 		"react-dom": "^19.2.6",
+		"react-email": "^6.1.1",
 		"recharts": "3.8.1",
 		"server-only": "^0.0.1",
 		"shadcn": "^4.7.0",

@@ -6,10 +6,10 @@ import {
 	IconUsersGroup,
 } from "@tabler/icons-react";
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import ElectionCard from "@/components/election-card";
 import { ElectionInfoCard } from "@/components/election-information";
 import { Button } from "@/components/ui/button";
+import { getElection } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
 import { getServerAuth } from "@/lib/firebase/server-app";
 import { canManageElectionStatistics, getUserRoles } from "@/lib/roles";
@@ -19,11 +19,7 @@ export default async function VotingInformation({
 }: PageProps<"/elections/[electionId]">) {
 	const { electionId } = await params;
 	const api = await getServerApi();
-	const election = await api.elections[":electionId"]
-		.$get({ param: { electionId } })
-		.then((response) =>
-			response.status === 200 ? response.json() : notFound(),
-		);
+	const election = await getElection(api, electionId);
 	if (!election) throw new Error(); // TODO
 	const { currentUser } = await getServerAuth();
 	const userRoles = currentUser ? await getUserRoles(currentUser.uid) : [];

@@ -6,7 +6,6 @@ import {
 } from "@tabler/icons-react";
 import { refresh } from "next/cache";
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -16,6 +15,7 @@ import {
 	CardHeader,
 	CardTitle,
 } from "@/components/ui/card";
+import { getClub } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
 
 const toggleClubStatus = async (
@@ -42,11 +42,7 @@ export default async function SuperAdminClubPage({
 }: PageProps<"/clubs/[clubId]">) {
 	const { clubId } = await params;
 	const api = await getServerApi();
-	const club = await api.clubs[":clubId"]
-		.$get({ param: { clubId: clubId } })
-		.then((response) =>
-			response.status === 200 ? response.json() : notFound(),
-		);
+	const club = await getClub(api, clubId);
 
 	const clubAdmins = await api.clubs[":clubId"].members
 		.$get({ param: { clubId: clubId } })

@@ -7,7 +7,7 @@ import {
 	IconLock,
 	IconUsers,
 } from "@tabler/icons-react";
-import { AccessibilityIcon, CircleHelpIcon, CommandIcon } from "lucide-react";
+import { AccessibilityIcon, CommandIcon } from "lucide-react";
 import Link from "next/link";
 import type { ComponentProps } from "react";
 import { NavDocuments } from "@/components/nav-documents";
@@ -62,11 +62,6 @@ const data = {
 			title: "Accessibility",
 			url: "/accessibility",
 			icon: <AccessibilityIcon />,
-		},
-		{
-			title: "Get Help",
-			url: "/help",
-			icon: <CircleHelpIcon />,
 		},
 	],
 };

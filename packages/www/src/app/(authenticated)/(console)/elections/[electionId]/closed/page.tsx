@@ -6,9 +6,9 @@ import {
 	// IconTrophy,
 } from "@tabler/icons-react";
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { getClub, getElection } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
 import { getServerAuth } from "@/lib/firebase/server-app";
 import { canManageElectionStatistics, getUserRoles } from "@/lib/roles";
@@ -18,24 +18,8 @@ export default async function ElectionClosedPage({
 }: PageProps<"/elections/[electionId]/closed">) {
 	const { electionId } = await params;
 	const api = await getServerApi();
-	const election = await api.elections[":electionId"]
-		.$get({
-			param: {
-				electionId,
-			},
-		})
-		.then((response) =>
-			response.status === 200 ? response.json() : notFound(),
-		);
-	const club = await api.clubs[":clubId"]
-		.$get({
-			param: {
-				clubId: `${election.clubId}`,
-			},
-		})
-		.then((response) =>
-			response.status === 200 ? response.json() : notFound(),
-		);
+	const election = await getElection(api, electionId);
+	const club = await getClub(api, `${election.clubId}`);
 
 	const { currentUser } = await getServerAuth();
 	const userRoles = currentUser ? await getUserRoles(currentUser.uid) : [];

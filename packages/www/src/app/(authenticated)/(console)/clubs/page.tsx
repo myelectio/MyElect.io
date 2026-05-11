@@ -8,11 +8,12 @@ import {
 	CardHeader,
 	CardTitle,
 } from "@/components/ui/card";
+import { getClubs } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
 
 export default async function ClubManagementPage() {
 	const api = await getServerApi();
-	const clubs = await api.clubs.$get().then((response) => response.json());
+	const clubs = await getClubs(api);
 
 	return (
 		<div className="flex flex-col gap-y-8">

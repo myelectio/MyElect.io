@@ -52,7 +52,7 @@ export function NavUser() {
 							</>
 						) : (
 							<>
-								<Avatar className="size-8 rounded-lg grayscale">
+								<Avatar className="size-8 rounded-lg">
 									<AvatarImage src={profile.avatar} alt={profileName} />
 									<AvatarFallback className="rounded-lg">
 										{profileInitials}

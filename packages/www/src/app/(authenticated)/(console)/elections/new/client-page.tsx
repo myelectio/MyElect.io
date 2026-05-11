@@ -1,5 +1,6 @@
 "use client";
 
+import type { Club } from "@myelect.io/client";
 import { useForm } from "@tanstack/react-form";
 import { useMemo } from "react";
 import { Button } from "@/components/ui/button";
@@ -14,9 +15,9 @@ import {
 	SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import useClubs from "@/hooks/use-clubs";
 
 type Props = {
+	clubs: Club[];
 	defaultClubId?: string | null;
 	onSubmit: (formData: {
 		title: string;
@@ -26,6 +27,7 @@ type Props = {
 };
 
 export default function NewElectionClientPage({
+	clubs,
 	defaultClubId = null,
 	onSubmit,
 }: Props) {
@@ -41,7 +43,6 @@ export default function NewElectionClientPage({
 				clubId: parseInt(value.clubId, 10),
 			}),
 	});
-	const { data: clubs } = useClubs();
 	const clubIdItems = useMemo(
 		() =>
 			(clubs ?? []).map((club) => ({ label: club.name, value: `${club.id}` })),

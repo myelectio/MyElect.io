@@ -1,13 +1,12 @@
 import Link from "next/link";
 import ElectionCard from "@/components/election-card";
 import { Button } from "@/components/ui/button";
+import { getElections } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
 
 export default async function ElectionsPage() {
 	const api = await getServerApi();
-	const elections = await api.elections
-		.$get()
-		.then((response) => response.json());
+	const elections = await getElections(api);
 
 	return (
 		<div className="flex flex-col gap-y-8">
