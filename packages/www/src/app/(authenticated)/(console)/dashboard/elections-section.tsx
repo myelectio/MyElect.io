@@ -20,7 +20,7 @@ export function ElectionsSection({ elections }: { elections: Election[] }) {
 						Elections
 					</h3>
 					<p className="text-sm text-muted-foreground">
-						See all elections that you are participating in.
+						All active elections that you are participating in.
 					</p>
 				</div>
 				<Button
@@ -46,7 +46,7 @@ function ElectionCardCarousel({ elections }: { elections: Election[] }) {
 			<CarouselContent className="ml-4 mr-4">
 				{elections.map(
 					(election) =>
-						election.status !== "ENDED" && (
+						election.status === "ACTIVE" && (
 							<CarouselItem
 								className="basis-2/5 pl-0 min-w-65 grid"
 								key={election.id}
