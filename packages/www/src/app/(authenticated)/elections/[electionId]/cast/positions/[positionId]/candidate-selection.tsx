@@ -1,7 +1,8 @@
 "use client";
 
-import type { VotingMethod } from "@myelect.io/client";
-import { useState } from "react";
+import type { ElectionCandidate, VotingMethod } from "@myelect.io/client";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 import {
 	Accordion,
 	AccordionContent,
@@ -10,59 +11,64 @@ import {
 } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { useAnswer } from "../../form";
 
-export interface Candidate {
-	id: string;
-	name: string;
-	bio: string;
-}
+type CandidateWithName = ElectionCandidate & { name: string };
+type CandidateId = ElectionCandidate["userId"];
 
 interface CandidateSelectionProps {
-	candidates: Candidate[];
+	positionId: number;
+	candidates: CandidateWithName[];
 	votingMethod: VotingMethod;
-	onConfirm?: (vote: string | string[]) => void;
-	initialSelected?: string;
-	initialPreferences?: string[];
+	nextHref: string;
+	positionIndex: number;
+	totalPositions: number;
 }
 
 export function CandidateSelection({
+	positionId,
 	candidates,
 	votingMethod,
-	onConfirm,
-	initialSelected,
-	initialPreferences,
+	nextHref,
+	positionIndex,
+	totalPositions,
 }: CandidateSelectionProps) {
-	// Single choice
-	const [selected, setSelected] = useState<string | null>(
-		initialSelected ?? null,
-	);
-	// Preferential
-	const [preferences, setPreferences] = useState<string[]>(
-		initialPreferences ?? [],
-	);
+	const router = useRouter();
+	const { answers, setPositionAnswers } = useAnswer();
 
-	function handleSingleSelect(code: string) {
-		setSelected((prev) => (prev === code ? null : code));
+	const existingForPosition = answers
+		.filter((a) => a.positionId === positionId)
+		.map((a) => a.candidateId as CandidateId);
+
+	const [selected, setSelected] = useState<CandidateId[]>(existingForPosition);
+
+	// Sync when context changes (e.g. navigating back)
+	useEffect(() => {
+		const current = answers
+			.filter((a) => a.positionId === positionId)
+			.map((a) => a.candidateId as CandidateId);
+		setSelected(current);
+	}, [positionId, answers]);
+
+	function handleSingleSelect(id: CandidateId) {
+		setSelected((prev) => (prev.includes(id) ? [] : [id]));
 	}
 
-	function handlePreferentialPress(code: string) {
-		setPreferences((prev) => {
-			const idx = prev.indexOf(code);
-			if (idx !== -1) return prev.filter((c) => c !== code);
-			return [...prev, code];
-		});
+	function handlePreferentialPress(id: CandidateId) {
+		setSelected((prev) =>
+			prev.includes(id) ? prev.filter((c) => c !== id) : [...prev, id],
+		);
 	}
 
 	function handleConfirm() {
-		if (votingMethod === "PLURALITY" && selected) onConfirm?.(selected);
-		if (votingMethod === "PREFERENTIAL" && preferences.length > 0)
-			onConfirm?.(preferences);
+		if (!selected.length) return;
+		setPositionAnswers(positionId, selected as number[]);
+		router.push(nextHref);
 	}
 
-	// Summary bar text
 	function renderSummary() {
 		if (votingMethod === "PLURALITY") {
-			const candidate = candidates.find((c) => c.id === selected);
+			const candidate = candidates.find((c) => c.userId === selected[0]);
 			return candidate ? (
 				<>
 					You will cast your vote for{" "}
@@ -75,15 +81,14 @@ export function CandidateSelection({
 			);
 		}
 
-		// Preferential
-		if (!preferences[0]) return "Select candidates in your order of preference";
-		const first = candidates.find((c) => c.id === preferences[0]);
-		const allRanked = preferences.length === candidates.length;
+		if (!selected[0]) return "Select candidates in your order of preference";
+		const first = candidates.find((c) => c.userId === selected[0]);
+		const allRanked = selected.length === candidates.length;
 		return (
 			<>
 				You have ranked{" "}
 				<strong className="font-semibold text-foreground">
-					{allRanked ? "all" : preferences.length} of {candidates.length}
+					{allRanked ? "all" : selected.length} of {candidates.length}
 				</strong>{" "}
 				candidates. First preference:{" "}
 				<strong className="font-semibold text-foreground">{first?.name}</strong>
@@ -91,8 +96,7 @@ export function CandidateSelection({
 		);
 	}
 
-	const canConfirm =
-		votingMethod === "PLURALITY" ? !!selected : preferences.length > 0;
+	const canConfirm = selected.length > 0;
 
 	return (
 		<>
@@ -100,29 +104,28 @@ export function CandidateSelection({
 				<Accordion className="w-full">
 					{candidates.map((candidate) => {
 						const isSelected =
-							votingMethod === "PLURALITY" && selected === candidate.id;
+							votingMethod === "PLURALITY" && selected[0] === candidate.userId;
 						const rank =
 							votingMethod === "PREFERENTIAL"
-								? preferences.indexOf(candidate.id) + 1 || null
+								? selected.indexOf(candidate.userId) + 1 || null
 								: null;
 						const isRanked = rank !== null;
 						const isHighlighted = isSelected || isRanked;
 
 						return (
 							<div
-								key={candidate.id}
+								key={candidate.userId}
 								className={cn(
 									"px-4 mb-4 last:mb-0 rounded-lg border bg-card flex items-start gap-4",
 									isHighlighted && "border-primary",
 								)}
 							>
-								{/* Single: radio-style circle | Preferential: rank number button */}
 								<button
 									type="button"
 									onClick={() =>
 										votingMethod === "PLURALITY"
-											? handleSingleSelect(candidate.id)
-											: handlePreferentialPress(candidate.id)
+											? handleSingleSelect(candidate.userId)
+											: handlePreferentialPress(candidate.userId)
 									}
 									className={cn(
 										"mt-3 w-8 h-8 rounded-full border-2 text-xs font-bold flex items-center justify-center shrink-0 transition-colors",
@@ -138,7 +141,6 @@ export function CandidateSelection({
 												: `Set next preference for ${candidate.name}`
 									}
 								>
-									{/* Single: dot when selected | Preferential: rank number */}
 									{votingMethod === "PLURALITY" ? (
 										isSelected ? (
 											<span className="w-2 h-2 rounded-full bg-white block" />
@@ -148,7 +150,10 @@ export function CandidateSelection({
 									) : null}
 								</button>
 
-								<AccordionItem value={candidate.id} className="w-full my-2">
+								<AccordionItem
+									value={`${candidate.userId}`}
+									className="w-full my-2"
+								>
 									<div className="flex items-center">
 										<span
 											className={cn(
@@ -160,7 +165,7 @@ export function CandidateSelection({
 										</span>
 										<AccordionTrigger />
 									</div>
-									<AccordionContent>{candidate.bio}</AccordionContent>
+									<AccordionContent>{candidate.manifesto}</AccordionContent>
 								</AccordionItem>
 							</div>
 						);
@@ -168,16 +173,12 @@ export function CandidateSelection({
 				</Accordion>
 			</div>
 
-			{/* Sticky confirmation bar */}
 			<div className="border-t bg-muted pt-4 pb-8 flex items-center justify-between fixed w-full lg:sticky bottom-0">
 				<p className="text-sm text-muted-foreground pr-8">{renderSummary()}</p>
 				<Button disabled={!canConfirm} onClick={handleConfirm}>
-					Confirm vote
+					{positionIndex + 1 < totalPositions ? "Next" : "Review"}
 				</Button>
 			</div>
 		</>
 	);
 }
-
-export { candidates } from "@/data/candidates";
-export { VotingMethod } from "@/model/schema";
