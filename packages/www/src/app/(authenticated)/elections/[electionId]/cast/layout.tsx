@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Badge } from "@/components/ui/badge";
 import { getClub, getElection } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
+import { AnswerProvider } from "./form";
 
 export default async ({
 	params,
@@ -56,7 +57,7 @@ export default async ({
 				</div>
 			</div>
 			<div className="bg-muted dark:brightness-[0.2] dark:grayscale overflow-y-auto px-8">
-				{children}
+				<AnswerProvider>{children}</AnswerProvider>
 			</div>
 		</div>
 	);

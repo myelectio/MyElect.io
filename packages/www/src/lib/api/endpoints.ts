@@ -50,6 +50,37 @@ export const getElection = (api: API, electionId: string) =>
 		)
 		.then((json) => json.data);
 
+export const getElectionPositions = (api: API, electionId: string) =>
+	api.elections[":electionId"].positions
+		.$get({ param: { electionId } })
+		.then((response) =>
+			response.status === 200 ? response.json() : notFound(),
+		);
+
+export const getElectionPosition = (
+	api: API,
+	electionId: string,
+	positionId: string,
+) =>
+	api.elections[":electionId"].positions
+		.$get({ param: { electionId } })
+		.then((response) =>
+			response.status === 200 ? response.json() : notFound(),
+		)
+		.then((positions) => positions.find((p) => `${p.id}` === `${positionId}`))
+		.then((position) => position ?? notFound());
+
+export const getElectionCandidates = (
+	api: API,
+	electionId: string,
+	positionId: string,
+) =>
+	api.elections[":electionId"].positions[":positionId"].candidates
+		.$get({ param: { electionId, positionId } })
+		.then((response) =>
+			response.status === 200 ? response.json() : notFound(),
+		);
+
 export const getProfile = (api: API) =>
 	api.settings.profile
 		.$get()
