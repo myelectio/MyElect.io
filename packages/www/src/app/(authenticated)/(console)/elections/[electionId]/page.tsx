@@ -3,7 +3,6 @@ import {
 	IconFileCheck,
 	IconGraph,
 	IconTrophy,
-	IconUsersGroup,
 } from "@tabler/icons-react";
 import Link from "next/link";
 import ElectionCard from "@/components/election-card";
@@ -27,13 +26,6 @@ export default async function VotingInformation({
 			<div className="flex flex-row items-center justify-between">
 				<h2 className="text-3xl font-semibold tracking-tight">Election</h2>
 				<div className="flex flex-row gap-2">
-					<Button
-						variant="outline"
-						nativeButton={false}
-						render={<Link href={`/elections/${electionId}/voters`} />}
-					>
-						<IconUsersGroup /> See voters
-					</Button>
 					<Button
 						variant="outline"
 						nativeButton={false}
