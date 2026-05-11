@@ -1,11 +1,33 @@
 "use client";
 
 import type { Club } from "@myelect.io/client";
+import { IconCalendar } from "@tabler/icons-react";
 import { useForm } from "@tanstack/react-form";
-import { useMemo } from "react";
+import { format } from "date-fns";
+import Link from "next/link";
+import { useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
+import { Calendar } from "@/components/ui/calendar";
+import {
+	Card,
+	CardContent,
+	CardDescription,
+	CardFooter,
+	CardHeader,
+	CardTitle,
+} from "@/components/ui/card";
+import {
+	Field,
+	FieldDescription,
+	FieldGroup,
+	FieldLabel,
+} from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import {
+	Popover,
+	PopoverContent,
+	PopoverTrigger,
+} from "@/components/ui/popover";
 import {
 	Select,
 	SelectContent,
@@ -23,6 +45,8 @@ type Props = {
 		title: string;
 		description: string;
 		clubId: number;
+		startedAt?: string;
+		endedAt?: string;
 	}) => void;
 };
 
@@ -36,11 +60,16 @@ export default function NewElectionClientPage({
 			title: "",
 			description: "",
 			clubId: defaultClubId ?? "",
+			startedAt: "",
+			endedAt: "",
 		},
 		onSubmit: ({ value }) =>
 			onSubmit({
-				...value,
+				title: value.title,
+				description: value.description,
 				clubId: parseInt(value.clubId, 10),
+				...(value.startedAt ? { startedAt: value.startedAt } : {}),
+				...(value.endedAt ? { endedAt: value.endedAt } : {}),
 			}),
 	});
 	const clubIdItems = useMemo(
@@ -51,198 +80,183 @@ export default function NewElectionClientPage({
 
 	return (
 		<form action={() => form.handleSubmit()}>
-			<form.Field name="clubId">
-				{(field) => (
-					<Field>
-						<FieldLabel htmlFor={field.name}>Club</FieldLabel>
-						<Select
-							items={clubIdItems}
-							value={field.state.value || null}
-							onValueChange={(value) => field.handleChange(value ?? "")}
-						>
-							<SelectTrigger>
-								<SelectValue />
-							</SelectTrigger>
-							<SelectContent>
-								<SelectGroup>
-									{clubIdItems.map((item) => (
-										<SelectItem key={item.value} value={item.value}>
-											{item.label}
-										</SelectItem>
-									))}
-								</SelectGroup>
-							</SelectContent>
-						</Select>
-					</Field>
-				)}
-			</form.Field>
+			<Card>
+				<CardHeader>
+					<CardTitle>Election Details</CardTitle>
+					<CardDescription>
+						The club, name, description, and schedule for this election.
+					</CardDescription>
+				</CardHeader>
+				<CardContent>
+					<FieldGroup>
+						<form.Field name="clubId">
+							{(field) => (
+								<Field>
+									<FieldLabel htmlFor={field.name}>Club</FieldLabel>
+									<Select
+										items={clubIdItems}
+										value={field.state.value || null}
+										onValueChange={(value) => field.handleChange(value ?? "")}
+									>
+										<SelectTrigger>
+											<SelectValue placeholder="Select a club" />
+										</SelectTrigger>
+										<SelectContent>
+											<SelectGroup>
+												{clubIdItems.map((item) => (
+													<SelectItem key={item.value} value={item.value}>
+														{item.label}
+													</SelectItem>
+												))}
+											</SelectGroup>
+										</SelectContent>
+									</Select>
+									<FieldDescription>
+										The club this election belongs to.
+									</FieldDescription>
+								</Field>
+							)}
+						</form.Field>
 
-			<form.Field name="title">
-				{(field) => (
-					<Field>
-						<FieldLabel htmlFor={field.name}>Election Name</FieldLabel>
-						<Input
-							id={field.name}
-							name={field.name}
-							placeholder="e.g. 2026 Executive Election"
-							value={field.state.value}
-							onChange={(e) => field.handleChange(e.target.value)}
-						/>
-					</Field>
-				)}
-			</form.Field>
+						<form.Field name="title">
+							{(field) => (
+								<Field>
+									<FieldLabel htmlFor={field.name}>Election Name</FieldLabel>
+									<Input
+										id={field.name}
+										name={field.name}
+										placeholder="e.g. 2026 Executive Election"
+										value={field.state.value}
+										onChange={(e) => field.handleChange(e.target.value)}
+									/>
+								</Field>
+							)}
+						</form.Field>
 
-			<form.Field name="description">
-				{(field) => (
-					<Field className="mt-2">
-						<FieldLabel htmlFor={field.name}>Election Description</FieldLabel>
-						<Textarea
-							id={field.name}
-							name={field.name}
-							value={field.state.value}
-							onChange={(e) => field.handleChange(e.target.value)}
-						/>
-					</Field>
-				)}
-			</form.Field>
+						<form.Field name="description">
+							{(field) => (
+								<Field>
+									<FieldLabel htmlFor={field.name}>Description</FieldLabel>
+									<Textarea
+										id={field.name}
+										name={field.name}
+										placeholder="What is this election about?"
+										value={field.state.value}
+										onChange={(e) => field.handleChange(e.target.value)}
+									/>
+								</Field>
+							)}
+						</form.Field>
 
-			{/* <Field className="py-2">
-				<FieldLabel htmlFor="club">Club Name</FieldLabel>
-				<Input
-					id="club"
-					name="club"
-					value={club}
-					onChange={(e) => setClub(e.target.value)}
-					placeholder="e.g. Monash Computing Association"
-				/>
-			</Field>
+						<form.Field name="startedAt">
+							{(field) => (
+								<DateTimeField
+									label="Start"
+									value={field.state.value}
+									onChange={field.handleChange}
+								/>
+							)}
+						</form.Field>
 
-			<Field className="py-2">
-				<FieldLabel htmlFor="method">Election Method</FieldLabel>
-				<Select
-					items={items}
-					value={method}
-					onValueChange={(value) => setMethod(value ?? "")}
-				>
-					{" "}
-					<SelectTrigger>
-						<SelectValue placeholder="Select the method for this election" />
-					</SelectTrigger>
-					<SelectContent>
-						<SelectGroup>
-							{items.map((item) => (
-								<SelectItem key={item.value} value={item.value}>
-									{item.label}
-								</SelectItem>
-							))}
-						</SelectGroup>
-					</SelectContent>
-				</Select>
-			</Field> */}
-
-			{/* <FieldGroup className="flex-row py-2">
-				<Field>
-					<FieldLabel htmlFor="start-date">
-						Election Start Date and Time
-					</FieldLabel>
-					<Popover open={startDateOpen} onOpenChange={setStartDateOpen}>
-						<PopoverTrigger
-							render={
-								<Button
-									variant="outline"
-									id="start-date"
-									className="w-32 justify-between font-normal"
-								>
-									{startDate
-										? format(startDate, "PPPP", { locale: enAU })
-										: "Select date"}
-									<ChevronDownIcon data-icon="inline-end" />
-								</Button>
-							}
-						/>
-						<PopoverContent
-							className="w-auto overflow-hidden p-0"
-							align="start"
-						>
-							<Calendar
-								mode="single"
-								selected={startDate}
-								captionLayout="dropdown"
-								defaultMonth={startDate ?? new Date()}
-								onSelect={(date) => {
-									setStartDate(date);
-									setStartDateOpen(false);
-								}}
-							/>
-						</PopoverContent>
-					</Popover>
-				</Field>
-				<Field className="w-32">
-					<FieldLabel htmlFor="start-time">Time</FieldLabel>
-					<Input
-						type="time"
-						id="start-time"
-						step="1"
-						value={startTime}
-						onChange={(e) => setStartTime(e.target.value)}
-						className="appearance-none bg-background [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-calendar-picker-indicator]:appearance-none"
-					/>
-				</Field>
-			</FieldGroup>
-
-			<FieldGroup className="flex-row py-2">
-				<Field>
-					<FieldLabel htmlFor="end-date">Election End Date and Time</FieldLabel>
-					<Popover open={endDateOpen} onOpenChange={setEndDateOpen}>
-						<PopoverTrigger
-							render={
-								<Button
-									variant="outline"
-									id="end-date"
-									className="w-32 justify-between font-normal"
-								>
-									{endDate
-										? format(endDate, "PPPP", { locale: enAU })
-										: "Select date"}
-									<ChevronDownIcon data-icon="inline-end" />
-								</Button>
-							}
-						/>
-						<PopoverContent
-							className="w-auto overflow-hidden p-0"
-							align="start"
-						>
-							<Calendar
-								mode="single"
-								selected={endDate}
-								captionLayout="dropdown"
-								defaultMonth={endDate ?? new Date()}
-								onSelect={(date) => {
-									setEndDate(date);
-									setEndDateOpen(false);
-								}}
-							/>
-						</PopoverContent>
-					</Popover>
-				</Field>
-				<Field className="w-32">
-					<FieldLabel htmlFor="end-time">Time</FieldLabel>
-					<Input
-						type="time"
-						id="end-time"
-						step="1"
-						value={endTime}
-						onChange={(e) => setEndTime(e.target.value)}
-						className="appearance-none bg-background [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-calendar-picker-indicator]:appearance-none"
-					/>
-				</Field>
-			</FieldGroup> */}
-
-			<FieldGroup>
-				<Field orientation="horizontal">
-					<Button type="submit">Create election</Button>
-				</Field>
-			</FieldGroup>
+						<form.Field name="endedAt">
+							{(field) => (
+								<DateTimeField
+									label="End"
+									value={field.state.value}
+									onChange={field.handleChange}
+								/>
+							)}
+						</form.Field>
+					</FieldGroup>
+				</CardContent>
+				<CardFooter className="justify-end gap-2">
+					<Button
+						variant="outline"
+						type="button"
+						nativeButton={false}
+						render={<Link href="/elections" />}
+					>
+						Cancel
+					</Button>
+					<Button type="submit">Create Election</Button>
+				</CardFooter>
+			</Card>
 		</form>
+	);
+}
+
+function DateTimeField({
+	label,
+	value,
+	onChange,
+}: {
+	label: string;
+	value: string;
+	onChange: (next: string) => void;
+}) {
+	const [open, setOpen] = useState(false);
+	const current = value ? new Date(value) : undefined;
+	const timeValue = current ? format(current, "HH:mm") : "";
+
+	const setDate = (date: Date | undefined) => {
+		if (!date) {
+			onChange("");
+			return;
+		}
+		const base = current ?? new Date();
+		const next = new Date(date);
+		next.setHours(base.getHours(), base.getMinutes(), 0, 0);
+		onChange(next.toISOString());
+	};
+
+	const setTime = (time: string) => {
+		const parts = time.split(":");
+		const h = parseInt(parts[0] ?? "", 10);
+		const m = parseInt(parts[1] ?? "", 10);
+		if (!Number.isFinite(h) || !Number.isFinite(m)) return;
+		const next = current ? new Date(current) : new Date();
+		next.setHours(h, m, 0, 0);
+		onChange(next.toISOString());
+	};
+
+	return (
+		<Field>
+			<FieldLabel>{label}</FieldLabel>
+			<FieldGroup className="flex-row gap-2">
+				<Popover open={open} onOpenChange={setOpen}>
+					<PopoverTrigger
+						render={
+							<Button
+								variant="outline"
+								type="button"
+								className="flex-1 justify-start font-normal"
+							>
+								<IconCalendar />
+								{current ? format(current, "PPP") : `Pick a date`}
+							</Button>
+						}
+					/>
+					<PopoverContent className="w-auto overflow-hidden p-0" align="start">
+						<Calendar
+							mode="single"
+							selected={current}
+							defaultMonth={current ?? new Date()}
+							onSelect={(date) => {
+								setDate(date);
+								setOpen(false);
+							}}
+						/>
+					</PopoverContent>
+				</Popover>
+				<Input
+					type="time"
+					step={60}
+					value={timeValue}
+					onChange={(e) => setTime(e.target.value)}
+					className="w-32"
+				/>
+			</FieldGroup>
+			<FieldDescription>Leave blank to set later.</FieldDescription>
+		</Field>
 	);
 }

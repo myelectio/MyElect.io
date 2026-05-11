@@ -12,7 +12,7 @@ const handleSubmit = async (json: {
 
 	const api = await getServerApi();
 	const election = await createElection(api, json);
-	redirect(`/elections/${election.id}`);
+	redirect(`/elections/${election.id}/positions`);
 };
 
 export default async function NewElectionPage({
@@ -24,24 +24,22 @@ export default async function NewElectionPage({
 	const clubs = await getClubs(await getServerApi());
 
 	return (
-		<div className="flex flex-col gap-y-4">
+		<div className="mx-auto flex w-full max-w-2xl flex-col gap-y-6">
 			<div>
 				<h2 className="text-3xl font-semibold tracking-tight mb-2">
 					Create New Election
 				</h2>
 				<p className="text-sm text-muted-foreground">
-					Use the form below to create a new voting event for your organisation.
+					Fill in the details below to create a new voting event for your
+					organisation.
 				</p>
 			</div>
 
-			<div className="flex flex-col gap-y-4">
-				<h4 className="text-xl font-semibold py-4">Election Details</h4>
-				<NewElectionClientPage
-					clubs={clubs}
-					defaultClubId={defaultClubId}
-					onSubmit={handleSubmit}
-				/>
-			</div>
+			<NewElectionClientPage
+				clubs={clubs}
+				defaultClubId={defaultClubId}
+				onSubmit={handleSubmit}
+			/>
 		</div>
 	);
 }

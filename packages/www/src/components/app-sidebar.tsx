@@ -1,6 +1,8 @@
 "use client";
 
 import {
+	IconBuildingCommunity,
+	IconCirclePlus,
 	IconDashboard,
 	IconFileCheck,
 	IconListDetails,
@@ -66,9 +68,30 @@ const data = {
 	],
 };
 
-export function AppSidebar({ ...props }: ComponentProps<typeof Sidebar>) {
-	const isAdmin = true; // TODO
-	const isSuperAdmin = true; // TODO
+type AppSidebarProps = ComponentProps<typeof Sidebar> & {
+	isClubAdmin: boolean;
+	isSuperAdmin: boolean;
+	accessibleClubs: { id: number; name: string }[];
+};
+
+export function AppSidebar({
+	isClubAdmin,
+	isSuperAdmin,
+	accessibleClubs,
+	...props
+}: AppSidebarProps) {
+	const navClubAdmin = [
+		{
+			title: "Create New Election",
+			url: "/elections/new",
+			icon: <IconCirclePlus />,
+		},
+	];
+	const navYourClubs = accessibleClubs.map((club) => ({
+		title: club.name,
+		url: `/clubs/${club.id}`,
+		icon: <IconBuildingCommunity />,
+	}));
 	return (
 		<Sidebar collapsible="offcanvas" {...props}>
 			<SidebarHeader>
@@ -86,8 +109,14 @@ export function AppSidebar({ ...props }: ComponentProps<typeof Sidebar>) {
 			</SidebarHeader>
 			<SidebarContent>
 				<NavMain items={data.navMain} />
-				{!isAdmin && !isSuperAdmin && (
+				{!isClubAdmin && !isSuperAdmin && (
 					<NavDocuments items={data.navReqAccess} label="Access" />
+				)}
+				{(isClubAdmin || isSuperAdmin) && (
+					<NavDocuments items={navClubAdmin} label="Club Admin" />
+				)}
+				{navYourClubs.length > 0 && (
+					<NavDocuments items={navYourClubs} label="Your Clubs" />
 				)}
 				{isSuperAdmin && (
 					<NavDocuments items={data.navSuperAdmin} label="Super Admin" />
