@@ -13,8 +13,8 @@ import {
 import { VotingTimelineChart } from "@/components/voting-timeline-chart";
 import { getElectionStatistics } from "@/data/election-statistics";
 import { getTurnoutRate } from "@/data/results";
+import { getClub, getElection } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
-import { notFound } from "next/navigation";
 
 export async function ElectionStatisticsView({
 	backHref,
@@ -26,16 +26,8 @@ export async function ElectionStatisticsView({
 	electionId: string;
 }) {
 	const api = await getServerApi();
-	const election = await api.elections[":electionId"]
-		.$get({ param: { electionId } })
-		.then((response) =>
-			response.status === 200 ? response.json() : notFound(),
-		);
-	const club = await api.clubs[":clubId"]
-		.$get({ param: { clubId: `${election.clubId}` } })
-		.then((response) =>
-			response.status === 200 ? response.json() : notFound(),
-		);
+	const election = await getElection(api, electionId);
+	const club = await getClub(api, `${election.clubId}`);
 	const result = await getElectionStatistics(electionId);
 
 	const participationPct = result

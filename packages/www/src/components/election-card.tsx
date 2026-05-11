@@ -2,6 +2,9 @@
 
 import type { Election } from "@myelect.io/client";
 import { IconCalendar, IconClock12, IconClockCheck } from "@tabler/icons-react";
+import { useQuery } from "@tanstack/react-query";
+import getClientApi from "@/lib/api/client";
+import { getClub } from "@/lib/api/endpoints";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import { Badge } from "./ui/badge";
 import {
@@ -12,9 +15,6 @@ import {
 	CardHeader,
 	CardTitle,
 } from "./ui/card";
-import getClientApi from "@/lib/api/client";
-import { notFound } from "next/navigation";
-import { useQuery } from "@tanstack/react-query";
 
 type ElectionCardProps = {
 	election: Election;
@@ -25,11 +25,7 @@ export default function ElectionCard({ election }: ElectionCardProps) {
 		queryKey: ["clubs", election.clubId],
 		queryFn: async () => {
 			const api = await getClientApi();
-			const club = await api.clubs[":clubId"]
-				.$get({ param: { clubId: `${election.clubId}` } })
-				.then((response) =>
-					response.status === 200 ? response.json() : notFound(),
-				);
+			const club = await getClub(api, `${election.clubId}`);
 			return club;
 		},
 	});

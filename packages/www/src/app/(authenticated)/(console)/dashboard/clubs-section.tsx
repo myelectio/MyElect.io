@@ -10,16 +10,11 @@ import {
 	CardTitle,
 } from "@/components/ui/card";
 import getServerApi from "@/lib/api/server";
-import { notFound } from "next/navigation";
+import { getElections } from "@/lib/api/endpoints";
 
 export default async function ClubsSection({ clubs }: { clubs: Club[] }) {
 	const api = await getServerApi();
-	const elections = await api.elections
-		.$get()
-		.then((response) =>
-			response.status === 200 ? response.json() : notFound(),
-		);
-	<h2 className="text-xl font-semibold">Managed Clubs</h2>;
+	const elections = await getElections(api);
 	return (
 		<div>
 			<div className="flex mb-4">

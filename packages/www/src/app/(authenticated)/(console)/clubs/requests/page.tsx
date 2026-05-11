@@ -11,15 +11,11 @@ import {
 import { accessRequests } from "@/data/access-requests";
 import { users } from "@/data/users";
 import getServerApi from "@/lib/api/server";
-import { notFound } from "next/navigation";
+import { getClubs } from "@/lib/api/endpoints";
 
 export default async function ReviewRequestsPage() {
 	const api = await getServerApi();
-	const clubs = await api.clubs
-		.$get()
-		.then((response) =>
-			response.status === 200 ? response.json() : notFound(),
-		);
+	const clubs = await getClubs(api);
 	return (
 		<div className="flex flex-col gap-y-8">
 			{/* Heading */}
