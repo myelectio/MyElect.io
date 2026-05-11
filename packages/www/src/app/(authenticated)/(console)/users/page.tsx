@@ -8,7 +8,6 @@ import {
 	TableHeader,
 	TableRow,
 } from "@/components/ui/table";
-import { accessRequests } from "@/data/access-requests";
 import { getUsers } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
 
@@ -31,8 +30,8 @@ export default async function UserManagementPage() {
 			</div>
 
 			{/* Users */}
-			{accessRequests.length === 0 ? (
-				<p className="text-sm text-muted-foreground">No requests made yet.</p>
+			{users.length === 0 ? (
+				<p className="text-sm text-muted-foreground">No users available.</p>
 			) : (
 				<div className="overflow-hidden rounded-lg border">
 					<Table>

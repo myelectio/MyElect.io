@@ -17,6 +17,36 @@ export const getClub = (api: API, clubId: string) =>
 		)
 		.then((json) => json.data);
 
+export const getClubAdmins = (api: API, clubId: string) =>
+	api.clubs[":clubId"].members
+		.$get({ param: { clubId } })
+		.then((response) => response.json())
+		.then(({ data }) => data.filter((member) => member.role === "ADMIN"));
+
+export const getClubMembers = (api: API, clubId: string) =>
+	api.clubs[":clubId"].members
+		.$get({ param: { clubId } })
+		.then((response) => response.json())
+		.then(({ data }) => data.filter((member) => member.role === "MEMBER"));
+
+export const demoteClubAdmin = (api: API, clubId: string, userId: string) =>
+	api.clubs[":clubId"].members[":userId"]
+		.$patch({ param: { clubId, userId }, json: { role: "MEMBER" } })
+		.then((response) =>
+			response.status === 200 ? response.json() : Promise.reject(response),
+		);
+
+export const deleteClubMembership = (
+	api: API,
+	clubId: string,
+	userId: string,
+) =>
+	api.clubs[":clubId"].members[":userId"]
+		.$delete({ param: { clubId, userId } })
+		.then((response) =>
+			response.status === 200 ? response.json() : Promise.reject(response),
+		);
+
 export const getClubElections = (api: API, clubId: string) =>
 	api.elections
 		.$get({ query: { clubId } })

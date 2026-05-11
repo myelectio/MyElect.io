@@ -1,11 +1,14 @@
 import {
+	IconArrowBigDownLines,
 	IconEdit,
+	IconTrash,
 	IconUser,
 	IconUserOff,
 	IconUserPlus,
 } from "@tabler/icons-react";
 import { refresh } from "next/cache";
 import Link from "next/link";
+import { ConfirmationDialog } from "@/components/confirmation-dialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -15,7 +18,20 @@ import {
 	CardHeader,
 	CardTitle,
 } from "@/components/ui/card";
-import { getClub } from "@/lib/api/endpoints";
+import {
+	Table,
+	TableBody,
+	TableCell,
+	TableHead,
+	TableHeader,
+	TableRow,
+} from "@/components/ui/table";
+import {
+	demoteClubAdmin,
+	getClub,
+	getClubAdmins,
+	getClubMembers,
+} from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
 
 const toggleClubStatus = async (
@@ -37,17 +53,23 @@ const toggleClubStatus = async (
 	refresh();
 };
 
+const toggleClubAdminRole = async (clubId: string, userId: number) => {
+	"use server";
+
+	const api = await getServerApi();
+	await demoteClubAdmin(api, `${clubId}`, `${userId}`);
+
+	refresh();
+};
+
 export default async function SuperAdminClubPage({
 	params,
 }: PageProps<"/clubs/[clubId]">) {
 	const { clubId } = await params;
 	const api = await getServerApi();
 	const club = await getClub(api, clubId);
-
-	const clubAdmins = await api.clubs[":clubId"].members
-		.$get({ param: { clubId: clubId } })
-		.then((response) => response.json())
-		.then(({ data }) => data.filter((member) => member.role === "ADMIN"));
+	const clubAdmins = await getClubAdmins(api, clubId);
+	const clubMembers = await getClubMembers(api, clubId);
 
 	const handleActivate = toggleClubStatus.bind(
 		undefined,
@@ -76,7 +98,7 @@ export default async function SuperAdminClubPage({
 						nativeButton={false}
 						render={<Link href={`/clubs/${clubId}/edit`} />}
 					>
-						<IconEdit className="size-4 mr-1" /> Edit Club
+						<IconEdit className="size-4 mr-1" /> Edit club
 					</Button>
 					{club.status === "ACTIVE" ? (
 						<form action={handleDeactivate}>
@@ -87,7 +109,7 @@ export default async function SuperAdminClubPage({
 						</form>
 					) : (
 						<form action={handleActivate}>
-							<Button type="submit" variant="destructive">
+							<Button type="submit">
 								<IconUser className="size-4 mr-1" />
 								Activate
 							</Button>
@@ -133,7 +155,7 @@ export default async function SuperAdminClubPage({
 						nativeButton={false}
 						render={<Link href={`/clubs/${clubId}/admins/new`} />}
 					>
-						<IconUserPlus className="size-4 mr-1" /> Add Admin
+						<IconUserPlus className="size-4 mr-1" /> Add admin
 					</Button>
 				</div>
 
@@ -153,14 +175,77 @@ export default async function SuperAdminClubPage({
 										<CardDescription>{admin.user.email}</CardDescription>
 									</div>
 									<div className="flex items-center gap-2">
-										<Badge variant="outline">{admin.role}</Badge>
-										<Button variant="destructive">
-											<IconUserOff className="size-4" />
-										</Button>
+										<form>
+											<ConfirmationDialog
+												title={`Demote ${admin.user.firstName} ${admin.user.lastName} as admin of ${club.name}?`}
+												onConfirm={toggleClubAdminRole.bind(
+													undefined,
+													clubId,
+													admin.user.id,
+												)}
+											>
+												<Button size="sm" variant="destructive">
+													<IconArrowBigDownLines className="size-4" /> Demote as
+													admin
+												</Button>
+											</ConfirmationDialog>
+										</form>
 									</div>
 								</CardHeader>
 							</Card>
 						))}
+					</div>
+				)}
+			</div>
+
+			{/* Members */}
+			<div className="flex flex-col gap-y-4">
+				<div className="flex items-center justify-between">
+					<h3 className="text-xl font-semibold tracking-tight">Club Members</h3>
+					<Button
+						nativeButton={false}
+						render={<Link href={`/clubs/${clubId}/members/new`} />}
+					>
+						<IconUserPlus className="size-4 mr-1" /> Add member
+					</Button>
+				</div>
+				{clubMembers.length === 0 ? (
+					<p className="text-sm text-muted-foreground">No members available.</p>
+				) : (
+					<div className="overflow-hidden rounded-lg border">
+						<Table>
+							<TableHeader className="sticky top-0 z-10 bg-muted">
+								<TableRow>
+									<TableHead>No</TableHead>
+									<TableHead>Name</TableHead>
+									<TableHead>Email Address</TableHead>
+									<TableHead className="w-px whitespace-nowrap">
+										Action
+									</TableHead>
+								</TableRow>
+							</TableHeader>
+							<TableBody className="**:data-[slot=table-cell]:first:w-8">
+								{clubMembers.map((clubMember, index) => {
+									return (
+										<TableRow key={clubMember.user.email}>
+											<TableCell className="font-medium">{index + 1}</TableCell>
+											<TableCell className="font-medium">
+												{clubMember.user.firstName} {clubMember.user.lastName}
+											</TableCell>
+											<TableCell>{clubMember.user.email}</TableCell>
+											<TableCell className="w-px whitespace-nowrap">
+												<div className="flex gap-x-2">
+													<Button variant="destructive" size={"sm"}>
+														Delete
+														<IconTrash />
+													</Button>
+												</div>
+											</TableCell>
+										</TableRow>
+									);
+								})}
+							</TableBody>
+						</Table>
 					</div>
 				)}
 			</div>
