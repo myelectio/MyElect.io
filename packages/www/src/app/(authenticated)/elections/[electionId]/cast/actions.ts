@@ -11,11 +11,11 @@ export async function getVotingToken(
 	try {
 		const token = await requestVotingToken(api, electionId);
 		return { token };
-	} catch (status) {
-		if (status === 409)
-			return { error: "You have already voted in this election." };
-		if (status === 403) return { error: "You are not a member of this club." };
-		return { error: "The election is not currently active." };
+	} catch (err) {
+		const message =
+			(err as { message?: string })?.message ??
+			"Failed to request voting token.";
+		return { error: message };
 	}
 }
 
@@ -31,7 +31,6 @@ export async function submitBallot(
 			.slice(0, i)
 			.filter((x) => x.positionId === a.positionId);
 		return {
-			ballotId: 0,
 			positionId: a.positionId,
 			candidateId: a.candidateId,
 			preference: samePositionBefore.length + 1,

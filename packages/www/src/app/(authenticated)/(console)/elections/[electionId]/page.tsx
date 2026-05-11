@@ -2,6 +2,7 @@ import {
 	IconEdit,
 	IconFileCheck,
 	IconGraph,
+	IconShieldCheck,
 	IconTrophy,
 } from "@tabler/icons-react";
 import Link from "next/link";
@@ -51,6 +52,13 @@ export default async function VotingInformation({
 							<IconGraph /> See demographics
 						</Button>
 					)}
+					<Button
+						variant="outline"
+						nativeButton={false}
+						render={<Link href={`/elections/${electionId}/verify-ballot`} />}
+					>
+						<IconShieldCheck /> Verify ballot
+					</Button>
 					<Button
 						nativeButton={false}
 						render={<Link href={`/elections/${electionId}/cast`} />}
