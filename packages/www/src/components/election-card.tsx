@@ -3,7 +3,6 @@
 import type { Election } from "@myelect.io/client";
 import { IconCalendar, IconClock12, IconClockCheck } from "@tabler/icons-react";
 import { useQuery } from "@tanstack/react-query";
-import { format, formatDistanceToNowStrict } from "date-fns";
 import getClientApi from "@/lib/api/client";
 import { getClub } from "@/lib/api/endpoints";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
@@ -21,29 +20,6 @@ type ElectionCardProps = {
 	election: Election;
 };
 
-function formatDate(value: string | null | undefined) {
-	if (!value) return null;
-	const d = new Date(value);
-	if (Number.isNaN(d.getTime())) return null;
-	return format(d, "PPP p");
-}
-
-function timingLabel(election: Election) {
-	const now = new Date();
-	const start = election.startedAt ? new Date(election.startedAt) : null;
-	const end = election.endedAt ? new Date(election.endedAt) : null;
-	if (election.status === "ENDED" && end) {
-		return `Ended ${formatDistanceToNowStrict(end, { addSuffix: true })}`;
-	}
-	if (election.status === "ACTIVE" && end && end.getTime() > now.getTime()) {
-		return `Ends in ${formatDistanceToNowStrict(end)}`;
-	}
-	if (election.status === "PENDING" && start) {
-		return `Starts in ${formatDistanceToNowStrict(start)}`;
-	}
-	return null;
-}
-
 export default function ElectionCard({ election }: ElectionCardProps) {
 	const { data: club } = useQuery({
 		queryKey: ["clubs", election.clubId],
@@ -53,10 +29,6 @@ export default function ElectionCard({ election }: ElectionCardProps) {
 			return club;
 		},
 	});
-
-	const startLabel = formatDate(election.startedAt);
-	const endLabel = formatDate(election.endedAt);
-	const timing = timingLabel(election);
 
 	return (
 		<Card className="@container/card">
@@ -92,18 +64,48 @@ export default function ElectionCard({ election }: ElectionCardProps) {
 				</CardAction>
 			</CardHeader>
 			<CardFooter className="flex-col items-start gap-1.5 text-sm">
-				{(startLabel || endLabel) && (
-					<div className="line-clamp-1 flex gap-2 font-medium">
-						<IconCalendar className="size-4" />
-						{startLabel ?? "TBD"} – {endLabel ?? "TBD"}
-					</div>
-				)}
-				{timing && (
-					<div className="line-clamp-1 flex gap-2 font-medium">
-						<IconClock12 className="size-4" />
-						{timing}
-					</div>
-				)}
+				<div className="line-clamp-1 flex gap-2 font-medium">
+					<IconCalendar className="size-4" />
+					{new Date(election.startedAt ?? "").toLocaleString(undefined, {
+						dateStyle: "full",
+						timeStyle: "short",
+					})}
+					{" to "}
+					{new Date(election.endedAt ?? "").toLocaleString(undefined, {
+						dateStyle: "full",
+						timeStyle: "short",
+					})}
+				</div>
+				<div className="line-clamp-1 flex gap-2 font-medium">
+					<IconClock12 className="size-4" />
+					{(() => {
+						if (election.status === "ENDED") return "Closed";
+						const ref =
+							election.status === "PENDING"
+								? new Date(election.startedAt ?? "").getTime()
+								: new Date(election.endedAt ?? "").getTime();
+						const ms = ref - Date.now();
+						const days = Math.floor(ms / 86400000);
+						const hours = Math.floor((ms % 86400000) / 3600000);
+						const minutes = Math.floor((ms % 3600000) / 60000);
+						const seconds = Math.floor((ms % 60000) / 1000);
+						if (days > 0)
+							return election.status === "PENDING"
+								? `Opens in ${days} days`
+								: `${days} days remaining`;
+						if (hours > 0)
+							return election.status === "PENDING"
+								? `Opens in ${hours} hours`
+								: `${hours} hours remaining`;
+						if (minutes > 0)
+							return election.status === "PENDING"
+								? `Opens in ${minutes} minutes`
+								: `${minutes} minutes remaining`;
+						return election.status === "PENDING"
+							? `Opens in ${seconds} seconds`
+							: `${seconds} seconds remaining`;
+					})()}
+				</div>
 			</CardFooter>
 		</Card>
 	);
