@@ -93,6 +93,46 @@ export const createElection = (
 	return prod();
 };
 
+export const updateElection = (
+	api: API,
+	electionId: string,
+	json: Parameters<API["elections"][":electionId"]["$patch"]>[0]["json"],
+) => {
+	const prod = () =>
+		api.elections[":electionId"]
+			.$patch({ param: { electionId }, json })
+			.then((response) =>
+				response.status === 200
+					? response.json()
+					: Promise.reject(console.log(response)),
+			)
+			.then((json) => json.data);
+	if (isFixtureMode()) {
+		const store = getStore();
+		const election = store.elections.find((e) => `${e.id}` === electionId);
+		if (election) {
+			if (json.title !== undefined) election.title = json.title;
+			if (json.description !== undefined)
+				election.description = json.description;
+			if (json.startedAt !== undefined) {
+				election.startedAt =
+					typeof json.startedAt === "number"
+						? new Date(json.startedAt).toISOString()
+						: json.startedAt;
+			}
+			if (json.endedAt !== undefined) {
+				election.endedAt =
+					typeof json.endedAt === "number"
+						? new Date(json.endedAt).toISOString()
+						: json.endedAt;
+			}
+			election.updatedAt = new Date().toISOString();
+		}
+		return Promise.resolve(election) as ReturnType<typeof prod>;
+	}
+	return prod();
+};
+
 export const getElection = (api: API, electionId: string) => {
 	const prod = () =>
 		api.elections[":electionId"]

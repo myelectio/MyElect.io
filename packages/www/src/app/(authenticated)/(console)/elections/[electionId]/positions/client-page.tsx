@@ -94,7 +94,7 @@ export function PositionsListClientPage({
 							</Badge>
 						</CardAction>
 					</CardHeader>
-					<CardContent className="flex flex-col gap-y-3">
+					<CardContent className="flex flex-col gap-y-5">
 						{election.description ? (
 							<p className="text-sm">{election.description}</p>
 						) : (
@@ -103,37 +103,37 @@ export function PositionsListClientPage({
 							</p>
 						)}
 						<Separator />
-						<div className="grid grid-cols-2 gap-4 text-sm md:grid-cols-4">
+						<div className="grid grid-cols-2 gap-x-4 gap-y-5 text-sm md:grid-cols-4">
 							<div>
-								<p className="text-xs text-muted-foreground">Start</p>
+								<p className="text-xs text-muted-foreground mb-1">Start</p>
 								<p className="font-medium">
 									{formatDateTime(election.startedAt)}
 								</p>
 							</div>
 							<div>
-								<p className="text-xs text-muted-foreground">End</p>
+								<p className="text-xs text-muted-foreground mb-1">End</p>
 								<p className="font-medium">
 									{formatDateTime(election.endedAt)}
 								</p>
 							</div>
 							<div>
-								<p className="text-xs text-muted-foreground">Positions</p>
+								<p className="text-xs text-muted-foreground mb-1">Positions</p>
 								<p className="font-medium">{positions.length}</p>
 							</div>
 							<div>
-								<p className="text-xs text-muted-foreground">Candidates</p>
+								<p className="text-xs text-muted-foreground mb-1">Candidates</p>
 								<p className="font-medium">{totalCandidates}</p>
 							</div>
 						</div>
 						{totalCandidates > 0 && (
 							<>
 								<Separator />
-								<div className="flex flex-col gap-y-3">
+								<div className="flex flex-col gap-y-4">
 									{positions
 										.filter((p) => p.candidates.length > 0)
 										.map((position) => (
 											<div key={position.id}>
-												<p className="text-xs text-muted-foreground mb-1">
+												<p className="text-xs text-muted-foreground mb-2">
 													{position.title}
 												</p>
 												<div className="flex flex-wrap gap-1.5">
