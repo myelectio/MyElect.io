@@ -9,18 +9,13 @@ import {
 	TableRow,
 } from "@/components/ui/table";
 import { accessRequests } from "@/data/access-requests";
-import { memberships } from "@/data/memberships";
-import { users } from "@/data/users";
+import { getUsers } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
-import { notFound } from "next/navigation";
 
 export default async function UserManagementPage() {
 	const api = await getServerApi();
-	const clubs = await api.clubs
-		.$get()
-		.then((response) =>
-			response.status === 200 ? response.json() : notFound(),
-		);
+	const users = await getUsers(api);
+
 	return (
 		<div className="flex flex-col gap-y-8">
 			{/* Heading */}
@@ -52,37 +47,28 @@ export default async function UserManagementPage() {
 						</TableHeader>
 						<TableBody className="**:data-[slot=table-cell]:first:w-8">
 							{users.map((user) => {
-								const adminEntries = memberships
-									.filter((a) => a.userId === user.id)
-									.map((a) => ({ clubId: a.clubId, role: "club-admin" }));
-								const memberEntries = memberships
-									.filter((m) => m.userId === user.id)
-									.map((m) => ({ clubId: m.clubId, role: "member" }));
-								const allEntries = [...adminEntries, ...memberEntries];
-
 								return (
 									<TableRow key={user.id}>
 										<TableCell className="font-medium">
 											{users.indexOf(user) + 1}
 										</TableCell>
-										<TableCell className="font-medium">{user.name}</TableCell>
+										<TableCell className="font-medium">
+											{user.firstName} {user.lastName}
+										</TableCell>
 										<TableCell>{user.email}</TableCell>
 										<TableCell>
-											{allEntries.length === 0 ? (
+											{!user.clubMemberships.length ? (
 												<span className="text-muted-foreground text-sm">-</span>
 											) : (
 												<div className="flex flex-col gap-y-0.5">
-													{allEntries.map((entry) => {
-														const club = clubs.find(
-															(c) => `${c.id}` === entry.clubId,
-														);
+													{user.clubMemberships.map((entry) => {
 														return (
 															<span
-																key={`${entry.clubId}-${entry.role}`}
+																key={`${entry.club.id}-${entry.role}`}
 																className="text-sm"
 															>
 																<span className="font-medium">
-																	{club?.shortName ?? entry.clubId}
+																	{entry.club.shortName}
 																</span>
 																<span className="text-muted-foreground">
 																	{" "}

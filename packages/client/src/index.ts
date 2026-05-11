@@ -2047,7 +2047,17 @@ type AppType = _$hono_hono_base0.HonoBase<
 								email: string;
 								firstName: string;
 								lastName: string;
-								isSuperAdmin: boolean;
+								clubMemberships: {
+									role: "MEMBER" | "ADMIN";
+									club: {
+										id: number & _$zod.$brand<"ClubId">;
+										name: string;
+										shortName: string;
+										category: string;
+										status: "ACTIVE" | "INACTIVE";
+										logoURL?: string | null | undefined;
+									};
+								}[];
 								courseCode?: string | null | undefined;
 								courseMode?: string | null | undefined;
 								courseLocation?: string | null | undefined;
@@ -2074,7 +2084,17 @@ type AppType = _$hono_hono_base0.HonoBase<
 										email: string;
 										firstName: string;
 										lastName: string;
-										isSuperAdmin: boolean;
+										clubMemberships: {
+											role: "MEMBER" | "ADMIN";
+											club: {
+												id: number & _$zod.$brand<"ClubId">;
+												name: string;
+												shortName: string;
+												category: string;
+												status: "ACTIVE" | "INACTIVE";
+												logoURL?: string | null | undefined;
+											};
+										}[];
 										courseCode?: string | null | undefined;
 										courseMode?: string | null | undefined;
 										courseLocation?: string | null | undefined;

@@ -49,3 +49,9 @@ export const getElection = (api: API, electionId: string) =>
 			response.status === 200 ? response.json() : notFound(),
 		)
 		.then((json) => json.data);
+
+export const getUsers = (api: API) =>
+	api.users
+		.$get()
+		.then((response) => response.json())
+		.then((json) => json.data);
