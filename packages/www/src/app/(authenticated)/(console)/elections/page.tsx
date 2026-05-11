@@ -1,3 +1,4 @@
+import { IconPlus } from "@tabler/icons-react";
 import Link from "next/link";
 import ElectionCard from "@/components/election-card";
 import { Button } from "@/components/ui/button";
@@ -21,6 +22,7 @@ export default async function ElectionsPage() {
 				</div>
 				<div>
 					<Button nativeButton={false} render={<Link href="/elections/new" />}>
+						<IconPlus />
 						Create election
 					</Button>
 				</div>

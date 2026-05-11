@@ -2,6 +2,7 @@
 
 import { IconSend } from "@tabler/icons-react";
 import { useForm } from "@tanstack/react-form";
+import { redirect } from "next/navigation";
 import { useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
@@ -42,14 +43,7 @@ export function RequestAccessClientPage({ onSubmit }: Props) {
 	});
 
 	if (submitted) {
-		return (
-			<div className="space-y-4">
-				<p className="text-sm text-muted-foreground">
-					Your access request has been submitted. A super admin will review and
-					approve your request shortly.
-				</p>
-			</div>
-		);
+		redirect("/requests");
 	}
 
 	return (
