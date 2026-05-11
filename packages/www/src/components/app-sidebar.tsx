@@ -122,7 +122,7 @@ export function AppSidebar({
 					<NavDocuments items={navClubAdmin} label="Club Admin" />
 				)}
 				{navYourClubs.length > 0 && (
-					<NavDocuments items={navYourClubs} label="Your Clubs" />
+					<NavDocuments items={navYourClubs} label="Managed Clubs" />
 				)}
 				{isSuperAdmin && (
 					<NavDocuments items={data.navSuperAdmin} label="Super Admin" />

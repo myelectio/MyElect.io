@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import { AppSidebar } from "@/components/app-sidebar";
 import { SiteHeader } from "@/components/site-header";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
-import { getAdminClubs, getClubs, getProfile } from "@/lib/api/endpoints";
+import { getAdminClubs, getProfile } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
 
 export default async function ConsoleLayout({ children }: LayoutProps<"/">) {
@@ -12,10 +12,6 @@ export default async function ConsoleLayout({ children }: LayoutProps<"/">) {
 	);
 	const adminClubs = await getAdminClubs(api);
 	const userIsClubAdmin = adminClubs.length > 0;
-
-	const accessibleClubs: { id: number; name: string }[] = userIsSuperAdmin
-		? (await getClubs(api)).map((c) => ({ id: c.id, name: c.name }))
-		: adminClubs;
 
 	return (
 		<SidebarProvider
@@ -30,7 +26,7 @@ export default async function ConsoleLayout({ children }: LayoutProps<"/">) {
 				variant="inset"
 				isClubAdmin={userIsClubAdmin}
 				isSuperAdmin={userIsSuperAdmin}
-				accessibleClubs={accessibleClubs}
+				accessibleClubs={adminClubs}
 			/>
 			<SidebarInset>
 				<SiteHeader />

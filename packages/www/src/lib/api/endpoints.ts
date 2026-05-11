@@ -4,84 +4,102 @@ import type getApi from "./internal";
 type API = ReturnType<typeof getApi>;
 
 export const getClubs = (api: API) =>
-  api.clubs
-    .$get()
-    .then((response) => response.json())
-    .then((json) => json.data);
+	api.clubs
+		.$get()
+		.then((response) => response.json())
+		.then((json) => json.data);
 
 export const getClub = (api: API, clubId: string) =>
-  api.clubs[":clubId"]
-    .$get({ param: { clubId } })
-    .then((response) => (response.status === 200 ? response.json() : notFound()))
-    .then((json) => json.data);
+	api.clubs[":clubId"]
+		.$get({ param: { clubId } })
+		.then((response) =>
+			response.status === 200 ? response.json() : notFound(),
+		)
+		.then((json) => json.data);
 
 export const getClubAdmins = (api: API, clubId: string) =>
-  api.clubs[":clubId"].members
-    .$get({ param: { clubId } })
-    .then((response) => response.json())
-    .then(({ data }) => data.filter((member) => member.role === "ADMIN"));
+	api.clubs[":clubId"].members
+		.$get({ param: { clubId } })
+		.then((response) => response.json())
+		.then(({ data }) => data.filter((member) => member.role === "ADMIN"));
 
 export const getClubMembers = (api: API, clubId: string) =>
-  api.clubs[":clubId"].members
-    .$get({ param: { clubId } })
-    .then((response) => response.json())
-    .then(({ data }) => data.filter((member) => member.role === "MEMBER"));
+	api.clubs[":clubId"].members
+		.$get({ param: { clubId } })
+		.then((response) => response.json())
+		.then(({ data }) => data.filter((member) => member.role === "MEMBER"));
 
 export const demoteClubAdmin = (api: API, clubId: string, userId: string) =>
-  api.clubs[":clubId"].members[":userId"]
-    .$patch({ param: { clubId, userId }, json: { role: "MEMBER" } })
-    .then((response) => (response.status === 200 ? response.json() : Promise.reject(response)));
+	api.clubs[":clubId"].members[":userId"]
+		.$patch({ param: { clubId, userId }, json: { role: "MEMBER" } })
+		.then((response) =>
+			response.status === 200 ? response.json() : Promise.reject(response),
+		);
 
-export const deleteClubMembership = (api: API, clubId: string, userId: string) =>
-  api.clubs[":clubId"].members[":userId"]
-    .$delete({ param: { clubId, userId } })
-    .then((response) => (response.status === 200 ? response.json() : Promise.reject(response)));
+export const deleteClubMembership = (
+	api: API,
+	clubId: string,
+	userId: string,
+) =>
+	api.clubs[":clubId"].members[":userId"]
+		.$delete({ param: { clubId, userId } })
+		.then((response) =>
+			response.status === 200 ? response.json() : Promise.reject(response),
+		);
 
 export const getClubElections = (api: API, clubId: string) =>
-  api.elections
-    .$get({ query: { clubId } })
-    .then((response) => response.json())
-    .then((json) => json.data);
+	api.elections
+		.$get({ query: { clubId } })
+		.then((response) => response.json())
+		.then((json) => json.data);
 
 export const getElections = (api: API) =>
-  api.elections
-    .$get({ query: {} })
-    .then((response) => response.json())
-    .then((json) => json.data);
+	api.elections
+		.$get({ query: {} })
+		.then((response) => response.json())
+		.then((json) => json.data);
 
 export const createElection = (
-  api: API,
-  electionInit: Parameters<API["elections"]["$post"]>[0]["json"],
+	api: API,
+	electionInit: Parameters<API["elections"]["$post"]>[0]["json"],
 ) =>
-  api.elections
-    .$post({ json: electionInit })
-    .then((response) =>
-      response.status === 201 ? response.json() : Promise.reject(console.log(response)),
-    )
-    .then((json) => json.data);
+	api.elections
+		.$post({ json: electionInit })
+		.then((response) =>
+			response.status === 201
+				? response.json()
+				: Promise.reject(console.log(response)),
+		)
+		.then((json) => json.data);
 
 export const updateElection = (
-  api: API,
-  electionId: string,
-  json: Parameters<API["elections"][":electionId"]["$patch"]>[0]["json"],
+	api: API,
+	electionId: string,
+	json: Parameters<API["elections"][":electionId"]["$patch"]>[0]["json"],
 ) =>
-  api.elections[":electionId"]
-    .$patch({ param: { electionId }, json })
-    .then((response) =>
-      response.status === 200 ? response.json() : Promise.reject(console.log(response)),
-    )
-    .then((json) => json.data);
+	api.elections[":electionId"]
+		.$patch({ param: { electionId }, json })
+		.then((response) =>
+			response.status === 200
+				? response.json()
+				: Promise.reject(console.log(response)),
+		)
+		.then((json) => json.data);
 
 export const getElection = (api: API, electionId: string) =>
-  api.elections[":electionId"]
-    .$get({ param: { electionId } })
-    .then((response) => (response.status === 200 ? response.json() : notFound()))
-    .then((json) => json.data);
+	api.elections[":electionId"]
+		.$get({ param: { electionId } })
+		.then((response) =>
+			response.status === 200 ? response.json() : notFound(),
+		)
+		.then((json) => json.data);
 
 export const getProfile = (api: API) =>
-  api.settings.profile
-    .$get()
-    .then((response) => (response.status === 200 ? response.json() : notFound()));
+	api.settings.profile
+		.$get()
+		.then((response) =>
+			response.status === 200 ? response.json() : notFound(),
+		);
 
 export const getAdminClubs = async (api: API) => {
 	const userId = await getProfile(api).then((profile) => profile.id);
@@ -118,99 +136,132 @@ export const isClubAdminOf = async (api: API, clubId: string) => {
 };
 
 export const getEscalationRequests = (api: API) =>
-  api["escalation-requests"]
-    .$get({ query: { status: "PENDING" } })
-    .then((response) => (response.status === 200 ? response.json() : notFound()))
-    .then((json) => json.data);
+	api["escalation-requests"]
+		.$get({ query: { status: "PENDING" } })
+		.then((response) =>
+			response.status === 200 ? response.json() : notFound(),
+		)
+		.then((json) => json.data);
 
 export const getPositions = (api: API, electionId: string) =>
-  api.elections[":electionId"].positions
-    .$get({ param: { electionId } })
-    .then((response) => (response.status === 200 ? response.json() : notFound()));
+	api.elections[":electionId"].positions
+		.$get({ param: { electionId } })
+		.then((response) =>
+			response.status === 200 ? response.json() : notFound(),
+		);
 
 export const createPosition = (
-  api: API,
-  electionId: string,
-  json: Parameters<API["elections"][":electionId"]["positions"]["$post"]>[0]["json"],
+	api: API,
+	electionId: string,
+	json: Parameters<
+		API["elections"][":electionId"]["positions"]["$post"]
+	>[0]["json"],
 ) =>
-  api.elections[":electionId"].positions
-    .$post({ param: { electionId }, json })
-    .then((response) =>
-      response.status === 201 ? response.json() : Promise.reject(console.log(response)),
-    )
-    .then((json) => json.data);
+	api.elections[":electionId"].positions
+		.$post({ param: { electionId }, json })
+		.then((response) =>
+			response.status === 201
+				? response.json()
+				: Promise.reject(console.log(response)),
+		)
+		.then((json) => json.data);
 
 export const updatePosition = (
-  api: API,
-  electionId: string,
-  positionId: string,
-  json: Parameters<
-    API["elections"][":electionId"]["positions"][":positionId"]["$patch"]
-  >[0]["json"],
+	api: API,
+	electionId: string,
+	positionId: string,
+	json: Parameters<
+		API["elections"][":electionId"]["positions"][":positionId"]["$patch"]
+	>[0]["json"],
 ) =>
-  api.elections[":electionId"].positions[":positionId"]
-    .$patch({ param: { electionId, positionId }, json })
-    .then((response) =>
-      response.status === 200 ? response.json() : Promise.reject(console.log(response)),
-    )
-    .then((json) => json.data);
+	api.elections[":electionId"].positions[":positionId"]
+		.$patch({ param: { electionId, positionId }, json })
+		.then((response) =>
+			response.status === 200
+				? response.json()
+				: Promise.reject(console.log(response)),
+		)
+		.then((json) => json.data);
 
-export const deletePosition = (api: API, electionId: string, positionId: string) =>
-  api.elections[":electionId"].positions[":positionId"]
-    .$delete({ param: { electionId, positionId } })
-    .then((response) =>
-      response.status === 200 ? response : Promise.reject(console.log(response)),
-    );
+export const deletePosition = (
+	api: API,
+	electionId: string,
+	positionId: string,
+) =>
+	api.elections[":electionId"].positions[":positionId"]
+		.$delete({ param: { electionId, positionId } })
+		.then((response) =>
+			response.status === 200
+				? response
+				: Promise.reject(console.log(response)),
+		);
 
-export const getCandidates = (api: API, electionId: string, positionId: string) =>
-  api.elections[":electionId"].positions[":positionId"].candidates
-    .$get({ param: { electionId, positionId } })
-    .then((response) => (response.status === 200 ? response.json() : notFound()));
+export const getCandidates = (
+	api: API,
+	electionId: string,
+	positionId: string,
+) =>
+	api.elections[":electionId"].positions[":positionId"].candidates
+		.$get({ param: { electionId, positionId } })
+		.then((response) =>
+			response.status === 200 ? response.json() : notFound(),
+		);
 export const createCandidate = (
-  api: API,
-  electionId: string,
-  positionId: string,
-  json: Parameters<
-    API["elections"][":electionId"]["positions"][":positionId"]["candidates"]["$post"]
-  >[0]["json"],
+	api: API,
+	electionId: string,
+	positionId: string,
+	json: Parameters<
+		API["elections"][":electionId"]["positions"][":positionId"]["candidates"]["$post"]
+	>[0]["json"],
 ) =>
-  api.elections[":electionId"].positions[":positionId"].candidates
-    .$post({ param: { electionId, positionId }, json })
-    .then((response) =>
-      response.status === 201 ? response.json() : Promise.reject(console.log(response)),
-    );
+	api.elections[":electionId"].positions[":positionId"].candidates
+		.$post({ param: { electionId, positionId }, json })
+		.then((response) =>
+			response.status === 201
+				? response.json()
+				: Promise.reject(console.log(response)),
+		);
 
 export const updateCandidate = (
-  api: API,
-  electionId: string,
-  positionId: string,
-  userId: string,
-  json: Parameters<
-    API["elections"][":electionId"]["positions"][":positionId"]["candidates"][":userId"]["$patch"]
-  >[0]["json"],
+	api: API,
+	electionId: string,
+	positionId: string,
+	userId: string,
+	json: Parameters<
+		API["elections"][":electionId"]["positions"][":positionId"]["candidates"][":userId"]["$patch"]
+	>[0]["json"],
 ) =>
-  api.elections[":electionId"].positions[":positionId"].candidates[":userId"]
-    .$patch({ param: { electionId, positionId, userId }, json })
-    .then((response) =>
-      response.status === 200 ? response.json() : Promise.reject(console.log(response)),
-    )
-    .then((json) => json.data);
+	api.elections[":electionId"].positions[":positionId"].candidates[":userId"]
+		.$patch({ param: { electionId, positionId, userId }, json })
+		.then((response) =>
+			response.status === 200
+				? response.json()
+				: Promise.reject(console.log(response)),
+		)
+		.then((json) => json.data);
 
-export const deleteCandidate = (api: API, electionId: string, positionId: string, userId: string) =>
-  api.elections[":electionId"].positions[":positionId"].candidates[":userId"]
-    .$delete({ param: { electionId, positionId, userId } })
-    .then((response) =>
-      response.status === 200 ? response.json() : Promise.reject(console.log(response)),
-    );
+export const deleteCandidate = (
+	api: API,
+	electionId: string,
+	positionId: string,
+	userId: string,
+) =>
+	api.elections[":electionId"].positions[":positionId"].candidates[":userId"]
+		.$delete({ param: { electionId, positionId, userId } })
+		.then((response) =>
+			response.status === 200
+				? response.json()
+				: Promise.reject(console.log(response)),
+		);
 
 export const getUsers = (api: API) =>
-  api.users
-    .$get()
-    .then((response) => response.json())
-    .then((json) => json.data);
+	api.users
+		.$get()
+		.then((response) => response.json())
+		.then((json) => json.data);
 
 export const getNotifications = (api: API) =>
-  api.notifications
-    .$get({ query: {} })
-    .then((response) => response.json())
-    .then((json) => json.data);
+	api.notifications
+		.$get({ query: {} })
+		.then((response) => response.json())
+		.then((json) => json.data);
