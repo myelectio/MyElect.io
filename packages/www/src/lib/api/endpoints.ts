@@ -29,6 +29,14 @@ export const getClubMembers = (api: API, clubId: string) =>
 		.then((response) => response.json())
 		.then(({ data }) => data.filter((member) => member.role === "MEMBER"));
 
+export const getClubMembership = (api: API, clubId: string, userId: string) =>
+	api.clubs[":clubId"].members[":userId"]
+		.$get({ param: { clubId, userId } })
+		.then((response) =>
+			response.status === 200 ? response.json() : notFound(),
+		)
+		.then((json) => json.data);
+
 export const demoteClubAdmin = (api: API, clubId: string, userId: string) =>
 	api.clubs[":clubId"].members[":userId"]
 		.$patch({ param: { clubId, userId }, json: { role: "MEMBER" } })
