@@ -5,9 +5,10 @@ import {
 	IconFileCheck,
 	IconListDetails,
 	IconLock,
+	IconNotification,
 	IconUsers,
 } from "@tabler/icons-react";
-import { AccessibilityIcon, CommandIcon } from "lucide-react";
+import { AccessibilityIcon, VoteIcon } from "lucide-react";
 import Link from "next/link";
 import type { ComponentProps } from "react";
 import { NavDocuments } from "@/components/nav-documents";
@@ -36,6 +37,11 @@ const data = {
 			title: "Elections",
 			url: "/elections",
 			icon: <IconFileCheck />,
+		},
+		{
+			title: "Notifications",
+			url: "/notifications",
+			icon: <IconNotification />,
 		},
 	],
 	navReqAccess: [
@@ -78,7 +84,7 @@ export function AppSidebar({ ...props }: ComponentProps<typeof Sidebar>) {
 							className="data-[slot=sidebar-menu-button]:p-1.5!"
 							render={<Link href="/" />}
 						>
-							<CommandIcon className="size-5!" />
+							<VoteIcon className="size-5!" />
 							<span className="text-base font-semibold">{APP_NAME}</span>
 						</SidebarMenuButton>
 					</SidebarMenuItem>

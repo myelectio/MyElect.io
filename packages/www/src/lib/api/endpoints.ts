@@ -100,3 +100,9 @@ export const getUsers = (api: API) =>
 		.$get()
 		.then((response) => response.json())
 		.then((json) => json.data);
+
+export const getNotifications = (api: API) =>
+	api.notifications
+		.$get({ query: {} })
+		.then((response) => response.json())
+		.then((json) => json.data);
