@@ -31,6 +31,7 @@ import {
 	getClub,
 	getClubAdmins,
 	getClubMembers,
+	getProfile,
 } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
 
@@ -62,7 +63,7 @@ const toggleClubAdminRole = async (clubId: string, userId: number) => {
 	refresh();
 };
 
-export default async function SuperAdminClubPage({
+export default async function ClubDetailPage({
 	params,
 }: PageProps<"/clubs/[clubId]">) {
 	const { clubId } = await params;
@@ -70,6 +71,7 @@ export default async function SuperAdminClubPage({
 	const club = await getClub(api, clubId);
 	const clubAdmins = await getClubAdmins(api, clubId);
 	const clubMembers = await getClubMembers(api, clubId);
+	const profile = await getProfile(api);
 
 	const handleActivate = toggleClubStatus.bind(
 		undefined,
@@ -92,30 +94,32 @@ export default async function SuperAdminClubPage({
 					</h1>
 					<p className="text-sm text-muted-foreground">{club.name}</p>
 				</div>
-				<div className="flex gap-2">
-					<Button
-						variant="outline"
-						nativeButton={false}
-						render={<Link href={`/clubs/${clubId}/edit`} />}
-					>
-						<IconEdit className="size-4 mr-1" /> Edit club
-					</Button>
-					{club.status === "ACTIVE" ? (
-						<form action={handleDeactivate}>
-							<Button type="submit" variant="destructive">
-								<IconUserOff className="size-4 mr-1" />
-								Deactivate
-							</Button>
-						</form>
-					) : (
-						<form action={handleActivate}>
-							<Button type="submit">
-								<IconUser className="size-4 mr-1" />
-								Activate
-							</Button>
-						</form>
-					)}
-				</div>
+				{profile.isSuperAdmin && (
+					<div className="flex gap-2">
+						<Button
+							variant="outline"
+							nativeButton={false}
+							render={<Link href={`/clubs/${clubId}/edit`} />}
+						>
+							<IconEdit className="size-4 mr-1" /> Edit club
+						</Button>
+						{club.status === "ACTIVE" ? (
+							<form action={handleDeactivate}>
+								<Button type="submit" variant="destructive">
+									<IconUserOff className="size-4 mr-1" />
+									Deactivate
+								</Button>
+							</form>
+						) : (
+							<form action={handleActivate}>
+								<Button type="submit">
+									<IconUser className="size-4 mr-1" />
+									Activate
+								</Button>
+							</form>
+						)}
+					</div>
+				)}
 			</div>
 
 			{/* Club Info */}
@@ -151,12 +155,14 @@ export default async function SuperAdminClubPage({
 			<div className="flex flex-col gap-y-4">
 				<div className="flex items-center justify-between">
 					<h3 className="text-xl font-semibold tracking-tight">Club Admins</h3>
-					<Button
-						nativeButton={false}
-						render={<Link href={`/clubs/${clubId}/admins/new`} />}
-					>
-						<IconUserPlus className="size-4 mr-1" /> Add admin
-					</Button>
+					{profile.isSuperAdmin && (
+						<Button
+							nativeButton={false}
+							render={<Link href={`/clubs/${clubId}/admins/new`} />}
+						>
+							<IconUserPlus className="size-4 mr-1" /> Add admin
+						</Button>
+					)}
 				</div>
 
 				{!clubAdmins.length ? (
