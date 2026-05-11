@@ -8,10 +8,8 @@ import Link from "next/link";
 import ElectionCard from "@/components/election-card";
 import { ElectionInfoCard } from "@/components/election-information";
 import { Button } from "@/components/ui/button";
-import { getElection } from "@/lib/api/endpoints";
+import { getElection, isClubAdminOf } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
-import { getServerAuth } from "@/lib/firebase/server-app";
-import { canManageElectionStatistics, getUserRoles } from "@/lib/roles";
 
 export default async function VotingInformation({
 	params,
@@ -20,13 +18,8 @@ export default async function VotingInformation({
 	const api = await getServerApi();
 	const election = await getElection(api, electionId);
 	if (!election) throw new Error(); // TODO
-	const { currentUser } = await getServerAuth();
-	const userRoles = currentUser ? await getUserRoles(currentUser.uid) : [];
 	const electionEnded = election.status === "ENDED";
-	const canManageStatistics = canManageElectionStatistics(
-		userRoles,
-		`${election.clubId}`,
-	);
+	const canManageStatistics = await isClubAdminOf(api, `${election.clubId}`);
 
 	return (
 		<div className="flex flex-col gap-y-8">
