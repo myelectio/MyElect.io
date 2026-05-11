@@ -64,8 +64,8 @@ export default function ElectionResults({
 						</Button>
 
 						<Text style={hint}>
-							Full results including vote counts and round-by-round
-							breakdowns are available on MyElect.io.
+							Full results including vote counts and round-by-round breakdowns
+							are available on MyElect.io.
 						</Text>
 					</Section>
 
@@ -75,8 +75,8 @@ export default function ElectionResults({
 							MyElect.io · Monash University Student Elections
 						</Text>
 						<Text style={footerText}>
-							You received this email because you participated in{" "}
-							{electionName}.
+							You received this email because you participated in {electionName}
+							.
 						</Text>
 					</Section>
 				</Container>
@@ -100,8 +100,7 @@ ElectionResults.defaultProps = {
 
 const body: React.CSSProperties = {
 	backgroundColor: "#f8fafc",
-	fontFamily:
-		"-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+	fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
 	margin: 0,
 	padding: "32px 0",
 };

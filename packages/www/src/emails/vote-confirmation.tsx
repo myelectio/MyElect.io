@@ -49,8 +49,8 @@ export default function VoteConfirmation({
 						<Text style={paragraph}>Hi {recipientName},</Text>
 						<Text style={paragraph}>
 							Your vote in <strong>{electionName}</strong> hosted by{" "}
-							<strong>{clubName}</strong> has been successfully recorded.
-							Thank you for participating.
+							<strong>{clubName}</strong> has been successfully recorded. Thank
+							you for participating.
 						</Text>
 
 						<Section style={summaryBox}>
@@ -69,9 +69,9 @@ export default function VoteConfirmation({
 						</Section>
 
 						<Text style={confidentialNote}>
-							Your individual vote is kept confidential. This summary is
-							for your records only and is not shared with the club or
-							election organisers.
+							Your individual vote is kept confidential. This summary is for
+							your records only and is not shared with the club or election
+							organisers.
 						</Text>
 					</Section>
 
@@ -81,8 +81,8 @@ export default function VoteConfirmation({
 							MyElect.io · Monash University Student Elections
 						</Text>
 						<Text style={footerText}>
-							If you did not cast this vote, contact your club
-							administrator immediately.
+							If you did not cast this vote, contact your club administrator
+							immediately.
 						</Text>
 					</Section>
 				</Container>
@@ -105,8 +105,7 @@ VoteConfirmation.defaultProps = {
 
 const body: React.CSSProperties = {
 	backgroundColor: "#f8fafc",
-	fontFamily:
-		"-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+	fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
 	margin: 0,
 	padding: "32px 0",
 };
