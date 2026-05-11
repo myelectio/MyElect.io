@@ -1,5 +1,10 @@
 # Dependencies
 node_modules/
 
-@ Turborepo
+# Next.js
+.next/
+next-env.d.ts
+out/
+
+# Turborepo
 .turbo/
