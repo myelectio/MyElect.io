@@ -285,6 +285,7 @@ type AppType = _$hono_hono_base0.HonoBase<
 											email: string;
 											firstName: string;
 											lastName: string;
+											id: number & _$zod.$brand<"UserId">;
 										};
 									}[];
 								};

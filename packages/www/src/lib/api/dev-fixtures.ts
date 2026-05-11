@@ -351,17 +351,6 @@ const initialStore = (): Store => {
 	};
 };
 
-// Fixtures are on by default in dev. Set MYELECT_USE_FIXTURES=false (or =0)
-// to hit the real API at https://api.myelectio.workers.dev/ instead.
-// Production always uses the real API regardless of this env var.
-export const isFixtureMode = () => {
-	if (process.env.NODE_ENV === "production") return false;
-	// biome-ignore lint/complexity/useLiteralKeys: ts(4111)
-	const flag = process.env["MYELECT_USE_FIXTURES"];
-	if (flag === "false" || flag === "0") return false;
-	return true;
-};
-
 export const getStore = (): Store => {
 	if (!globalThis.__myelectFixtures) {
 		globalThis.__myelectFixtures = initialStore();
