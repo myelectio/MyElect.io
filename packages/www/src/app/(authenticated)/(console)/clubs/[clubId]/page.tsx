@@ -1,4 +1,4 @@
-import { IconEdit, IconUserOff, IconUserPlus } from "@tabler/icons-react";
+import { IconEdit, IconUsers, IconUserOff, IconUserPlus } from "@tabler/icons-react";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -43,6 +43,24 @@ export default async function SuperAdminClubPage({
 						{club.active ? "Deactivate" : "Activate"}
 					</Button>
 				</div>
+			</div>
+
+			{/* Quick Links */}
+			<div className="flex gap-2">
+				<Button
+					variant="outline"
+					nativeButton={false}
+					render={<Link href={`/clubs/${clubId}/members`} />}
+				>
+					<IconUsers className="size-4 mr-1" /> Members
+				</Button>
+				<Button
+					variant="outline"
+					nativeButton={false}
+					render={<Link href={`/clubs/${clubId}/admins`} />}
+				>
+					<IconUserPlus className="size-4 mr-1" /> Admins
+				</Button>
 			</div>
 
 			{/* Club Info */}
