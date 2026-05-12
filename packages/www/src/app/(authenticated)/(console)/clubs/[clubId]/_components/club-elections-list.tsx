@@ -43,18 +43,12 @@ export function ClubElectionsList({ elections }: Props) {
 			{visible.length === 0 ? (
 				<p className="text-sm text-muted-foreground">No elections to show.</p>
 			) : (
-				<div className="flex flex-col gap-y-2">
-					{visible.map((election) =>
-						election.status === "ENDED" ? (
-							<Link key={election.id} href={`/elections/${election.id}/result`}>
-								<ElectionCard election={election} />
-							</Link>
-						) : (
-							<Link key={election.id} href={`/elections/${election.id}`}>
-								<ElectionCard election={election} />
-							</Link>
-						),
-					)}
+				<div className="flex flex-col gap-y-4">
+					{visible.map((election) => (
+						<Link key={election.id} href={`/elections/${election.id}`}>
+							<ElectionCard election={election} />
+						</Link>
+					))}
 				</div>
 			)}
 		</div>
