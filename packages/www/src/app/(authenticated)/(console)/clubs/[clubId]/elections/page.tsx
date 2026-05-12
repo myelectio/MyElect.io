@@ -1,6 +1,7 @@
 import type { ElectionStatus } from "@myelect.io/client";
 import { IconPlus } from "@tabler/icons-react";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import ElectionCard from "@/components/election-card";
 import { Button } from "@/components/ui/button";
 import { getClub, getClubElections } from "@/lib/api/endpoints";
@@ -24,6 +25,7 @@ export default async function ClubPage({
 		getClub(api, clubId),
 		getClubElections(api, clubId),
 	]);
+	if (!club) notFound();
 
 	const sections = statusOrder.map((status) => ({
 		title: sectionTitleMap[status],

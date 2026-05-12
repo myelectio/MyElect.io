@@ -6,11 +6,11 @@ import {
 	// IconTrophy,
 } from "@tabler/icons-react";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { getClub, getElection, isClubAdminOf } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
-import { getElectionStatus } from "@/lib/elections";
 
 export default async function ElectionClosedPage({
 	params,
@@ -18,10 +18,11 @@ export default async function ElectionClosedPage({
 	const { electionId } = await params;
 	const api = await getServerApi();
 	const election = await getElection(api, electionId);
-	const club = await getClub(api, `${election.clubId}`);
-
-	const electionEnded = getElectionStatus(election) === "ENDED";
-	const canManageStatistics = await isClubAdminOf(api, `${election.clubId}`);
+	const [club, canManageStatistics] = await Promise.all([
+		getClub(api, `${election.clubId}`),
+		isClubAdminOf(api, `${election.clubId}`),
+	]);
+	if (!club) notFound();
 
 	return (
 		<div className="flex flex-col max-w-2xl mx-auto text-center gap-y-8">
@@ -126,7 +127,7 @@ export default async function ElectionClosedPage({
 				{/* <Link href={`/clubs/${election.clubId}`}>
 					<Button variant="outline">Back to Club</Button>
 				</Link> */}
-				{electionEnded && (
+				{election.status === "ENDED" && (
 					<Button
 						nativeButton={false}
 						render={<Link href={`/elections/${electionId}/result`} />}

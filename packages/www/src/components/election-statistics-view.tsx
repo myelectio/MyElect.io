@@ -1,5 +1,6 @@
 import { IconArrowLeft } from "@tabler/icons-react";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { DemographicTurnoutChart } from "@/components/demographic-turnout-chart";
 import { ParticipationChart } from "@/components/participation-chart";
 import { Button } from "@/components/ui/button";
@@ -28,6 +29,7 @@ export async function ElectionStatisticsView({
 	const api = await getServerApi();
 	const election = await getElection(api, electionId);
 	const club = await getClub(api, `${election.clubId}`);
+	if (!club) notFound();
 	const result = await getElectionStatistics(electionId);
 
 	const participationPct = result
@@ -47,7 +49,7 @@ export async function ElectionStatisticsView({
 				<div>
 					<h1 className="text-3xl font-bold">{election?.title}</h1>
 					<p className="mt-1 text-muted-foreground">
-						{club?.name}
+						{club.name}
 						{generatedAt ? ` · Generated ${generatedAt}` : ""}
 					</p>
 				</div>

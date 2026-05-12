@@ -10,6 +10,7 @@ import {
 } from "@tabler/icons-react";
 import { refresh } from "next/cache";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { ConfirmationDialog } from "@/components/confirmation-dialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -86,13 +87,17 @@ export default async function ClubDetailPage({
 }: PageProps<"/clubs/[clubId]">) {
 	const { clubId } = await params;
 	const api = await getServerApi();
-	const club = await getClub(api, clubId);
-	const clubMemberships = await getClubMemberships(api, clubId);
+	const [club, clubMemberships, clubElections, profile, isClubAdmin] =
+		await Promise.all([
+			getClub(api, clubId),
+			getClubMemberships(api, clubId),
+			getClubElections(api, clubId),
+			getProfile(api),
+			isClubAdminOf(api, clubId),
+		]);
+	if (!club) notFound();
 	const clubAdmins = clubMemberships.filter((m) => m.role === "ADMIN");
 	const clubMembers = clubMemberships.filter((m) => m.role === "MEMBER");
-	const clubElections = await getClubElections(api, clubId);
-	const profile = await getProfile(api);
-	const isClubAdmin = await isClubAdminOf(api, clubId);
 
 	const handleActivate = toggleClubStatus.bind(
 		undefined,

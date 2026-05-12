@@ -1,5 +1,6 @@
 import { IconArrowLeft } from "@tabler/icons-react";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { CandidateResultsChart } from "@/components/candidate-results-chart";
 import { Button } from "@/components/ui/button";
 import {
@@ -25,6 +26,7 @@ export async function ElectionResultView({
 	const api = await getServerApi();
 	const election = await getElection(api, electionId);
 	const club = await getClub(api, `${election.clubId}`);
+	if (!club) notFound();
 	const result = results.find((item) => item.electionId === electionId);
 	const candidateCount =
 		result?.positions.reduce(

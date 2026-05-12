@@ -23,7 +23,7 @@ export const getClubsAsMember = async (api: API) => {
 
 export const getClub = async (api: API, clubId: string) => {
 	const response = await api.clubs[":clubId"].$get({ param: { clubId } });
-	if (response.status === 404) return notFound();
+	if (response.status === 404) return null;
 	const json = await response.json();
 	return json.data;
 };
@@ -326,6 +326,7 @@ export const getCandidates = (
 		.then((response) =>
 			response.status === 200 ? response.json() : notFound(),
 		);
+
 export const createCandidate = (
 	api: API,
 	electionId: string,
