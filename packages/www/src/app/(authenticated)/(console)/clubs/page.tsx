@@ -1,4 +1,4 @@
-import { IconEye, IconPlus } from "@tabler/icons-react";
+import { IconEye } from "@tabler/icons-react";
 import Link from "next/link";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -35,21 +35,6 @@ export default async function ClubManagementPage() {
 						Club Management
 					</h3>
 					<div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-						<Card>
-							<CardHeader>
-								<CardTitle className="text-base">Club Creation</CardTitle>
-								<CardDescription>Create a new club.</CardDescription>
-							</CardHeader>
-							<CardContent className="mt-auto">
-								<Button
-									nativeButton={false}
-									render={<Link href="/clubs/new" />}
-								>
-									<IconPlus />
-									New club
-								</Button>
-							</CardContent>
-						</Card>
 						<Card>
 							<CardHeader>
 								<CardTitle className="text-base">
