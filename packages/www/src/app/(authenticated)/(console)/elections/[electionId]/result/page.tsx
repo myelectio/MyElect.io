@@ -2,6 +2,7 @@ import { ElectionResultView } from "@/components/election-result-view";
 import { Card, CardContent } from "@/components/ui/card";
 import { getElection } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
+import { getElectionStatus } from "@/lib/elections";
 
 export default async function ElectionResultPage({
 	params,
@@ -14,7 +15,7 @@ export default async function ElectionResultPage({
 		throw new Error("Election not found.");
 	}
 
-	if (election.status !== "ENDED") {
+	if (getElectionStatus(election) !== "ENDED") {
 		return (
 			<Card>
 				<CardContent className="py-12 text-center text-muted-foreground">

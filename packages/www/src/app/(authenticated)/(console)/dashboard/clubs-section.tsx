@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/card";
 import { getElections } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
+import { getElectionStatus } from "@/lib/elections";
 
 export default async function ClubsSection({ clubs }: { clubs: Club[] }) {
 	const api = await getServerApi();
@@ -37,12 +38,14 @@ export default async function ClubsSection({ clubs }: { clubs: Club[] }) {
 				{clubs.map((club) => {
 					const clubElections = elections.filter((e) => e.clubId === club.id);
 					const ongoing = clubElections.filter(
-						(e) => e.status === "ACTIVE",
+						(e) => getElectionStatus(e) === "ACTIVE",
 					).length;
 					const upcoming = clubElections.filter(
-						(e) => e.status === "PENDING",
+						(e) => getElectionStatus(e) === "PENDING",
 					).length;
-					const past = clubElections.filter((e) => e.status === "ENDED").length;
+					const past = clubElections.filter(
+						(e) => getElectionStatus(e) === "ENDED",
+					).length;
 
 					return (
 						<Link key={club.id} href={`/clubs/${club.id}`}>

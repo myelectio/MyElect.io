@@ -11,6 +11,7 @@ import { ElectionInfoCard } from "@/components/election-information";
 import { Button } from "@/components/ui/button";
 import { getElection, isClubAdminOf } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
+import { getElectionStatus } from "@/lib/elections";
 
 export default async function VotingInformation({
 	params,
@@ -19,7 +20,7 @@ export default async function VotingInformation({
 	const api = await getServerApi();
 	const election = await getElection(api, electionId);
 	if (!election) throw new Error(); // TODO
-	const electionEnded = election.status === "ENDED";
+	const electionEnded = getElectionStatus(election) === "ENDED";
 	const canManageStatistics = await isClubAdminOf(api, `${election.clubId}`);
 
 	return (
