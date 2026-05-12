@@ -168,12 +168,14 @@ export default async function ClubDetailPage({
 					<h3 className="text-xl font-semibold tracking-tight">
 						Club Elections
 					</h3>
-					<Button
-						nativeButton={false}
-						render={<Link href={`/elections/new?club=${clubId}`} />}
-					>
-						<IconPlus className="size-4 mr-1" /> Create new election
-					</Button>
+					{isClubAdmin && (
+						<Button
+							nativeButton={false}
+							render={<Link href={`/elections/new?club=${clubId}`} />}
+						>
+							<IconPlus className="size-4 mr-1" /> Create new election
+						</Button>
+					)}
 				</div>
 				<ClubElectionsList elections={clubElections} />
 			</div>

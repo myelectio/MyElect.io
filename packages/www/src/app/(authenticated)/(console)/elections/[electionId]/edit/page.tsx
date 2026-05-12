@@ -1,6 +1,10 @@
 import { revalidatePath } from "next/cache";
-import { redirect } from "next/navigation";
-import { getElection, updateElection } from "@/lib/api/endpoints";
+import { notFound, redirect } from "next/navigation";
+import {
+	getElection,
+	isClubAdminOf,
+	updateElection,
+} from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
 import { EditElectionClientPage } from "./client-page";
 
@@ -11,6 +15,8 @@ export default async function EditElectionPage({
 
 	const api = await getServerApi();
 	const election = await getElection(api, electionId);
+
+	if (!(await isClubAdminOf(api, `${election.clubId}`))) notFound();
 
 	async function handleSubmit(formData: {
 		title: string;

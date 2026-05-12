@@ -23,20 +23,23 @@ export default async function VotingInformation({
 	const status = getElectionStatus(election);
 	const electionEnded = status === "ENDED";
 	const electionActive = status === "ACTIVE";
-	const canManageStatistics = await isClubAdminOf(api, `${election.clubId}`);
+	const isClubAdmin = await isClubAdminOf(api, `${election.clubId}`);
+	const canManageStatistics = isClubAdmin;
 
 	return (
 		<div className="flex flex-col gap-y-8">
 			<div className="flex flex-row items-center justify-between">
 				<h2 className="text-3xl font-semibold tracking-tight">Election</h2>
 				<div className="flex flex-row gap-2">
-					<Button
-						variant="outline"
-						nativeButton={false}
-						render={<Link href={`/elections/${electionId}/edit`} />}
-					>
-						<IconEdit /> Edit election
-					</Button>
+					{isClubAdmin && (
+						<Button
+							variant="outline"
+							nativeButton={false}
+							render={<Link href={`/elections/${electionId}/edit`} />}
+						>
+							<IconEdit /> Edit election
+						</Button>
+					)}
 					{electionEnded && (
 						<Button
 							variant="outline"

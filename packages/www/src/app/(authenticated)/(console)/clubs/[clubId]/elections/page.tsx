@@ -3,7 +3,11 @@ import { IconPlus } from "@tabler/icons-react";
 import Link from "next/link";
 import ElectionCard from "@/components/election-card";
 import { Button } from "@/components/ui/button";
-import { getClub, getClubElections } from "@/lib/api/endpoints";
+import {
+	getClub,
+	getClubElections,
+	isClubAdminOf,
+} from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
 import { getElectionStatus } from "@/lib/elections";
 
@@ -20,9 +24,10 @@ export default async function ClubPage({
 }: PageProps<"/clubs/[clubId]/elections">) {
 	const { clubId } = await params;
 	const api = await getServerApi();
-	const [club, clubElections] = await Promise.all([
+	const [club, clubElections, isClubAdmin] = await Promise.all([
 		getClub(api, clubId),
 		getClubElections(api, clubId),
+		isClubAdminOf(api, clubId),
 	]);
 
 	const sections = statusOrder.map((status) => ({
@@ -42,13 +47,15 @@ export default async function ClubPage({
 						View all elections that is managed by this club.
 					</p>
 				</div>
-				<Button
-					nativeButton={false}
-					render={<Link href={`/elections/new?club=${clubId}`} />}
-				>
-					<IconPlus />
-					Create new election
-				</Button>
+				{isClubAdmin && (
+					<Button
+						nativeButton={false}
+						render={<Link href={`/elections/new?club=${clubId}`} />}
+					>
+						<IconPlus />
+						Create new election
+					</Button>
+				)}
 			</div>
 
 			{/* Ongoing, Upcoming, and Past Elections */}
