@@ -26,6 +26,7 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "@/components/ui/select";
+import { IconCancel } from "@tabler/icons-react";
 
 type Props = {
 	electionId: string;
@@ -154,6 +155,7 @@ export function NewPositionClientPage({
 							nativeButton={false}
 							render={<Link href={`/elections/${electionId}/positions`} />}
 						>
+							<IconCancel />
 							Cancel
 						</Button>
 						<Button type="submit">Add Position</Button>

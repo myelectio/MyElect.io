@@ -1,6 +1,6 @@
 "use client";
 
-import { IconCalendar } from "@tabler/icons-react";
+import { IconCalendar, IconCancel } from "@tabler/icons-react";
 import { useForm } from "@tanstack/react-form";
 import { format } from "date-fns";
 import Link from "next/link";
@@ -147,6 +147,7 @@ export function EditElectionClientPage({
 								nativeButton={false}
 								render={<Link href={`/elections/${electionId}`} />}
 							>
+								<IconCancel />
 								Cancel
 							</Button>
 							<Button type="submit">Save Changes</Button>

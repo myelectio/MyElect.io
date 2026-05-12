@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/card";
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Textarea } from "@/components/ui/textarea";
+import { IconCancel } from "@tabler/icons-react";
 
 type Props = {
 	electionId: string;
@@ -90,6 +91,7 @@ export function EditCandidateClientPage({
 								/>
 							}
 						>
+							<IconCancel />
 							Cancel
 						</Button>
 						<Button type="submit">Save Changes</Button>

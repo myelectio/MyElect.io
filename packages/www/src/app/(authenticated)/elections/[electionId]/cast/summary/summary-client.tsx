@@ -1,7 +1,7 @@
 "use client";
 
 import type { ElectionCandidate, ElectionPosition } from "@myelect.io/client";
-import { IconCheck, IconCopy } from "@tabler/icons-react";
+import { IconCancel, IconCheck, IconCopy } from "@tabler/icons-react";
 import Link from "next/link";
 import { useState, useTransition } from "react";
 import { Button } from "@/components/ui/button";
@@ -236,6 +236,7 @@ export function SummaryClient({ electionId, positions }: SummaryClientProps) {
 							onClick={handleCancel}
 							disabled={isPending}
 						>
+							<IconCancel />
 							Cancel
 						</Button>
 						<Button onClick={handleSubmit} disabled={isPending}>
