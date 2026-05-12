@@ -218,20 +218,6 @@ export default async function ClubDetailPage({
 												</Button>
 											</ConfirmationDialog>
 										</form>
-										<form>
-											<ConfirmationDialog
-												title={`Remove ${admin.user.firstName} ${admin.user.lastName} from ${club.name}?`}
-												onConfirm={removeClubMembership.bind(
-													undefined,
-													clubId,
-													admin.user.id,
-												)}
-											>
-												<Button size="sm" variant="destructive">
-													<IconTrash className="size-4" /> Remove
-												</Button>
-											</ConfirmationDialog>
-										</form>
 									</div>
 								</CardHeader>
 							</Card>
