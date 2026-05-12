@@ -5,6 +5,7 @@ import { IconCalendar, IconClock12, IconClockCheck } from "@tabler/icons-react";
 import { useQuery } from "@tanstack/react-query";
 import getClientApi from "@/lib/api/client";
 import { getClub } from "@/lib/api/endpoints";
+import { getElectionStatus } from "@/lib/elections";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import { Badge } from "./ui/badge";
 import {
@@ -29,6 +30,8 @@ export default function ElectionCard({ election }: ElectionCardProps) {
 			return club;
 		},
 	});
+
+	const status = getElectionStatus(election);
 
 	return (
 		<Card className="@container/card">
@@ -59,7 +62,7 @@ export default function ElectionCard({ election }: ElectionCardProps) {
 				<CardAction>
 					<Badge variant="outline">
 						<IconClockCheck />
-						{election.status}
+						{status}
 					</Badge>
 				</CardAction>
 			</CardHeader>
@@ -79,9 +82,9 @@ export default function ElectionCard({ election }: ElectionCardProps) {
 				<div className="line-clamp-1 flex gap-2 font-medium">
 					<IconClock12 className="size-4" />
 					{(() => {
-						if (election.status === "ENDED") return "Closed";
+						if (status === "ENDED") return "Closed";
 						const ref =
-							election.status === "PENDING"
+							status === "PENDING"
 								? new Date(election.startedAt ?? "").getTime()
 								: new Date(election.endedAt ?? "").getTime();
 						const ms = ref - Date.now();
@@ -90,18 +93,18 @@ export default function ElectionCard({ election }: ElectionCardProps) {
 						const minutes = Math.floor((ms % 3600000) / 60000);
 						const seconds = Math.floor((ms % 60000) / 1000);
 						if (days > 0)
-							return election.status === "PENDING"
+							return status === "PENDING"
 								? `Opens in ${days} days`
 								: `${days} days remaining`;
 						if (hours > 0)
-							return election.status === "PENDING"
+							return status === "PENDING"
 								? `Opens in ${hours} hours`
 								: `${hours} hours remaining`;
 						if (minutes > 0)
-							return election.status === "PENDING"
+							return status === "PENDING"
 								? `Opens in ${minutes} minutes`
 								: `${minutes} minutes remaining`;
-						return election.status === "PENDING"
+						return status === "PENDING"
 							? `Opens in ${seconds} seconds`
 							: `${seconds} seconds remaining`;
 					})()}

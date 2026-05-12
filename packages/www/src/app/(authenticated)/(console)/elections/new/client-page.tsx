@@ -19,6 +19,7 @@ import {
 import {
 	Field,
 	FieldDescription,
+	FieldError,
 	FieldGroup,
 	FieldLabel,
 } from "@/components/ui/field";
@@ -144,9 +145,19 @@ export default function NewElectionClientPage({
 							)}
 						</form.Field>
 
-						<form.Field name="description">
+						<form.Field
+							name="description"
+							validators={{
+								onChange: ({ value }) =>
+									value.trim().length === 0
+										? "Description is required."
+										: undefined,
+							}}
+						>
 							{(field) => (
-								<Field>
+								<Field
+									data-invalid={field.state.meta.errors.length > 0 || undefined}
+								>
 									<FieldLabel htmlFor={field.name}>Description</FieldLabel>
 									<Textarea
 										id={field.name}
@@ -154,6 +165,12 @@ export default function NewElectionClientPage({
 										placeholder="What is this election about?"
 										value={field.state.value}
 										onChange={(e) => field.handleChange(e.target.value)}
+										aria-invalid={field.state.meta.errors.length > 0}
+									/>
+									<FieldError
+										errors={field.state.meta.errors.map((error) =>
+											typeof error === "string" ? { message: error } : error,
+										)}
 									/>
 								</Field>
 							)}
@@ -250,6 +267,7 @@ function DateTimeField({
 					<PopoverContent className="w-auto overflow-hidden p-0" align="start">
 						<Calendar
 							mode="single"
+							fixedWeeks
 							selected={current}
 							defaultMonth={current ?? new Date()}
 							onSelect={(date) => {

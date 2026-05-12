@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 import ElectionCard from "@/components/election-card";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { getElectionStatus } from "@/lib/elections";
 
 type Filter = "ALL" | ElectionStatus;
 
@@ -23,7 +24,9 @@ export function ClubElectionsList({ elections }: Props) {
 	const [filter, setFilter] = useState<Filter>("ALL");
 
 	const visible =
-		filter === "ALL" ? elections : elections.filter((e) => e.status === filter);
+		filter === "ALL"
+			? elections
+			: elections.filter((e) => getElectionStatus(e) === filter);
 
 	return (
 		<div className="flex flex-col gap-y-4">
@@ -45,8 +48,8 @@ export function ClubElectionsList({ elections }: Props) {
 			) : (
 				<div className="flex flex-col gap-y-2">
 					{visible.map((election) =>
-						election.status === "ENDED" ? (
-							<Link key={election.id} href={`/elections/${election.id}/result`}>
+						getElectionStatus(election) === "ENDED" ? (
+							<Link key={election.id} href={`/elections/${election.id}`}>
 								<ElectionCard election={election} />
 							</Link>
 						) : (

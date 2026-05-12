@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { getClub, getElection, isClubAdminOf } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
+import { getElectionStatus } from "@/lib/elections";
 
 export default async function ElectionClosedPage({
 	params,
@@ -19,7 +20,7 @@ export default async function ElectionClosedPage({
 	const election = await getElection(api, electionId);
 	const club = await getClub(api, `${election.clubId}`);
 
-	const electionEnded = election.status === "ENDED";
+	const electionEnded = getElectionStatus(election) === "ENDED";
 	const canManageStatistics = await isClubAdminOf(api, `${election.clubId}`);
 
 	return (

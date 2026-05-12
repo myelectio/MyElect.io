@@ -10,6 +10,7 @@ import {
 	CarouselNext,
 	CarouselPrevious,
 } from "@/components/ui/carousel";
+import { getElectionStatus } from "@/lib/elections";
 
 export function ElectionsSection({ elections }: { elections: Election[] }) {
 	return (
@@ -46,7 +47,7 @@ function ElectionCardCarousel({ elections }: { elections: Election[] }) {
 			<CarouselContent className="ml-4 mr-4">
 				{elections.map(
 					(election) =>
-						election.status === "ACTIVE" && (
+						getElectionStatus(election) === "ACTIVE" && (
 							<CarouselItem
 								className="basis-2/5 pl-0 min-w-65 grid"
 								key={election.id}
