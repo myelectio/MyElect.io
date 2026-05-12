@@ -1,6 +1,7 @@
 import {
 	IconArrowBigDownLines,
 	IconEdit,
+	IconPlus,
 	IconTrash,
 	IconUser,
 	IconUserOff,
@@ -27,13 +28,16 @@ import {
 	TableRow,
 } from "@/components/ui/table";
 import {
+	deleteClubMembership,
 	demoteClubAdmin,
 	getClub,
 	getClubAdmins,
+	getClubElections,
 	getClubMembers,
 	getProfile,
 } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
+import { ClubElectionsList } from "./_components/club-elections-list";
 
 const toggleClubStatus = async (
 	clubId: number,
@@ -63,6 +67,15 @@ const toggleClubAdminRole = async (clubId: string, userId: number) => {
 	refresh();
 };
 
+const removeClubMembership = async (clubId: string, userId: number) => {
+	"use server";
+
+	const api = await getServerApi();
+	await deleteClubMembership(api, `${clubId}`, `${userId}`);
+
+	refresh();
+};
+
 export default async function ClubDetailPage({
 	params,
 }: PageProps<"/clubs/[clubId]">) {
@@ -71,6 +84,7 @@ export default async function ClubDetailPage({
 	const club = await getClub(api, clubId);
 	const clubAdmins = await getClubAdmins(api, clubId);
 	const clubMembers = await getClubMembers(api, clubId);
+	const clubElections = await getClubElections(api, clubId);
 	const profile = await getProfile(api);
 
 	const handleActivate = toggleClubStatus.bind(
@@ -151,6 +165,19 @@ export default async function ClubDetailPage({
 				</Card>
 			</div>
 
+			{/* Elections */}
+			<div className="flex flex-col gap-y-4">
+				<div className="flex items-center justify-between">
+					<h3 className="text-xl font-semibold tracking-tight">
+						Club Elections
+					</h3>
+					<Button nativeButton={false} render={<Link href="/elections/new" />}>
+						<IconPlus className="size-4 mr-1" /> Create new election
+					</Button>
+				</div>
+				<ClubElectionsList elections={clubElections} />
+			</div>
+
 			{/* Admins */}
 			<div className="flex flex-col gap-y-4">
 				<div className="flex items-center justify-between">
@@ -193,6 +220,20 @@ export default async function ClubDetailPage({
 												<Button size="sm" variant="destructive">
 													<IconArrowBigDownLines className="size-4" /> Demote as
 													admin
+												</Button>
+											</ConfirmationDialog>
+										</form>
+										<form>
+											<ConfirmationDialog
+												title={`Remove ${admin.user.firstName} ${admin.user.lastName} from ${club.name}?`}
+												onConfirm={removeClubMembership.bind(
+													undefined,
+													clubId,
+													admin.user.id,
+												)}
+											>
+												<Button size="sm" variant="destructive">
+													<IconTrash className="size-4" /> Remove
 												</Button>
 											</ConfirmationDialog>
 										</form>
@@ -241,10 +282,21 @@ export default async function ClubDetailPage({
 											<TableCell>{clubMember.user.email}</TableCell>
 											<TableCell className="w-px whitespace-nowrap">
 												<div className="flex gap-x-2">
-													<Button variant="destructive" size={"sm"}>
-														Delete
-														<IconTrash />
-													</Button>
+													<form>
+														<ConfirmationDialog
+															title={`Remove ${clubMember.user.firstName} ${clubMember.user.lastName} from ${club.name}?`}
+															onConfirm={removeClubMembership.bind(
+																undefined,
+																clubId,
+																clubMember.user.id,
+															)}
+														>
+															<Button variant="destructive" size="sm">
+																Delete
+																<IconTrash />
+															</Button>
+														</ConfirmationDialog>
+													</form>
 												</div>
 											</TableCell>
 										</TableRow>

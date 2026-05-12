@@ -55,11 +55,21 @@ export default function NewElectionClientPage({
 	defaultClubId = null,
 	onSubmit,
 }: Props) {
+	const clubIdItems = useMemo(
+		() =>
+			(clubs ?? []).map((club) => ({ label: club.name, value: `${club.id}` })),
+		[clubs],
+	);
+	const initialClubId =
+		defaultClubId && clubIdItems.some((c) => c.value === defaultClubId)
+			? defaultClubId
+			: "";
+
 	const form = useForm({
 		defaultValues: {
 			title: "",
 			description: "",
-			clubId: defaultClubId ?? "",
+			clubId: initialClubId,
 			startedAt: "",
 			endedAt: "",
 		},
@@ -72,14 +82,15 @@ export default function NewElectionClientPage({
 				...(value.endedAt ? { endedAt: value.endedAt } : {}),
 			}),
 	});
-	const clubIdItems = useMemo(
-		() =>
-			(clubs ?? []).map((club) => ({ label: club.name, value: `${club.id}` })),
-		[clubs],
-	);
 
 	return (
-		<form action={() => form.handleSubmit()}>
+		<form
+			onSubmit={(e) => {
+				e.preventDefault();
+				e.stopPropagation();
+				form.handleSubmit();
+			}}
+		>
 			<Card>
 				<CardHeader>
 					<CardTitle>Election Details</CardTitle>
