@@ -49,7 +49,7 @@ export function NewCandidateClientPage({
 	});
 
 	const userItems = users.map((u) => ({
-		label: `${u.name} — ${u.email}`,
+		label: `${u.name} (${u.email})`,
 		value: `${u.id}`,
 	}));
 
