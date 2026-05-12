@@ -98,7 +98,10 @@ export default async function ClubManagementPage({
 								</CardDescription>
 							</CardHeader>
 							<CardContent className="items-end">
-								<Button nativeButton={false} render={<Link href="/role-escalation" />}>
+								<Button
+									nativeButton={false}
+									render={<Link href="/role-escalation" />}
+								>
 									<IconEye />
 									View requests
 								</Button>

@@ -4,11 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import ElectionCard from "@/components/election-card";
 import { Button } from "@/components/ui/button";
-import {
-	getClub,
-	getClubElections,
-	isClubAdminOf,
-} from "@/lib/api/endpoints";
+import { getClub, getClubElections, isClubAdminOf } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
 
 const statusOrder = ["ACTIVE", "PENDING", "ENDED"] satisfies ElectionStatus[];

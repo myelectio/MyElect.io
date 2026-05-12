@@ -24,16 +24,11 @@ export default async function NewClubAdminPage({
 	]);
 	if (!club) notFound();
 
-	const taken = new Set([...admins.map((m) => m.user.id)]);
+	const taken = new Set(admins.map((m) => m.user.id));
 
 	async function handleSubmit(formData: { userId: number }) {
 		"use server";
-		await updateClubMembership(
-			await getServerApi(),
-			clubId,
-			`${formData.userId}`,
-			"ADMIN",
-		);
+		await updateClubMembership(api, clubId, `${formData.userId}`, "ADMIN");
 		revalidatePath(`/clubs/${clubId}`);
 		redirect(`/clubs/${clubId}`);
 	}

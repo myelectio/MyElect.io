@@ -58,7 +58,10 @@ export default async function ReviewRequestsPage() {
 					</p>
 				</div>
 				<div>
-					<Button nativeButton={false} render={<Link href="/role-escalation/request" />}>
+					<Button
+						nativeButton={false}
+						render={<Link href="/role-escalation/request" />}
+					>
 						<IconPlus />
 						Request role escalation
 					</Button>
