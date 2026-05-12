@@ -23,13 +23,14 @@ export function ClubElectionsList({ elections }: Props) {
 	const [filter, setFilter] = useState<Filter>("ALL");
 
 	const visible =
-		filter === "ALL"
-			? elections
-			: elections.filter((e) => e.status === filter);
+		filter === "ALL" ? elections : elections.filter((e) => e.status === filter);
 
 	return (
 		<div className="flex flex-col gap-y-4">
-			<Tabs value={filter} onValueChange={(value) => setFilter(value as Filter)}>
+			<Tabs
+				value={filter}
+				onValueChange={(value) => setFilter(value as Filter)}
+			>
 				<TabsList>
 					{filters.map((f) => (
 						<TabsTrigger key={f.value} value={f.value}>
@@ -45,10 +46,7 @@ export function ClubElectionsList({ elections }: Props) {
 				<div className="flex flex-col gap-y-2">
 					{visible.map((election) =>
 						election.status === "ENDED" ? (
-							<Link
-								key={election.id}
-								href={`/elections/${election.id}/result`}
-							>
+							<Link key={election.id} href={`/elections/${election.id}/result`}>
 								<ElectionCard election={election} />
 							</Link>
 						) : (
