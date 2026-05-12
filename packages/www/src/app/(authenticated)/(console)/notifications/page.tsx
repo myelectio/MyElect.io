@@ -52,7 +52,7 @@ export default async function NotificationsPage() {
 							<CardHeader>
 								<CardTitle className="text-base">{notif.title}</CardTitle>
 								<CardDescription>
-									{new Date(notif.createdAt).toLocaleString(undefined, {
+									{new Date(notif.createdAt).toLocaleString("en-AU", {
 										dateStyle: "full",
 										timeStyle: "medium",
 									})}
