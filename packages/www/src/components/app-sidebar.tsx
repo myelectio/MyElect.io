@@ -41,6 +41,11 @@ const data = {
 			icon: <IconFileCheck />,
 		},
 		{
+			title: "Clubs",
+			url: "/clubs",
+			icon: <IconListDetails />,
+		},
+		{
 			title: "Notifications",
 			url: "/notifications",
 			icon: <IconNotification />,
@@ -55,12 +60,7 @@ const data = {
 	],
 	navSuperAdmin: [
 		{
-			title: "Manage Clubs",
-			url: "/clubs",
-			icon: <IconListDetails />,
-		},
-		{
-			title: "Manage Users",
+			title: "Users",
 			url: "/users",
 			icon: <IconUsers />,
 		},
