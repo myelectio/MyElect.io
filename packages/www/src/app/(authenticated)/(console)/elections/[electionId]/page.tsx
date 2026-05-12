@@ -18,8 +18,12 @@ export default async function VotingInformation({
 	const { electionId } = await params;
 	const api = await getServerApi();
 	const election = await getElection(api, electionId);
+	const electionActive = election.status === "ACTIVE";
 	const electionEnded = election.status === "ENDED";
-	const canViewElectionStatistics = await isClubAdminOf(api, `${election.clubId}`);
+	const canViewElectionStatistics = await isClubAdminOf(
+		api,
+		`${election.clubId}`,
+	);
 
 	return (
 		<div className="flex flex-col gap-y-8">
