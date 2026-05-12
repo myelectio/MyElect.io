@@ -20,7 +20,7 @@ export default async function ElectionClosedPage({
 	const club = await getClub(api, `${election.clubId}`);
 
 	const electionEnded = election.status === "ENDED";
-	const canManageStatistics = await isClubAdminOf(api, `${election.clubId}`);
+	const canViewElectionStatistics = await isClubAdminOf(api, `${election.clubId}`);
 
 	return (
 		<div className="flex flex-col max-w-2xl mx-auto text-center gap-y-8">
@@ -134,11 +134,11 @@ export default async function ElectionClosedPage({
 						View result
 					</Button>
 				)}
-				{canManageStatistics && (
+				{canViewElectionStatistics && (
 					<Button
 						variant="outline"
 						nativeButton={false}
-						render={<Link href={`/elections/${electionId}/statistics`} />}
+						render={<Link href={`/elections/${electionId}/demographics`} />}
 					>
 						<IconGraph />
 						View demographics

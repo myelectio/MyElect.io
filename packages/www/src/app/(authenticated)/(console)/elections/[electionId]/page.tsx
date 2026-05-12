@@ -19,7 +19,7 @@ export default async function VotingInformation({
 	const api = await getServerApi();
 	const election = await getElection(api, electionId);
 	const electionEnded = election.status === "ENDED";
-	const canManageStatistics = await isClubAdminOf(api, `${election.clubId}`);
+	const canViewElectionStatistics = await isClubAdminOf(api, `${election.clubId}`);
 
 	return (
 		<div className="flex flex-col gap-y-8">
@@ -42,11 +42,11 @@ export default async function VotingInformation({
 							<IconTrophy /> View result
 						</Button>
 					)}
-					{canManageStatistics && (
+					{canViewElectionStatistics && (
 						<Button
 							variant="outline"
 							nativeButton={false}
-							render={<Link href={`/elections/${electionId}/statistics`} />}
+							render={<Link href={`/elections/${electionId}/demographics`} />}
 						>
 							<IconGraph /> View demographics
 						</Button>
