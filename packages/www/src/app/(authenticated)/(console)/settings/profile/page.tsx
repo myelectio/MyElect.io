@@ -5,13 +5,12 @@ import {
 	InputGroupInput,
 	InputGroupText,
 } from "@/components/ui/input-group";
+import { getProfile } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
 
 export default async function ProfilePage() {
 	const api = await getServerApi();
-	const profile = await api.settings.profile
-		.$get()
-		.then((response) => response.json());
+	const profile = await getProfile(api);
 
 	return (
 		<div className="flex flex-col gap-y-8">

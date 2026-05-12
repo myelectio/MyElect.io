@@ -214,12 +214,15 @@ type AppType = _$hono_hono_base0.HonoBase<
 											};
 										};
 										output: {
-											id: number & _$zod.$brand<"ClubId">;
-											name: string;
-											shortName: string;
-											category: string;
-											status: "ACTIVE" | "INACTIVE";
-											logoURL?: string | null | undefined;
+											success: true;
+											data: {
+												id: number & _$zod.$brand<"ClubId">;
+												name: string;
+												shortName: string;
+												category: string;
+												status: "ACTIVE" | "INACTIVE";
+												logoURL?: string | null | undefined;
+											};
 										};
 										outputFormat: "json";
 										status: 200;
@@ -261,8 +264,13 @@ type AppType = _$hono_hono_base0.HonoBase<
 												status?: "ACTIVE" | "INACTIVE";
 											};
 										};
-										output: {};
-										outputFormat: string;
+										output: {
+											success: false;
+											error: {
+												message: string;
+											};
+										};
+										outputFormat: "json";
 										status: 404;
 								  };
 						};
@@ -312,21 +320,6 @@ type AppType = _$hono_hono_base0.HonoBase<
 												role?: "MEMBER" | "ADMIN" | undefined;
 											};
 										};
-										output: {};
-										outputFormat: string;
-										status: 404;
-								  }
-								| {
-										input: {
-											param: {
-												clubId: string;
-											};
-										} & {
-											json: {
-												userId: number;
-												role?: "MEMBER" | "ADMIN" | undefined;
-											};
-										};
 										output: {
 											success: true;
 											data: {
@@ -358,8 +351,13 @@ type AppType = _$hono_hono_base0.HonoBase<
 												role?: "MEMBER" | "ADMIN" | undefined;
 											};
 										};
-										output: {};
-										outputFormat: string;
+										output: {
+											success: false;
+											error: {
+												message: string;
+											};
+										};
+										outputFormat: "json";
 										status: 400;
 								  }
 								| {
@@ -373,8 +371,33 @@ type AppType = _$hono_hono_base0.HonoBase<
 												role?: "MEMBER" | "ADMIN" | undefined;
 											};
 										};
-										output: {};
-										outputFormat: string;
+										output: {
+											success: false;
+											error: {
+												message: string;
+											};
+										};
+										outputFormat: "json";
+										status: 404;
+								  }
+								| {
+										input: {
+											param: {
+												clubId: string;
+											};
+										} & {
+											json: {
+												userId: number;
+												role?: "MEMBER" | "ADMIN" | undefined;
+											};
+										};
+										output: {
+											success: false;
+											error: {
+												message: string;
+											};
+										};
+										outputFormat: "json";
 										status: 409;
 								  };
 						};
@@ -395,38 +418,25 @@ type AppType = _$hono_hono_base0.HonoBase<
 												reason: string;
 											};
 										};
-										output: {};
-										outputFormat: string;
-										status: 409;
-								  }
-								| {
-										input: {
-											param: {
-												clubId: string;
-											};
-										} & {
-											json: {
-												reason: string;
-											};
-										};
 										output: {
-											id: number;
-											createdAt: string;
-											updatedAt: string;
-											clubId: number & _$zod.$brand<"ClubId">;
-											userId: number & _$zod.$brand<"UserId">;
-											status: "PENDING" | "APPROVED" | "REJECTED";
-											reason: string;
-											club: {
-												id: number & _$zod.$brand<"ClubId">;
-												name: string;
-												shortName: string;
-												category: string;
-												status: "ACTIVE" | "INACTIVE";
-												logoURL?: string | null | undefined;
+											success: true;
+											data: {
+												id: number;
+												status: "PENDING" | "APPROVED" | "REJECTED";
+												createdAt: string;
+												updatedAt: string;
+												reason: string;
+												club: {
+													id: number & _$zod.$brand<"ClubId">;
+													name: string;
+													shortName: string;
+													category: string;
+													status: "ACTIVE" | "INACTIVE";
+													logoURL?: string | null | undefined;
+												};
+												resolvedById?: number | null | undefined;
+												resolvedAt?: string | null | undefined;
 											};
-											resolvedById?: number | null | undefined;
-											resolvedAt?: string | null | undefined;
 										};
 										outputFormat: "json";
 										status: 201;
@@ -441,9 +451,33 @@ type AppType = _$hono_hono_base0.HonoBase<
 												reason: string;
 											};
 										};
-										output: {};
-										outputFormat: string;
+										output: {
+											success: false;
+											error: {
+												message: string;
+											};
+										};
+										outputFormat: "json";
 										status: 403;
+								  }
+								| {
+										input: {
+											param: {
+												clubId: string;
+											};
+										} & {
+											json: {
+												reason: string;
+											};
+										};
+										output: {
+											success: false;
+											error: {
+												message: string;
+											};
+										};
+										outputFormat: "json";
+										status: 409;
 								  };
 						};
 					},
@@ -535,20 +569,6 @@ type AppType = _$hono_hono_base0.HonoBase<
 												endedAt?: string | number;
 											};
 										};
-										output: {};
-										outputFormat: string;
-										status: 400;
-								  }
-								| {
-										input: {
-											json: {
-												description: string;
-												title: string;
-												clubId: number;
-												startedAt?: string | number;
-												endedAt?: string | number;
-											};
-										};
 										output: {
 											success: true;
 											data: {
@@ -565,6 +585,44 @@ type AppType = _$hono_hono_base0.HonoBase<
 										};
 										outputFormat: "json";
 										status: 201;
+								  }
+								| {
+										input: {
+											json: {
+												description: string;
+												title: string;
+												clubId: number;
+												startedAt?: string | number;
+												endedAt?: string | number;
+											};
+										};
+										output: {
+											success: false;
+											error: {
+												message: string;
+											};
+										};
+										outputFormat: "json";
+										status: 400;
+								  }
+								| {
+										input: {
+											json: {
+												description: string;
+												title: string;
+												clubId: number;
+												startedAt?: string | number;
+												endedAt?: string | number;
+											};
+										};
+										output: {
+											success: false;
+											error: {
+												message: string;
+											};
+										};
+										outputFormat: "json";
+										status: 404;
 								  };
 						};
 					},
@@ -662,9 +720,22 @@ type AppType = _$hono_hono_base0.HonoBase<
 												electionId: string;
 											};
 										};
-										output: {};
-										outputFormat: string;
-										status: 404;
+										output: {
+											success: true;
+											data: {
+												id: number & _$zod.$brand<"ElectionId">;
+												createdAt: string;
+												updatedAt: string;
+												title: string;
+												description: string;
+												status: "ACTIVE" | "PENDING" | "ENDED";
+												clubId: number & _$zod.$brand<"ClubId">;
+												startedAt?: string | null | undefined;
+												endedAt?: string | null | undefined;
+											};
+										};
+										outputFormat: "json";
+										status: 200;
 								  }
 								| {
 										input: {
@@ -672,8 +743,13 @@ type AppType = _$hono_hono_base0.HonoBase<
 												electionId: string;
 											};
 										};
-										output: {};
-										outputFormat: string;
+										output: {
+											success: false;
+											error: {
+												message: string;
+											};
+										};
+										outputFormat: "json";
 										status: 400;
 								  }
 								| {
@@ -682,9 +758,14 @@ type AppType = _$hono_hono_base0.HonoBase<
 												electionId: string;
 											};
 										};
-										output: {};
-										outputFormat: string;
-										status: 200;
+										output: {
+											success: false;
+											error: {
+												message: string;
+											};
+										};
+										outputFormat: "json";
+										status: 404;
 								  };
 						};
 					},
@@ -694,16 +775,6 @@ type AppType = _$hono_hono_base0.HonoBase<
 					{
 						"/": {
 							$get:
-								| {
-										input: {
-											param: {
-												electionId: string;
-											};
-										};
-										output: {};
-										outputFormat: string;
-										status: 404;
-								  }
 								| {
 										input: {
 											param: {
@@ -722,6 +793,21 @@ type AppType = _$hono_hono_base0.HonoBase<
 										};
 										outputFormat: "json";
 										status: 200;
+								  }
+								| {
+										input: {
+											param: {
+												electionId: string;
+											};
+										};
+										output: {
+											success: false;
+											error: {
+												message: string;
+											};
+										};
+										outputFormat: "json";
+										status: 404;
 								  };
 						};
 					},
@@ -737,9 +823,21 @@ type AppType = _$hono_hono_base0.HonoBase<
 												electionId: string;
 											};
 										};
-										output: {};
-										outputFormat: string;
-										status: 404;
+										output: {
+											success: true;
+											data: {
+												description: string;
+												status: "ACTIVE" | "PENDING" | "ENDED";
+												title: string;
+												clubId: number & _$zod.$brand<"ClubId">;
+												createdAt: string;
+												updatedAt: string;
+												startedAt?: string | null | undefined;
+												endedAt?: string | null | undefined;
+											};
+										};
+										outputFormat: "json";
+										status: 200;
 								  }
 								| {
 										input: {
@@ -747,8 +845,13 @@ type AppType = _$hono_hono_base0.HonoBase<
 												electionId: string;
 											};
 										};
-										output: {};
-										outputFormat: string;
+										output: {
+											success: false;
+											error: {
+												message: string;
+											};
+										};
+										outputFormat: "json";
 										status: 400;
 								  }
 								| {
@@ -758,18 +861,13 @@ type AppType = _$hono_hono_base0.HonoBase<
 											};
 										};
 										output: {
-											id: number & _$zod.$brand<"ElectionId">;
-											createdAt: string;
-											updatedAt: string;
-											title: string;
-											description: string;
-											status: "ACTIVE" | "PENDING" | "ENDED";
-											clubId: number & _$zod.$brand<"ClubId">;
-											startedAt?: string | null | undefined;
-											endedAt?: string | null | undefined;
+											success: false;
+											error: {
+												message: string;
+											};
 										};
 										outputFormat: "json";
-										status: 200;
+										status: 404;
 								  };
 						};
 					},
@@ -779,26 +877,6 @@ type AppType = _$hono_hono_base0.HonoBase<
 					{
 						"/": {
 							$post:
-								| {
-										input: {
-											param: {
-												electionId: string;
-											};
-										};
-										output: {};
-										outputFormat: string;
-										status: 404;
-								  }
-								| {
-										input: {
-											param: {
-												electionId: string;
-											};
-										};
-										output: {};
-										outputFormat: string;
-										status: 400;
-								  }
 								| {
 										input: {
 											param: {
@@ -821,6 +899,36 @@ type AppType = _$hono_hono_base0.HonoBase<
 										};
 										outputFormat: "json";
 										status: 200;
+								  }
+								| {
+										input: {
+											param: {
+												electionId: string;
+											};
+										};
+										output: {
+											success: false;
+											error: {
+												message: string;
+											};
+										};
+										outputFormat: "json";
+										status: 400;
+								  }
+								| {
+										input: {
+											param: {
+												electionId: string;
+											};
+										};
+										output: {
+											success: false;
+											error: {
+												message: string;
+											};
+										};
+										outputFormat: "json";
+										status: 404;
 								  };
 						};
 					},
@@ -836,59 +944,43 @@ type AppType = _$hono_hono_base0.HonoBase<
 												electionId: string;
 											};
 										};
-										output: {};
-										outputFormat: string;
-										status: 404;
-								  }
-								| {
-										input: {
-											param: {
-												electionId: string;
-											};
-										};
-										output: {};
-										outputFormat: string;
-										status: 400;
-								  }
-								| {
-										input: {
-											param: {
-												electionId: string;
-											};
-										};
 										output: {
-											id: number;
-											createdAt: string;
-											positionId: number;
-											winners: {
-												resultId: number;
-												positionId: number & _$zod.$brand<"ElectionPositionId">;
-												candidateId: number &
-													_$zod.$brand<"ElectionCandidateId">;
-												rank: number;
-											}[];
-											rounds: {
+											success: true;
+											data: {
 												id: number;
-												resultId: number;
-												roundNumber: number;
-												runoff: boolean;
-												tallies: {
-													roundId: number;
+												createdAt: string;
+												positionId: number;
+												winners: {
+													resultId: number;
 													positionId: number &
 														_$zod.$brand<"ElectionPositionId">;
 													candidateId: number &
 														_$zod.$brand<"ElectionCandidateId">;
-													count: number;
+													rank: number;
 												}[];
-												elliminated: {
-													roundId: number;
-													positionId: number &
-														_$zod.$brand<"ElectionPositionId">;
-													candidateId: number &
-														_$zod.$brand<"ElectionCandidateId">;
+												rounds: {
+													id: number;
+													resultId: number;
+													roundNumber: number;
+													runoff: boolean;
+													tallies: {
+														roundId: number;
+														positionId: number &
+															_$zod.$brand<"ElectionPositionId">;
+														candidateId: number &
+															_$zod.$brand<"ElectionCandidateId">;
+														count: number;
+													}[];
+													elliminated: {
+														roundId: number;
+														positionId: number &
+															_$zod.$brand<"ElectionPositionId">;
+														candidateId: number &
+															_$zod.$brand<"ElectionCandidateId">;
+													}[];
 												}[];
 											}[];
-										}[];
+										};
 										outputFormat: "json";
 										status: 200;
 								  }
@@ -898,9 +990,44 @@ type AppType = _$hono_hono_base0.HonoBase<
 												electionId: string;
 											};
 										};
-										output: {};
-										outputFormat: string;
+										output: {
+											success: false;
+											error: {
+												message: string;
+											};
+										};
+										outputFormat: "json";
 										status: 202;
+								  }
+								| {
+										input: {
+											param: {
+												electionId: string;
+											};
+										};
+										output: {
+											success: false;
+											error: {
+												message: string;
+											};
+										};
+										outputFormat: "json";
+										status: 400;
+								  }
+								| {
+										input: {
+											param: {
+												electionId: string;
+											};
+										};
+										output: {
+											success: false;
+											error: {
+												message: string;
+											};
+										};
+										outputFormat: "json";
+										status: 404;
 								  };
 						};
 					},
@@ -917,9 +1044,19 @@ type AppType = _$hono_hono_base0.HonoBase<
 												electionId: string;
 											};
 										};
-										output: {};
-										outputFormat: string;
-										status: 404;
+										output: {
+											success: true;
+											data: {
+												id: number & _$zod.$brand<"ElectionPositionId">;
+												electionId: number & _$zod.$brand<"ElectionId">;
+												title: string;
+												winnersCount: number;
+												method: "PREFERENTIAL" | "PLURALITY";
+												order: number;
+											}[];
+										};
+										outputFormat: "json";
+										status: 200;
 								  }
 								| {
 										input: {
@@ -928,15 +1065,13 @@ type AppType = _$hono_hono_base0.HonoBase<
 											};
 										};
 										output: {
-											id: number & _$zod.$brand<"ElectionPositionId">;
-											electionId: number & _$zod.$brand<"ElectionId">;
-											title: string;
-											winnersCount: number;
-											method: "PREFERENTIAL" | "PLURALITY";
-											order: number;
-										}[];
+											success: false;
+											error: {
+												message: string;
+											};
+										};
 										outputFormat: "json";
-										status: 200;
+										status: 404;
 								  };
 						};
 					},
@@ -946,40 +1081,6 @@ type AppType = _$hono_hono_base0.HonoBase<
 					{
 						"/": {
 							$post:
-								| {
-										input: {
-											param: {
-												electionId: string;
-											};
-										} & {
-											json: {
-												title: string;
-												method?: "PREFERENTIAL" | "PLURALITY" | undefined;
-												winnersCount?: number | undefined;
-												order?: number | undefined;
-											};
-										};
-										output: {};
-										outputFormat: string;
-										status: 404;
-								  }
-								| {
-										input: {
-											param: {
-												electionId: string;
-											};
-										} & {
-											json: {
-												title: string;
-												method?: "PREFERENTIAL" | "PLURALITY" | undefined;
-												winnersCount?: number | undefined;
-												order?: number | undefined;
-											};
-										};
-										output: {};
-										outputFormat: string;
-										status: 400;
-								  }
 								| {
 										input: {
 											param: {
@@ -1027,6 +1128,50 @@ type AppType = _$hono_hono_base0.HonoBase<
 											};
 										};
 										outputFormat: "json";
+										status: 400;
+								  }
+								| {
+										input: {
+											param: {
+												electionId: string;
+											};
+										} & {
+											json: {
+												title: string;
+												method?: "PREFERENTIAL" | "PLURALITY" | undefined;
+												winnersCount?: number | undefined;
+												order?: number | undefined;
+											};
+										};
+										output: {
+											success: false;
+											error: {
+												message: string;
+											};
+										};
+										outputFormat: "json";
+										status: 404;
+								  }
+								| {
+										input: {
+											param: {
+												electionId: string;
+											};
+										} & {
+											json: {
+												title: string;
+												method?: "PREFERENTIAL" | "PLURALITY" | undefined;
+												winnersCount?: number | undefined;
+												order?: number | undefined;
+											};
+										};
+										output: {
+											success: false;
+											error: {
+												message: string;
+											};
+										};
+										outputFormat: "json";
 										status: 409;
 								  };
 						};
@@ -1050,31 +1195,12 @@ type AppType = _$hono_hono_base0.HonoBase<
 												winnersCount?: number | undefined;
 											};
 										};
-										output: {};
-										outputFormat: string;
-										status: 404;
-								  }
-								| {
-										input: {
-											param: {
-												electionId: string;
-												positionId: string;
-											};
-										} & {
-											json: {
-												method?: "PREFERENTIAL" | "PLURALITY" | undefined;
-												title?: string;
-												winnersCount?: number | undefined;
-											};
-										};
 										output: {
 											success: true;
 											data: {
-												id: number & _$zod.$brand<"ElectionPositionId">;
-												electionId: number & _$zod.$brand<"ElectionId">;
+												method: "PREFERENTIAL" | "PLURALITY";
 												title: string;
 												winnersCount: number;
-												method: "PREFERENTIAL" | "PLURALITY";
 												order: number;
 											};
 										};
@@ -1102,6 +1228,28 @@ type AppType = _$hono_hono_base0.HonoBase<
 										};
 										outputFormat: "json";
 										status: 400;
+								  }
+								| {
+										input: {
+											param: {
+												electionId: string;
+												positionId: string;
+											};
+										} & {
+											json: {
+												method?: "PREFERENTIAL" | "PLURALITY" | undefined;
+												title?: string;
+												winnersCount?: number | undefined;
+											};
+										};
+										output: {
+											success: false;
+											error: {
+												message: string;
+											};
+										};
+										outputFormat: "json";
+										status: 404;
 								  };
 						};
 					},
@@ -1118,9 +1266,19 @@ type AppType = _$hono_hono_base0.HonoBase<
 												positionId: string;
 											};
 										};
-										output: {};
-										outputFormat: string;
-										status: 404;
+										output: {
+											success: true;
+											data: {
+												id: number & _$zod.$brand<"ElectionPositionId">;
+												electionId: number & _$zod.$brand<"ElectionId">;
+												title: string;
+												winnersCount: number;
+												method: "PREFERENTIAL" | "PLURALITY";
+												order: number;
+											};
+										};
+										outputFormat: "json";
+										status: 200;
 								  }
 								| {
 										input: {
@@ -1129,8 +1287,13 @@ type AppType = _$hono_hono_base0.HonoBase<
 												positionId: string;
 											};
 										};
-										output: {};
-										outputFormat: string;
+										output: {
+											success: false;
+											error: {
+												message: string;
+											};
+										};
+										outputFormat: "json";
 										status: 400;
 								  }
 								| {
@@ -1140,9 +1303,14 @@ type AppType = _$hono_hono_base0.HonoBase<
 												positionId: string;
 											};
 										};
-										output: {};
-										outputFormat: string;
-										status: 200;
+										output: {
+											success: false;
+											error: {
+												message: string;
+											};
+										};
+										outputFormat: "json";
+										status: 404;
 								  };
 						};
 					},
@@ -1159,9 +1327,16 @@ type AppType = _$hono_hono_base0.HonoBase<
 												positionId: string;
 											};
 										};
-										output: {};
-										outputFormat: string;
-										status: 404;
+										output: {
+											success: true;
+											data: {
+												positionId: number & _$zod.$brand<"ElectionPositionId">;
+												userId: number & _$zod.$brand<"UserId">;
+												manifesto: string;
+											}[];
+										};
+										outputFormat: "json";
+										status: 200;
 								  }
 								| {
 										input: {
@@ -1171,12 +1346,13 @@ type AppType = _$hono_hono_base0.HonoBase<
 											};
 										};
 										output: {
-											positionId: number & _$zod.$brand<"ElectionPositionId">;
-											userId: number & _$zod.$brand<"UserId">;
-											manifesto: string;
-										}[];
+											success: false;
+											error: {
+												message: string;
+											};
+										};
 										outputFormat: "json";
-										status: 200;
+										status: 404;
 								  };
 						};
 					},
@@ -1198,9 +1374,16 @@ type AppType = _$hono_hono_base0.HonoBase<
 												manifesto: string;
 											};
 										};
-										output: {};
-										outputFormat: string;
-										status: 404;
+										output: {
+											success: true;
+											data: {
+												positionId: number & _$zod.$brand<"ElectionPositionId">;
+												userId: number & _$zod.$brand<"UserId">;
+												manifesto: string;
+											};
+										};
+										outputFormat: "json";
+										status: 201;
 								  }
 								| {
 										input: {
@@ -1214,8 +1397,13 @@ type AppType = _$hono_hono_base0.HonoBase<
 												manifesto: string;
 											};
 										};
-										output: {};
-										outputFormat: string;
+										output: {
+											success: false;
+											error: {
+												message: string;
+											};
+										};
+										outputFormat: "json";
 										status: 400;
 								  }
 								| {
@@ -1230,24 +1418,13 @@ type AppType = _$hono_hono_base0.HonoBase<
 												manifesto: string;
 											};
 										};
-										output: {};
-										outputFormat: string;
-										status: 409;
-								  }
-								| {
-										input: {
-											param: {
-												positionId: string;
-												electionId: string;
-											};
-										} & {
-											json: {
-												userId: number;
-												manifesto: string;
+										output: {
+											success: false;
+											error: {
+												message: string;
 											};
 										};
-										output: {};
-										outputFormat: string;
+										outputFormat: "json";
 										status: 403;
 								  }
 								| {
@@ -1263,12 +1440,34 @@ type AppType = _$hono_hono_base0.HonoBase<
 											};
 										};
 										output: {
-											positionId: number & _$zod.$brand<"ElectionPositionId">;
-											userId: number & _$zod.$brand<"UserId">;
-											manifesto: string;
+											success: false;
+											error: {
+												message: string;
+											};
 										};
 										outputFormat: "json";
-										status: 201;
+										status: 404;
+								  }
+								| {
+										input: {
+											param: {
+												positionId: string;
+												electionId: string;
+											};
+										} & {
+											json: {
+												userId: number;
+												manifesto: string;
+											};
+										};
+										output: {
+											success: false;
+											error: {
+												message: string;
+											};
+										};
+										outputFormat: "json";
+										status: 409;
 								  };
 						};
 					},
@@ -1278,38 +1477,6 @@ type AppType = _$hono_hono_base0.HonoBase<
 					{
 						"/": {
 							$patch:
-								| {
-										input: {
-											param: {
-												electionId: string;
-												positionId: string;
-												userId: string;
-											};
-										} & {
-											json: {
-												manifesto?: string;
-											};
-										};
-										output: {};
-										outputFormat: string;
-										status: 404;
-								  }
-								| {
-										input: {
-											param: {
-												electionId: string;
-												positionId: string;
-												userId: string;
-											};
-										} & {
-											json: {
-												manifesto?: string;
-											};
-										};
-										output: {};
-										outputFormat: string;
-										status: 400;
-								  }
 								| {
 										input: {
 											param: {
@@ -1332,6 +1499,48 @@ type AppType = _$hono_hono_base0.HonoBase<
 										};
 										outputFormat: "json";
 										status: 200;
+								  }
+								| {
+										input: {
+											param: {
+												electionId: string;
+												positionId: string;
+												userId: string;
+											};
+										} & {
+											json: {
+												manifesto?: string;
+											};
+										};
+										output: {
+											success: false;
+											error: {
+												message: string;
+											};
+										};
+										outputFormat: "json";
+										status: 400;
+								  }
+								| {
+										input: {
+											param: {
+												electionId: string;
+												positionId: string;
+												userId: string;
+											};
+										} & {
+											json: {
+												manifesto?: string;
+											};
+										};
+										output: {
+											success: false;
+											error: {
+												message: string;
+											};
+										};
+										outputFormat: "json";
+										status: 404;
 								  };
 						};
 					},
@@ -1341,30 +1550,6 @@ type AppType = _$hono_hono_base0.HonoBase<
 					{
 						"/": {
 							$delete:
-								| {
-										input: {
-											param: {
-												electionId: string;
-												positionId: string;
-												userId: string;
-											};
-										};
-										output: {};
-										outputFormat: string;
-										status: 404;
-								  }
-								| {
-										input: {
-											param: {
-												electionId: string;
-												positionId: string;
-												userId: string;
-											};
-										};
-										output: {};
-										outputFormat: string;
-										status: 400;
-								  }
 								| {
 										input: {
 											param: {
@@ -1397,6 +1582,40 @@ type AppType = _$hono_hono_base0.HonoBase<
 											};
 										};
 										outputFormat: "json";
+										status: 400;
+								  }
+								| {
+										input: {
+											param: {
+												electionId: string;
+												positionId: string;
+												userId: string;
+											};
+										};
+										output: {
+											success: false;
+											error: {
+												message: string;
+											};
+										};
+										outputFormat: "json";
+										status: 404;
+								  }
+								| {
+										input: {
+											param: {
+												electionId: string;
+												positionId: string;
+												userId: string;
+											};
+										};
+										output: {
+											success: false;
+											error: {
+												message: string;
+											};
+										};
+										outputFormat: "json";
 										status: 409;
 								  };
 						};
@@ -1407,16 +1626,6 @@ type AppType = _$hono_hono_base0.HonoBase<
 					{
 						"/": {
 							$post:
-								| {
-										input: {
-											param: {
-												electionId: string;
-											};
-										};
-										output: {};
-										outputFormat: string;
-										status: 404;
-								  }
 								| {
 										input: {
 											param: {
@@ -1461,6 +1670,16 @@ type AppType = _$hono_hono_base0.HonoBase<
 										};
 										outputFormat: "json";
 										status: 403;
+								  }
+								| {
+										input: {
+											param: {
+												electionId: string;
+											};
+										};
+										output: {};
+										outputFormat: string;
+										status: 404;
 								  }
 								| {
 										input: {
@@ -1496,39 +1715,15 @@ type AppType = _$hono_hono_base0.HonoBase<
 												}[];
 											};
 										};
-										output: {};
-										outputFormat: string;
-										status: 400;
-								  }
-								| {
-										input: {
-											json: {
-												token: string;
-												votes: {
-													positionId: number;
-													candidateId: number;
-													preference: number;
-												}[];
-											};
-										};
-										output: {};
-										outputFormat: string;
-										status: 409;
-								  }
-								| {
-										input: {
-											json: {
-												token: string;
-												votes: {
-													positionId: number;
-													candidateId: number;
-													preference: number;
-												}[];
-											};
-										};
 										output: {
-											message: string;
-											ballotId: number;
+											success: true;
+											data: {
+												id: number & _$zod.$brand<"BallotId">;
+												createdAt: string;
+												updatedAt: string;
+												electionId: number & _$zod.$brand<"ElectionId">;
+												sessionId: number;
+											};
 										};
 										outputFormat: "json";
 										status: 201;
@@ -1544,9 +1739,74 @@ type AppType = _$hono_hono_base0.HonoBase<
 												}[];
 											};
 										};
-										output: {};
-										outputFormat: string;
+										output: {
+											success: false;
+											error: {
+												message: string;
+											};
+										};
+										outputFormat: "json";
+										status: 400;
+								  }
+								| {
+										input: {
+											json: {
+												token: string;
+												votes: {
+													positionId: number;
+													candidateId: number;
+													preference: number;
+												}[];
+											};
+										};
+										output: {
+											success: false;
+											error: {
+												message: string;
+											};
+										};
+										outputFormat: "json";
 										status: 401;
+								  }
+								| {
+										input: {
+											json: {
+												token: string;
+												votes: {
+													positionId: number;
+													candidateId: number;
+													preference: number;
+												}[];
+											};
+										};
+										output: {
+											success: false;
+											error: {
+												message: string;
+											};
+										};
+										outputFormat: "json";
+										status: 409;
+								  }
+								| {
+										input: {
+											json: {
+												token: string;
+												votes: {
+													positionId: number;
+													candidateId: number;
+													preference: number;
+												}[];
+											};
+										};
+										output: {
+											success: false;
+											error: {
+												message: string;
+											};
+										};
+										outputFormat: "json";
+										status: 500;
 								  };
 						};
 					},
@@ -1566,9 +1826,25 @@ type AppType = _$hono_hono_base0.HonoBase<
 												token: string;
 											};
 										};
-										output: {};
-										outputFormat: string;
-										status: 404;
+										output: {
+											success: true;
+											data: {
+												election: {
+													id: number;
+													title: string;
+												};
+												ballot: {
+													id: number;
+													votes: {
+														positionId: number;
+														candidateId: number;
+														preference: number;
+													}[];
+												};
+											};
+										};
+										outputFormat: "json";
+										status: 200;
 								  }
 								| {
 										input: {
@@ -1580,8 +1856,13 @@ type AppType = _$hono_hono_base0.HonoBase<
 												token: string;
 											};
 										};
-										output: {};
-										outputFormat: string;
+										output: {
+											success: false;
+											error: {
+												message: string;
+											};
+										};
+										outputFormat: "json";
 										status: 400;
 								  }
 								| {
@@ -1594,8 +1875,13 @@ type AppType = _$hono_hono_base0.HonoBase<
 												token: string;
 											};
 										};
-										output: {};
-										outputFormat: string;
+										output: {
+											success: false;
+											error: {
+												message: string;
+											};
+										};
+										outputFormat: "json";
 										status: 401;
 								  }
 								| {
@@ -1609,21 +1895,13 @@ type AppType = _$hono_hono_base0.HonoBase<
 											};
 										};
 										output: {
-											election: {
-												id: number;
-												title: string;
-											};
-											ballot: {
-												id: number;
-												votes: {
-													positionId: number;
-													candidateId: number;
-													preference: number;
-												}[];
+											success: false;
+											error: {
+												message: string;
 											};
 										};
 										outputFormat: "json";
-										status: 200;
+										status: 404;
 								  };
 						};
 					},
@@ -1703,16 +1981,6 @@ type AppType = _$hono_hono_base0.HonoBase<
 												notificationId: string;
 											};
 										};
-										output: {};
-										outputFormat: string;
-										status: 404;
-								  }
-								| {
-										input: {
-											param: {
-												notificationId: string;
-											};
-										};
 										output: {
 											success: true;
 											data: {
@@ -1733,6 +2001,21 @@ type AppType = _$hono_hono_base0.HonoBase<
 										};
 										outputFormat: "json";
 										status: 200;
+								  }
+								| {
+										input: {
+											param: {
+												notificationId: string;
+											};
+										};
+										output: {
+											success: false;
+											error: {
+												message: string;
+											};
+										};
+										outputFormat: "json";
+										status: 404;
 								  };
 						};
 					},
@@ -1748,22 +2031,9 @@ type AppType = _$hono_hono_base0.HonoBase<
 												notificationId: string;
 											};
 										};
-										output: {};
-										outputFormat: string;
-										status: 404;
-								  }
-								| {
-										input: {
-											param: {
-												notificationId: string;
-											};
-										};
 										output: {
 											success: true;
 											data: {
-												id: number & _$zod.$brand<"NotificationId">;
-												createdAt: string;
-												userId: number;
 												type:
 													| "ELECTION_STARTED"
 													| "RESULTS_AVAILABLE"
@@ -1773,11 +2043,28 @@ type AppType = _$hono_hono_base0.HonoBase<
 													| "BALLOT_CONFIRMED";
 												title: string;
 												body: string;
+												userId: number;
+												createdAt: string;
 												metadata?: string | null | undefined;
 											};
 										};
 										outputFormat: "json";
 										status: 200;
+								  }
+								| {
+										input: {
+											param: {
+												notificationId: string;
+											};
+										};
+										output: {
+											success: false;
+											error: {
+												message: string;
+											};
+										};
+										outputFormat: "json";
+										status: 404;
 								  };
 						};
 					},
@@ -1793,15 +2080,18 @@ type AppType = _$hono_hono_base0.HonoBase<
 							$get: {
 								input: {};
 								output: {
-									id: number & _$zod.$brand<"UserId">;
-									email: string;
-									firstName: string;
-									lastName: string;
-									isSuperAdmin: boolean;
-									courseCode?: string | null | undefined;
-									courseMode?: string | null | undefined;
-									courseLocation?: string | null | undefined;
-									courseStartDate?: string | null | undefined;
+									success: true;
+									data: {
+										id: number & _$zod.$brand<"UserId">;
+										email: string;
+										firstName: string;
+										lastName: string;
+										isSuperAdmin: boolean;
+										courseCode?: string | null | undefined;
+										courseMode?: string | null | undefined;
+										courseLocation?: string | null | undefined;
+										courseStartDate?: string | null | undefined;
+									};
 								};
 								outputFormat: "json";
 								status: 200;
@@ -1827,9 +2117,9 @@ type AppType = _$hono_hono_base0.HonoBase<
 							data: {
 								id: number;
 								status: "PENDING" | "APPROVED" | "REJECTED";
-								reason: string;
 								createdAt: string;
 								updatedAt: string;
+								reason: string;
 								club: {
 									id: number & _$zod.$brand<"ClubId">;
 									name: string;
@@ -1877,9 +2167,9 @@ type AppType = _$hono_hono_base0.HonoBase<
 									data: {
 										id: number;
 										status: "PENDING" | "APPROVED" | "REJECTED";
-										reason: string;
 										createdAt: string;
 										updatedAt: string;
+										reason: string;
 										club: {
 											id: number & _$zod.$brand<"ClubId">;
 											name: string;
@@ -2101,7 +2391,7 @@ type AppType = _$hono_hono_base0.HonoBase<
 					$get: {
 						input: {};
 						output: {
-							success: boolean;
+							success: true;
 							data: {
 								id: number & _$zod.$brand<"UserId">;
 								email: string;
@@ -2203,12 +2493,13 @@ export type ElectionPosition = Extract<
 	InferResponseType<
 		ClientType["elections"][":electionId"]["positions"]["$get"]
 	>,
-	unknown[]
->[0];
+	{ success: true }
+>["data"][0];
 export type ElectionCandidate = Extract<
 	InferResponseType<
 		ClientType["elections"][":electionId"]["positions"][":positionId"]["candidates"]["$get"]
 	>,
-	unknown[]
->[0];
+	{ success: true }
+>["data"][0];
+
 export type VotingMethod = ElectionPosition["method"];

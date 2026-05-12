@@ -2,11 +2,12 @@
 
 import { useQuery } from "@tanstack/react-query";
 import getClientApi from "@/lib/api/client";
+import { getProfile } from "@/lib/api/endpoints";
 import { auth } from "@/lib/firebase/client-app";
 
-const getProfile = async () => {
+const fetchProfile = async () => {
 	const api = await getClientApi();
-	return await api.settings.profile.$get().then((response) => response.json());
+	return await getProfile(api);
 };
 
 const getAvatar = async () => {
@@ -18,7 +19,10 @@ export default function useProfile() {
 	return useQuery({
 		queryKey: ["profile"],
 		queryFn: async () => {
-			const [profile, avatar] = await Promise.all([getProfile(), getAvatar()]);
+			const [profile, avatar] = await Promise.all([
+				fetchProfile(),
+				getAvatar(),
+			]);
 
 			return {
 				...profile,
