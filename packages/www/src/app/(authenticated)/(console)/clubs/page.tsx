@@ -10,14 +10,67 @@ import {
 	CardHeader,
 	CardTitle,
 } from "@/components/ui/card";
-import { getClubs, getElections, getProfile } from "@/lib/api/endpoints";
+import {
+	getClubs,
+	getClubsAsAdmin,
+	getClubsAsMember,
+	getElections,
+	getProfile,
+} from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
+import { cn } from "@/lib/utils";
 
-export default async function ClubManagementPage() {
+type ClubsFilter = "all" | "admin" | "member";
+
+export default async function ClubManagementPage({
+	searchParams: searchParamsPromise,
+}: PageProps<"/clubs">) {
 	const api = await getServerApi();
-	const clubs = await getClubs(api);
-	const elections = await getElections(api);
-	const profile = await getProfile(api);
+	const [profile, adminClubs, elections] = await Promise.all([
+		getProfile(api),
+		getClubsAsAdmin(api),
+		getElections(api),
+	]);
+	const isClubAdmin = adminClubs.length > 0;
+	const isSuperAdmin = profile.isSuperAdmin;
+
+	const searchParams = await searchParamsPromise;
+	// biome-ignore lint/complexity/useLiteralKeys: ts(4111)
+	const requested = searchParams["as"] as string | undefined;
+	const defaultFilter: ClubsFilter = isSuperAdmin
+		? "all"
+		: isClubAdmin
+			? "admin"
+			: "member";
+	const filter: ClubsFilter =
+		(requested === "all" && isSuperAdmin) ||
+		(requested === "admin" && isClubAdmin) ||
+		requested === "member"
+			? (requested as ClubsFilter)
+			: defaultFilter;
+
+	const clubs =
+		filter === "all"
+			? await getClubs(api)
+			: filter === "admin"
+				? adminClubs
+				: await getClubsAsMember(api);
+
+	const tabs = [
+		isSuperAdmin && { value: "all" as const, label: "All", href: "/clubs" },
+		isClubAdmin && {
+			value: "admin" as const,
+			label: "As admin",
+			href: "/clubs?as=admin",
+		},
+		{
+			value: "member" as const,
+			label: "As member",
+			href: "/clubs?as=member",
+		},
+	].filter((t): t is { value: ClubsFilter; label: string; href: string } =>
+		Boolean(t),
+	);
 
 	return (
 		<div className="flex flex-col gap-y-8">
@@ -57,8 +110,31 @@ export default async function ClubManagementPage() {
 
 			{/* Clubs Overview */}
 			<div className="space-y-4">
-				<div className="flex items-center justify-between">
-					<h3 className="text-xl font-semibold tracking-tight">All Clubs</h3>
+				<div className="flex items-center justify-between gap-4">
+					<h3 className="text-xl font-semibold tracking-tight">Clubs</h3>
+					{tabs.length > 1 && (
+						<div className="inline-flex rounded-lg border bg-background p-0.5">
+							{tabs.map((tab) => {
+								const active = tab.value === filter;
+								return (
+									<Button
+										key={tab.value}
+										variant={active ? "secondary" : "ghost"}
+										size="sm"
+										nativeButton={false}
+										aria-pressed={active}
+										className={cn(
+											"rounded-md",
+											!active && "text-muted-foreground",
+										)}
+										render={<Link href={tab.href} />}
+									>
+										{tab.label}
+									</Button>
+								);
+							})}
+						</div>
+					)}
 				</div>
 				<div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
 					{clubs.map((club) => {
