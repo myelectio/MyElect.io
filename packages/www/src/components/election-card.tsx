@@ -57,10 +57,22 @@ export default function ElectionCard({ election }: ElectionCardProps) {
 					</div>
 				</div>
 				<CardAction>
-					<Badge variant="outline">
-						<IconClockCheck />
-						{election.status}
-					</Badge>
+					{election.status === "ACTIVE" ? (
+						<Badge className="bg-blue-100 text-blue-700">
+							<IconClockCheck />
+							Active
+						</Badge>
+					) : election.status === "PENDING" ? (
+						<Badge className="bg-yellow-100 text-yellow-700">
+							<IconClockCheck />
+							Pending
+						</Badge>
+					) : (
+						<Badge className="bg-gray-100 text-gray-700">
+							<IconClockCheck />
+							Ended
+						</Badge>
+					)}
 				</CardAction>
 			</CardHeader>
 			<CardFooter className="flex-col items-start gap-1.5 text-sm">
