@@ -18,7 +18,6 @@ export default async function VotingInformation({
 	const { electionId } = await params;
 	const api = await getServerApi();
 	const election = await getElection(api, electionId);
-	if (!election) throw new Error(); // TODO
 	const electionEnded = election.status === "ENDED";
 	const canManageStatistics = await isClubAdminOf(api, `${election.clubId}`);
 
