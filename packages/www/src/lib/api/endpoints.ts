@@ -86,6 +86,20 @@ export const addClubMembership = async (
 	return json.data;
 };
 
+export const promoteClubAdmin = async (
+	api: API,
+	clubId: string,
+	userId: string,
+) => {
+	const response = await api.clubs[":clubId"].members[":userId"].$patch({
+		param: { clubId, userId },
+		json: { role: "ADMIN" },
+	});
+	if (response.status === 404) return notFound();
+	const json = await response.json();
+	return json.data;
+};
+
 export const demoteClubAdmin = async (
 	api: API,
 	clubId: string,

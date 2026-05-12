@@ -10,7 +10,6 @@ import {
 	CarouselNext,
 	CarouselPrevious,
 } from "@/components/ui/carousel";
-import { getElectionStatus } from "@/lib/elections";
 
 export function ElectionsSection({ elections }: { elections: Election[] }) {
 	const activeElections = elections.filter(

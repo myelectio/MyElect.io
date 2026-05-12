@@ -1,5 +1,6 @@
 "use client";
 
+import { IconCancel } from "@tabler/icons-react";
 import { useForm } from "@tanstack/react-form";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -13,7 +14,6 @@ import {
 } from "@/components/ui/card";
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Textarea } from "@/components/ui/textarea";
-import { IconCancel } from "@tabler/icons-react";
 
 type Props = {
 	electionId: string;
