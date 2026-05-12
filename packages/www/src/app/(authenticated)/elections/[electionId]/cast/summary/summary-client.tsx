@@ -107,7 +107,7 @@ export function SummaryClient({ electionId, positions }: SummaryClientProps) {
 					const positionAnswers = answers.filter(
 						(a) => a.positionId === position.id,
 					);
-					const isAnswered = positionAnswers.length > 0;
+					const isAnswered = !!positionAnswers.length;
 
 					return (
 						<Card key={position.id}>

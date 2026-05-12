@@ -121,7 +121,7 @@ export function AppSidebar({
 				{(isClubAdmin || isSuperAdmin) && (
 					<NavDocuments items={navClubAdmin} label="Club Admin" />
 				)}
-				{navYourClubs.length > 0 && (
+				{!!navYourClubs.length && (
 					<NavDocuments items={navYourClubs} label="Managed Clubs" />
 				)}
 				{isSuperAdmin && (

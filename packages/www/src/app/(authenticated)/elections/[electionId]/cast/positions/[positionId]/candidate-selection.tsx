@@ -96,7 +96,7 @@ export function CandidateSelection({
 		);
 	}
 
-	const canConfirm = selected.length > 0;
+	const canConfirm = !!selected.length;
 
 	return (
 		<>
