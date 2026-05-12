@@ -36,6 +36,7 @@ import {
 	getClubElections,
 	getClubMembers,
 	getProfile,
+	isClubAdminOf,
 	updateClub,
 } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
@@ -81,6 +82,7 @@ export default async function ClubDetailPage({
 	const clubMembers = await getClubMembers(api, clubId);
 	const clubElections = await getClubElections(api, clubId);
 	const profile = await getProfile(api);
+	const isClubAdmin = await isClubAdminOf(api, clubId);
 
 	const handleActivate = toggleClubStatus.bind(
 		undefined,
@@ -166,9 +168,14 @@ export default async function ClubDetailPage({
 					<h3 className="text-xl font-semibold tracking-tight">
 						Club Elections
 					</h3>
-					<Button nativeButton={false} render={<Link href="/elections/new" />}>
-						<IconPlus className="size-4 mr-1" /> Create new election
-					</Button>
+					{isClubAdmin && (
+						<Button
+							nativeButton={false}
+							render={<Link href="/elections/new" />}
+						>
+							<IconPlus className="size-4 mr-1" /> Create new election
+						</Button>
+					)}
 				</div>
 				<ClubElectionsList elections={clubElections} />
 			</div>
@@ -202,23 +209,25 @@ export default async function ClubDetailPage({
 										</CardTitle>
 										<CardDescription>{admin.user.email}</CardDescription>
 									</div>
-									<div className="flex items-center gap-2">
-										<form>
-											<ConfirmationDialog
-												title={`Demote ${admin.user.firstName} ${admin.user.lastName} to member of ${club.name}?`}
-												onConfirm={toggleClubAdminRole.bind(
-													undefined,
-													clubId,
-													admin.user.id,
-												)}
-											>
-												<Button size="sm" variant="outline">
-													<IconArrowBigDownLines className="size-4" /> Demote to
-													member
-												</Button>
-											</ConfirmationDialog>
-										</form>
-									</div>
+									{profile.isSuperAdmin && (
+										<div className="flex items-center gap-2">
+											<form>
+												<ConfirmationDialog
+													title={`Demote ${admin.user.firstName} ${admin.user.lastName} to member of ${club.name}?`}
+													onConfirm={toggleClubAdminRole.bind(
+														undefined,
+														clubId,
+														admin.user.id,
+													)}
+												>
+													<Button size="sm" variant="outline">
+														<IconArrowBigDownLines className="size-4" /> Demote
+														to member
+													</Button>
+												</ConfirmationDialog>
+											</form>
+										</div>
+									)}
 								</CardHeader>
 							</Card>
 						))}
@@ -230,12 +239,14 @@ export default async function ClubDetailPage({
 			<div className="flex flex-col gap-y-4">
 				<div className="flex items-center justify-between">
 					<h3 className="text-xl font-semibold tracking-tight">Club Members</h3>
-					<Button
-						nativeButton={false}
-						render={<Link href={`/clubs/${clubId}/members/new`} />}
-					>
-						<IconUserPlus className="size-4 mr-1" /> Add member
-					</Button>
+					{isClubAdmin && (
+						<Button
+							nativeButton={false}
+							render={<Link href={`/clubs/${clubId}/members/new`} />}
+						>
+							<IconUserPlus className="size-4 mr-1" /> Add member
+						</Button>
+					)}
 				</div>
 				{clubMembers.length === 0 ? (
 					<p className="text-sm text-muted-foreground">No members available.</p>
