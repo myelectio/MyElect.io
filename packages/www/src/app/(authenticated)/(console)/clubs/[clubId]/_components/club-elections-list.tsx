@@ -49,7 +49,7 @@ export function ClubElectionsList({ elections }: Props) {
 				<div className="flex flex-col gap-y-2">
 					{visible.map((election) =>
 						getElectionStatus(election) === "ENDED" ? (
-							<Link key={election.id} href={`/elections/${election.id}/result`}>
+							<Link key={election.id} href={`/elections/${election.id}`}>
 								<ElectionCard election={election} />
 							</Link>
 						) : (

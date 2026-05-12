@@ -20,7 +20,9 @@ export default async function VotingInformation({
 	const api = await getServerApi();
 	const election = await getElection(api, electionId);
 	if (!election) throw new Error(); // TODO
-	const electionEnded = getElectionStatus(election) === "ENDED";
+	const status = getElectionStatus(election);
+	const electionEnded = status === "ENDED";
+	const electionActive = status === "ACTIVE";
 	const canManageStatistics = await isClubAdminOf(api, `${election.clubId}`);
 
 	return (
@@ -60,12 +62,14 @@ export default async function VotingInformation({
 					>
 						<IconShieldCheck /> Verify ballot
 					</Button>
-					<Button
-						nativeButton={false}
-						render={<Link href={`/elections/${electionId}/cast`} />}
-					>
-						<IconFileCheck /> Cast your vote
-					</Button>
+					{electionActive && (
+						<Button
+							nativeButton={false}
+							render={<Link href={`/elections/${electionId}/cast`} />}
+						>
+							<IconFileCheck /> Cast your vote
+						</Button>
+					)}
 				</div>
 			</div>
 			<ElectionCard election={election}></ElectionCard>
