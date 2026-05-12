@@ -114,7 +114,9 @@ export default async function ClubManagementPage({
 			{/* Clubs Overview */}
 			<div className="space-y-4">
 				<div className="flex items-center justify-between gap-4">
-					<h3 className="text-xl font-semibold tracking-tight">Clubs</h3>
+					<h3 className="text-xl font-semibold tracking-tight">
+						Clubs you are participating
+					</h3>
 					{tabs.length > 1 && (
 						<div className="inline-flex rounded-lg border bg-background p-0.5">
 							{tabs.map((tab) => {
