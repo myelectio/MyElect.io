@@ -11,8 +11,23 @@ export const getClubs = async (api: API) => {
 
 export const getClub = async (api: API, clubId: string) => {
 	const response = await api.clubs[":clubId"].$get({ param: { clubId } });
-	if (response.status !== 200) return notFound();
+	if (response.status === 404) return notFound();
 	const json = await response.json();
+	return json.data;
+};
+
+export const updateClub = async (
+	api: API,
+	clubId: string,
+	clubUpdate: Parameters<API["clubs"][":clubId"]["$patch"]>[0]["json"],
+) => {
+	const response = await api.clubs[":clubId"].$patch({
+		param: { clubId },
+		json: clubUpdate,
+	});
+	if (response.status === 404) return notFound();
+	const json = await response.json();
+	if (!json.success) throw new Error(json.error.message, { cause: response });
 	return json.data;
 };
 
@@ -42,26 +57,36 @@ export const getClubMembership = (api: API, clubId: string, userId: string) =>
 		)
 		.then((json) => json.data);
 
-export const demoteClubAdmin = (api: API, clubId: string, userId: string) =>
-	api.clubs[":clubId"].members[":userId"]
-		.$patch({ param: { clubId, userId }, json: { role: "MEMBER" } })
-		.then((response) =>
-			response.status === 200 ? response.json() : Promise.reject(response),
-		);
-
-export const addClubMembership = (
+export const addClubMembership = async (
 	api: API,
 	clubId: string,
-	json: { userId: number; role?: "MEMBER" | "ADMIN" },
-) =>
-	api.clubs[":clubId"].members
-		.$post({ param: { clubId }, json })
-		.then((response) =>
-			response.status === 201
-				? response.json()
-				: Promise.reject(console.log(response)),
-		)
-		.then((json) => json.data);
+	clubMembershipInit: Parameters<
+		API["clubs"][":clubId"]["members"]["$post"]
+	>[0]["json"],
+) => {
+	const response = await api.clubs[":clubId"].members.$post({
+		param: { clubId },
+		json: clubMembershipInit,
+	});
+	if (response.status === 404) return notFound();
+	const json = await response.json();
+	if (!json.success) throw new Error(json.error.message, { cause: response });
+	return json.data;
+};
+
+export const demoteClubAdmin = async (
+	api: API,
+	clubId: string,
+	userId: string,
+) => {
+	const response = await api.clubs[":clubId"].members[":userId"].$patch({
+		param: { clubId, userId },
+		json: { role: "MEMBER" },
+	});
+	if (response.status === 404) return notFound();
+	const json = await response.json();
+	return json.data;
+};
 
 export const deleteClubMembership = async (
 	api: API,
@@ -71,102 +96,95 @@ export const deleteClubMembership = async (
 	const response = await api.clubs[":clubId"].members[":userId"].$delete({
 		param: { clubId, userId },
 	});
-	if (response.status === 200) return await response.json();
-	const message = await response
-		.json()
-		.then((body: unknown) =>
-			body && typeof body === "object" && "message" in body
-				? `${(body as { message: unknown }).message}`
-				: `Request failed with status ${response.status}`,
-		)
-		.catch(() => `Request failed with status ${response.status}`);
-	throw new Error(message);
+	if (response.status === 404) return notFound();
+	const json = await response.json();
+	return json.data;
 };
 
-export const getClubElections = (api: API, clubId: string) =>
-	api.elections
-		.$get({ query: { clubId } })
-		.then((response) => response.json())
-		.then((json) => json.data);
+export const getClubElections = async (api: API, clubId: string) => {
+	const response = await api.elections.$get({ query: { clubId } });
+	const json = await response.json();
+	return json.data;
+};
 
-export const getElections = (api: API) =>
-	api.elections
-		.$get({ query: {} })
-		.then((response) => response.json())
-		.then((json) => json.data);
+export const getElections = async (api: API) => {
+	const response = await api.elections.$get({ query: {} });
+	const json = await response.json();
+	return json.data;
+};
 
-export const createElection = (
+export const createElection = async (
 	api: API,
 	electionInit: Parameters<API["elections"]["$post"]>[0]["json"],
-) =>
-	api.elections
-		.$post({ json: electionInit })
-		.then((response) =>
-			response.status === 201
-				? response.json()
-				: Promise.reject(console.log(response)),
-		)
-		.then((json) => json.data);
+) => {
+	const response = await api.elections.$post({ json: electionInit });
+	const json = await response.json();
+	if (!json.success) throw new Error(json.error.message, { cause: response });
+	return json.data;
+};
 
-export const updateElection = (
+export const updateElection = async (
 	api: API,
 	electionId: string,
-	json: Parameters<API["elections"][":electionId"]["$patch"]>[0]["json"],
-) =>
-	api.elections[":electionId"]
-		.$patch({ param: { electionId }, json })
-		.then((response) =>
-			response.status === 200
-				? response.json()
-				: Promise.reject(console.log(response)),
-		)
-		.then((json) => json.data);
+	data: Parameters<API["elections"][":electionId"]["$patch"]>[0]["json"],
+) => {
+	const response = await api.elections[":electionId"].$patch({
+		param: { electionId },
+		json: data,
+	});
+	if (response.status === 404) return notFound();
+	const json = await response.json();
+	if (!json.success) throw new Error(json.error.message, { cause: response });
+	return json.data;
+};
 
-export const getElection = (api: API, electionId: string) =>
-	api.elections[":electionId"]
-		.$get({ param: { electionId } })
-		.then((response) =>
-			response.status === 200 ? response.json() : notFound(),
-		)
-		.then((json) => json.data);
+export const getElection = async (api: API, electionId: string) => {
+	const response = await api.elections[":electionId"].$get({
+		param: { electionId },
+	});
+	if (response.status === 404) return notFound();
+	const json = await response.json();
+	return json.data;
+};
 
-export const getElectionPositions = (api: API, electionId: string) =>
-	api.elections[":electionId"].positions
-		.$get({ param: { electionId } })
-		.then((response) =>
-			response.status === 200 ? response.json() : notFound(),
-		);
+export const getElectionPositions = async (api: API, electionId: string) => {
+	const response = await api.elections[":electionId"].positions.$get({
+		param: { electionId },
+	});
+	if (response.status === 404) return notFound();
+	const json = await response.json();
+	return json.data;
+};
 
-export const getElectionPosition = (
-	api: API,
-	electionId: string,
-	positionId: string,
-) =>
-	api.elections[":electionId"].positions
-		.$get({ param: { electionId } })
-		.then((response) =>
-			response.status === 200 ? response.json() : notFound(),
-		)
-		.then((positions) => positions.find((p) => `${p.id}` === `${positionId}`))
-		.then((position) => position ?? notFound());
-
-export const getElectionCandidates = (
+export const getElectionPosition = async (
 	api: API,
 	electionId: string,
 	positionId: string,
-) =>
-	api.elections[":electionId"].positions[":positionId"].candidates
-		.$get({ param: { electionId, positionId } })
-		.then((response) =>
-			response.status === 200 ? response.json() : notFound(),
-		);
+) => {
+	const positions = await getElectionPositions(api, electionId);
+	const position = positions.find((p) => `${p.id}` === `${positionId}`);
+	if (!position) return notFound();
+	return position;
+};
 
-export const getProfile = (api: API) =>
-	api.settings.profile
-		.$get()
-		.then((response) =>
-			response.status === 200 ? response.json() : notFound(),
-		);
+export const getElectionCandidates = async (
+	api: API,
+	electionId: string,
+	positionId: string,
+) => {
+	const response = await api.elections[":electionId"].positions[
+		":positionId"
+	].candidates.$get({ param: { electionId, positionId } });
+	if (response.status === 404) return notFound();
+	const json = await response.json();
+	return json.data;
+};
+
+export const getProfile = async (api: API) => {
+	const response = await api.settings.profile.$get();
+	const json = await response.json();
+	return json.data;
+};
 
 export const getAdminClubs = async (api: API) => {
 	const { id: userId } = await getProfile(api);
@@ -201,6 +219,22 @@ export const getEscalationRequests = (api: API) =>
 			response.status === 200 ? response.json() : notFound(),
 		)
 		.then((json) => json.data);
+
+export const createEscalationRequest = async (
+	api: API,
+	clubId: string,
+	escalationRequestInit: Parameters<
+		API["clubs"][":clubId"]["escalations"]["$post"]
+	>[0]["json"],
+) => {
+	const response = await api.clubs[":clubId"].escalations.$post({
+		param: { clubId },
+		json: escalationRequestInit,
+	});
+	const json = await response.json();
+	if (!json.success) throw new Error(json.error.message, { cause: response });
+	return json.data;
+};
 
 export const getPositions = (api: API, electionId: string) =>
 	api.elections[":electionId"].positions
@@ -310,11 +344,9 @@ export const deleteCandidate = async (
 	].candidates[":userId"].$delete({
 		param: { electionId, positionId, userId },
 	});
-	if (response.status !== 200) {
-		console.error(response.json());
-		return Promise.reject(response);
-	}
+	if (response.status === 404) notFound();
 	const json = await response.json();
+	if (!json.success) throw new Error(json.error.message, { cause: response });
 	return json.data;
 };
 
@@ -326,6 +358,14 @@ export const getUsers = async (api: API) => {
 
 export const getNotifications = async (api: API) => {
 	const response = await api.notifications.$get({ query: {} });
+	const json = await response.json();
+	return json.data;
+};
+export const deleteNotification = async (api: API, notificationId: string) => {
+	const response = await api.notifications[":notificationId"].$delete({
+		param: { notificationId },
+	});
+	if (response.status === 404) notFound();
 	const json = await response.json();
 	return json.data;
 };
@@ -367,8 +407,8 @@ export const verifyBallot = async (
 		param: { electionId },
 		query: { token },
 	});
-	if (response.status === 200) return response.json();
-	throw await response
-		.json()
-		.catch(() => ({ message: "Could not verify ballot." }));
+	if (response.status === 404) return notFound();
+	const json = await response.json();
+	if (!json.success) throw new Error(json.error.message, { cause: response });
+	return json.data;
 };

@@ -35,6 +35,7 @@ import {
 	getClubElections,
 	getClubMembers,
 	getProfile,
+	updateClub,
 } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
 import { ClubElectionsList } from "./_components/club-elections-list";
@@ -46,14 +47,7 @@ const toggleClubStatus = async (
 	"use server";
 
 	const api = await getServerApi();
-	await api.clubs[":clubId"].$patch({
-		param: {
-			clubId: `${clubId}`,
-		},
-		json: {
-			status,
-		},
-	});
+	await updateClub(api, `${clubId}`, { status });
 
 	refresh();
 };
