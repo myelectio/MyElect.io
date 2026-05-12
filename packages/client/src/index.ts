@@ -83,6 +83,7 @@ type AppType = _$hono_hono_base0.HonoBase<
 										data: {
 											role: "MEMBER" | "ADMIN";
 											user: {
+												id: number & _$zod.$brand<"UserId">;
 												email: string;
 												firstName: string;
 												lastName: string;
@@ -282,10 +283,10 @@ type AppType = _$hono_hono_base0.HonoBase<
 									data: {
 										role: "MEMBER" | "ADMIN";
 										user: {
+											id: number & _$zod.$brand<"UserId">;
 											email: string;
 											firstName: string;
 											lastName: string;
-											id: number & _$zod.$brand<"UserId">;
 										};
 									}[];
 								};
@@ -855,7 +856,39 @@ type AppType = _$hono_hono_base0.HonoBase<
 												electionId: string;
 											};
 										};
-										output: unknown[];
+										output: {
+											id: number;
+											createdAt: string;
+											positionId: number;
+											winners: {
+												resultId: number;
+												positionId: number & _$zod.$brand<"ElectionPositionId">;
+												candidateId: number &
+													_$zod.$brand<"ElectionCandidateId">;
+												rank: number;
+											}[];
+											rounds: {
+												id: number;
+												resultId: number;
+												roundNumber: number;
+												runoff: boolean;
+												tallies: {
+													roundId: number;
+													positionId: number &
+														_$zod.$brand<"ElectionPositionId">;
+													candidateId: number &
+														_$zod.$brand<"ElectionCandidateId">;
+													count: number;
+												}[];
+												elliminated: {
+													roundId: number;
+													positionId: number &
+														_$zod.$brand<"ElectionPositionId">;
+													candidateId: number &
+														_$zod.$brand<"ElectionCandidateId">;
+												}[];
+											}[];
+										}[];
 										outputFormat: "json";
 										status: 200;
 								  }
@@ -900,6 +933,7 @@ type AppType = _$hono_hono_base0.HonoBase<
 											title: string;
 											winnersCount: number;
 											method: "PREFERENTIAL" | "PLURALITY";
+											order: number;
 										}[];
 										outputFormat: "json";
 										status: 200;
@@ -922,6 +956,7 @@ type AppType = _$hono_hono_base0.HonoBase<
 												title: string;
 												method?: "PREFERENTIAL" | "PLURALITY" | undefined;
 												winnersCount?: number | undefined;
+												order?: number | undefined;
 											};
 										};
 										output: {};
@@ -938,6 +973,7 @@ type AppType = _$hono_hono_base0.HonoBase<
 												title: string;
 												method?: "PREFERENTIAL" | "PLURALITY" | undefined;
 												winnersCount?: number | undefined;
+												order?: number | undefined;
 											};
 										};
 										output: {};
@@ -954,6 +990,7 @@ type AppType = _$hono_hono_base0.HonoBase<
 												title: string;
 												method?: "PREFERENTIAL" | "PLURALITY" | undefined;
 												winnersCount?: number | undefined;
+												order?: number | undefined;
 											};
 										};
 										output: {
@@ -964,6 +1001,7 @@ type AppType = _$hono_hono_base0.HonoBase<
 												title: string;
 												winnersCount: number;
 												method: "PREFERENTIAL" | "PLURALITY";
+												order: number;
 											};
 										};
 										outputFormat: "json";
@@ -979,6 +1017,7 @@ type AppType = _$hono_hono_base0.HonoBase<
 												title: string;
 												method?: "PREFERENTIAL" | "PLURALITY" | undefined;
 												winnersCount?: number | undefined;
+												order?: number | undefined;
 											};
 										};
 										output: {
@@ -1036,6 +1075,7 @@ type AppType = _$hono_hono_base0.HonoBase<
 												title: string;
 												winnersCount: number;
 												method: "PREFERENTIAL" | "PLURALITY";
+												order: number;
 											};
 										};
 										outputFormat: "json";
@@ -1450,7 +1490,6 @@ type AppType = _$hono_hono_base0.HonoBase<
 											json: {
 												token: string;
 												votes: {
-													ballotId: number;
 													positionId: number;
 													candidateId: number;
 													preference: number;
@@ -1466,7 +1505,6 @@ type AppType = _$hono_hono_base0.HonoBase<
 											json: {
 												token: string;
 												votes: {
-													ballotId: number;
 													positionId: number;
 													candidateId: number;
 													preference: number;
@@ -1482,7 +1520,6 @@ type AppType = _$hono_hono_base0.HonoBase<
 											json: {
 												token: string;
 												votes: {
-													ballotId: number;
 													positionId: number;
 													candidateId: number;
 													preference: number;
@@ -1492,7 +1529,6 @@ type AppType = _$hono_hono_base0.HonoBase<
 										output: {
 											message: string;
 											ballotId: number;
-											submittedAt: string;
 										};
 										outputFormat: "json";
 										status: 201;
@@ -1502,7 +1538,6 @@ type AppType = _$hono_hono_base0.HonoBase<
 											json: {
 												token: string;
 												votes: {
-													ballotId: number;
 													positionId: number;
 													candidateId: number;
 													preference: number;
@@ -1580,7 +1615,6 @@ type AppType = _$hono_hono_base0.HonoBase<
 											};
 											ballot: {
 												id: number;
-												submittedAt: string | null;
 												votes: {
 													positionId: number;
 													candidateId: number;

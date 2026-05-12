@@ -31,7 +31,7 @@ export default function ElectionInvitation({
 	return (
 		<Html>
 			<Head />
-			<Preview>Voting is now open — {electionName}</Preview>
+			<Preview>Voting is now open &mdash; {electionName}</Preview>
 			<Body style={body}>
 				<Container style={container}>
 					<Section style={header}>
