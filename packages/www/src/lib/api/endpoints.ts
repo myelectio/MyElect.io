@@ -63,6 +63,21 @@ export const addClubMembership = (
 		)
 		.then((json) => json.data);
 
+export const updateClubMembership = (
+	api: API,
+	clubId: string,
+	userId: string,
+	role: "MEMBER" | "ADMIN",
+) =>
+	api.clubs[":clubId"].members[":userId"]
+		.$patch({ param: { clubId, userId }, json: { role } })
+		.then((response) =>
+			response.status === 200
+				? response.json()
+				: Promise.reject(console.log(response)),
+		)
+		.then((json) => json.data);
+
 export const deleteClubMembership = async (
 	api: API,
 	clubId: string,
