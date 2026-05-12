@@ -36,16 +36,39 @@ export const demoteClubAdmin = (api: API, clubId: string, userId: string) =>
 			response.status === 200 ? response.json() : Promise.reject(response),
 		);
 
-export const deleteClubMembership = (
+export const addClubMembership = (
+	api: API,
+	clubId: string,
+	json: { userId: number; role?: "MEMBER" | "ADMIN" },
+) =>
+	api.clubs[":clubId"].members
+		.$post({ param: { clubId }, json })
+		.then((response) =>
+			response.status === 201
+				? response.json()
+				: Promise.reject(console.log(response)),
+		)
+		.then((json) => json.data);
+
+export const deleteClubMembership = async (
 	api: API,
 	clubId: string,
 	userId: string,
-) =>
-	api.clubs[":clubId"].members[":userId"]
-		.$delete({ param: { clubId, userId } })
-		.then((response) =>
-			response.status === 200 ? response.json() : Promise.reject(response),
-		);
+) => {
+	const response = await api.clubs[":clubId"].members[":userId"].$delete({
+		param: { clubId, userId },
+	});
+	if (response.status === 200) return await response.json();
+	const message = await response
+		.json()
+		.then((body: unknown) =>
+			body && typeof body === "object" && "message" in body
+				? `${(body as { message: unknown }).message}`
+				: `Request failed with status ${response.status}`,
+		)
+		.catch(() => `Request failed with status ${response.status}`);
+	throw new Error(message);
+};
 
 export const getClubElections = (api: API, clubId: string) =>
 	api.elections
