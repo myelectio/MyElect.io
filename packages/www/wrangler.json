@@ -10,6 +10,7 @@
 		"transformstream_enable_standard_constructor"
 	],
 	"main": ".open-next/worker.js",
+	"placement": { "mode": "smart" },
 	"migrations": [
 		{
 			"tag": "v1",

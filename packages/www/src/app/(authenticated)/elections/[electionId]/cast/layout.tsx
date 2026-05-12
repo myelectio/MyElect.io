@@ -1,7 +1,9 @@
 import Image from "next/image";
+import { redirect } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
 import { getClub, getElection } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
+import { getElectionStatus } from "@/lib/elections";
 import { AnswerProvider } from "./form";
 
 export default async ({
@@ -11,6 +13,13 @@ export default async ({
 	const { electionId } = await params;
 	const api = await getServerApi();
 	const election = await getElection(api, electionId);
+	const status = getElectionStatus(election);
+	if (status === "ENDED") {
+		redirect(`/elections/${electionId}/closed`);
+	}
+	if (status === "PENDING") {
+		redirect(`/elections/${electionId}`);
+	}
 	const club = await getClub(api, `${election.clubId}`);
 
 	return (

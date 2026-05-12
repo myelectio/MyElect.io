@@ -29,12 +29,12 @@ import {
 	TableRow,
 } from "@/components/ui/table";
 import {
+	demoteClubAdmin as apiDemoteClubAdmin,
+	promoteClubAdmin as apiPromoteClubAdmin,
 	deleteClubMembership,
-	demoteClubAdmin,
 	getClub,
-	getClubAdmins,
 	getClubElections,
-	getClubMembers,
+	getClubMemberships,
 	getProfile,
 	isClubAdminOf,
 	updateClub,
@@ -54,11 +54,20 @@ const toggleClubStatus = async (
 	refresh();
 };
 
-const toggleClubAdminRole = async (clubId: string, userId: number) => {
+const promoteClubAdmin = async (clubId: string, userId: number) => {
 	"use server";
 
 	const api = await getServerApi();
-	await demoteClubAdmin(api, `${clubId}`, `${userId}`);
+	await apiPromoteClubAdmin(api, `${clubId}`, `${userId}`);
+
+	refresh();
+};
+
+const demoteClubAdmin = async (clubId: string, userId: number) => {
+	"use server";
+
+	const api = await getServerApi();
+	await apiDemoteClubAdmin(api, `${clubId}`, `${userId}`);
 
 	refresh();
 };
@@ -78,8 +87,9 @@ export default async function ClubDetailPage({
 	const { clubId } = await params;
 	const api = await getServerApi();
 	const club = await getClub(api, clubId);
-	const clubAdmins = await getClubAdmins(api, clubId);
-	const clubMembers = await getClubMembers(api, clubId);
+	const clubMemberships = await getClubMemberships(api, clubId);
+	const clubAdmins = clubMemberships.filter((m) => m.role === "ADMIN");
+	const clubMembers = clubMemberships.filter((m) => m.role === "MEMBER");
 	const clubElections = await getClubElections(api, clubId);
 	const profile = await getProfile(api);
 	const isClubAdmin = await isClubAdminOf(api, clubId);
@@ -168,14 +178,12 @@ export default async function ClubDetailPage({
 					<h3 className="text-xl font-semibold tracking-tight">
 						Club Elections
 					</h3>
-					{isClubAdmin && (
-						<Button
-							nativeButton={false}
-							render={<Link href="/elections/new" />}
-						>
-							<IconPlus className="size-4 mr-1" /> Create new election
-						</Button>
-					)}
+					<Button
+						nativeButton={false}
+						render={<Link href={`/elections/new?club=${clubId}`} />}
+					>
+						<IconPlus className="size-4 mr-1" /> Create new election
+					</Button>
 				</div>
 				<ClubElectionsList elections={clubElections} />
 			</div>
@@ -214,7 +222,7 @@ export default async function ClubDetailPage({
 											<form>
 												<ConfirmationDialog
 													title={`Demote ${admin.user.firstName} ${admin.user.lastName} to member of ${club.name}?`}
-													onConfirm={toggleClubAdminRole.bind(
+													onConfirm={demoteClubAdmin.bind(
 														undefined,
 														clubId,
 														admin.user.id,
@@ -277,7 +285,7 @@ export default async function ClubDetailPage({
 													<form>
 														<ConfirmationDialog
 															title={`Promote ${member.user.firstName} ${member.user.lastName} to admin of ${club.name}?`}
-															onConfirm={toggleClubAdminRole.bind(
+															onConfirm={promoteClubAdmin.bind(
 																undefined,
 																clubId,
 																member.user.id,

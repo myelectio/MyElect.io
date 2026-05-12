@@ -61,13 +61,18 @@ export const getClubMembers = async (api: API, clubId: string) => {
 	return memberships.filter((membership) => membership.role === "MEMBER");
 };
 
-export const getClubMembership = (api: API, clubId: string, userId: string) =>
-	api.clubs[":clubId"].members[":userId"]
-		.$get({ param: { clubId, userId } })
-		.then((response) =>
-			response.status === 200 ? response.json() : notFound(),
-		)
-		.then((json) => json.data);
+export const getClubMembership = async (
+	api: API,
+	clubId: string,
+	userId: string,
+) => {
+	const response = await api.clubs[":clubId"].members[":userId"].$get({
+		param: { clubId, userId },
+	});
+	if (response.status === 404) return null;
+	const json = await response.json();
+	return json.data;
+};
 
 export const addClubMembership = async (
 	api: API,
@@ -83,6 +88,20 @@ export const addClubMembership = async (
 	if (response.status === 404) return notFound();
 	const json = await response.json();
 	if (!json.success) throw new Error(json.error.message, { cause: response });
+	return json.data;
+};
+
+export const promoteClubAdmin = async (
+	api: API,
+	clubId: string,
+	userId: string,
+) => {
+	const response = await api.clubs[":clubId"].members[":userId"].$patch({
+		param: { clubId, userId },
+		json: { role: "ADMIN" },
+	});
+	if (response.status === 404) return notFound();
+	const json = await response.json();
 	return json.data;
 };
 
@@ -215,8 +234,9 @@ export const getProfile = async (api: API) => {
 
 export const isClubAdminOf = async (api: API, clubId: string) => {
 	const { id: userId } = await getProfile(api);
-	const { role } = await getClubMembership(api, clubId, `${userId}`);
-	return role === "ADMIN";
+	const membership = await getClubMembership(api, clubId, `${userId}`);
+	if (!membership) return false;
+	return membership.role === "ADMIN";
 };
 
 export const getEscalationRequests = (api: API) =>
