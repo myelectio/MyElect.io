@@ -1,5 +1,6 @@
 "use client";
 
+import { IconCancel, IconPlus } from "@tabler/icons-react";
 import { useForm } from "@tanstack/react-form";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -50,7 +51,7 @@ export function NewClubMembershipClientPage({
 	});
 
 	const userItems = users.map((u) => ({
-		label: `${u.name} — ${u.email}`,
+		label: `${u.name} (${u.email})`,
 		value: `${u.id}`,
 	}));
 
@@ -76,7 +77,7 @@ export function NewClubMembershipClientPage({
 						<CardDescription>
 							{users.length === 0
 								? `All users are already part of this club.`
-								: `Pick a user to add as ${roleLabel.toLowerCase()}.`}
+								: `Pick a user to be added as ${roleLabel.toLowerCase()}.`}
 						</CardDescription>
 					</CardHeader>
 					<CardContent>
@@ -116,10 +117,12 @@ export function NewClubMembershipClientPage({
 							nativeButton={false}
 							render={<Link href={`/clubs/${clubId}`} />}
 						>
+							<IconCancel />
 							Cancel
 						</Button>
 						<Button type="submit" disabled={users.length === 0}>
-							Add {roleLabel}
+							<IconPlus />
+							Add {roleLabel.toLowerCase()}
 						</Button>
 					</CardFooter>
 				</Card>
