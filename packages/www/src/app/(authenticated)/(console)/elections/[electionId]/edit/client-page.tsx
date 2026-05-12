@@ -231,6 +231,7 @@ function DateTimeField({
 					<PopoverContent className="w-auto overflow-hidden p-0" align="start">
 						<Calendar
 							mode="single"
+							fixedWeeks
 							selected={current}
 							defaultMonth={current ?? new Date()}
 							onSelect={(date) => {

@@ -156,9 +156,7 @@ export default function NewElectionClientPage({
 						>
 							{(field) => (
 								<Field
-									data-invalid={
-										field.state.meta.errors.length > 0 || undefined
-									}
+									data-invalid={field.state.meta.errors.length > 0 || undefined}
 								>
 									<FieldLabel htmlFor={field.name}>Description</FieldLabel>
 									<Textarea
@@ -269,6 +267,7 @@ function DateTimeField({
 					<PopoverContent className="w-auto overflow-hidden p-0" align="start">
 						<Calendar
 							mode="single"
+							fixedWeeks
 							selected={current}
 							defaultMonth={current ?? new Date()}
 							onSelect={(date) => {
