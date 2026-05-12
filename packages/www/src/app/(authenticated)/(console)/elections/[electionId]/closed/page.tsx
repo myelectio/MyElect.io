@@ -3,7 +3,6 @@ import {
 	IconClockOff,
 	IconGraph,
 	IconTrophy,
-	// IconTrophy,
 } from "@tabler/icons-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -18,7 +17,7 @@ export default async function ElectionClosedPage({
 	const { electionId } = await params;
 	const api = await getServerApi();
 	const election = await getElection(api, electionId);
-	const [club, canManageStatistics] = await Promise.all([
+	const [club, canViewElectionStatistics] = await Promise.all([
 		getClub(api, `${election.clubId}`),
 		isClubAdminOf(api, `${election.clubId}`),
 	]);
@@ -136,11 +135,11 @@ export default async function ElectionClosedPage({
 						View result
 					</Button>
 				)}
-				{canManageStatistics && (
+				{canViewElectionStatistics && (
 					<Button
 						variant="outline"
 						nativeButton={false}
-						render={<Link href={`/elections/${electionId}/statistics`} />}
+						render={<Link href={`/elections/${electionId}/demographics`} />}
 					>
 						<IconGraph />
 						View demographics

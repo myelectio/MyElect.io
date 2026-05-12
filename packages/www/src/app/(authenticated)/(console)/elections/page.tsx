@@ -2,12 +2,14 @@ import { IconPlus } from "@tabler/icons-react";
 import Link from "next/link";
 import ElectionCard from "@/components/election-card";
 import { Button } from "@/components/ui/button";
-import { getElections } from "@/lib/api/endpoints";
+import { getClubsAsAdmin, getElections } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
 
 export default async function ElectionsPage() {
 	const api = await getServerApi();
 	const elections = await getElections(api);
+	const adminClubs = await getClubsAsAdmin(api);
+	const isClubAdmin = !!adminClubs.length;
 
 	return (
 		<div className="flex flex-col gap-y-8">
@@ -21,10 +23,15 @@ export default async function ElectionsPage() {
 					</p>
 				</div>
 				<div>
-					<Button nativeButton={false} render={<Link href="/elections/new" />}>
-						<IconPlus />
-						Create election
-					</Button>
+					{isClubAdmin && (
+						<Button
+							nativeButton={false}
+							render={<Link href="/elections/new" />}
+						>
+							<IconPlus />
+							Create election
+						</Button>
+					)}
 				</div>
 			</div>
 			<div className="flex flex-col gap-y-4">

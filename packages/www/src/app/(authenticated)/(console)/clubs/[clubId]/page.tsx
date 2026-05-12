@@ -147,7 +147,6 @@ export default async function ClubDetailPage({
 					</div>
 				)}
 			</div>
-
 			{/* Club Info */}
 			<div className="flex flex-col gap-y-4">
 				<h3 className="text-xl font-semibold tracking-tight">Club Details</h3>
@@ -176,7 +175,6 @@ export default async function ClubDetailPage({
 					</CardContent>
 				</Card>
 			</div>
-
 			{/* Elections */}
 			<div className="flex flex-col gap-y-4">
 				<div className="flex items-center justify-between">
@@ -192,141 +190,151 @@ export default async function ClubDetailPage({
 				</div>
 				<ClubElectionsList elections={clubElections} />
 			</div>
-
 			{/* Admins */}
-			<div className="flex flex-col gap-y-4">
-				<div className="flex items-center justify-between">
-					<h3 className="text-xl font-semibold tracking-tight">Club Admins</h3>
-					{profile.isSuperAdmin && (
-						<Button
-							nativeButton={false}
-							render={<Link href={`/clubs/${clubId}/admins/new`} />}
-						>
-							<IconUserPlus className="size-4 mr-1" /> Add admin
-						</Button>
-					)}
-				</div>
+			{(profile.isSuperAdmin || isClubAdmin) && (
+				<div className="flex flex-col gap-y-4">
+					<div className="flex items-center justify-between">
+						<h3 className="text-xl font-semibold tracking-tight">
+							Club Admins
+						</h3>
+						{profile.isSuperAdmin && (
+							<Button
+								nativeButton={false}
+								render={<Link href={`/clubs/${clubId}/admins/new`} />}
+							>
+								<IconUserPlus className="size-4 mr-1" /> Add admin
+							</Button>
+						)}
+					</div>
 
-				{!clubAdmins.length ? (
-					<p className="text-sm text-muted-foreground">
-						No admins assigned to this club yet.
-					</p>
-				) : (
-					<div className="flex flex-col gap-y-2">
-						{clubAdmins.map((admin) => (
-							<Card key={admin.user.email}>
-								<CardHeader className="flex flex-row items-center justify-between">
-									<div>
-										<CardTitle className="text-base">
-											{admin.user.firstName} {admin.user.lastName}
-										</CardTitle>
-										<CardDescription>{admin.user.email}</CardDescription>
-									</div>
-									{profile.isSuperAdmin && (
-										<div className="flex items-center gap-2">
-											<form>
-												<ConfirmationDialog
-													title={`Demote ${admin.user.firstName} ${admin.user.lastName} to member of ${club.name}?`}
-													onConfirm={demoteClubAdmin.bind(
-														undefined,
-														clubId,
-														admin.user.id,
-													)}
-												>
-													<Button size="sm" variant="outline">
-														<IconArrowBigDownLines className="size-4" /> Demote
-														to member
-													</Button>
-												</ConfirmationDialog>
-											</form>
+					{!clubAdmins.length ? (
+						<p className="text-sm text-muted-foreground">
+							No admins assigned to this club yet.
+						</p>
+					) : (
+						<div className="flex flex-col gap-y-2">
+							{clubAdmins.map((admin) => (
+								<Card key={admin.user.email}>
+									<CardHeader className="flex flex-row items-center justify-between">
+										<div>
+											<CardTitle className="text-base">
+												{admin.user.firstName} {admin.user.lastName}
+											</CardTitle>
+											<CardDescription>{admin.user.email}</CardDescription>
 										</div>
-									)}
-								</CardHeader>
-							</Card>
-						))}
-					</div>
-				)}
-			</div>
-
-			{/* Members */}
-			<div className="flex flex-col gap-y-4">
-				<div className="flex items-center justify-between">
-					<h3 className="text-xl font-semibold tracking-tight">Club Members</h3>
-					{isClubAdmin && (
-						<Button
-							nativeButton={false}
-							render={<Link href={`/clubs/${clubId}/members/new`} />}
-						>
-							<IconUserPlus className="size-4 mr-1" /> Add member
-						</Button>
+										{profile.isSuperAdmin && (
+											<div className="flex items-center gap-2">
+												<form>
+													<ConfirmationDialog
+														title={`Demote ${admin.user.firstName} ${admin.user.lastName} to member of ${club.name}?`}
+														onConfirm={demoteClubAdmin.bind(
+															undefined,
+															clubId,
+															admin.user.id,
+														)}
+													>
+														<Button size="sm" variant="outline">
+															<IconArrowBigDownLines className="size-4" />{" "}
+															Demote to member
+														</Button>
+													</ConfirmationDialog>
+												</form>
+											</div>
+										)}
+									</CardHeader>
+								</Card>
+							))}
+						</div>
 					)}
 				</div>
-				{clubMembers.length === 0 ? (
-					<p className="text-sm text-muted-foreground">No members available.</p>
-				) : (
-					<div className="overflow-hidden rounded-lg border">
-						<Table className="[&_th:first-child]:pl-4 [&_th:last-child]:pr-4 [&_td:first-child]:pl-4 [&_td:last-child]:pr-4">
-							<TableHeader className="sticky top-0 z-10 bg-muted">
-								<TableRow>
-									<TableHead>No</TableHead>
-									<TableHead>Name</TableHead>
-									<TableHead>Email Address</TableHead>
-									<TableHead className="w-px whitespace-nowrap">
-										Action
-									</TableHead>
-								</TableRow>
-							</TableHeader>
-							<TableBody className="**:data-[slot=table-cell]:first:w-8">
-								{clubMembers.map((member, index) => {
-									return (
-										<TableRow key={member.user.email}>
-											<TableCell className="font-medium">{index + 1}</TableCell>
-											<TableCell className="font-medium">
-												{member.user.firstName} {member.user.lastName}
-											</TableCell>
-											<TableCell>{member.user.email}</TableCell>
-											<TableCell className="w-px whitespace-nowrap">
-												<div className="flex gap-x-2">
-													<form>
-														<ConfirmationDialog
-															title={`Promote ${member.user.firstName} ${member.user.lastName} to admin of ${club.name}?`}
-															onConfirm={promoteClubAdmin.bind(
-																undefined,
-																clubId,
-																member.user.id,
-															)}
-														>
-															<Button size="sm" variant="outline">
-																<IconArrowBigUpLines className="size-4" />{" "}
-																Promote to admin
-															</Button>
-														</ConfirmationDialog>
-													</form>
-													<form>
-														<ConfirmationDialog
-															title={`Remove ${member.user.firstName} ${member.user.lastName} from ${club.name}?`}
-															onConfirm={removeClubMembership.bind(
-																undefined,
-																clubId,
-																member.user.id,
-															)}
-														>
-															<Button variant="destructive" size="sm">
-																Remove
-																<IconTrash />
-															</Button>
-														</ConfirmationDialog>
-													</form>
-												</div>
-											</TableCell>
-										</TableRow>
-									);
-								})}
-							</TableBody>
-						</Table>
+			)}
+			{/* Members */}
+			{(profile.isSuperAdmin || isClubAdmin) && (
+				<div className="flex flex-col gap-y-4">
+					<div className="flex items-center justify-between">
+						<h3 className="text-xl font-semibold tracking-tight">
+							Club Members
+						</h3>
+						{isClubAdmin && (
+							<Button
+								nativeButton={false}
+								render={<Link href={`/clubs/${clubId}/members/new`} />}
+							>
+								<IconUserPlus className="size-4 mr-1" /> Add member
+							</Button>
+						)}
 					</div>
-				)}
-			</div>
+					{clubMembers.length === 0 ? (
+						<p className="text-sm text-muted-foreground">
+							No members available.
+						</p>
+					) : (
+						<div className="overflow-hidden rounded-lg border">
+							<Table className="[&_th:first-child]:pl-4 [&_th:last-child]:pr-4 [&_td:first-child]:pl-4 [&_td:last-child]:pr-4">
+								<TableHeader className="sticky top-0 z-10 bg-muted">
+									<TableRow>
+										<TableHead>No</TableHead>
+										<TableHead>Name</TableHead>
+										<TableHead>Email Address</TableHead>
+										<TableHead className="w-px whitespace-nowrap">
+											Action
+										</TableHead>
+									</TableRow>
+								</TableHeader>
+								<TableBody className="**:data-[slot=table-cell]:first:w-8">
+									{clubMembers.map((member, index) => {
+										return (
+											<TableRow key={member.user.email}>
+												<TableCell className="font-medium">
+													{index + 1}
+												</TableCell>
+												<TableCell className="font-medium">
+													{member.user.firstName} {member.user.lastName}
+												</TableCell>
+												<TableCell>{member.user.email}</TableCell>
+												<TableCell className="w-px whitespace-nowrap">
+													<div className="flex gap-x-2">
+														<form>
+															<ConfirmationDialog
+																title={`Promote ${member.user.firstName} ${member.user.lastName} to admin of ${club.name}?`}
+																onConfirm={promoteClubAdmin.bind(
+																	undefined,
+																	clubId,
+																	member.user.id,
+																)}
+															>
+																<Button size="sm" variant="outline">
+																	<IconArrowBigUpLines className="size-4" />{" "}
+																	Promote to admin
+																</Button>
+															</ConfirmationDialog>
+														</form>
+														<form>
+															<ConfirmationDialog
+																title={`Remove ${member.user.firstName} ${member.user.lastName} from ${club.name}?`}
+																onConfirm={removeClubMembership.bind(
+																	undefined,
+																	clubId,
+																	member.user.id,
+																)}
+															>
+																<Button variant="destructive" size="sm">
+																	Remove
+																	<IconTrash />
+																</Button>
+															</ConfirmationDialog>
+														</form>
+													</div>
+												</TableCell>
+											</TableRow>
+										);
+									})}
+								</TableBody>
+							</Table>
+						</div>
+					)}
+				</div>
+			)}
 		</div>
 	);
 }

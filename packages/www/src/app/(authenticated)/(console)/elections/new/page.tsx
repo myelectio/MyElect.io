@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { createElection, getClubs } from "@/lib/api/endpoints";
+import { createElection, getClubsAsAdmin } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
 import NewElectionClientPage from "./client-page";
 
@@ -21,7 +21,7 @@ export default async function NewElectionPage({
 	const searchParams = await searchParamsPromise;
 	// biome-ignore lint/complexity/useLiteralKeys: ts(4111)
 	const defaultClubId = (searchParams["club"] as string | undefined) ?? null;
-	const clubs = await getClubs(await getServerApi());
+	const clubs = await getClubsAsAdmin(await getServerApi());
 
 	return (
 		<div className="mx-auto flex w-full max-w-2xl flex-col gap-y-6">
