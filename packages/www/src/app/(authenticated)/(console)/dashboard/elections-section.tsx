@@ -28,7 +28,7 @@ export function ElectionsSection({ elections }: { elections: Election[] }) {
 					nativeButton={false}
 					render={<Link href="/elections" />}
 				>
-					<IconFileCheck /> See all elections
+					<IconFileCheck /> View all elections
 				</Button>
 			</div>
 			<ElectionCardCarousel elections={elections} />

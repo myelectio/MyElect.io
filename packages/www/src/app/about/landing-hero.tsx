@@ -29,7 +29,7 @@ export function LandingHero() {
 					nativeButton={false}
 					render={<Link href="#how-it-works" />}
 				>
-					See how it works
+					View how it works
 				</Button>
 			</div>
 		</section>

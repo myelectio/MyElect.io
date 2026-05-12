@@ -30,7 +30,7 @@ export default async function ClubsSection({ clubs }: { clubs: Club[] }) {
 					nativeButton={false}
 					render={<Link href="/clubs" />}
 				>
-					<IconSitemap /> See all clubs
+					<IconSitemap /> View all clubs
 				</Button>
 			</div>
 			<div className="grid grid-cols-1 lg:grid-cols-3 gap-4">

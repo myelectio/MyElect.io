@@ -17,7 +17,7 @@ export default async function ElectionsPage() {
 						All Elections
 					</h2>
 					<p className="text-sm text-muted-foreground">
-						See all ongoing, past, and upcoming elections.
+						View all ongoing, past, and upcoming elections.
 					</p>
 				</div>
 				<div>
