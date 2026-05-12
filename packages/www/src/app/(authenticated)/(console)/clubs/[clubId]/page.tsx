@@ -1,5 +1,6 @@
 import {
 	IconArrowBigDownLines,
+	IconArrowBigUpLines,
 	IconEdit,
 	IconPlus,
 	IconTrash,
@@ -210,16 +211,16 @@ export default async function ClubDetailPage({
 									<div className="flex items-center gap-2">
 										<form>
 											<ConfirmationDialog
-												title={`Demote ${admin.user.firstName} ${admin.user.lastName} as admin of ${club.name}?`}
+												title={`Demote ${admin.user.firstName} ${admin.user.lastName} to member of ${club.name}?`}
 												onConfirm={toggleClubAdminRole.bind(
 													undefined,
 													clubId,
 													admin.user.id,
 												)}
 											>
-												<Button size="sm" variant="destructive">
-													<IconArrowBigDownLines className="size-4" /> Demote as
-													admin
+												<Button size="sm" variant="outline">
+													<IconArrowBigDownLines className="size-4" /> Demote to
+													member
 												</Button>
 											</ConfirmationDialog>
 										</form>
@@ -260,7 +261,7 @@ export default async function ClubDetailPage({
 					<p className="text-sm text-muted-foreground">No members available.</p>
 				) : (
 					<div className="overflow-hidden rounded-lg border">
-						<Table>
+						<Table className="[&_th:first-child]:pl-4 [&_th:last-child]:pr-4 [&_td:first-child]:pl-4 [&_td:last-child]:pr-4">
 							<TableHeader className="sticky top-0 z-10 bg-muted">
 								<TableRow>
 									<TableHead>No</TableHead>
@@ -272,27 +273,42 @@ export default async function ClubDetailPage({
 								</TableRow>
 							</TableHeader>
 							<TableBody className="**:data-[slot=table-cell]:first:w-8">
-								{clubMembers.map((clubMember, index) => {
+								{clubMembers.map((member, index) => {
 									return (
-										<TableRow key={clubMember.user.email}>
+										<TableRow key={member.user.email}>
 											<TableCell className="font-medium">{index + 1}</TableCell>
 											<TableCell className="font-medium">
-												{clubMember.user.firstName} {clubMember.user.lastName}
+												{member.user.firstName} {member.user.lastName}
 											</TableCell>
-											<TableCell>{clubMember.user.email}</TableCell>
+											<TableCell>{member.user.email}</TableCell>
 											<TableCell className="w-px whitespace-nowrap">
 												<div className="flex gap-x-2">
 													<form>
 														<ConfirmationDialog
-															title={`Remove ${clubMember.user.firstName} ${clubMember.user.lastName} from ${club.name}?`}
+															title={`Promote ${member.user.firstName} ${member.user.lastName} to admin of ${club.name}?`}
+															onConfirm={toggleClubAdminRole.bind(
+																undefined,
+																clubId,
+																member.user.id,
+															)}
+														>
+															<Button size="sm" variant="outline">
+																<IconArrowBigUpLines className="size-4" />{" "}
+																Promote to admin
+															</Button>
+														</ConfirmationDialog>
+													</form>
+													<form>
+														<ConfirmationDialog
+															title={`Remove ${member.user.firstName} ${member.user.lastName} from ${club.name}?`}
 															onConfirm={removeClubMembership.bind(
 																undefined,
 																clubId,
-																clubMember.user.id,
+																member.user.id,
 															)}
 														>
 															<Button variant="destructive" size="sm">
-																Delete
+																Remove
 																<IconTrash />
 															</Button>
 														</ConfirmationDialog>
