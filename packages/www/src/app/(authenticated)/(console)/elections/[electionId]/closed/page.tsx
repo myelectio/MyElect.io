@@ -45,7 +45,7 @@ export default async function ElectionClosedPage({
 			{/* Election Info */}
 			<Card>
 				<CardHeader>
-					<CardTitle className="text-base">Election Details</CardTitle>
+					<CardTitle className="text-base">Election details</CardTitle>
 				</CardHeader>
 				<CardContent className="space-y-2 text-sm">
 					<div className="flex justify-between gap-x-16 border-b pb-2">
@@ -62,7 +62,7 @@ export default async function ElectionClosedPage({
 					</div>
 					<div className="flex justify-between gap-x-16 border-b pb-2">
 						<span className="text-muted-foreground flex items-center gap-1 shrink-0">
-							<IconCalendar className="size-4" /> Start Date
+							<IconCalendar className="size-4" /> Start date
 						</span>
 						<span className="font-medium">
 							{election.startedAt &&
@@ -71,7 +71,7 @@ export default async function ElectionClosedPage({
 					</div>
 					<div className="flex justify-between gap-x-16">
 						<span className="text-muted-foreground flex items-center gap-1 shrink-0">
-							<IconCalendar className="size-4" /> End Date
+							<IconCalendar className="size-4" /> End date
 						</span>
 						<span className="font-medium">
 							{election.endedAt &&

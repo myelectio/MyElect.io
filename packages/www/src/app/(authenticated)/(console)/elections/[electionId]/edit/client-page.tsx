@@ -1,6 +1,10 @@
 "use client";
 
-import { IconCalendar, IconCancel } from "@tabler/icons-react";
+import {
+	IconCalendar,
+	IconCancel,
+	IconDeviceFloppy,
+} from "@tabler/icons-react";
 import { useForm } from "@tanstack/react-form";
 import { format } from "date-fns";
 import Link from "next/link";
@@ -76,7 +80,7 @@ export function EditElectionClientPage({
 			<form action={() => form.handleSubmit()}>
 				<Card>
 					<CardHeader>
-						<CardTitle>Election Details</CardTitle>
+						<CardTitle>Election details</CardTitle>
 						<CardDescription>
 							Name, description, and schedule for this election.
 						</CardDescription>
@@ -86,7 +90,7 @@ export function EditElectionClientPage({
 							<form.Field name="title">
 								{(field) => (
 									<Field>
-										<FieldLabel htmlFor={field.name}>Election Name</FieldLabel>
+										<FieldLabel htmlFor={field.name}>Election name</FieldLabel>
 										<Input
 											id={field.name}
 											name={field.name}
@@ -157,7 +161,7 @@ export function EditElectionClientPage({
 							nativeButton={false}
 							render={<Link href={`/elections/${electionId}/positions`} />}
 						>
-							Manage Positions
+							Manage positions
 						</Button>
 						<div className="flex gap-2">
 							<Button
@@ -169,7 +173,10 @@ export function EditElectionClientPage({
 								<IconCancel />
 								Cancel
 							</Button>
-							<Button type="submit">Save Changes</Button>
+							<Button type="submit">
+								<IconDeviceFloppy />
+								Save changes
+							</Button>
 						</div>
 					</CardFooter>
 				</Card>

@@ -85,13 +85,13 @@ export default async function ClubManagementPage({
 			{profile.isSuperAdmin && (
 				<div className="space-y-4">
 					<h3 className="text-xl font-semibold tracking-tight">
-						Club Management
+						Club management
 					</h3>
 					<div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
 						<Card>
 							<CardHeader>
 								<CardTitle className="text-base">
-									Role Escalation Requests
+									Role escalation requests
 								</CardTitle>
 								<CardDescription>
 									Review and approve pending role escalation requests.

@@ -27,19 +27,19 @@ export default function StatisticsSection({
 			color: "text-blue-500",
 		},
 		{
-			label: "Ongoing Elections",
+			label: "Ongoing elections",
 			value: elections.filter((e) => e.status === "ACTIVE").length,
 			icon: IconChartBar,
 			color: "text-green-500",
 		},
 		{
-			label: "Upcoming Elections",
+			label: "Upcoming elections",
 			value: elections.filter((e) => e.status === "PENDING").length,
 			icon: IconClock,
 			color: "text-yellow-500",
 		},
 		{
-			label: "Total Elections",
+			label: "Total elections",
 			value: elections.length,
 			icon: IconUsers,
 			color: "text-purple-500",

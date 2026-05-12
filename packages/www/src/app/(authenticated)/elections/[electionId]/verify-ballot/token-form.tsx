@@ -1,6 +1,6 @@
 "use client";
 
-import { IconShieldCheck } from "@tabler/icons-react";
+import { IconShieldCheck, IconZoomCheck } from "@tabler/icons-react";
 import { useRouter } from "next/navigation";
 import { useRef } from "react";
 import { Button } from "@/components/ui/button";
@@ -35,20 +35,26 @@ export function TokenForm({ electionId, error }: TokenFormProps) {
 
 	return (
 		<Card className="w-full max-w-md">
-			<CardHeader className="items-center gap-2 text-center">
-				<div className="flex size-12 items-center justify-center rounded-full bg-muted">
-					<IconShieldCheck size={24} className="text-muted-foreground" />
+			<CardHeader className="flex flex-col items-center gap-4 text-center">
+				<div className="items-center">
+					<div className="flex size-12 items-center justify-center rounded-full bg-muted">
+						<IconShieldCheck size={24} className="text-muted-foreground" />
+					</div>
 				</div>
-				<CardTitle>Verify your ballot</CardTitle>
+				<CardTitle className="text-xl font-semibold tracking-tight">
+					Verify your ballot
+				</CardTitle>
 				<CardDescription>
 					Enter the voting token you received when you cast your ballot to
 					verify your vote was recorded correctly.
 				</CardDescription>
 			</CardHeader>
 			<form onSubmit={handleSubmit}>
-				<CardContent className="flex flex-col gap-4">
-					<div className="flex flex-col gap-1.5">
-						<Label htmlFor="token">Voting token</Label>
+				<CardContent className="flex flex-col gap-2">
+					<div className="flex flex-col gap-2 mb-4">
+						<Label className="mb-1" htmlFor="token">
+							Voting token
+						</Label>
 						<Input
 							id="token"
 							ref={inputRef}
@@ -57,11 +63,14 @@ export function TokenForm({ electionId, error }: TokenFormProps) {
 							spellCheck={false}
 							className="font-mono text-sm"
 						/>
+						{error && <p className="text-sm text-destructive">{error}</p>}
 					</div>
-					{error && <p className="text-sm text-destructive">{error}</p>}
 				</CardContent>
 				<CardFooter className="justify-end">
-					<Button type="submit">Verify</Button>
+					<Button type="submit">
+						<IconZoomCheck />
+						Verify
+					</Button>
 				</CardFooter>
 			</form>
 		</Card>

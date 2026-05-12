@@ -27,7 +27,7 @@ export default async function NewElectionPage({
 		<div className="mx-auto flex w-full max-w-2xl flex-col gap-y-6">
 			<div>
 				<h2 className="text-3xl font-semibold tracking-tight mb-2">
-					Create New Election
+					Create new election
 				</h2>
 				<p className="text-sm text-muted-foreground">
 					Fill in the details below to create a new voting event for your

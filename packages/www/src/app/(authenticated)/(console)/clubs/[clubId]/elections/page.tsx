@@ -10,9 +10,9 @@ import getServerApi from "@/lib/api/server";
 const statusOrder = ["ACTIVE", "PENDING", "ENDED"] satisfies ElectionStatus[];
 
 const sectionTitleMap: Record<string, string> = {
-	Ongoing: "Ongoing Elections",
-	Upcoming: "Upcoming Elections",
-	Closed: "Past Elections",
+	Ongoing: "Ongoing elections",
+	Upcoming: "Upcoming elections",
+	Closed: "Past elections",
 };
 
 export default async function ClubPage({

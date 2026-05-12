@@ -1,7 +1,7 @@
 "use client";
 
 import type { Club } from "@myelect.io/client";
-import { IconCalendar, IconCancel } from "@tabler/icons-react";
+import { IconCalendar, IconCancel, IconCheck } from "@tabler/icons-react";
 import { useForm } from "@tanstack/react-form";
 import { format } from "date-fns";
 import Link from "next/link";
@@ -18,7 +18,6 @@ import {
 } from "@/components/ui/card";
 import {
 	Field,
-	FieldDescription,
 	FieldError,
 	FieldGroup,
 	FieldLabel,
@@ -94,7 +93,7 @@ export default function NewElectionClientPage({
 		>
 			<Card>
 				<CardHeader>
-					<CardTitle>Election Details</CardTitle>
+					<CardTitle>Election details</CardTitle>
 					<CardDescription>
 						The club, name, description, and schedule for this election.
 					</CardDescription>
@@ -123,9 +122,6 @@ export default function NewElectionClientPage({
 											</SelectGroup>
 										</SelectContent>
 									</Select>
-									<FieldDescription>
-										The club this election belongs to.
-									</FieldDescription>
 								</Field>
 							)}
 						</form.Field>
@@ -133,7 +129,7 @@ export default function NewElectionClientPage({
 						<form.Field name="title">
 							{(field) => (
 								<Field>
-									<FieldLabel htmlFor={field.name}>Election Name</FieldLabel>
+									<FieldLabel htmlFor={field.name}>Election name</FieldLabel>
 									<Input
 										id={field.name}
 										name={field.name}
@@ -207,7 +203,10 @@ export default function NewElectionClientPage({
 						<IconCancel />
 						Cancel
 					</Button>
-					<Button type="submit">Create Election</Button>
+					<Button type="submit">
+						<IconCheck />
+						Create election
+					</Button>
 				</CardFooter>
 			</Card>
 		</form>
@@ -225,7 +224,6 @@ function DateTimeField({
 }) {
 	const [open, setOpen] = useState(false);
 	const current = value ? new Date(value) : undefined;
-	const timeValue = current ? format(current, "HH:mm") : "";
 
 	const setDate = (date: Date | undefined) => {
 		if (!date) {
@@ -281,12 +279,11 @@ function DateTimeField({
 				<Input
 					type="time"
 					step={60}
-					value={timeValue}
 					onChange={(e) => setTime(e.target.value)}
-					className="w-32"
+					defaultValue="10:30:00"
+					className="appearance-none bg-background [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-calendar-picker-indicator]:appearance-none w-32"
 				/>
 			</FieldGroup>
-			<FieldDescription>Leave blank to set later.</FieldDescription>
 		</Field>
 	);
 }
