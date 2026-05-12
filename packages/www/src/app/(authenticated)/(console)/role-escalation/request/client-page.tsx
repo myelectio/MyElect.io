@@ -43,7 +43,7 @@ export function RequestAccessClientPage({ onSubmit }: Props) {
 	});
 
 	if (submitted) {
-		redirect("/requests");
+		redirect("/role-escalation");
 	}
 
 	return (
