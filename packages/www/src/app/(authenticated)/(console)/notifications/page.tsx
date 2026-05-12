@@ -44,7 +44,7 @@ export default async function NotificationsPage() {
 					No notifications available.
 				</p>
 			) : (
-				<div className="flex flex-col gap-y-2">
+				<div className="flex flex-col gap-y-4">
 					{notifications.map((notif) => (
 						<Card key={notif.id}>
 							<CardHeader>

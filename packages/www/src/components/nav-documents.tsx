@@ -12,7 +12,7 @@ import {
 
 export function NavDocuments({
 	items,
-	label = "Managed Clubs",
+	label = "Managed clubs",
 }: {
 	items: {
 		title: string;

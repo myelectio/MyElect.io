@@ -114,7 +114,7 @@ export function AppSidebar({
 			<SidebarContent>
 				<NavMain items={navMain} isClubAdmin={isClubAdmin} />
 				{!!navYourClubs.length && (
-					<NavDocuments items={navYourClubs} label="Managed Clubs" />
+					<NavDocuments items={navYourClubs} label="Managed clubs" />
 				)}
 				{!isClubAdmin && !isSuperAdmin && (
 					<NavDocuments items={data.navReqAccess} label="Access" />

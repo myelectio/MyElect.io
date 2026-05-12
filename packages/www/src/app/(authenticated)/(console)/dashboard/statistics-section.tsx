@@ -21,7 +21,7 @@ export default function StatisticsSection({
 }) {
 	const stats = [
 		{
-			label: "Managed Clubs",
+			label: "Managed clubs",
 			value: clubs.length,
 			icon: IconBuildingCommunity,
 			color: "text-blue-500",
