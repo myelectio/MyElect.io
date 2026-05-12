@@ -33,9 +33,8 @@ import {
 	promoteClubAdmin as apiPromoteClubAdmin,
 	deleteClubMembership,
 	getClub,
-	getClubAdmins,
 	getClubElections,
-	getClubMembers,
+	getClubMemberships,
 	getProfile,
 	isClubAdminOf,
 	updateClub,
@@ -88,8 +87,9 @@ export default async function ClubDetailPage({
 	const { clubId } = await params;
 	const api = await getServerApi();
 	const club = await getClub(api, clubId);
-	const clubAdmins = await getClubAdmins(api, clubId);
-	const clubMembers = await getClubMembers(api, clubId);
+	const clubMemberships = await getClubMemberships(api, clubId);
+	const clubAdmins = clubMemberships.filter((m) => m.role === "ADMIN");
+	const clubMembers = clubMemberships.filter((m) => m.role === "MEMBER");
 	const clubElections = await getClubElections(api, clubId);
 	const profile = await getProfile(api);
 	const isClubAdmin = await isClubAdminOf(api, clubId);
