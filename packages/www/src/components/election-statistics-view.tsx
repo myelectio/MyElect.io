@@ -185,7 +185,7 @@ export async function ElectionStatisticsView({
 							<p className="text-sm text-muted-foreground">
 								Demographic groups smaller than {result.privacy.minBucketSize}{" "}
 								voters are hidden from aggregate charts.{" "}
-								{result.privacy.suppressedBuckets > 0
+								{result.privacy.suppressedBuckets
 									? `${result.privacy.suppressedBuckets} bucket(s) were suppressed.`
 									: "No buckets were suppressed."}
 							</p>

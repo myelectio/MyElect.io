@@ -4,7 +4,19 @@ import type getApi from "./internal";
 type API = ReturnType<typeof getApi>;
 
 export const getClubs = async (api: API) => {
-	const response = await api.clubs.$get();
+	const response = await api.clubs.$get({ query: {} });
+	const json = await response.json();
+	return json.data;
+};
+
+export const getClubsAsAdmin = async (api: API) => {
+	const response = await api.clubs.$get({ query: { as: "ADMIN" } });
+	const json = await response.json();
+	return json.data;
+};
+
+export const getClubsAsMember = async (api: API) => {
+	const response = await api.clubs.$get({ query: { as: "MEMBER" } });
 	const json = await response.json();
 	return json.data;
 };
@@ -199,26 +211,6 @@ export const getProfile = async (api: API) => {
 	const response = await api.settings.profile.$get();
 	const json = await response.json();
 	return json.data;
-};
-
-export const getAdminClubs = async (api: API) => {
-	const { id: userId } = await getProfile(api);
-	const clubs = await getClubs(api);
-	const memberships = await Promise.all(
-		clubs.map((club) =>
-			api.clubs[":clubId"].members[":userId"]
-				.$get({ param: { clubId: `${club.id}`, userId: `${userId}` } })
-				.then((response) =>
-					response.status === 200
-						? response.json().then((json) => json.data)
-						: null,
-				)
-				.then((membership) => ({ club, membership })),
-		),
-	);
-	return memberships
-		.filter(({ membership }) => membership?.role === "ADMIN")
-		.map(({ club }) => ({ id: club.id, name: club.name }));
 };
 
 export const isClubAdminOf = async (api: API, clubId: string) => {

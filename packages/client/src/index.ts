@@ -13,7 +13,11 @@ type AppType = _$hono_hono_base0.HonoBase<
 			| ({
 					"/": {
 						$get: {
-							input: {};
+							input: {
+								query: {
+									as?: "MEMBER" | "ADMIN";
+								};
+							};
 							output: {
 								success: true;
 								data: {

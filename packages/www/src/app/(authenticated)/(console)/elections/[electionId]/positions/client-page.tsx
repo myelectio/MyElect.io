@@ -125,12 +125,12 @@ export function PositionsListClientPage({
 								<p className="font-medium">{totalCandidates}</p>
 							</div>
 						</div>
-						{totalCandidates > 0 && (
+						{!!totalCandidates && (
 							<>
 								<Separator />
 								<div className="flex flex-col gap-y-4">
 									{positions
-										.filter((p) => p.candidates.length > 0)
+										.filter((p) => p.candidates.length)
 										.map((position) => (
 											<div key={position.id}>
 												<p className="text-xs text-muted-foreground mb-2">
