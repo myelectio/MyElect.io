@@ -1,14 +1,20 @@
 import { ElectionsSection } from "@/app/(authenticated)/(console)/dashboard/elections-section";
-import { getClubs, getElections } from "@/lib/api/endpoints";
+import {
+	getClubs,
+	getClubsAsAdmin,
+	getElections,
+	getProfile,
+} from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
-import ClubsSection from "./clubs-section";
 import StatisticsSection from "./statistics-section";
 
 export default async function DashboardPage() {
 	const api = await getServerApi();
-	const [clubs, elections] = await Promise.all([
+	const [clubs, elections, isClubAdmin, isSuperAdmin] = await Promise.all([
 		getClubs(api),
 		getElections(api),
+		getClubsAsAdmin(api).then((clubs) => clubs.length > 0),
+		getProfile(api).then((profile) => profile.isSuperAdmin),
 	]);
 
 	return (
@@ -16,9 +22,10 @@ export default async function DashboardPage() {
 			<div>
 				<h2 className="text-3xl font-semibold tracking-tight">Dashboard</h2>
 			</div>
-			<StatisticsSection clubs={clubs} elections={elections} />
+			{(isClubAdmin || isSuperAdmin) && (
+				<StatisticsSection clubs={clubs} elections={elections} />
+			)}
 			<ElectionsSection elections={elections} />
-			<ClubsSection clubs={clubs}></ClubsSection>
 		</div>
 	);
 }
