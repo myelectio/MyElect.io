@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useState } from "react";
 import ElectionCard from "@/components/election-card";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { getElectionStatus } from "@/lib/elections";
 
 type Filter = "ALL" | ElectionStatus;
 
@@ -24,9 +23,7 @@ export function ClubElectionsList({ elections }: Props) {
 	const [filter, setFilter] = useState<Filter>("ALL");
 
 	const visible =
-		filter === "ALL"
-			? elections
-			: elections.filter((e) => getElectionStatus(e) === filter);
+		filter === "ALL" ? elections : elections.filter((e) => e.status === filter);
 
 	return (
 		<div className="flex flex-col gap-y-4">

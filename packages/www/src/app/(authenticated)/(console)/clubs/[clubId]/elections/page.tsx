@@ -10,7 +10,6 @@ import {
 	isClubAdminOf,
 } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
-import { getElectionStatus } from "@/lib/elections";
 
 const statusOrder = ["ACTIVE", "PENDING", "ENDED"] satisfies ElectionStatus[];
 
@@ -34,7 +33,7 @@ export default async function ClubPage({
 
 	const sections = statusOrder.map((status) => ({
 		title: sectionTitleMap[status],
-		elections: clubElections.filter((e) => getElectionStatus(e) === status),
+		elections: clubElections.filter((e) => e.status === status),
 	}));
 
 	return (
@@ -70,7 +69,7 @@ export default async function ClubPage({
 						<p className="text-sm text-muted-foreground">No elections found.</p>
 					) : (
 						section.elections.map((election) =>
-							getElectionStatus(election) === "ENDED" ? (
+							election.status === "ENDED" ? (
 								<Link
 									key={election.id}
 									href={`/elections/${election.id}/result`}

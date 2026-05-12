@@ -11,7 +11,6 @@ import {
 	CardDescription,
 	CardHeader,
 } from "@/components/ui/card";
-import { getElectionStatus } from "@/lib/elections";
 
 export default function StatisticsSection({
 	clubs,
@@ -29,13 +28,13 @@ export default function StatisticsSection({
 		},
 		{
 			label: "Ongoing Elections",
-			value: elections.filter((e) => getElectionStatus(e) === "ACTIVE").length,
+			value: elections.filter((e) => e.status === "ACTIVE").length,
 			icon: IconChartBar,
 			color: "text-green-500",
 		},
 		{
 			label: "Upcoming Elections",
-			value: elections.filter((e) => getElectionStatus(e) === "PENDING").length,
+			value: elections.filter((e) => e.status === "PENDING").length,
 			icon: IconClock,
 			color: "text-yellow-500",
 		},
