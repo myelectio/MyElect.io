@@ -1,5 +1,5 @@
 import { revalidatePath } from "next/cache";
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import {
 	addClubMembership,
 	getClub,
@@ -24,6 +24,7 @@ export default async function NewClubMemberPage({
 		getClubMembers(api, clubId),
 		getUsers(api),
 	]);
+	if (!club) notFound();
 
 	const taken = new Set([
 		...admins.map((m) => m.user.id),

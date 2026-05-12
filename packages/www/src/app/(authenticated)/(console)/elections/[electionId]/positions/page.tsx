@@ -1,4 +1,5 @@
 import { revalidatePath } from "next/cache";
+import { notFound } from "next/navigation";
 import {
 	deletePosition,
 	getCandidates,
@@ -53,14 +54,10 @@ export default async function PositionsListPage({
 	);
 
 	const [club, candidatesPerPosition] = await Promise.all([
-		getClub(await getServerApi(), `${election.clubId}`),
+		getClub(api, `${election.clubId}`),
 		Promise.all(
 			typedPositions.map(async (p) => {
-				const resp = await getCandidates(
-					await getServerApi(),
-					electionId,
-					`${p.id}`,
-				);
+				const resp = await getCandidates(api, electionId, `${p.id}`);
 				const list = Array.isArray(resp)
 					? resp
 					: ((resp as { data?: unknown[] }).data ?? []);
@@ -68,6 +65,7 @@ export default async function PositionsListPage({
 			}),
 		),
 	]);
+	if (!club) notFound();
 
 	const positionsWithCandidates = typedPositions.map((p, i) => ({
 		...p,
@@ -88,7 +86,7 @@ export default async function PositionsListPage({
 
 	async function handleDelete(positionId: string) {
 		"use server";
-		await deletePosition(await getServerApi(), electionId, positionId);
+		await deletePosition(api, electionId, positionId);
 		revalidatePath(`/elections/${electionId}/positions`);
 	}
 

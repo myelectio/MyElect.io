@@ -2,7 +2,12 @@ import { IconPlus } from "@tabler/icons-react";
 import Link from "next/link";
 import ElectionCard from "@/components/election-card";
 import { Button } from "@/components/ui/button";
-import { getClubsAsAdmin, getElections } from "@/lib/api/endpoints";
+import {
+	getClubsAsAdmin,
+	getClubsAsAdmin,
+	getElections,
+	getElections,
+} from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
 
 export default async function ElectionsPage() {
@@ -23,14 +28,17 @@ export default async function ElectionsPage() {
 						View all ongoing, past, and upcoming elections.
 					</p>
 				</div>
-				{isClubAdmin && (
-					<div>
-						<Button nativeButton={false} render={<Link href="/elections/new" />}>
+				<div>
+					{isClubAdmin && (
+						<Button
+							nativeButton={false}
+							render={<Link href="/elections/new" />}
+						>
 							<IconPlus />
 							Create election
 						</Button>
-					</div>
-				)}
+					)}
+				</div>
 			</div>
 			<div className="flex flex-col gap-y-4">
 				{!elections.length ? (

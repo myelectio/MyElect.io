@@ -11,7 +11,6 @@ import { ElectionInfoCard } from "@/components/election-information";
 import { Button } from "@/components/ui/button";
 import { getElection, isClubAdminOf } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
-import { getElectionStatus } from "@/lib/elections";
 
 export default async function VotingInformation({
 	params,
@@ -19,12 +18,12 @@ export default async function VotingInformation({
 	const { electionId } = await params;
 	const api = await getServerApi();
 	const election = await getElection(api, electionId);
-	if (!election) throw new Error(); // TODO
-	const status = getElectionStatus(election);
-	const electionEnded = status === "ENDED";
-	const electionActive = status === "ACTIVE";
-	const isClubAdmin = await isClubAdminOf(api, `${election.clubId}`);
-	const canManageStatistics = isClubAdmin;
+	const electionActive = election.status === "ACTIVE";
+	const electionEnded = election.status === "ENDED";
+	const canViewElectionStatistics = await isClubAdminOf(
+		api,
+		`${election.clubId}`,
+	);
 
 	return (
 		<div className="flex flex-col gap-y-8">
@@ -49,11 +48,11 @@ export default async function VotingInformation({
 							<IconTrophy /> View result
 						</Button>
 					)}
-					{canManageStatistics && (
+					{canViewElectionStatistics && (
 						<Button
 							variant="outline"
 							nativeButton={false}
-							render={<Link href={`/elections/${electionId}/statistics`} />}
+							render={<Link href={`/elections/${electionId}/demographics`} />}
 						>
 							<IconGraph /> View demographics
 						</Button>

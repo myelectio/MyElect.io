@@ -59,8 +59,8 @@ const data = {
 	],
 	navReqAccess: [
 		{
-			title: "Role Escalation Requests",
-			url: "/requests",
+			title: "Role Escalation",
+			url: "/role-escalation",
 			icon: <IconLock />,
 		},
 	],
@@ -89,6 +89,7 @@ export function AppSidebar({
 	const navMain = useMemo(() => {
 		const items = [data.navMain];
 		if (isSuperAdmin) items.push(data.navSuperAdmin);
+		if (!isSuperAdmin) items.push(data.navReqAccess);
 		return items.flat();
 	}, [isSuperAdmin]);
 	const navYourClubs = accessibleClubs.map((club) => ({
@@ -116,10 +117,6 @@ export function AppSidebar({
 				{!!navYourClubs.length && (
 					<NavDocuments items={navYourClubs} label="Managed clubs" />
 				)}
-				{!isClubAdmin && !isSuperAdmin && (
-					<NavDocuments items={data.navReqAccess} label="Access" />
-				)}
-
 				<NavSecondary items={data.navSecondary} className="mt-auto" />
 			</SidebarContent>
 			<SidebarFooter>

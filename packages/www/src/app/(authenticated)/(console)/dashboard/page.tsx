@@ -6,7 +6,7 @@ import {
 	getProfile,
 } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
-import StatisticsSection from "./statistics-section";
+import DashboardStatisticsSection from "./dashboard-statistics-section";
 
 export default async function DashboardPage() {
 	const api = await getServerApi();
@@ -23,7 +23,7 @@ export default async function DashboardPage() {
 				<h2 className="text-3xl font-semibold tracking-tight">Dashboard</h2>
 			</div>
 			{(isClubAdmin || isSuperAdmin) && (
-				<StatisticsSection clubs={clubs} elections={elections} />
+				<DashboardStatisticsSection clubs={clubs} elections={elections} />
 			)}
 			<ElectionsSection elections={elections} />
 		</div>

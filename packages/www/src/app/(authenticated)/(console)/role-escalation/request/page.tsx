@@ -10,7 +10,7 @@ const handleSubmit = async (formData: { clubId: string; reason: string }) => {
 	await createEscalationRequest(api, formData.clubId, {
 		reason: formData.reason,
 	});
-	redirect("/requests");
+	redirect("/role-escalation");
 };
 
 export default function RequestAccessPage() {

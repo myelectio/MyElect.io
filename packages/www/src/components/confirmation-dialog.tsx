@@ -1,5 +1,6 @@
 "use client";
 
+import { IconCancel } from "@tabler/icons-react";
 import type { ReactElement } from "react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -13,7 +14,6 @@ import {
 	DialogTitle,
 	DialogTrigger,
 } from "@/components/ui/dialog";
-import { IconCancel } from "@tabler/icons-react";
 
 interface ConfirmationDialogProps {
 	title: string;

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 
-export function StatisticsAccessDenied({
+export function ElectionStatisticsAccessDenied({
 	backHref,
 	backLabel = "Back to election",
 }: {
