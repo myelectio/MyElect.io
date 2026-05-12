@@ -2,12 +2,7 @@ import { IconPlus } from "@tabler/icons-react";
 import Link from "next/link";
 import ElectionCard from "@/components/election-card";
 import { Button } from "@/components/ui/button";
-import {
-	getClubsAsAdmin,
-	getClubsAsAdmin,
-	getElections,
-	getElections,
-} from "@/lib/api/endpoints";
+import { getClubsAsAdmin, getElections } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
 
 export default async function ElectionsPage() {

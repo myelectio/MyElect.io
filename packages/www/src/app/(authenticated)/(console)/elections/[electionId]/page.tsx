@@ -30,7 +30,7 @@ export default async function VotingInformation({
 			<div className="flex flex-row items-center justify-between">
 				<h2 className="text-3xl font-semibold tracking-tight">Election</h2>
 				<div className="flex flex-row gap-2">
-					{isClubAdmin && (
+					{canViewElectionStatistics && (
 						<Button
 							variant="outline"
 							nativeButton={false}
