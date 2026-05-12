@@ -41,7 +41,10 @@ export default async function ClubPage({
 						See all elections that is managed by this club.
 					</p>
 				</div>
-				<Button nativeButton={false} render={<Link href="/elections/new" />}>
+				<Button
+					nativeButton={false}
+					render={<Link href={`/elections/new?club=${clubId}`} />}
+				>
 					<IconPlus />
 					Create new election
 				</Button>
