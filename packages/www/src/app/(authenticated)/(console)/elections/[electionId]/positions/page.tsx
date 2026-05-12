@@ -9,7 +9,6 @@ import {
 	getUsers,
 } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
-import { getElectionStatus } from "@/lib/elections";
 import { PositionsListClientPage } from "./client-page";
 
 export default async function PositionsListPage({
@@ -96,7 +95,7 @@ export default async function PositionsListPage({
 			election={{
 				title: election.title,
 				description: election.description,
-				status: getElectionStatus(election),
+				status: election.status,
 				startedAt: election.startedAt ?? null,
 				endedAt: election.endedAt ?? null,
 				clubName: club.name,
