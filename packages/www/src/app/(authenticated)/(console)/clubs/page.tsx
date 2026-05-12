@@ -32,12 +32,12 @@ export default async function ClubManagementPage() {
 			{profile.isSuperAdmin && (
 				<div className="space-y-4">
 					<h3 className="text-xl font-semibold tracking-tight">
-						Club Management
+						Club management
 					</h3>
 					<div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
 						<Card>
 							<CardHeader>
-								<CardTitle className="text-base">Club Creation</CardTitle>
+								<CardTitle className="text-base">Club creation</CardTitle>
 								<CardDescription>Create a new club.</CardDescription>
 							</CardHeader>
 							<CardContent className="mt-auto">
@@ -53,7 +53,7 @@ export default async function ClubManagementPage() {
 						<Card>
 							<CardHeader>
 								<CardTitle className="text-base">
-									Role Escalation Requests
+									Role escalation requests
 								</CardTitle>
 								<CardDescription>
 									Review and approve pending role escalation requests.
@@ -73,7 +73,7 @@ export default async function ClubManagementPage() {
 			{/* Clubs Overview */}
 			<div className="space-y-4">
 				<div className="flex items-center justify-between">
-					<h3 className="text-xl font-semibold tracking-tight">All Clubs</h3>
+					<h3 className="text-xl font-semibold tracking-tight">All clubs</h3>
 				</div>
 				<div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
 					{clubs.map((club) => {

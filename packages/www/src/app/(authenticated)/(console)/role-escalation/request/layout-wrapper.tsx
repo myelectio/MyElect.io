@@ -9,7 +9,7 @@ export default function RequestAccessLayout({
 		<div className="flex flex-col gap-y-8">
 			<div>
 				<h2 className="text-3xl font-semibold tracking-tight mb-2">
-					Role Escalation Request
+					Role escalation request
 				</h2>
 				<p className="text-sm text-muted-foreground">
 					Submit a request to gain access to manage a club.

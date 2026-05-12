@@ -59,7 +59,7 @@ const data = {
 	],
 	navReqAccess: [
 		{
-			title: "Role Escalation",
+			title: "Role escalation",
 			url: "/role-escalation",
 			icon: <IconLock />,
 		},

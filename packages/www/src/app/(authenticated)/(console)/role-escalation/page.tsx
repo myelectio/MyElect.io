@@ -48,7 +48,7 @@ export default async function ReviewRequestsPage() {
 			<div className="flex w-full">
 				<div className="flex-1">
 					<h2 className="text-3xl font-semibold tracking-tight mb-2">
-						Role Escalation
+						Role escalation
 					</h2>
 					<p className="text-sm text-muted-foreground">
 						{profile.isSuperAdmin &&
@@ -58,7 +58,10 @@ export default async function ReviewRequestsPage() {
 					</p>
 				</div>
 				<div>
-					<Button nativeButton={false} render={<Link href="/role-escalation/request" />}>
+					<Button
+						nativeButton={false}
+						render={<Link href="/role-escalation/request" />}
+					>
 						<IconPlus />
 						Request role escalation
 					</Button>
