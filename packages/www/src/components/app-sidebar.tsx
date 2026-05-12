@@ -2,7 +2,6 @@
 
 import {
 	IconBuildingCommunity,
-	IconCirclePlus,
 	IconDashboard,
 	IconFileCheck,
 	IconListDetails,
@@ -12,7 +11,7 @@ import {
 } from "@tabler/icons-react";
 import { AccessibilityIcon, VoteIcon } from "lucide-react";
 import Link from "next/link";
-import type { ComponentProps } from "react";
+import { type ComponentProps, useMemo } from "react";
 import { NavDocuments } from "@/components/nav-documents";
 import { NavMain } from "@/components/nav-main";
 import { NavSecondary } from "@/components/nav-secondary";
@@ -41,9 +40,21 @@ const data = {
 			icon: <IconFileCheck />,
 		},
 		{
+			title: "Clubs",
+			url: "/clubs",
+			icon: <IconListDetails />,
+		},
+		{
 			title: "Notifications",
 			url: "/notifications",
 			icon: <IconNotification />,
+		},
+	],
+	navSuperAdmin: [
+		{
+			title: "Users",
+			url: "/users",
+			icon: <IconUsers />,
 		},
 	],
 	navReqAccess: [
@@ -53,18 +64,7 @@ const data = {
 			icon: <IconLock />,
 		},
 	],
-	navSuperAdmin: [
-		{
-			title: "Manage Clubs",
-			url: "/clubs",
-			icon: <IconListDetails />,
-		},
-		{
-			title: "Manage Users",
-			url: "/users",
-			icon: <IconUsers />,
-		},
-	],
+
 	navSecondary: [
 		{
 			title: "Accessibility",
@@ -86,13 +86,11 @@ export function AppSidebar({
 	accessibleClubs,
 	...props
 }: AppSidebarProps) {
-	const navClubAdmin = [
-		{
-			title: "Create New Election",
-			url: "/elections/new",
-			icon: <IconCirclePlus />,
-		},
-	];
+	const navMain = useMemo(() => {
+		const items = [data.navMain];
+		if (isSuperAdmin) items.push(data.navSuperAdmin);
+		return items.flat();
+	}, [isSuperAdmin]);
 	const navYourClubs = accessibleClubs.map((club) => ({
 		title: club.name,
 		url: `/clubs/${club.id}`,
@@ -114,19 +112,14 @@ export function AppSidebar({
 				</SidebarMenu>
 			</SidebarHeader>
 			<SidebarContent>
-				<NavMain items={data.navMain} />
+				<NavMain items={navMain} isClubAdmin={isClubAdmin} />
+				{!!navYourClubs.length && (
+					<NavDocuments items={navYourClubs} label="Managed clubs" />
+				)}
 				{!isClubAdmin && !isSuperAdmin && (
 					<NavDocuments items={data.navReqAccess} label="Access" />
 				)}
-				{(isClubAdmin || isSuperAdmin) && (
-					<NavDocuments items={navClubAdmin} label="Club Admin" />
-				)}
-				{!!navYourClubs.length && (
-					<NavDocuments items={navYourClubs} label="Managed Clubs" />
-				)}
-				{isSuperAdmin && (
-					<NavDocuments items={data.navSuperAdmin} label="Super Admin" />
-				)}
+
 				<NavSecondary items={data.navSecondary} className="mt-auto" />
 			</SidebarContent>
 			<SidebarFooter>

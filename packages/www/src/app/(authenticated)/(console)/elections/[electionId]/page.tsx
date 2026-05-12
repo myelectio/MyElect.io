@@ -43,7 +43,7 @@ export default async function VotingInformation({
 							nativeButton={false}
 							render={<Link href={`/elections/${electionId}/result`} />}
 						>
-							<IconTrophy /> See result
+							<IconTrophy /> View result
 						</Button>
 					)}
 					{canManageStatistics && (
@@ -52,7 +52,7 @@ export default async function VotingInformation({
 							nativeButton={false}
 							render={<Link href={`/elections/${electionId}/statistics`} />}
 						>
-							<IconGraph /> See demographics
+							<IconGraph /> View demographics
 						</Button>
 					)}
 					<Button

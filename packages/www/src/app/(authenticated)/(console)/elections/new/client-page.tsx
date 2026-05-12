@@ -1,7 +1,7 @@
 "use client";
 
 import type { Club } from "@myelect.io/client";
-import { IconCalendar } from "@tabler/icons-react";
+import { IconCalendar, IconCancel } from "@tabler/icons-react";
 import { useForm } from "@tanstack/react-form";
 import { format } from "date-fns";
 import Link from "next/link";
@@ -204,6 +204,7 @@ export default function NewElectionClientPage({
 						nativeButton={false}
 						render={<Link href="/elections" />}
 					>
+						<IconCancel />
 						Cancel
 					</Button>
 					<Button type="submit">Create Election</Button>

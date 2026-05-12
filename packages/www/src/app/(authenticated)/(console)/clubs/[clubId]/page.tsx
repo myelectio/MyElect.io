@@ -1,5 +1,6 @@
 import {
 	IconArrowBigDownLines,
+	IconArrowBigUpLines,
 	IconEdit,
 	IconPlus,
 	IconTrash,
@@ -35,6 +36,7 @@ import {
 	getClubElections,
 	getClubMembers,
 	getProfile,
+	isClubAdminOf,
 	updateClub,
 } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
@@ -80,6 +82,7 @@ export default async function ClubDetailPage({
 	const clubMembers = await getClubMembers(api, clubId);
 	const clubElections = await getClubElections(api, clubId);
 	const profile = await getProfile(api);
+	const isClubAdmin = await isClubAdminOf(api, clubId);
 
 	const handleActivate = toggleClubStatus.bind(
 		undefined,
@@ -204,37 +207,25 @@ export default async function ClubDetailPage({
 										</CardTitle>
 										<CardDescription>{admin.user.email}</CardDescription>
 									</div>
-									<div className="flex items-center gap-2">
-										<form>
-											<ConfirmationDialog
-												title={`Demote ${admin.user.firstName} ${admin.user.lastName} as admin of ${club.name}?`}
-												onConfirm={toggleClubAdminRole.bind(
-													undefined,
-													clubId,
-													admin.user.id,
-												)}
-											>
-												<Button size="sm" variant="destructive">
-													<IconArrowBigDownLines className="size-4" /> Demote as
-													admin
-												</Button>
-											</ConfirmationDialog>
-										</form>
-										<form>
-											<ConfirmationDialog
-												title={`Remove ${admin.user.firstName} ${admin.user.lastName} from ${club.name}?`}
-												onConfirm={removeClubMembership.bind(
-													undefined,
-													clubId,
-													admin.user.id,
-												)}
-											>
-												<Button size="sm" variant="destructive">
-													<IconTrash className="size-4" /> Remove
-												</Button>
-											</ConfirmationDialog>
-										</form>
-									</div>
+									{profile.isSuperAdmin && (
+										<div className="flex items-center gap-2">
+											<form>
+												<ConfirmationDialog
+													title={`Demote ${admin.user.firstName} ${admin.user.lastName} to member of ${club.name}?`}
+													onConfirm={toggleClubAdminRole.bind(
+														undefined,
+														clubId,
+														admin.user.id,
+													)}
+												>
+													<Button size="sm" variant="outline">
+														<IconArrowBigDownLines className="size-4" /> Demote
+														to member
+													</Button>
+												</ConfirmationDialog>
+											</form>
+										</div>
+									)}
 								</CardHeader>
 							</Card>
 						))}
@@ -246,18 +237,20 @@ export default async function ClubDetailPage({
 			<div className="flex flex-col gap-y-4">
 				<div className="flex items-center justify-between">
 					<h3 className="text-xl font-semibold tracking-tight">Club Members</h3>
-					<Button
-						nativeButton={false}
-						render={<Link href={`/clubs/${clubId}/members/new`} />}
-					>
-						<IconUserPlus className="size-4 mr-1" /> Add member
-					</Button>
+					{isClubAdmin && (
+						<Button
+							nativeButton={false}
+							render={<Link href={`/clubs/${clubId}/members/new`} />}
+						>
+							<IconUserPlus className="size-4 mr-1" /> Add member
+						</Button>
+					)}
 				</div>
 				{clubMembers.length === 0 ? (
 					<p className="text-sm text-muted-foreground">No members available.</p>
 				) : (
 					<div className="overflow-hidden rounded-lg border">
-						<Table>
+						<Table className="[&_th:first-child]:pl-4 [&_th:last-child]:pr-4 [&_td:first-child]:pl-4 [&_td:last-child]:pr-4">
 							<TableHeader className="sticky top-0 z-10 bg-muted">
 								<TableRow>
 									<TableHead>No</TableHead>
@@ -269,27 +262,42 @@ export default async function ClubDetailPage({
 								</TableRow>
 							</TableHeader>
 							<TableBody className="**:data-[slot=table-cell]:first:w-8">
-								{clubMembers.map((clubMember, index) => {
+								{clubMembers.map((member, index) => {
 									return (
-										<TableRow key={clubMember.user.email}>
+										<TableRow key={member.user.email}>
 											<TableCell className="font-medium">{index + 1}</TableCell>
 											<TableCell className="font-medium">
-												{clubMember.user.firstName} {clubMember.user.lastName}
+												{member.user.firstName} {member.user.lastName}
 											</TableCell>
-											<TableCell>{clubMember.user.email}</TableCell>
+											<TableCell>{member.user.email}</TableCell>
 											<TableCell className="w-px whitespace-nowrap">
 												<div className="flex gap-x-2">
 													<form>
 														<ConfirmationDialog
-															title={`Remove ${clubMember.user.firstName} ${clubMember.user.lastName} from ${club.name}?`}
+															title={`Promote ${member.user.firstName} ${member.user.lastName} to admin of ${club.name}?`}
+															onConfirm={toggleClubAdminRole.bind(
+																undefined,
+																clubId,
+																member.user.id,
+															)}
+														>
+															<Button size="sm" variant="outline">
+																<IconArrowBigUpLines className="size-4" />{" "}
+																Promote to admin
+															</Button>
+														</ConfirmationDialog>
+													</form>
+													<form>
+														<ConfirmationDialog
+															title={`Remove ${member.user.firstName} ${member.user.lastName} from ${club.name}?`}
 															onConfirm={removeClubMembership.bind(
 																undefined,
 																clubId,
-																clubMember.user.id,
+																member.user.id,
 															)}
 														>
 															<Button variant="destructive" size="sm">
-																Delete
+																Remove
 																<IconTrash />
 															</Button>
 														</ConfirmationDialog>

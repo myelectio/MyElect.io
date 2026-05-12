@@ -125,8 +125,8 @@ export default async function ReviewRequestsPage() {
 											)}
 											{!profile.isSuperAdmin && (
 												<Button variant="destructive" size={"sm"}>
-													Cancel
 													<IconTrash />
+													Cancel
 												</Button>
 											)}
 										</div>

@@ -13,6 +13,9 @@ import {
 import { getElectionStatus } from "@/lib/elections";
 
 export function ElectionsSection({ elections }: { elections: Election[] }) {
+	const activeElections = elections.filter(
+		(election) => election.status === "ACTIVE",
+	);
 	return (
 		<div>
 			<div className="flex mb-4">
@@ -21,7 +24,9 @@ export function ElectionsSection({ elections }: { elections: Election[] }) {
 						Elections
 					</h3>
 					<p className="text-sm text-muted-foreground">
-						All active elections that you are participating in.
+						{activeElections.length > 0
+							? "Active elections you are currently participating in."
+							: "You have no active elections."}
 					</p>
 				</div>
 				<Button
@@ -29,10 +34,10 @@ export function ElectionsSection({ elections }: { elections: Election[] }) {
 					nativeButton={false}
 					render={<Link href="/elections" />}
 				>
-					<IconFileCheck /> See all elections
+					<IconFileCheck /> View all elections
 				</Button>
 			</div>
-			<ElectionCardCarousel elections={elections} />
+			<ElectionCardCarousel elections={activeElections} />
 		</div>
 	);
 }
@@ -45,19 +50,16 @@ function ElectionCardCarousel({ elections }: { elections: Election[] }) {
 			className="-mx-6"
 		>
 			<CarouselContent className="ml-4 mr-4">
-				{elections.map(
-					(election) =>
-						getElectionStatus(election) === "ACTIVE" && (
-							<CarouselItem
-								className="basis-2/5 pl-0 min-w-65 grid"
-								key={election.id}
-							>
-								<Link href={`/elections/${election.id}`} className="p-2 grid">
-									<ElectionCard election={election} />
-								</Link>
-							</CarouselItem>
-						),
-				)}
+				{elections.map((election) => (
+					<CarouselItem
+						className="basis-2/5 pl-0 min-w-65 grid"
+						key={election.id}
+					>
+						<Link href={`/elections/${election.id}`} className="p-2 grid">
+							<ElectionCard election={election} />
+						</Link>
+					</CarouselItem>
+				))}
 			</CarouselContent>
 			<CarouselPrevious className="ms-14 disabled:opacity-0" />
 			<CarouselNext className="me-14 disabled:opacity-0" />

@@ -60,21 +60,33 @@ export default function ElectionCard({ election }: ElectionCardProps) {
 					</div>
 				</div>
 				<CardAction>
-					<Badge variant="outline">
-						<IconClockCheck />
-						{status}
-					</Badge>
+					{election.status === "ACTIVE" ? (
+						<Badge className="bg-blue-100 text-blue-700">
+							<IconClockCheck />
+							Active
+						</Badge>
+					) : election.status === "PENDING" ? (
+						<Badge className="bg-yellow-100 text-yellow-700">
+							<IconClockCheck />
+							Pending
+						</Badge>
+					) : (
+						<Badge className="bg-gray-100 text-gray-700">
+							<IconClockCheck />
+							Ended
+						</Badge>
+					)}
 				</CardAction>
 			</CardHeader>
 			<CardFooter className="flex-col items-start gap-1.5 text-sm">
 				<div className="line-clamp-1 flex gap-2 font-medium">
 					<IconCalendar className="size-4" />
-					{new Date(election.startedAt ?? "").toLocaleString(undefined, {
+					{new Date(election.startedAt ?? "").toLocaleString("en-AU", {
 						dateStyle: "full",
 						timeStyle: "short",
 					})}
 					{" to "}
-					{new Date(election.endedAt ?? "").toLocaleString(undefined, {
+					{new Date(election.endedAt ?? "").toLocaleString("en-AU", {
 						dateStyle: "full",
 						timeStyle: "short",
 					})}
@@ -92,21 +104,16 @@ export default function ElectionCard({ election }: ElectionCardProps) {
 						const hours = Math.floor((ms % 86400000) / 3600000);
 						const minutes = Math.floor((ms % 3600000) / 60000);
 						const seconds = Math.floor((ms % 60000) / 1000);
-						if (days > 0)
-							return status === "PENDING"
-								? `Opens in ${days} days`
-								: `${days} days remaining`;
-						if (hours > 0)
-							return status === "PENDING"
-								? `Opens in ${hours} hours`
-								: `${hours} hours remaining`;
-						if (minutes > 0)
-							return status === "PENDING"
-								? `Opens in ${minutes} minutes`
-								: `${minutes} minutes remaining`;
-						return status === "PENDING"
-							? `Opens in ${seconds} seconds`
-							: `${seconds} seconds remaining`;
+						const p = (n: number, unit: string) =>
+							`${n} ${unit}${n === 1 ? "" : "s"}`;
+						let label: string;
+						if (days > 0) label = p(days, "day");
+						else if (hours > 0) label = p(hours, "hour");
+						else if (minutes > 0) label = p(minutes, "minute");
+						else label = p(seconds, "second");
+						return election.status === "PENDING"
+							? `Opens in ${label}`
+							: `${label} remaining`;
 					})()}
 				</div>
 			</CardFooter>

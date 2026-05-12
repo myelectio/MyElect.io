@@ -16,7 +16,7 @@ export default function ProfileLoading() {
 					<h1 className="text-3xl font-semibold tracking-tight mb-2">
 						Profile
 					</h1>
-					<p className="text-sm text-muted-foreground">See your details.</p>
+					<p className="text-sm text-muted-foreground">View your details.</p>
 				</div>
 			</div>
 			{/* Body */}

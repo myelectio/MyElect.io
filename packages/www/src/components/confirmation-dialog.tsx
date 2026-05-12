@@ -13,6 +13,7 @@ import {
 	DialogTitle,
 	DialogTrigger,
 } from "@/components/ui/dialog";
+import { IconCancel } from "@tabler/icons-react";
 
 interface ConfirmationDialogProps {
 	title: string;
@@ -46,6 +47,7 @@ export function ConfirmationDialog({
 				</DialogHeader>
 				<DialogFooter>
 					<DialogClose render={<Button variant="outline" />}>
+						<IconCancel />
 						Cancel
 					</DialogClose>
 					<Button variant="destructive" onClick={handleConfirm}>

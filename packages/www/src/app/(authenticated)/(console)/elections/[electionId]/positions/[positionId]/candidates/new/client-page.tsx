@@ -21,6 +21,7 @@ import {
 	SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { IconCancel } from "@tabler/icons-react";
 
 type UserOption = { id: number; name: string; email: string };
 
@@ -49,7 +50,7 @@ export function NewCandidateClientPage({
 	});
 
 	const userItems = users.map((u) => ({
-		label: `${u.name} — ${u.email}`,
+		label: `${u.name} (${u.email})`,
 		value: `${u.id}`,
 	}));
 
@@ -131,6 +132,7 @@ export function NewCandidateClientPage({
 								/>
 							}
 						>
+							<IconCancel />
 							Cancel
 						</Button>
 						<Button type="submit">Add Candidate</Button>

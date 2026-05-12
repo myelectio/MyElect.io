@@ -44,13 +44,13 @@ export default async function NotificationsPage() {
 					No notifications available.
 				</p>
 			) : (
-				<div className="flex flex-col gap-y-2">
+				<div className="flex flex-col gap-y-4">
 					{notifications.map((notif) => (
 						<Card key={notif.id}>
 							<CardHeader>
 								<CardTitle className="text-base">{notif.title}</CardTitle>
 								<CardDescription>
-									{new Date(notif.createdAt).toLocaleString(undefined, {
+									{new Date(notif.createdAt).toLocaleString("en-AU", {
 										dateStyle: "full",
 										timeStyle: "medium",
 									})}

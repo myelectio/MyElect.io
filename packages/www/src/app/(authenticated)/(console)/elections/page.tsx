@@ -14,10 +14,10 @@ export default async function ElectionsPage() {
 			<div className="flex w-full">
 				<div className="flex-1">
 					<h2 className="text-3xl font-semibold tracking-tight mb-2">
-						All Elections
+						Elections
 					</h2>
 					<p className="text-sm text-muted-foreground">
-						See all ongoing, past, and upcoming elections.
+						View all ongoing, past, and upcoming elections.
 					</p>
 				</div>
 				<div>

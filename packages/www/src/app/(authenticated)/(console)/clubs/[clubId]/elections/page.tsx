@@ -39,7 +39,7 @@ export default async function ClubPage({
 						{club.name}'s Elections
 					</h2>
 					<p className="text-sm text-muted-foreground">
-						See all elections that is managed by this club.
+						View all elections that is managed by this club.
 					</p>
 				</div>
 				<Button
