@@ -1,10 +1,11 @@
+import { Suspense } from "react";
 import {
 	getElectionCandidates,
 	getElectionPositions,
 	getUsers,
 } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
-import { CandidateSelection } from "./candidate-selection";
+import RandomizedCandidateSelection from "./randomized-candidate-selection";
 
 export default async ({
 	params,
@@ -46,14 +47,16 @@ export default async ({
 				Question {positionIndex + 1} of {positions.length}
 			</p>
 			<h1 className="text-xl font-bold mb-6">{position.title}</h1>
-			<CandidateSelection
-				positionId={position.id}
-				votingMethod={position.method}
-				candidates={candidatesWithNames}
-				nextHref={nextHref}
-				positionIndex={positionIndex}
-				totalPositions={positions.length}
-			/>
+			<Suspense>
+				<RandomizedCandidateSelection
+					positionId={position.id}
+					votingMethod={position.method}
+					candidates={candidatesWithNames}
+					nextHref={nextHref}
+					positionIndex={positionIndex}
+					totalPositions={positions.length}
+				/>
+			</Suspense>
 		</div>
 	);
 };

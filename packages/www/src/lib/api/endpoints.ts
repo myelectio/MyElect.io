@@ -327,21 +327,24 @@ export const getCandidates = (
 			response.status === 200 ? response.json() : notFound(),
 		);
 
-export const createCandidate = (
+export const createCandidate = async (
 	api: API,
 	electionId: string,
 	positionId: string,
-	json: Parameters<
+	candidateInit: Parameters<
 		API["elections"][":electionId"]["positions"][":positionId"]["candidates"]["$post"]
 	>[0]["json"],
-) =>
-	api.elections[":electionId"].positions[":positionId"].candidates
-		.$post({ param: { electionId, positionId }, json })
-		.then((response) =>
-			response.status === 201
-				? response.json()
-				: Promise.reject(console.log(response)),
-		);
+) => {
+	const response = await api.elections[":electionId"].positions[
+		":positionId"
+	].candidates.$post({
+		param: { electionId, positionId },
+		json: candidateInit,
+	});
+	const json = await response.json();
+	if (!json.success) throw new Error(json.error.message, { cause: response });
+	return json.data;
+};
 
 export const updateCandidate = (
 	api: API,

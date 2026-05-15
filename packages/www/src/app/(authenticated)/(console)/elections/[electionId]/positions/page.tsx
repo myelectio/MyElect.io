@@ -85,6 +85,7 @@ export default async function PositionsListPage({
 
 	async function handleDelete(positionId: string) {
 		"use server";
+		const api = await getServerApi();
 		await deletePosition(api, electionId, positionId);
 		revalidatePath(`/elections/${electionId}/positions`);
 	}
