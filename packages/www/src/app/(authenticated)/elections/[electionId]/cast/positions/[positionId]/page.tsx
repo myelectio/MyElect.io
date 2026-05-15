@@ -1,9 +1,5 @@
 import { Suspense } from "react";
-import {
-	getElectionCandidates,
-	getElectionPositions,
-	getUsers,
-} from "@/lib/api/endpoints";
+import { getCandidates, getPositions, getUsers } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
 import RandomizedCandidateSelection from "./randomized-candidate-selection";
 
@@ -16,8 +12,8 @@ export default async ({
 
 	const api = await getServerApi();
 	const [positions, candidates, users] = await Promise.all([
-		getElectionPositions(api, electionId),
-		getElectionCandidates(api, electionId, positionId),
+		getPositions(api, electionId),
+		getCandidates(api, electionId, positionId),
 		getUsers(api),
 	]);
 

@@ -17,6 +17,7 @@ export default async function ElectionClosedPage({
 	const { electionId } = await params;
 	const api = await getServerApi();
 	const election = await getElection(api, electionId);
+	if (!election) notFound();
 	const [club, canViewElectionStatistics] = await Promise.all([
 		getClub(api, `${election.clubId}`),
 		isClubAdminOf(api, `${election.clubId}`),

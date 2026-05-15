@@ -28,6 +28,7 @@ export async function ElectionDemographicsView({
 }) {
 	const api = await getServerApi();
 	const election = await getElection(api, electionId);
+	if (!election) notFound();
 	const club = await getClub(api, `${election.clubId}`);
 	if (!club) notFound();
 	const result = await getElectionStatistics(electionId);

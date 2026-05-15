@@ -6,6 +6,7 @@ import {
 	IconTrophy,
 } from "@tabler/icons-react";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import ElectionCard from "@/components/election-card";
 import { ElectionInfoCard } from "@/components/election-information";
 import { Button } from "@/components/ui/button";
@@ -18,6 +19,7 @@ export default async function VotingInformation({
 	const { electionId } = await params;
 	const api = await getServerApi();
 	const election = await getElection(api, electionId);
+	if (!election) notFound();
 	const electionActive = election.status === "ACTIVE";
 	const electionEnded = election.status === "ENDED";
 	const canViewElectionStatistics = await isClubAdminOf(

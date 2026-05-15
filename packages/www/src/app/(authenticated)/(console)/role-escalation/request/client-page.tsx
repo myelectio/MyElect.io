@@ -1,9 +1,9 @@
 "use client";
 
+import type { Club } from "@myelect.io/client";
 import { IconSend } from "@tabler/icons-react";
 import { useForm } from "@tanstack/react-form";
-import { redirect } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { Button } from "@/components/ui/button";
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import {
@@ -15,36 +15,25 @@ import {
 	SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import useClubs from "@/hooks/use-clubs";
 
 type Props = {
+	clubs: Club[];
 	onSubmit: (formData: { clubId: string; reason: string }) => void;
 };
 
-export function RequestAccessClientPage({ onSubmit }: Props) {
-	const { data: clubs } = useClubs();
+export function RequestAccessClientPage({ clubs, onSubmit }: Props) {
 	const clubIdItems = useMemo(
-		() =>
-			(clubs ?? []).map((club) => ({ label: club.name, value: `${club.id}` })),
+		() => clubs.map((club) => ({ label: club.name, value: `${club.id}` })),
 		[clubs],
 	);
-
-	const [submitted, setSubmitted] = useState(false);
 
 	const form = useForm({
 		defaultValues: {
 			clubId: "",
 			reason: "",
 		},
-		onSubmit: async ({ value }) => {
-			await onSubmit(value);
-			setSubmitted(true);
-		},
+		onSubmit: ({ value }) => onSubmit(value),
 	});
-
-	if (submitted) {
-		redirect("/role-escalation");
-	}
 
 	return (
 		<form action={() => form.handleSubmit()}>

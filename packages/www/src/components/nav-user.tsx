@@ -1,7 +1,6 @@
 "use client";
 
 import {
-	BellIcon,
 	CircleUserRoundIcon,
 	EllipsisVerticalIcon,
 	LogOutIcon,
@@ -11,7 +10,6 @@ import {
 	DropdownMenu,
 	DropdownMenuContent,
 	DropdownMenuGroup,
-	DropdownMenuItem,
 	DropdownMenuLinkItem,
 	DropdownMenuSeparator,
 	DropdownMenuTrigger,
@@ -79,10 +77,6 @@ export function NavUser() {
 								<CircleUserRoundIcon />
 								Profile
 							</DropdownMenuLinkItem>
-							<DropdownMenuItem>
-								<BellIcon />
-								Notifications
-							</DropdownMenuItem>
 						</DropdownMenuGroup>
 						<DropdownMenuSeparator />
 						<DropdownMenuLinkItem href="/logout">

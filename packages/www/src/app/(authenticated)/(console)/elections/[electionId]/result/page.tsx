@@ -10,7 +10,6 @@ export default async function ElectionResultPage({
 	const { electionId } = await params;
 	const api = await getServerApi();
 	const election = await getElection(api, electionId);
-
 	if (!election) notFound();
 
 	if (election.status !== "ENDED")

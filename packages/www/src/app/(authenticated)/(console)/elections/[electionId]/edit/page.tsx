@@ -15,7 +15,7 @@ export default async function EditElectionPage({
 
 	const api = await getServerApi();
 	const election = await getElection(api, electionId);
-
+	if (!election) notFound();
 	if (!(await isClubAdminOf(api, `${election.clubId}`))) notFound();
 
 	async function handleSubmit(formData: {

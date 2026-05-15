@@ -50,10 +50,7 @@ export function VotingTimelineChart({
 	timeline: VotingTimelinePoint[];
 }) {
 	return (
-		<ChartContainer
-			config={chartConfig}
-			className="aspect-auto h-[280px] w-full"
-		>
+		<ChartContainer config={chartConfig} className="aspect-auto h-70 w-full">
 			<ComposedChart
 				accessibilityLayer
 				data={timeline}

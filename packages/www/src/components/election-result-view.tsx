@@ -25,6 +25,7 @@ export async function ElectionResultView({
 }) {
 	const api = await getServerApi();
 	const election = await getElection(api, electionId);
+	if (!election) notFound();
 	const club = await getClub(api, `${election.clubId}`);
 	if (!club) notFound();
 	const result = results.find((item) => item.electionId === electionId);

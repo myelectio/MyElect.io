@@ -22,6 +22,7 @@ export default async function PositionsListPage({
 		getPositions(api, electionId),
 		getUsers(api),
 	]);
+	if (!election) notFound();
 
 	const positions = Array.isArray(positionsResp)
 		? positionsResp

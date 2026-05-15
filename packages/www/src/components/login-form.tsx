@@ -1,7 +1,9 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import type { ComponentProps } from "react";
+import monashLogo from "@/assets/monash-logo-mono.svg";
 import {
 	Card,
 	CardContent,
@@ -23,6 +25,11 @@ export function LoginForm({ className, ...props }: ComponentProps<"div">) {
 				</CardHeader>
 				<CardContent>
 					<div className="flex flex-col gap-4">
+						<Image
+							src={monashLogo}
+							alt="Monash Logo"
+							className="mx-auto my-4"
+						/>
 						<LoginButton />
 
 						<p className="text-center text-xs text-muted-foreground">

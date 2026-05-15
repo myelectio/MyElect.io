@@ -15,7 +15,11 @@ import {
 	TableHeader,
 	TableRow,
 } from "@/components/ui/table";
-import { getEscalationRequests, getProfile } from "@/lib/api/endpoints";
+import {
+	getEscalationRequests,
+	getProfile,
+	updateEscalationRequest,
+} from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
 
 const toggleRequestStatus = async (
@@ -24,16 +28,11 @@ const toggleRequestStatus = async (
 ) => {
 	"use server";
 
-	const api = await getServerApi();
-	await api["escalation-requests"][":escalationRequestId"].$patch({
-		param: {
-			escalationRequestId: `${escalationRequestId}`,
-		},
-		json: {
-			status,
-		},
-	});
-
+	await updateEscalationRequest(
+		await getServerApi(),
+		`${escalationRequestId}`,
+		{ status },
+	);
 	refresh();
 };
 

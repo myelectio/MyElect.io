@@ -1,5 +1,5 @@
 import { revalidatePath } from "next/cache";
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { createPosition, getElection } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
 import { NewPositionClientPage } from "./client-page";
@@ -10,6 +10,7 @@ export default async function NewPositionPage({
 	const { electionId } = await params;
 
 	const election = await getElection(await getServerApi(), electionId);
+	if (!election) notFound();
 
 	async function handleSubmit(formData: {
 		title: string;
