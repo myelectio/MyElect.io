@@ -5,10 +5,8 @@ import type * as _$zod from "zod";
 
 export type ElectionStatus = "ACTIVE" | "PENDING" | "ENDED";
 
-// biome-ignore-start lint/complexity/noBannedTypes: Generated
 type AppType = _$hono_hono_base0.HonoBase<
-	{},
-	| {}
+	object,
 	| _$hono_types0.MergeSchemaPath<
 			| ({
 					"/": {
@@ -1037,7 +1035,6 @@ type AppType = _$hono_hono_base0.HonoBase<
 					},
 					"/:electionId/results"
 			  >
-			| _$hono_types0.MergeSchemaPath<{}, "/">
 			| _$hono_types0.MergeSchemaPath<
 					{
 						"/": {
@@ -1681,7 +1678,7 @@ type AppType = _$hono_hono_base0.HonoBase<
 												electionId: string;
 											};
 										};
-										output: {};
+										output: object;
 										outputFormat: string;
 										status: 404;
 								  }
@@ -1914,7 +1911,6 @@ type AppType = _$hono_hono_base0.HonoBase<
 			"/elections"
 	  >
 	| _$hono_types0.MergeSchemaPath<
-			| {}
 			| _$hono_types0.MergeSchemaPath<
 					{
 						"/": {
@@ -1961,7 +1957,7 @@ type AppType = _$hono_hono_base0.HonoBase<
 					{
 						"/": {
 							$delete: {
-								input: {};
+								input: object;
 								output: {
 									success: true;
 									data: {
@@ -2077,33 +2073,32 @@ type AppType = _$hono_hono_base0.HonoBase<
 			"/notifications"
 	  >
 	| _$hono_types0.MergeSchemaPath<
-			| {}
-			| _$hono_types0.MergeSchemaPath<
-					{
-						"/": {
-							$get: {
-								input: {};
-								output: {
-									success: true;
-									data: {
-										id: number & _$zod.$brand<"UserId">;
-										email: string;
-										firstName: string;
-										lastName: string;
-										isSuperAdmin: boolean;
-										courseCode?: string | null | undefined;
-										courseMode?: string | null | undefined;
-										courseLocation?: string | null | undefined;
-										courseStartDate?: string | null | undefined;
-									};
+			_$hono_types0.MergeSchemaPath<
+				{
+					"/": {
+						$get: {
+							input: object;
+							output: {
+								success: true;
+								data: {
+									id: number & _$zod.$brand<"UserId">;
+									email: string;
+									firstName: string;
+									lastName: string;
+									isSuperAdmin: boolean;
+									courseCode?: string | null | undefined;
+									courseMode?: string | null | undefined;
+									courseLocation?: string | null | undefined;
+									courseStartDate?: string | null | undefined;
 								};
-								outputFormat: "json";
-								status: 200;
 							};
+							outputFormat: "json";
+							status: 200;
 						};
-					},
-					"/profile"
-			  >,
+					};
+				},
+				"/profile"
+			>,
 			"/settings"
 	  >
 	| _$hono_types0.MergeSchemaPath<
@@ -2392,35 +2387,47 @@ type AppType = _$hono_hono_base0.HonoBase<
 	| _$hono_types0.MergeSchemaPath<
 			{
 				"/users": {
-					$get: {
-						input: {};
-						output: {
-							success: true;
-							data: {
-								id: number & _$zod.$brand<"UserId">;
-								email: string;
-								firstName: string;
-								lastName: string;
-								clubMemberships: {
-									role: "MEMBER" | "ADMIN";
-									club: {
-										id: number & _$zod.$brand<"ClubId">;
-										name: string;
-										shortName: string;
-										category: string;
-										status: "ACTIVE" | "INACTIVE";
-										logoURL?: string | null | undefined;
+					$get:
+						| {
+								input: object;
+								output: {
+									success: true;
+									data: {
+										id: number & _$zod.$brand<"UserId">;
+										email: string;
+										firstName: string;
+										lastName: string;
+										clubMemberships: {
+											role: "MEMBER" | "ADMIN";
+											club: {
+												id: number & _$zod.$brand<"ClubId">;
+												name: string;
+												shortName: string;
+												category: string;
+												status: "ACTIVE" | "INACTIVE";
+												logoURL?: string | null | undefined;
+											};
+										}[];
+										courseCode?: string | null | undefined;
+										courseMode?: string | null | undefined;
+										courseLocation?: string | null | undefined;
+										courseStartDate?: string | null | undefined;
+									}[];
+								};
+								outputFormat: "json";
+								status: 200;
+						  }
+						| {
+								input: object;
+								output: {
+									success: false;
+									error: {
+										message: string;
 									};
-								}[];
-								courseCode?: string | null | undefined;
-								courseMode?: string | null | undefined;
-								courseLocation?: string | null | undefined;
-								courseStartDate?: string | null | undefined;
-							}[];
-						};
-						outputFormat: "json";
-						status: 200;
-					};
+								};
+								outputFormat: "json";
+								status: 403;
+						  };
 				};
 			} & {
 				"/users/:userId": {
@@ -2471,6 +2478,21 @@ type AppType = _$hono_hono_base0.HonoBase<
 									};
 								};
 								outputFormat: "json";
+								status: 403;
+						  }
+						| {
+								input: {
+									param: {
+										userId: string;
+									};
+								};
+								output: {
+									success: false;
+									error: {
+										message: string;
+									};
+								};
+								outputFormat: "json";
 								status: 404;
 						  };
 				};
@@ -2480,7 +2502,6 @@ type AppType = _$hono_hono_base0.HonoBase<
 	"/",
 	"*"
 >;
-// biome-ignore-end lint/complexity/noBannedTypes: Generated
 
 export const createClient = hc<AppType>;
 

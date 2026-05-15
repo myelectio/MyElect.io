@@ -370,6 +370,15 @@ export const deleteCandidate = async (
 export const getUsers = async (api: API) => {
 	const response = await api.users.$get();
 	const json = await response.json();
+	if (!json.success) throw new Error(json.error.message, { cause: response });
+	return json.data;
+};
+
+export const getUser = async (api: API, userId: string) => {
+	const response = await api.users[":userId"].$get({ param: { userId } });
+	if (response.status === 404) return null;
+	const json = await response.json();
+	if (!json.success) throw new Error(json.error.message, { cause: response });
 	return json.data;
 };
 
