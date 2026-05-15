@@ -46,7 +46,7 @@ export function SummaryClient({ electionId, positions }: SummaryClientProps) {
 	function getCandidateName(positionId: number, candidateId: number): string {
 		const position = positions.find((p) => p.id === positionId);
 		return (
-			position?.candidates.find((c) => c.userId === candidateId)?.name ??
+			position?.candidates.find((c) => c.user.id === candidateId)?.name ??
 			`#${candidateId}`
 		);
 	}
