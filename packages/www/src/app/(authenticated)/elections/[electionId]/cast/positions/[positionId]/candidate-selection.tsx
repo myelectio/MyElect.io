@@ -2,7 +2,7 @@
 
 import type { ElectionCandidate, VotingMethod } from "@myelect.io/client";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
 	Accordion,
 	AccordionContent,
@@ -10,7 +10,7 @@ import {
 	AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { cn, shuffle } from "@/lib/utils";
 import { useAnswer } from "../../form";
 
 type CandidateWithName = ElectionCandidate & { name: string };
@@ -35,6 +35,11 @@ export function CandidateSelection({
 }: CandidateSelectionProps) {
 	const router = useRouter();
 	const { answers, setPositionAnswers } = useAnswer();
+
+	const shuffledCandidates = useMemo(
+		() => shuffle(Array.from(candidates)),
+		[candidates],
+	);
 
 	const existingForPosition = answers
 		.filter((a) => a.positionId === positionId)
@@ -102,7 +107,7 @@ export function CandidateSelection({
 		<>
 			<div className="w-full">
 				<Accordion className="w-full">
-					{candidates.map((candidate) => {
+					{shuffledCandidates.map((candidate) => {
 						const isSelected =
 							votingMethod === "PLURALITY" && selected[0] === candidate.userId;
 						const rank =
