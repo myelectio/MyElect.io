@@ -38,7 +38,9 @@ export async function ElectionResultView({
 		<div className="space-y-8">
 			<div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
 				<div>
-					<h1 className="text-3xl font-bold">{election.title}</h1>
+					<h1 className="text-3xl font-semibold tracking-tight">
+						{election.title}
+					</h1>
 					<p className="mt-1 text-muted-foreground">{club.name}</p>
 				</div>
 				<Button

@@ -125,7 +125,7 @@ export function ElectionsManagementCardList({
 
 	return (
 		<div className="my-6 py-6">
-			<h2 className="text-3xl font-bold py-2">{eventType}</h2>
+			<h2 className="text-3xl font-semibold py-2">{eventType}</h2>
 			<div className="grid gap-2 py-2">
 				{filteredEvents.length === 0 ? (
 					<p className="text-muted-foreground">

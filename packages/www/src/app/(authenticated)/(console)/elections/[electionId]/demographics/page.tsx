@@ -1,5 +1,5 @@
-import { ElectionStatisticsAccessDenied } from "@/components/election-statistics-access-denied";
-import { ElectionStatisticsView } from "@/components/election-statistics-view";
+import { ElectionDemographicsAccessDenied } from "@/components/election-demographics-access-denied";
+import { ElectionDemographicsView } from "@/components/election-demographics-view";
 import { getElection, isClubAdminOf } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
 
@@ -17,11 +17,11 @@ export default async function ElectionStatisticsPage({
 
 	if (!canViewElectionStatistics)
 		return (
-			<ElectionStatisticsAccessDenied backHref={`/elections/${electionId}`} />
+			<ElectionDemographicsAccessDenied backHref={`/elections/${electionId}`} />
 		);
 
 	return (
-		<ElectionStatisticsView
+		<ElectionDemographicsView
 			backHref={`/elections/${electionId}`}
 			electionId={electionId}
 		/>
