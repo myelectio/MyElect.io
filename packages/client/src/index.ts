@@ -1332,8 +1332,13 @@ type AppType = _$hono_hono_base0.HonoBase<
 											success: true;
 											data: {
 												positionId: number & _$zod.$brand<"ElectionPositionId">;
-												userId: number & _$zod.$brand<"UserId">;
 												manifesto: string;
+												user: {
+													id: number & _$zod.$brand<"UserId">;
+													email: string;
+													firstName: string;
+													lastName: string;
+												};
 											}[];
 										};
 										outputFormat: "json";
