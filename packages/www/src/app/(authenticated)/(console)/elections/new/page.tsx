@@ -7,6 +7,8 @@ const handleSubmit = async (json: {
 	title: string;
 	description: string;
 	clubId: number;
+	startedAt?: string;
+	endedAt?: string;
 }) => {
 	"use server";
 

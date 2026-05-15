@@ -22,6 +22,7 @@ export default async function VotingInformation({
 	if (!election) notFound();
 	const electionActive = election.status === "ACTIVE";
 	const electionEnded = election.status === "ENDED";
+	const electionPending = election.status === "PENDING";
 	const canViewElectionStatistics = await isClubAdminOf(
 		api,
 		`${election.clubId}`,
@@ -32,7 +33,7 @@ export default async function VotingInformation({
 			<div className="flex flex-row items-center justify-between">
 				<h2 className="text-3xl font-semibold tracking-tight">Election</h2>
 				<div className="flex flex-row gap-2">
-					{canViewElectionStatistics && (
+					{canViewElectionStatistics && electionPending && (
 						<Button
 							variant="outline"
 							nativeButton={false}
@@ -50,7 +51,7 @@ export default async function VotingInformation({
 							<IconTrophy /> View result
 						</Button>
 					)}
-					{canViewElectionStatistics && (
+					{canViewElectionStatistics && electionEnded && (
 						<Button
 							variant="outline"
 							nativeButton={false}

@@ -61,7 +61,15 @@ export default async function PositionsListPage({
 				const list = Array.isArray(resp)
 					? resp
 					: ((resp as { data?: unknown[] }).data ?? []);
-				return list as { userId: number; manifesto: string }[];
+				return list as {
+					user: {
+						id: number;
+						firstName: string;
+						lastName: string;
+						email: string;
+					};
+					manifesto: string;
+				}[];
 			}),
 		),
 	]);
@@ -70,10 +78,10 @@ export default async function PositionsListPage({
 	const positionsWithCandidates = typedPositions.map((p, i) => ({
 		...p,
 		candidates: (candidatesPerPosition[i] ?? []).map((c) => {
-			const user = userById.get(c.userId);
+			const user = userById.get(c.user.id);
 			return {
-				userId: c.userId,
-				name: user?.name ?? `User #${c.userId}`,
+				userId: c.user.id,
+				name: user?.name ?? `User #${c.user.id}`,
 				email: user?.email ?? "",
 			};
 		}),

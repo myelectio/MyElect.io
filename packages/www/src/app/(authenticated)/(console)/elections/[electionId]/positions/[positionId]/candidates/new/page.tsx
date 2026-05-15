@@ -35,7 +35,7 @@ export default async function NewCandidatePage({
 	if (!position) return notFound();
 
 	const taken = new Set(
-		(candidates as { userId: number }[]).map((c) => c.userId),
+		(candidates as { user: { id: number } }[]).map((c) => c.user.id),
 	);
 
 	async function handleSubmit(formData: { userId: number; manifesto: string }) {

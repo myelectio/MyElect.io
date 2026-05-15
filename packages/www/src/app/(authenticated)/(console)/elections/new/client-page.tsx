@@ -100,9 +100,17 @@ export default function NewElectionClientPage({
 				</CardHeader>
 				<CardContent>
 					<FieldGroup>
-						<form.Field name="clubId">
+						<form.Field
+							name="clubId"
+							validators={{
+								onChange: ({ value }) =>
+									value.trim().length === 0 ? "Club is required." : undefined,
+							}}
+						>
 							{(field) => (
-								<Field>
+								<Field
+									data-invalid={field.state.meta.errors.length > 0 || undefined}
+								>
 									<FieldLabel htmlFor={field.name}>Club</FieldLabel>
 									<Select
 										items={clubIdItems}
@@ -122,13 +130,28 @@ export default function NewElectionClientPage({
 											</SelectGroup>
 										</SelectContent>
 									</Select>
+									<FieldError
+										errors={field.state.meta.errors.map((error) =>
+											typeof error === "string" ? { message: error } : error,
+										)}
+									/>
 								</Field>
 							)}
 						</form.Field>
 
-						<form.Field name="title">
+						<form.Field
+							name="title"
+							validators={{
+								onChange: ({ value }) =>
+									value.trim().length === 0
+										? "Election name is required."
+										: undefined,
+							}}
+						>
 							{(field) => (
-								<Field>
+								<Field
+									data-invalid={field.state.meta.errors.length > 0 || undefined}
+								>
 									<FieldLabel htmlFor={field.name}>Election name</FieldLabel>
 									<Input
 										id={field.name}
@@ -136,6 +159,12 @@ export default function NewElectionClientPage({
 										placeholder="e.g. 2026 Executive Election"
 										value={field.state.value}
 										onChange={(e) => field.handleChange(e.target.value)}
+										aria-invalid={field.state.meta.errors.length > 0}
+									/>
+									<FieldError
+										errors={field.state.meta.errors.map((error) =>
+											typeof error === "string" ? { message: error } : error,
+										)}
 									/>
 								</Field>
 							)}
@@ -182,12 +211,28 @@ export default function NewElectionClientPage({
 							)}
 						</form.Field>
 
-						<form.Field name="endedAt">
+						<form.Field
+							name="endedAt"
+							validators={{
+								onChangeListenTo: ["startedAt"],
+								onChange: ({ value, fieldApi }) => {
+									if (!value) return undefined;
+									const start = fieldApi.form.getFieldValue("startedAt");
+									if (!start) return undefined;
+									return new Date(value) <= new Date(start)
+										? "End must be after start."
+										: undefined;
+								},
+							}}
+						>
 							{(field) => (
 								<DateTimeField
 									label="End"
 									value={field.state.value}
 									onChange={field.handleChange}
+									errors={field.state.meta.errors.map((error) =>
+										typeof error === "string" ? { message: error } : error,
+									)}
 								/>
 							)}
 						</form.Field>
@@ -217,13 +262,17 @@ function DateTimeField({
 	label,
 	value,
 	onChange,
+	errors,
 }: {
 	label: string;
 	value: string;
 	onChange: (next: string) => void;
+	errors?: ({ message: string } | undefined)[];
 }) {
 	const [open, setOpen] = useState(false);
 	const current = value ? new Date(value) : undefined;
+	const timeValue = current ? format(current, "HH:mm") : "";
+	const hasErrors = !!errors?.some(Boolean);
 
 	const setDate = (date: Date | undefined) => {
 		if (!date) {
@@ -247,7 +296,7 @@ function DateTimeField({
 	};
 
 	return (
-		<Field>
+		<Field data-invalid={hasErrors || undefined}>
 			<FieldLabel>{label}</FieldLabel>
 			<FieldGroup className="flex-row gap-2">
 				<Popover open={open} onOpenChange={setOpen}>
@@ -279,11 +328,16 @@ function DateTimeField({
 				<Input
 					type="time"
 					step={60}
+					value={timeValue}
 					onChange={(e) => setTime(e.target.value)}
-					defaultValue="10:30:00"
-					className="appearance-none bg-background [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-calendar-picker-indicator]:appearance-none w-32"
+					className="w-32"
 				/>
 			</FieldGroup>
+			{hasErrors && errors && (
+				<FieldError
+					errors={errors.filter((e): e is { message: string } => !!e)}
+				/>
+			)}
 		</Field>
 	);
 }

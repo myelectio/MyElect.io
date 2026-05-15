@@ -1,7 +1,6 @@
 "use client";
 
 import type { Election, ElectionStatus } from "@myelect.io/client";
-import Link from "next/link";
 import { useState } from "react";
 import ElectionCard from "@/components/election-card";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -45,9 +44,11 @@ export function ClubElectionsList({ elections }: Props) {
 			) : (
 				<div className="flex flex-col gap-y-4">
 					{visible.map((election) => (
-						<Link key={election.id} href={`/elections/${election.id}`}>
-							<ElectionCard election={election} />
-						</Link>
+						<ElectionCard
+							key={election.id}
+							election={election}
+							href={`/elections/${election.id}`}
+						/>
 					))}
 				</div>
 			)}

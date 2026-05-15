@@ -143,18 +143,47 @@ export function EditElectionClientPage({
 								)}
 							</form.Field>
 
-							<form.Field name="endedAt">
+							<form.Field
+								name="endedAt"
+								validators={{
+									onChangeListenTo: ["startedAt"],
+									onChange: ({ value, fieldApi }) => {
+										if (!value) return undefined;
+										const start = fieldApi.form.getFieldValue("startedAt");
+										if (!start) return undefined;
+										return new Date(value) <= new Date(start)
+											? "End must be after start."
+											: undefined;
+									},
+								}}
+							>
 								{(field) => (
 									<DateTimeField
 										label="End"
 										value={field.state.value}
 										onChange={field.handleChange}
+										errors={field.state.meta.errors.map((error) =>
+											typeof error === "string" ? { message: error } : error,
+										)}
 									/>
 								)}
 							</form.Field>
 						</FieldGroup>
 					</CardContent>
-					<CardFooter className="justify-between gap-2">
+					<CardFooter className="justify-end gap-2">
+						<Button
+							variant="outline"
+							type="button"
+							nativeButton={false}
+							render={<Link href={`/elections/${electionId}`} />}
+						>
+							<IconCancel />
+							Cancel
+						</Button>
+						<Button type="submit">
+							<IconDeviceFloppy />
+							Save changes
+						</Button>
 						<Button
 							variant="outline"
 							type="button"
@@ -163,21 +192,6 @@ export function EditElectionClientPage({
 						>
 							Manage positions
 						</Button>
-						<div className="flex gap-2">
-							<Button
-								variant="outline"
-								type="button"
-								nativeButton={false}
-								render={<Link href={`/elections/${electionId}`} />}
-							>
-								<IconCancel />
-								Cancel
-							</Button>
-							<Button type="submit">
-								<IconDeviceFloppy />
-								Save changes
-							</Button>
-						</div>
 					</CardFooter>
 				</Card>
 			</form>
@@ -189,14 +203,17 @@ function DateTimeField({
 	label,
 	value,
 	onChange,
+	errors,
 }: {
 	label: string;
 	value: string;
 	onChange: (next: string) => void;
+	errors?: ({ message: string } | undefined)[];
 }) {
 	const [open, setOpen] = useState(false);
 	const current = value ? new Date(value) : undefined;
 	const timeValue = current ? format(current, "HH:mm") : "";
+	const hasErrors = !!errors?.some(Boolean);
 
 	const setDate = (date: Date | undefined) => {
 		if (!date) {
@@ -220,7 +237,7 @@ function DateTimeField({
 	};
 
 	return (
-		<Field>
+		<Field data-invalid={hasErrors || undefined}>
 			<FieldLabel>{label}</FieldLabel>
 			<FieldGroup className="flex-row gap-2">
 				<Popover open={open} onOpenChange={setOpen}>
@@ -257,7 +274,13 @@ function DateTimeField({
 					className="w-32"
 				/>
 			</FieldGroup>
-			<FieldDescription>Leave blank to clear.</FieldDescription>
+			{hasErrors && errors ? (
+				<FieldError
+					errors={errors.filter((e): e is { message: string } => !!e)}
+				/>
+			) : (
+				<FieldDescription>Leave blank to clear.</FieldDescription>
+			)}
 		</Field>
 	);
 }

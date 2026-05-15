@@ -396,6 +396,12 @@ export const deleteNotification = async (api: API, notificationId: string) => {
 	return json.data;
 };
 
+export const clearNotifications = async (api: API) => {
+	const response = await api.notifications.$delete();
+	const json = await response.json();
+	return json.data;
+};
+
 export const requestVotingToken = async (api: API, electionId: string) => {
 	const response = await api.elections[":electionId"].request.$post({
 		param: { electionId },

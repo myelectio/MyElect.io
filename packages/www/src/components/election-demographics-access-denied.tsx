@@ -6,9 +6,11 @@ import { Card, CardContent } from "@/components/ui/card";
 export function ElectionDemographicsAccessDenied({
 	backHref,
 	backLabel = "Back to election",
+	description = "Election demographic statistics are restricted to the club admin.",
 }: {
 	backHref: string;
 	backLabel?: string;
+	description?: string;
 }) {
 	return (
 		<Card>
@@ -20,9 +22,7 @@ export function ElectionDemographicsAccessDenied({
 					<h1 className="text-2xl font-semibold tracking-tight">
 						Statistics are not available
 					</h1>
-					<p className="text-sm text-muted-foreground">
-						Election demographic statistics are restricted to the club admin.
-					</p>
+					<p className="text-sm text-muted-foreground">{description}</p>
 				</div>
 				<Button
 					variant="outline"

@@ -64,20 +64,17 @@ export default async function ClubPage({
 					{section.elections.length === 0 ? (
 						<p className="text-sm text-muted-foreground">No elections found.</p>
 					) : (
-						section.elections.map((election) =>
-							election.status === "ENDED" ? (
-								<Link
-									key={election.id}
-									href={`/elections/${election.id}/result`}
-								>
-									<ElectionCard election={election} />
-								</Link>
-							) : (
-								<Link key={election.id} href={`/elections/${election.id}`}>
-									<ElectionCard election={election} />
-								</Link>
-							),
-						)
+						section.elections.map((election) => (
+							<ElectionCard
+								key={election.id}
+								election={election}
+								href={
+									election.status === "ENDED"
+										? `/elections/${election.id}/result`
+										: `/elections/${election.id}`
+								}
+							/>
+						))
 					)}
 				</div>
 			))}

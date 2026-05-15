@@ -3,6 +3,7 @@
 import type { Election } from "@myelect.io/client";
 import { IconCalendar, IconClock12, IconClockCheck } from "@tabler/icons-react";
 import { useQuery } from "@tanstack/react-query";
+import Link from "next/link";
 import getClientApi from "@/lib/api/client";
 import { getClub } from "@/lib/api/endpoints";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
@@ -18,9 +19,10 @@ import {
 
 type ElectionCardProps = {
 	election: Election;
+	href?: string;
 };
 
-export default function ElectionCard({ election }: ElectionCardProps) {
+export default function ElectionCard({ election, href }: ElectionCardProps) {
 	const { data: club } = useQuery({
 		queryKey: ["clubs", election.clubId],
 		queryFn: async () => {
@@ -31,7 +33,14 @@ export default function ElectionCard({ election }: ElectionCardProps) {
 	});
 
 	return (
-		<Card className="@container/card">
+		<Card className="@container/card relative">
+			{href && (
+				<Link
+					href={href}
+					aria-label={`View ${election.title}`}
+					className="absolute inset-0 z-0 rounded-[inherit]"
+				/>
+			)}
 			<CardHeader>
 				<div className="flex items-start gap-3">
 					<Avatar
@@ -50,7 +59,14 @@ export default function ElectionCard({ election }: ElectionCardProps) {
 						</AvatarFallback>
 					</Avatar>
 					<div className="flex min-w-0 flex-col gap-1">
-						<CardDescription>{club?.name}</CardDescription>
+						<CardDescription>
+							<Link
+								href={`/clubs/${election.clubId}`}
+								className="relative z-10 hover:underline"
+							>
+								{club?.name}
+							</Link>
+						</CardDescription>
 						<CardTitle className="text-xl font-semibold tracking-tight">
 							{election.title}
 						</CardTitle>

@@ -67,7 +67,9 @@ export default async function EditPositionPage({
 			electionId={electionId}
 			positionId={positionId}
 			position={position}
-			candidates={candidates as { userId: number; manifesto: string }[]}
+			candidates={(
+				candidates as { user: { id: number }; manifesto: string }[]
+			).map((c) => ({ userId: c.user.id, manifesto: c.manifesto }))}
 			users={users.map((u) => ({
 				id: u.id,
 				name: `${u.firstName} ${u.lastName}`.trim() || u.email,

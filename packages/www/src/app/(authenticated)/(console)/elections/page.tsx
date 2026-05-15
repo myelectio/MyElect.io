@@ -40,9 +40,11 @@ export default async function ElectionsPage() {
 					<>No elections available.</>
 				) : (
 					elections.map((election) => (
-						<Link key={election.id} href={`/elections/${election.id}`}>
-							<ElectionCard election={election} />
-						</Link>
+						<ElectionCard
+							key={election.id}
+							election={election}
+							href={`/elections/${election.id}`}
+						/>
 					))
 				)}
 			</div>

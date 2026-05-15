@@ -1,5 +1,6 @@
 import { IconTrash } from "@tabler/icons-react";
 import { refresh } from "next/cache";
+import { ConfirmationDialog } from "@/components/confirmation-dialog";
 import { Button } from "@/components/ui/button";
 import {
 	Card,
@@ -9,13 +10,25 @@ import {
 	CardHeader,
 	CardTitle,
 } from "@/components/ui/card";
-import { deleteNotification, getNotifications } from "@/lib/api/endpoints";
+import {
+	clearNotifications,
+	deleteNotification,
+	getNotifications,
+} from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
 
 const handleDelete = async (notificationId: number) => {
 	"use server";
 	const api = await getServerApi();
 	await deleteNotification(api, `${notificationId}`);
+
+	refresh();
+};
+
+const handleDeleteAll = async () => {
+	"use server";
+	const api = await getServerApi();
+	await clearNotifications(api);
 
 	refresh();
 };
@@ -36,6 +49,16 @@ export default async function NotificationsPage() {
 						View all notifications available for you in this system.
 					</p>
 				</div>
+				{notifications.length > 0 && (
+					<ConfirmationDialog
+						title="Delete all notifications?"
+						onConfirm={handleDeleteAll}
+					>
+						<Button variant="destructive">
+							<IconTrash className="size-4" /> Delete all
+						</Button>
+					</ConfirmationDialog>
+				)}
 			</div>
 
 			{/* Notifications */}
@@ -56,10 +79,15 @@ export default async function NotificationsPage() {
 									})}
 								</CardDescription>
 								<CardAction>
-									<form action={handleDelete.bind(undefined, notif.id)}>
-										<Button size="sm" variant="destructive" type="submit">
-											<IconTrash className="size-4" /> Delete
-										</Button>
+									<form>
+										<ConfirmationDialog
+											title={`Delete this notification?`}
+											onConfirm={handleDelete.bind(undefined, notif.id)}
+										>
+											<Button size="sm" variant="destructive">
+												<IconTrash className="size-4" /> Delete
+											</Button>
+										</ConfirmationDialog>
 									</form>
 								</CardAction>
 							</CardHeader>
