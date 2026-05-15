@@ -15,6 +15,7 @@ export default async function ConsoleLayout({ children }: LayoutProps<"/">) {
 
 	return (
 		<SidebarProvider
+			className="dark"
 			style={
 				{
 					"--sidebar-width": "calc(var(--spacing) * 72)",
@@ -28,7 +29,7 @@ export default async function ConsoleLayout({ children }: LayoutProps<"/">) {
 				isSuperAdmin={isSuperAdmin}
 				accessibleClubs={adminClubs}
 			/>
-			<SidebarInset>
+			<SidebarInset className="light">
 				<SiteHeader />
 				<div className="flex flex-1 flex-col">
 					<div className="@container/main flex flex-1 flex-col gap-2">

@@ -47,7 +47,7 @@
 	--radius-4xl: calc(var(--radius) + 16px);
 }
 
-:root {
+:root, .light {
 	--font-sans: var(--font-geist-sans);
 	--font-mono: var(--font-geist-mono);
 	--background: oklch(1 0 0);
