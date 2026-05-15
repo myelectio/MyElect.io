@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils";
 import { useAnswer } from "../../form";
 
 type CandidateWithName = ElectionCandidate & { name: string };
-type CandidateId = ElectionCandidate["userId"];
+type CandidateId = ElectionCandidate["user"]["id"];
 
 export interface CandidateSelectionProps {
 	positionId: number;
@@ -68,7 +68,7 @@ export function CandidateSelection({
 
 	function renderSummary() {
 		if (votingMethod === "PLURALITY") {
-			const candidate = candidates.find((c) => c.userId === selected[0]);
+			const candidate = candidates.find((c) => c.user.id === selected[0]);
 			return candidate ? (
 				<>
 					You will cast your vote for{" "}
@@ -82,7 +82,7 @@ export function CandidateSelection({
 		}
 
 		if (!selected[0]) return "Select candidates in your order of preference";
-		const first = candidates.find((c) => c.userId === selected[0]);
+		const first = candidates.find((c) => c.user.id === selected[0]);
 		const allRanked = selected.length === candidates.length;
 		return (
 			<>
@@ -104,17 +104,17 @@ export function CandidateSelection({
 				<Accordion className="w-full">
 					{candidates.map((candidate) => {
 						const isSelected =
-							votingMethod === "PLURALITY" && selected[0] === candidate.userId;
+							votingMethod === "PLURALITY" && selected[0] === candidate.user.id;
 						const rank =
 							votingMethod === "PREFERENTIAL"
-								? selected.indexOf(candidate.userId) + 1 || null
+								? selected.indexOf(candidate.user.id) + 1 || null
 								: null;
 						const isRanked = rank !== null;
 						const isHighlighted = isSelected || isRanked;
 
 						return (
 							<div
-								key={candidate.userId}
+								key={candidate.user.id}
 								className={cn(
 									"px-4 mb-4 last:mb-0 rounded-lg border bg-card flex items-start gap-4",
 									isHighlighted && "border-primary",
@@ -124,8 +124,8 @@ export function CandidateSelection({
 									type="button"
 									onClick={() =>
 										votingMethod === "PLURALITY"
-											? handleSingleSelect(candidate.userId)
-											: handlePreferentialPress(candidate.userId)
+											? handleSingleSelect(candidate.user.id)
+											: handlePreferentialPress(candidate.user.id)
 									}
 									className={cn(
 										"mt-3 w-8 h-8 rounded-full border-2 text-xs font-bold flex items-center justify-center shrink-0 transition-colors",
@@ -151,7 +151,7 @@ export function CandidateSelection({
 								</button>
 
 								<AccordionItem
-									value={`${candidate.userId}`}
+									value={`${candidate.user.id}`}
 									className="w-full my-2"
 								>
 									<div className="flex items-center">

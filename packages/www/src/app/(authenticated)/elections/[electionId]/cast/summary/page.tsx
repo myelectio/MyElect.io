@@ -26,7 +26,7 @@ export default async ({
 				...position,
 				candidates: candidates.map((c) => ({
 					...c,
-					name: userMap.get(c.userId) ?? `Candidate ${c.userId}`,
+					name: userMap.get(c.user.id) ?? `Candidate ${c.user.id}`,
 				})),
 			};
 		}),

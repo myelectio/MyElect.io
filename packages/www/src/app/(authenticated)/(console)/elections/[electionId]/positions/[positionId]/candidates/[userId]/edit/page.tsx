@@ -32,8 +32,8 @@ export default async function EditCandidatePage({
 		(p) => `${p.id}` === positionId,
 	);
 	const candidate = (
-		candidates as { userId: number; manifesto: string }[]
-	).find((c) => `${c.userId}` === userId);
+		candidates as { user: { id: number }; manifesto: string }[]
+	).find((c) => `${c.user.id}` === userId);
 	const user = (
 		users as {
 			id: number;
