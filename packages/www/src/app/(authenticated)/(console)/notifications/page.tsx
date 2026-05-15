@@ -10,7 +10,11 @@ import {
 	CardHeader,
 	CardTitle,
 } from "@/components/ui/card";
-import { deleteNotification, getNotifications } from "@/lib/api/endpoints";
+import {
+	clearNotifications,
+	deleteNotification,
+	getNotifications,
+} from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
 
 const handleDelete = async (notificationId: number) => {
@@ -24,10 +28,7 @@ const handleDelete = async (notificationId: number) => {
 const handleDeleteAll = async () => {
 	"use server";
 	const api = await getServerApi();
-	const notifications = await getNotifications(api);
-	await Promise.all(
-		notifications.map((n) => deleteNotification(api, `${n.id}`)),
-	);
+	await clearNotifications(api);
 
 	refresh();
 };
