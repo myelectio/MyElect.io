@@ -21,6 +21,14 @@ export default async function ElectionStatisticsPage({
 			<ElectionDemographicsAccessDenied backHref={`/elections/${electionId}`} />
 		);
 
+	if (election.status !== "ENDED")
+		return (
+			<ElectionDemographicsAccessDenied
+				backHref={`/elections/${electionId}`}
+				description="Election demographic statistics are available once voting has ended."
+			/>
+		);
+
 	return (
 		<ElectionDemographicsView
 			backHref={`/elections/${electionId}`}

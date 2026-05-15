@@ -51,7 +51,7 @@ export default async function VotingInformation({
 							<IconTrophy /> View result
 						</Button>
 					)}
-					{canViewElectionStatistics && (
+					{canViewElectionStatistics && electionEnded && (
 						<Button
 							variant="outline"
 							nativeButton={false}
