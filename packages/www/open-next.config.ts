@@ -18,5 +18,5 @@ export default defineCloudflareConfig({
 			},
 		},
 	}),
-	cachePurge: purgeCache({ type: "durableObject" }),
+	cachePurge: purgeCache({ type: "direct" }),
 });
