@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { getCandidates, getPositions, getUsers } from "@/lib/api/endpoints";
+import { getCandidates, getPositions } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
 import RandomizedCandidateSelection from "./randomized-candidate-selection";
 
@@ -11,22 +11,17 @@ export default async ({
 	const { electionId, positionId } = await params;
 
 	const api = await getServerApi();
-	const [positions, candidates, users] = await Promise.all([
+	const [positions, candidates] = await Promise.all([
 		getPositions(api, electionId),
 		getCandidates(api, electionId, positionId),
-		getUsers(api),
 	]);
 
 	const position = positions.find((p) => `${p.id}` === `${positionId}`);
 	if (!position) throw new Error("Position not found");
 
-	const userMap = new Map(
-		users.map((u) => [u.id, `${u.firstName} ${u.lastName}`]),
-	);
-
 	const candidatesWithNames = candidates.map((c) => ({
 		...c,
-		name: userMap.get(c.userId) ?? `Candidate ${c.userId}`,
+		name: `${c.user.firstName} ${c.user.lastName}`,
 	}));
 
 	const positionIndex = positions.findIndex(

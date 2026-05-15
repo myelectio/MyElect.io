@@ -1,4 +1,4 @@
-import { getCandidates, getPositions, getUsers } from "@/lib/api/endpoints";
+import { getCandidates, getPositions } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
 import { SummaryClient } from "./summary-client";
 
@@ -10,14 +10,7 @@ export default async ({
 	const { electionId } = await params;
 
 	const api = await getServerApi();
-	const [positions, users] = await Promise.all([
-		getPositions(api, electionId),
-		getUsers(api),
-	]);
-
-	const userMap = new Map(
-		users.map((u) => [u.id, `${u.firstName} ${u.lastName}`]),
-	);
+	const [positions] = await Promise.all([getPositions(api, electionId)]);
 
 	const positionsWithCandidates = await Promise.all(
 		positions.map(async (position) => {
@@ -26,7 +19,7 @@ export default async ({
 				...position,
 				candidates: candidates.map((c) => ({
 					...c,
-					name: userMap.get(c.userId) ?? `Candidate ${c.userId}`,
+					name: `${c.user.firstName} ${c.user.lastName}`,
 				})),
 			};
 		}),
