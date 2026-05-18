@@ -41,8 +41,9 @@ export function LoginForm({ className, ...props }: ComponentProps<"div">) {
 				</CardContent>
 			</Card>
 			<FieldDescription className="px-6 text-center">
-				By signing in, you agree to our <Link href="#">Terms of Service</Link>{" "}
-				and <Link href="#">Privacy Policy</Link>.
+				By signing in, you agree to our{" "}
+				<Link href="/terms">Terms of Service</Link> and{" "}
+				<Link href="/privacy">Privacy Policy</Link>.
 			</FieldDescription>
 		</div>
 	);
