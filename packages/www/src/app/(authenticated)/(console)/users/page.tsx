@@ -1,4 +1,5 @@
 import { IconTrash } from "@tabler/icons-react";
+import { redirect } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import {
 	Table,
@@ -8,11 +9,14 @@ import {
 	TableHeader,
 	TableRow,
 } from "@/components/ui/table";
-import { getUsers } from "@/lib/api/endpoints";
+import { getProfile, getUsers } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
 
 export default async function UserManagementPage() {
 	const api = await getServerApi();
+	const profile = await getProfile(api);
+	if (!profile.isSuperAdmin) redirect("/dashboard");
+
 	const users = await getUsers(api);
 
 	return (
