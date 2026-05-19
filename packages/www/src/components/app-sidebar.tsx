@@ -89,7 +89,7 @@ export function AppSidebar({
 	const navMain = useMemo(() => {
 		const items = [data.navMain];
 		if (isSuperAdmin) items.push(data.navSuperAdmin);
-		if (!isSuperAdmin) items.push(data.navReqAccess);
+		items.push(data.navReqAccess);
 		return items.flat();
 	}, [isSuperAdmin]);
 	const navYourClubs = accessibleClubs.map((club) => ({
