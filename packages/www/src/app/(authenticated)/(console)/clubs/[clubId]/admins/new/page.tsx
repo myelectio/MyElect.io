@@ -5,6 +5,7 @@ import {
 	getClub,
 	getClubAdmins,
 	getClubMembers,
+	getProfile,
 	getUsers,
 } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
@@ -18,17 +19,19 @@ export default async function NewClubAdminPage({
 	const { clubId } = await params;
 
 	const api = await getServerApi();
-	const [club, admins, members, users] = await Promise.all([
+	const [club, admins, members, users, profile] = await Promise.all([
 		getClub(api, clubId),
 		getClubAdmins(api, clubId),
 		getClubMembers(api, clubId),
 		getUsers(api),
+		getProfile(api),
 	]);
 	if (!club) notFound();
 
 	const taken = new Set([
 		...admins.map((m) => m.user.id),
 		...members.map((m) => m.user.id),
+		profile.id,
 	]);
 
 	async function handleSubmit(formData: { userId: number }) {

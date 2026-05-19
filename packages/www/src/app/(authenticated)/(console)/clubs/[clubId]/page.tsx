@@ -181,7 +181,7 @@ export default async function ClubDetailPage({
 					<h3 className="text-xl font-semibold tracking-tight">
 						Club Elections
 					</h3>
-					{isClubAdmin && (
+					{isClubAdmin && club.status === "ACTIVE" && (
 						<Button
 							nativeButton={false}
 							render={<Link href={`/elections/new?club=${clubId}`} />}
