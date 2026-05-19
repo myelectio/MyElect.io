@@ -1,17 +1,19 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { Button } from "@/components/ui/button";
 import {
 	createEscalationRequest,
 	getClubsAsMember,
 	getEscalationRequests,
+	getProfile,
 } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
-import { Button } from "@/components/ui/button";
 import { RequestAccessClientPage } from "./client-page";
 
-const handleSubmit = async (
-	formData: { clubId: string; reason: string },
-): Promise<{ error: string } | undefined> => {
+const handleSubmit = async (formData: {
+	clubId: string;
+	reason: string;
+}): Promise<{ error: string } | undefined> => {
 	"use server";
 
 	try {
@@ -31,10 +33,12 @@ const handleSubmit = async (
 
 export default async () => {
 	const api = await getServerApi();
-	const [clubs, existingRequests] = await Promise.all([
+	const [profile, clubs, existingRequests] = await Promise.all([
+		getProfile(api),
 		getClubsAsMember(api),
 		getEscalationRequests(api),
 	]);
+	if (profile.isSuperAdmin) redirect("/role-escalation");
 	const pendingClubIds = new Set(existingRequests.map((r) => r.club.id));
 	const availableClubs = clubs.filter((c) => !pendingClubIds.has(c.id));
 
@@ -51,7 +55,8 @@ export default async () => {
 			{availableClubs.length === 0 ? (
 				<div className="flex flex-col gap-y-4">
 					<p className="text-sm text-muted-foreground">
-						You already have a pending request for all clubs you are a member of.
+						You already have a pending request for all clubs you are a member
+						of.
 					</p>
 					<div>
 						<Button

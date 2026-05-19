@@ -141,6 +141,11 @@ export default async function ClubManagementPage({
 						</div>
 					)}
 				</div>
+				{clubs.length === 0 && (
+					<p className="text-sm text-muted-foreground">
+						You are not part of any clubs in this category.
+					</p>
+				)}
 				<div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
 					{clubs.map((club) => {
 						const clubElections = elections.filter((e) => e.clubId === club.id);
