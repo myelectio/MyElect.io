@@ -6,7 +6,6 @@ import {
 	getClub,
 	getElection,
 	getPositions,
-	getUsers,
 } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
 import { PositionsListClientPage } from "./client-page";
@@ -17,10 +16,9 @@ export default async function PositionsListPage({
 	const { electionId } = await params;
 
 	const api = await getServerApi();
-	const [election, positionsResp, users] = await Promise.all([
+	const [election, positionsResp] = await Promise.all([
 		getElection(api, electionId),
 		getPositions(api, electionId),
-		getUsers(api),
 	]);
 	if (!election) notFound();
 
@@ -34,24 +32,6 @@ export default async function PositionsListPage({
 		method: string;
 		winnersCount: number;
 	}[];
-
-	const userById = new Map(
-		(
-			users as {
-				id: number;
-				firstName: string;
-				lastName: string;
-				email: string;
-			}[]
-		).map((u) => [
-			u.id,
-			{
-				id: u.id,
-				name: `${u.firstName} ${u.lastName}`.trim() || u.email,
-				email: u.email,
-			},
-		]),
-	);
 
 	const [club, candidatesPerPosition] = await Promise.all([
 		getClub(api, `${election.clubId}`),
@@ -77,14 +57,11 @@ export default async function PositionsListPage({
 
 	const positionsWithCandidates = typedPositions.map((p, i) => ({
 		...p,
-		candidates: (candidatesPerPosition[i] ?? []).map((c) => {
-			const user = userById.get(c.user.id);
-			return {
-				userId: c.user.id,
-				name: user?.name ?? `User #${c.user.id}`,
-				email: user?.email ?? "",
-			};
-		}),
+		candidates: (candidatesPerPosition[i] ?? []).map((c) => ({
+			userId: c.user.id,
+			name: `${c.user.firstName} ${c.user.lastName}`.trim() || c.user.email,
+			email: c.user.email,
+		})),
 	}));
 
 	const totalCandidates = positionsWithCandidates.reduce(

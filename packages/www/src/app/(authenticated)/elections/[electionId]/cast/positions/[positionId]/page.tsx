@@ -21,7 +21,7 @@ export default async ({
 
 	const candidatesWithNames = candidates.map((c) => ({
 		...c,
-		name: userMap.get(c.user.id) ?? `Candidate ${c.user.id}`,
+		name: `${c.user.firstName} ${c.user.lastName}`.trim() || c.user.email,
 	}));
 
 	const positionIndex = positions.findIndex(

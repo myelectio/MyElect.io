@@ -1,14 +1,16 @@
 import { IconUserPlus } from "@tabler/icons-react";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
 	Card,
+	CardDescription,
 	CardHeader,
 	CardTitle,
-	CardDescription,
 } from "@/components/ui/card";
-import getApi from "@/lib/api/server";
+import { getClub, getClubMemberships } from "@/lib/api/endpoints";
+import getServerApi from "@/lib/api/server";
 
 export default async function ClubMembersPage({
 	params,
@@ -16,12 +18,13 @@ export default async function ClubMembersPage({
 	params: Promise<{ clubId: string }>;
 }) {
 	const { clubId } = await params;
-	const api = await getApi();
+	const api = await getServerApi();
 
 	const [club, members] = await Promise.all([
-		api.clubs.getClub({ clubId: Number(clubId) }),
-		api.clubs.getClubMemberships({ clubId: Number(clubId) }),
+		getClub(api, clubId),
+		getClubMemberships(api, clubId),
 	]);
+	if (!club) notFound();
 
 	return (
 		<div className="flex flex-col gap-y-8">
@@ -47,13 +50,13 @@ export default async function ClubMembersPage({
 			) : (
 				<div className="flex flex-col gap-y-2">
 					{members.map((member) => (
-						<Card key={member.studentId}>
+						<Card key={member.user.id}>
 							<CardHeader className="flex flex-row items-center justify-between">
 								<div>
 									<CardTitle className="text-base">
-										Student #{member.studentId}
+										{member.user.firstName} {member.user.lastName}
 									</CardTitle>
-									<CardDescription>Club ID: {member.clubId}</CardDescription>
+									<CardDescription>{member.user.email}</CardDescription>
 								</div>
 								<Badge
 									className={

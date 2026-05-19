@@ -1,6 +1,4 @@
-import { IconTrash } from "@tabler/icons-react";
 import { redirect } from "next/navigation";
-import { Button } from "@/components/ui/button";
 import {
 	Table,
 	TableBody,

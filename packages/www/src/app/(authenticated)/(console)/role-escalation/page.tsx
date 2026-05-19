@@ -40,10 +40,7 @@ const toggleRequestStatus = async (
 const cancelRequest = async (escalationRequestId: number) => {
 	"use server";
 
-	await deleteEscalationRequest(
-		await getServerApi(),
-		`${escalationRequestId}`,
-	);
+	await deleteEscalationRequest(await getServerApi(), `${escalationRequestId}`);
 	refresh();
 };
 
@@ -142,10 +139,7 @@ export default async function ReviewRequestsPage() {
 											)}
 											{!profile.isSuperAdmin && (
 												<form
-													action={cancelRequest.bind(
-														undefined,
-														request.id,
-													)}
+													action={cancelRequest.bind(undefined, request.id)}
 												>
 													<Button
 														variant="destructive"

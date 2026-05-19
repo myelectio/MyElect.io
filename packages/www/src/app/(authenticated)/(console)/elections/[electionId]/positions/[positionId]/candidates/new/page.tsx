@@ -3,8 +3,9 @@ import { notFound, redirect } from "next/navigation";
 import {
 	createCandidate,
 	getCandidates,
+	getClubMemberships,
+	getElection,
 	getPositions,
-	getUsers,
 } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
 import { NewCandidateClientPage } from "./client-page";
@@ -15,11 +16,12 @@ export default async function NewCandidatePage({
 	const { electionId, positionId } = await params;
 
 	const api = await getServerApi();
-	const [positionsResp, candidatesResp, users] = await Promise.all([
+	const [positionsResp, candidatesResp, election] = await Promise.all([
 		getPositions(api, electionId),
 		getCandidates(api, electionId, positionId),
-		getUsers(api),
+		getElection(api, electionId),
 	]);
+	if (!election) return notFound();
 
 	const positions = Array.isArray(positionsResp)
 		? positionsResp
@@ -33,6 +35,8 @@ export default async function NewCandidatePage({
 	);
 
 	if (!position) return notFound();
+
+	const memberships = await getClubMemberships(api, `${election.clubId}`);
 
 	const taken = new Set(
 		(candidates as { user: { id: number } }[]).map((c) => c.user.id),
@@ -55,19 +59,12 @@ export default async function NewCandidatePage({
 			electionId={electionId}
 			positionId={positionId}
 			positionTitle={position.title}
-			users={(
-				users as {
-					id: number;
-					firstName: string;
-					lastName: string;
-					email: string;
-				}[]
-			)
-				.filter((u) => !taken.has(u.id))
-				.map((u) => ({
-					id: u.id,
-					name: `${u.firstName} ${u.lastName}`.trim() || u.email,
-					email: u.email,
+			users={memberships
+				.filter((m) => !taken.has(m.user.id))
+				.map((m) => ({
+					id: m.user.id,
+					name: `${m.user.firstName} ${m.user.lastName}`.trim() || m.user.email,
+					email: m.user.email,
 				}))}
 			onSubmit={handleSubmit}
 		/>
