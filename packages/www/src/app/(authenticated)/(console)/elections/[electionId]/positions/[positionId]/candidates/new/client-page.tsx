@@ -12,7 +12,12 @@ import {
 	CardHeader,
 	CardTitle,
 } from "@/components/ui/card";
-import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
+import {
+	Field,
+	FieldError,
+	FieldGroup,
+	FieldLabel,
+} from "@/components/ui/field";
 import {
 	Select,
 	SelectContent,
@@ -79,9 +84,19 @@ export function NewCandidateClientPage({
 					</CardHeader>
 					<CardContent>
 						<FieldGroup>
-							<form.Field name="userId">
+							<form.Field
+								name="userId"
+								validators={{
+									onChange: ({ value }) =>
+										value.trim().length === 0
+											? "Candidate is required."
+											: undefined,
+								}}
+							>
 								{(field) => (
-									<Field>
+									<Field
+										data-invalid={field.state.meta.errors.length > 0 || undefined}
+									>
 										<FieldLabel htmlFor={field.name}>Candidate</FieldLabel>
 										<Select
 											items={userItems}
@@ -101,12 +116,27 @@ export function NewCandidateClientPage({
 												</SelectGroup>
 											</SelectContent>
 										</Select>
+										<FieldError
+											errors={field.state.meta.errors.map((error) =>
+												typeof error === "string" ? { message: error } : error,
+											)}
+										/>
 									</Field>
 								)}
 							</form.Field>
-							<form.Field name="manifesto">
+							<form.Field
+								name="manifesto"
+								validators={{
+									onChange: ({ value }) =>
+										value.trim().length === 0
+											? "Manifesto is required."
+											: undefined,
+								}}
+							>
 								{(field) => (
-									<Field>
+									<Field
+										data-invalid={field.state.meta.errors.length > 0 || undefined}
+									>
 										<FieldLabel htmlFor={field.name}>Manifesto</FieldLabel>
 										<Textarea
 											id={field.name}
@@ -114,7 +144,13 @@ export function NewCandidateClientPage({
 											placeholder="Why should people vote for this candidate?"
 											value={field.state.value}
 											onChange={(e) => field.handleChange(e.target.value)}
+											aria-invalid={field.state.meta.errors.length > 0}
 											rows={6}
+										/>
+										<FieldError
+											errors={field.state.meta.errors.map((error) =>
+												typeof error === "string" ? { message: error } : error,
+											)}
 										/>
 									</Field>
 								)}
