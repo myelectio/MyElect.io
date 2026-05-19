@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { createEscalationRequest, getClubs } from "@/lib/api/endpoints";
+import { createEscalationRequest, getClubsAsMember } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
 import { RequestAccessClientPage } from "./client-page";
 
@@ -14,7 +14,7 @@ const handleSubmit = async (formData: { clubId: string; reason: string }) => {
 
 export default async () => {
 	const api = await getServerApi();
-	const clubs = await getClubs(api);
+	const clubs = await getClubsAsMember(api);
 
 	return (
 		<div className="flex flex-col gap-y-8">
