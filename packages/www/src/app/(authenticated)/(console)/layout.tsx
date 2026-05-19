@@ -1,19 +1,35 @@
+import type { CSSProperties } from "react";
 import { AppSidebar } from "@/components/app-sidebar";
 import { SiteHeader } from "@/components/site-header";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
+import { getClubsAsAdmin, getProfile } from "@/lib/api/endpoints";
+import getServerApi from "@/lib/api/server";
 
-export default async function DashboardLayout({ children }: LayoutProps<"/">) {
+export default async function ConsoleLayout({ children }: LayoutProps<"/">) {
+	const api = await getServerApi();
+	const isSuperAdmin = await getProfile(api).then(
+		(profile) => profile.isSuperAdmin,
+	);
+	const adminClubs = await getClubsAsAdmin(api);
+	const isClubAdmin = !!adminClubs.length;
+
 	return (
 		<SidebarProvider
+			className="dark"
 			style={
 				{
 					"--sidebar-width": "calc(var(--spacing) * 72)",
 					"--header-height": "calc(var(--spacing) * 12)",
-				} as React.CSSProperties
+				} as CSSProperties
 			}
 		>
-			<AppSidebar variant="inset" />
-			<SidebarInset>
+			<AppSidebar
+				variant="inset"
+				isClubAdmin={isClubAdmin}
+				isSuperAdmin={isSuperAdmin}
+				accessibleClubs={adminClubs}
+			/>
+			<SidebarInset className="light">
 				<SiteHeader />
 				<div className="flex flex-1 flex-col">
 					<div className="@container/main flex flex-1 flex-col gap-2">

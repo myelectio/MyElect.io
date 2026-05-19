@@ -31,7 +31,7 @@ export default function ElectionInvitation({
 	return (
 		<Html>
 			<Head />
-			<Preview>Voting is now open — {electionName}</Preview>
+			<Preview>Voting is now open &mdash; {electionName}</Preview>
 			<Body style={body}>
 				<Container style={container}>
 					<Section style={header}>
@@ -42,9 +42,8 @@ export default function ElectionInvitation({
 						<Heading style={h1}>Voting is now open</Heading>
 						<Text style={paragraph}>Hi {recipientName},</Text>
 						<Text style={paragraph}>
-							You are eligible to vote in{" "}
-							<strong>{electionName}</strong>, hosted by{" "}
-							<strong>{clubName}</strong>. Cast your vote before the
+							You are eligible to vote in <strong>{electionName}</strong>,
+							hosted by <strong>{clubName}</strong>. Cast your vote before the
 							election closes.
 						</Text>
 
@@ -67,8 +66,8 @@ export default function ElectionInvitation({
 						</Button>
 
 						<Text style={hint}>
-							This link takes you directly to the voting page. You will
-							need to sign in with your Monash account.
+							This link takes you directly to the voting page. You will need to
+							sign in with your Monash account.
 						</Text>
 					</Section>
 
@@ -78,8 +77,7 @@ export default function ElectionInvitation({
 							MyElect.io · Monash University Student Elections
 						</Text>
 						<Text style={footerText}>
-							You received this email because you are a member of{" "}
-							{clubName}.
+							You received this email because you are a member of {clubName}.
 						</Text>
 					</Section>
 				</Container>
@@ -99,8 +97,7 @@ ElectionInvitation.defaultProps = {
 
 const body: React.CSSProperties = {
 	backgroundColor: "#f8fafc",
-	fontFamily:
-		"-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+	fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
 	margin: 0,
 	padding: "32px 0",
 };

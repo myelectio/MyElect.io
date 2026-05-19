@@ -6,10 +6,11 @@ import { getServerAuth } from "@/lib/firebase/server-app";
 import { getSearchParam } from "@/lib/utils";
 
 export default async function LoginPage({ searchParams }: PageProps<"/login">) {
-	const continueUrl = getSearchParam(await searchParams, "continue");
 	const { currentUser } = await getServerAuth();
-
-	if (currentUser) redirect(continueUrl ?? "/dashboard");
+	if (currentUser) {
+		const continueUrl = getSearchParam(await searchParams, "continue");
+		redirect(continueUrl ?? "/dashboard");
+	}
 
 	return (
 		<div className="flex min-h-svh flex-col items-center justify-center gap-6 bg-muted p-6 md:p-10">

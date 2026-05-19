@@ -1,14 +1,17 @@
 "use client";
 
 import {
+	IconBuildingCommunity,
 	IconDashboard,
 	IconFileCheck,
 	IconListDetails,
 	IconLock,
+	IconNotification,
 	IconUsers,
 } from "@tabler/icons-react";
-import { AccessibilityIcon, CircleHelpIcon, CommandIcon } from "lucide-react";
+import { AccessibilityIcon, VoteIcon } from "lucide-react";
 import Link from "next/link";
+import { type ComponentProps, useMemo } from "react";
 import { NavDocuments } from "@/components/nav-documents";
 import { NavMain } from "@/components/nav-main";
 import { NavSecondary } from "@/components/nav-secondary";
@@ -25,11 +28,6 @@ import {
 import { APP_NAME } from "@/lib/config";
 
 const data = {
-	user: {
-		name: "shadcn",
-		email: "m@example.com",
-		avatar: "/avatars/shadcn.jpg",
-	},
 	navMain: [
 		{
 			title: "Dashboard",
@@ -41,43 +39,64 @@ const data = {
 			url: "/elections",
 			icon: <IconFileCheck />,
 		},
-	],
-	navReqAccess: [
 		{
-			title: "Request Access",
-			url: "/request-access",
-			icon: <IconLock />,
-		},
-	],
-	navSuperAdmin: [
-		{
-			title: "Manage Clubs",
+			title: "Clubs",
 			url: "/clubs",
 			icon: <IconListDetails />,
 		},
 		{
-			title: "Manage Users",
+			title: "Notifications",
+			url: "/notifications",
+			icon: <IconNotification />,
+		},
+	],
+	navSuperAdmin: [
+		{
+			title: "Users",
 			url: "/users",
 			icon: <IconUsers />,
 		},
 	],
+	navReqAccess: [
+		{
+			title: "Role escalation",
+			url: "/role-escalation",
+			icon: <IconLock />,
+		},
+	],
+
 	navSecondary: [
 		{
 			title: "Accessibility",
 			url: "/accessibility",
 			icon: <AccessibilityIcon />,
 		},
-		{
-			title: "Get Help",
-			url: "/help",
-			icon: <CircleHelpIcon />,
-		},
 	],
 };
 
-export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
-	const isAdmin = true; // TODO
-	const isSuperAdmin = true; // TODO
+type AppSidebarProps = ComponentProps<typeof Sidebar> & {
+	isClubAdmin: boolean;
+	isSuperAdmin: boolean;
+	accessibleClubs: { id: number; name: string }[];
+};
+
+export function AppSidebar({
+	isClubAdmin,
+	isSuperAdmin,
+	accessibleClubs,
+	...props
+}: AppSidebarProps) {
+	const navMain = useMemo(() => {
+		const items = [data.navMain];
+		if (isSuperAdmin) items.push(data.navSuperAdmin);
+		if (!isSuperAdmin) items.push(data.navReqAccess);
+		return items.flat();
+	}, [isSuperAdmin]);
+	const navYourClubs = accessibleClubs.map((club) => ({
+		title: club.name,
+		url: `/clubs/${club.id}`,
+		icon: <IconBuildingCommunity />,
+	}));
 	return (
 		<Sidebar collapsible="offcanvas" {...props}>
 			<SidebarHeader>
@@ -87,24 +106,21 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
 							className="data-[slot=sidebar-menu-button]:p-1.5!"
 							render={<Link href="/" />}
 						>
-							<CommandIcon className="size-5!" />
+							<VoteIcon className="size-5!" />
 							<span className="text-base font-semibold">{APP_NAME}</span>
 						</SidebarMenuButton>
 					</SidebarMenuItem>
 				</SidebarMenu>
 			</SidebarHeader>
 			<SidebarContent>
-				<NavMain items={data.navMain} />
-				{!isAdmin && !isSuperAdmin && (
-					<NavDocuments items={data.navReqAccess} label="Access" />
-				)}
-				{isSuperAdmin && (
-					<NavDocuments items={data.navSuperAdmin} label="Super Admin" />
+				<NavMain items={navMain} isClubAdmin={isClubAdmin} />
+				{!!navYourClubs.length && (
+					<NavDocuments items={navYourClubs} label="Managed clubs" />
 				)}
 				<NavSecondary items={data.navSecondary} className="mt-auto" />
 			</SidebarContent>
 			<SidebarFooter>
-				<NavUser user={data.user} />
+				<NavUser />
 			</SidebarFooter>
 		</Sidebar>
 	);

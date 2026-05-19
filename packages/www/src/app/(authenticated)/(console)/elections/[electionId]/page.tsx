@@ -2,52 +2,79 @@ import {
 	IconEdit,
 	IconFileCheck,
 	IconGraph,
-	IconUsersGroup,
+	IconShieldCheck,
+	IconTrophy,
 } from "@tabler/icons-react";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import ElectionCard from "@/components/election-card";
 import { ElectionInfoCard } from "@/components/election-information";
 import { Button } from "@/components/ui/button";
-import { elections } from "@/data/elections";
+import { getElection, isClubAdminOf } from "@/lib/api/endpoints";
+import getServerApi from "@/lib/api/server";
 
 export default async function VotingInformation({
 	params,
 }: PageProps<"/elections/[electionId]">) {
 	const { electionId } = await params;
-	const election = elections.find((e) => e.id === electionId);
-	if (!election) throw new Error(); // TODO
+	const api = await getServerApi();
+	const election = await getElection(api, electionId);
+	if (!election) notFound();
+	const electionActive = election.status === "ACTIVE";
+	const electionEnded = election.status === "ENDED";
+	const electionPending = election.status === "PENDING";
+	const canViewElectionStatistics = await isClubAdminOf(
+		api,
+		`${election.clubId}`,
+	);
+
 	return (
 		<div className="flex flex-col gap-y-8">
 			<div className="flex flex-row items-center justify-between">
 				<h2 className="text-3xl font-semibold tracking-tight">Election</h2>
 				<div className="flex flex-row gap-2">
+					{canViewElectionStatistics && electionPending && (
+						<Button
+							variant="outline"
+							nativeButton={false}
+							render={<Link href={`/elections/${electionId}/edit`} />}
+						>
+							<IconEdit /> Edit election
+						</Button>
+					)}
+					{electionEnded && (
+						<Button
+							variant="outline"
+							nativeButton={false}
+							render={<Link href={`/elections/${electionId}/result`} />}
+						>
+							<IconTrophy /> View result
+						</Button>
+					)}
+					{canViewElectionStatistics && electionEnded && (
+						<Button
+							variant="outline"
+							nativeButton={false}
+							render={<Link href={`/elections/${electionId}/demographics`} />}
+						>
+							<IconGraph /> View demographics
+						</Button>
+					)}
 					<Button
 						variant="outline"
 						nativeButton={false}
-						render={<Link href={`/elections/${electionId}/voters`} />}
+						render={<Link href={`/elections/${electionId}/verify-ballot`} />}
 					>
-						<IconUsersGroup /> See voters
+						<IconShieldCheck /> Verify ballot
 					</Button>
-					<Button
-						variant="outline"
-						nativeButton={false}
-						render={<Link href={`/elections/${electionId}/edit`} />}
-					>
-						<IconEdit /> Edit election
-					</Button>
-					<Button
-						variant="outline"
-						nativeButton={false}
-						render={<Link href={`/elections/${electionId}/statistics`} />}
-					>
-						<IconGraph /> See statistics
-					</Button>
-					<Button
-						nativeButton={false}
-						render={<Link href={`/elections/${electionId}/cast`} />}
-					>
-						<IconFileCheck /> Cast your vote
-					</Button>
+					{electionActive && (
+						<Button
+							nativeButton={false}
+							render={<Link href={`/elections/${electionId}/cast`} />}
+						>
+							<IconFileCheck /> Cast your vote
+						</Button>
+					)}
 				</div>
 			</div>
 			<ElectionCard election={election}></ElectionCard>

@@ -59,9 +59,9 @@ export default function RequestAccess({
 							<>
 								<Text style={paragraph}>
 									Your request to manage elections for{" "}
-									<strong>{clubName}</strong> has been approved by a
-									platform administrator. You can now create and manage
-									elections for your club.
+									<strong>{clubName}</strong> has been approved by a platform
+									administrator. You can now create and manage elections for
+									your club.
 								</Text>
 
 								<Section style={infoBox}>
@@ -76,16 +76,16 @@ export default function RequestAccess({
 								)}
 
 								<Text style={hint}>
-									If you experience any issues with your access, contact
-									a platform super admin.
+									If you experience any issues with your access, contact a
+									platform super admin.
 								</Text>
 							</>
 						) : (
 							<>
 								<Text style={paragraph}>
 									Your request to manage elections for{" "}
-									<strong>{clubName}</strong> has been reviewed and was
-									not approved at this time.
+									<strong>{clubName}</strong> has been reviewed and was not
+									approved at this time.
 								</Text>
 
 								{reason && (
@@ -97,13 +97,13 @@ export default function RequestAccess({
 
 								<Text style={paragraph}>
 									If you believe this is a mistake or have additional
-									information to provide, please submit a new request or
-									contact a platform administrator directly.
+									information to provide, please submit a new request or contact
+									a platform administrator directly.
 								</Text>
 
 								<Text style={hint}>
-									You can submit a new request from the MyElect.io
-									platform at any time.
+									You can submit a new request from the MyElect.io platform at
+									any time.
 								</Text>
 							</>
 						)}
@@ -135,8 +135,7 @@ RequestAccess.defaultProps = {
 
 const body: React.CSSProperties = {
 	backgroundColor: "#f8fafc",
-	fontFamily:
-		"-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+	fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
 	margin: 0,
 	padding: "32px 0",
 };

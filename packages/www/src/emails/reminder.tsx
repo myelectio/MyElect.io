@@ -56,9 +56,9 @@ export default function Reminder({
 							<Heading style={h1}>You've already voted</Heading>
 							<Text style={paragraph}>Hi {recipientName},</Text>
 							<Text style={paragraph}>
-								Just a heads-up — <strong>{electionName}</strong> hosted
-								by <strong>{clubName}</strong> closes soon. You've already
-								cast your vote, so you're all set.
+								Just a heads-up — <strong>{electionName}</strong> hosted by{" "}
+								<strong>{clubName}</strong> closes soon. You've already cast
+								your vote, so you're all set.
 							</Text>
 
 							<Section style={timerBoxGreen}>
@@ -67,8 +67,7 @@ export default function Reminder({
 							</Section>
 
 							<Text style={hint}>
-								Results will be published shortly after the election
-								closes.
+								Results will be published shortly after the election closes.
 							</Text>
 						</Section>
 					) : (
@@ -81,8 +80,8 @@ export default function Reminder({
 							<Text style={paragraph}>Hi {recipientName},</Text>
 							<Text style={paragraph}>
 								Voting for <strong>{electionName}</strong> hosted by{" "}
-								<strong>{clubName}</strong> is closing soon. Make sure
-								your voice is heard.
+								<strong>{clubName}</strong> is closing soon. Make sure your
+								voice is heard.
 							</Text>
 
 							<Section style={timerBoxAmber}>
@@ -95,8 +94,8 @@ export default function Reminder({
 							</Button>
 
 							<Text style={hint}>
-								You will need to sign in with your Monash account to cast
-								your vote.
+								You will need to sign in with your Monash account to cast your
+								vote.
 							</Text>
 						</Section>
 					)}
@@ -107,8 +106,7 @@ export default function Reminder({
 							MyElect.io · Monash University Student Elections
 						</Text>
 						<Text style={footerText}>
-							You received this email because you are a member of{" "}
-							{clubName}.
+							You received this email because you are a member of {clubName}.
 						</Text>
 					</Section>
 				</Container>
@@ -129,8 +127,7 @@ Reminder.defaultProps = {
 
 const body: React.CSSProperties = {
 	backgroundColor: "#f8fafc",
-	fontFamily:
-		"-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+	fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
 	margin: 0,
 	padding: "32px 0",
 };

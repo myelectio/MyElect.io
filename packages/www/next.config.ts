@@ -16,6 +16,12 @@ export default async (phase: string): Promise<NextConfig> => {
 		});
 
 	return {
+		output: "standalone",
+		images: {
+			remotePatterns: [
+				new URL("https://clubs.msa.monash.edu/asset/Organisation/*/*"),
+			],
+		},
 		rewrites: () => rewrites,
 		reactCompiler: true,
 	};

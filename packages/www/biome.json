@@ -1,16 +1,6 @@
 {
 	"$schema": "../../node_modules/@biomejs/biome/configuration_schema.json",
 	"root": false,
-	"files": {
-		"includes": [
-			"**",
-			"!.next/**/*",
-			"!.open-next/**/*",
-			"!.wrangler/**/*",
-			"!cloudflare-env.d.ts",
-			"!next-env.d.ts"
-		]
-	},
 	"css": {
 		"parser": {
 			"tailwindDirectives": true

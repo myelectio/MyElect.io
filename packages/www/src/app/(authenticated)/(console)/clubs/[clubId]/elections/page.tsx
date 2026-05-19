@@ -1,25 +1,31 @@
+import type { ElectionStatus } from "@myelect.io/client";
 import { IconPlus } from "@tabler/icons-react";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import ElectionCard from "@/components/election-card";
 import { Button } from "@/components/ui/button";
-import { clubs } from "@/data/clubs";
-import { elections } from "@/data/elections";
+import { getClub, getClubElections, isClubAdminOf } from "@/lib/api/endpoints";
+import getServerApi from "@/lib/api/server";
 
-const statusOrder = ["Ongoing", "Upcoming", "Closed"] as const;
+const statusOrder = ["ACTIVE", "PENDING", "ENDED"] satisfies ElectionStatus[];
 
 const sectionTitleMap: Record<string, string> = {
-	Ongoing: "Ongoing Elections",
-	Upcoming: "Upcoming Elections",
-	Closed: "Past Elections",
+	Ongoing: "Ongoing elections",
+	Upcoming: "Upcoming elections",
+	Closed: "Past elections",
 };
 
 export default async function ClubPage({
 	params,
-}: PageProps<"/clubs/[clubId]">) {
+}: PageProps<"/clubs/[clubId]/elections">) {
 	const { clubId } = await params;
-	const club = clubs.find((e) => e.id === clubId);
-	if (!club) throw new Error(); // TODO
-	const clubElections = elections.filter((e) => e.clubId === clubId);
+	const api = await getServerApi();
+	const [club, clubElections, isClubAdmin] = await Promise.all([
+		getClub(api, clubId),
+		getClubElections(api, clubId),
+		isClubAdminOf(api, clubId),
+	]);
+	if (!club) notFound();
 
 	const sections = statusOrder.map((status) => ({
 		title: sectionTitleMap[status],
@@ -35,13 +41,18 @@ export default async function ClubPage({
 						{club.name}'s Elections
 					</h2>
 					<p className="text-sm text-muted-foreground">
-						See all elections that is managed by this club.
+						View all elections that is managed by this club.
 					</p>
 				</div>
-				<Button nativeButton={false} render={<Link href="/elections/new" />}>
-					<IconPlus />
-					Create new election
-				</Button>
+				{isClubAdmin && (
+					<Button
+						nativeButton={false}
+						render={<Link href={`/elections/new?club=${clubId}`} />}
+					>
+						<IconPlus />
+						Create new election
+					</Button>
+				)}
 			</div>
 
 			{/* Ongoing, Upcoming, and Past Elections */}
@@ -53,20 +64,17 @@ export default async function ClubPage({
 					{section.elections.length === 0 ? (
 						<p className="text-sm text-muted-foreground">No elections found.</p>
 					) : (
-						section.elections.map((election) =>
-							election.status === "Closed" ? (
-								<Link
-									key={election.id}
-									href={`/elections/${election.id}/result`}
-								>
-									<ElectionCard election={election} />
-								</Link>
-							) : (
-								<Link key={election.id} href={`/elections/${election.id}`}>
-									<ElectionCard election={election} />
-								</Link>
-							),
-						)
+						section.elections.map((election) => (
+							<ElectionCard
+								key={election.id}
+								election={election}
+								href={
+									election.status === "ENDED"
+										? `/elections/${election.id}/result`
+										: `/elections/${election.id}`
+								}
+							/>
+						))
 					)}
 				</div>
 			))}

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import type { ReactNode } from "react";
 import {
 	SidebarGroup,
 	SidebarGroupLabel,
@@ -11,12 +12,12 @@ import {
 
 export function NavDocuments({
 	items,
-	label = "Managed Clubs",
+	label = "Managed clubs",
 }: {
 	items: {
 		title: string;
 		url: string;
-		icon: React.ReactNode;
+		icon: ReactNode;
 	}[];
 	label?: string;
 }) {

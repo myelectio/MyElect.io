@@ -1,3 +1,4 @@
+import type { Election } from "@myelect.io/client";
 import { IconFileCheck } from "@tabler/icons-react";
 import Link from "next/link";
 import ElectionCard from "@/components/election-card";
@@ -9,9 +10,11 @@ import {
 	CarouselNext,
 	CarouselPrevious,
 } from "@/components/ui/carousel";
-import type { Election } from "@/data/elections";
 
 export function ElectionsSection({ elections }: { elections: Election[] }) {
+	const activeElections = elections.filter(
+		(election) => election.status === "ACTIVE",
+	);
 	return (
 		<div>
 			<div className="flex mb-4">
@@ -20,7 +23,9 @@ export function ElectionsSection({ elections }: { elections: Election[] }) {
 						Elections
 					</h3>
 					<p className="text-sm text-muted-foreground">
-						See all elections that you are participating in.
+						{activeElections.length > 0
+							? "Active elections you are currently participating in."
+							: "You have no active elections."}
 					</p>
 				</div>
 				<Button
@@ -28,10 +33,10 @@ export function ElectionsSection({ elections }: { elections: Election[] }) {
 					nativeButton={false}
 					render={<Link href="/elections" />}
 				>
-					<IconFileCheck /> See all elections
+					<IconFileCheck /> View all elections
 				</Button>
 			</div>
-			<ElectionCardCarousel elections={elections} />
+			<ElectionCardCarousel elections={activeElections} />
 		</div>
 	);
 }
@@ -44,20 +49,17 @@ function ElectionCardCarousel({ elections }: { elections: Election[] }) {
 			className="-mx-6"
 		>
 			<CarouselContent className="ml-4 mr-4">
-				{elections.map((election) => {
-					if (election.status === "Ongoing" || election.status === "Upcoming")
-						return (
-							<CarouselItem
-								className="basis-2/5 pl-0 min-w-65 grid"
-								key={election.id}
-							>
-								<Link href={`/elections/${election.id}`} className="p-2 grid">
-									<ElectionCard election={election} />
-								</Link>
-							</CarouselItem>
-						);
-					return null;
-				})}
+				{elections.map((election) => (
+					<CarouselItem
+						className="basis-2/5 pl-0 min-w-65 grid p-2"
+						key={election.id}
+					>
+						<ElectionCard
+							election={election}
+							href={`/elections/${election.id}`}
+						/>
+					</CarouselItem>
+				))}
 			</CarouselContent>
 			<CarouselPrevious className="ms-14 disabled:opacity-0" />
 			<CarouselNext className="me-14 disabled:opacity-0" />
