@@ -1,5 +1,3 @@
-import { IconTrash } from "@tabler/icons-react";
-import { Button } from "@/components/ui/button";
 import {
 	Table,
 	TableBody,
@@ -41,7 +39,6 @@ export default async function UserManagementPage() {
 								<TableHead>Name</TableHead>
 								<TableHead>Email Address</TableHead>
 								<TableHead>Club and Role</TableHead>
-								<TableHead className="w-px whitespace-nowrap">Action</TableHead>
 							</TableRow>
 						</TableHeader>
 						<TableBody className="**:data-[slot=table-cell]:first:w-8">
@@ -78,14 +75,6 @@ export default async function UserManagementPage() {
 													})}
 												</div>
 											)}
-										</TableCell>
-										<TableCell className="w-px whitespace-nowrap">
-											<div className="flex gap-x-2">
-												<Button variant="destructive" size={"sm"}>
-													Delete
-													<IconTrash />
-												</Button>
-											</div>
 										</TableCell>
 									</TableRow>
 								);
