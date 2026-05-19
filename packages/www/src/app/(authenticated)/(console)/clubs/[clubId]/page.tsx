@@ -199,14 +199,6 @@ export default async function ClubDetailPage({
 						<h3 className="text-xl font-semibold tracking-tight">
 							Club Admins
 						</h3>
-						{profile.isSuperAdmin && (
-							<Button
-								nativeButton={false}
-								render={<Link href={`/clubs/${clubId}/admins/new`} />}
-							>
-								<IconUserPlus className="size-4 mr-1" /> Add admin
-							</Button>
-						)}
 					</div>
 
 					{!clubAdmins.length ? (
