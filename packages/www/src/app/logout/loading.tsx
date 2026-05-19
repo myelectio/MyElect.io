@@ -1,7 +1,7 @@
-export default () => (
-	<main className="min-h-svh">
-		<div className="m-auto">
-			<p>Signing out...</p>
-		</div>
-	</main>
-);
+export default function LogoutLoading() {
+	return (
+		<main className="flex min-h-svh items-center justify-center">
+			<p className="text-sm text-muted-foreground">Signing out…</p>
+		</main>
+	);
+}
