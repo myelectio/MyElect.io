@@ -2515,6 +2515,12 @@ export type Club = Extract<
 	InferResponseType<ClientType["clubs"][":clubId"]["$get"]>,
 	{ success: true }
 >["data"];
+export type ClubMembership = Extract<
+	InferResponseType<
+		ClientType["clubs"][":clubId"]["members"][":userId"]["$get"]
+	>,
+	{ success: true }
+>["data"];
 export type Election = Extract<
 	InferResponseType<ClientType["elections"][":electionId"]["$get"]>,
 	{ success: true }
@@ -2531,5 +2537,9 @@ export type ElectionCandidate = Extract<
 	>,
 	{ success: true }
 >["data"][0];
+export type User = Extract<
+	InferResponseType<ClientType["users"][":userId"]["$get"]>,
+	{ success: true }
+>["data"];
 
 export type VotingMethod = ElectionPosition["method"];
