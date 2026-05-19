@@ -5,7 +5,7 @@ import { APP_NAME } from "@/lib/config";
 import { getServerAuth } from "@/lib/firebase/server-app";
 import { getSearchParam } from "@/lib/utils";
 
-export default async function LoginPage({ searchParams }: PageProps<"/login">) {
+export default async ({ searchParams }: PageProps<"/login">) => {
 	const { currentUser } = await getServerAuth();
 	if (currentUser) {
 		const continueUrl = getSearchParam(await searchParams, "continue");
@@ -25,4 +25,4 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
 			</div>
 		</div>
 	);
-}
+};

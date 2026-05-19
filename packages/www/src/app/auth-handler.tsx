@@ -10,7 +10,7 @@ const ALLOWED_DOMAINS = ["@monash.edu", "@student.monash.edu"];
 const isAllowedEmail = (email: string | null) =>
 	email !== null && ALLOWED_DOMAINS.some((d) => email.endsWith(d));
 
-export default function AuthHandler({ initialUid }: { initialUid?: string }) {
+export default ({ initialUid }: { initialUid?: string }) => {
 	useEffect(() => {
 		return onIdTokenChanged(auth, async (user) => {
 			if (user) {
@@ -29,4 +29,4 @@ export default function AuthHandler({ initialUid }: { initialUid?: string }) {
 	}, [initialUid]);
 
 	return null;
-}
+};
