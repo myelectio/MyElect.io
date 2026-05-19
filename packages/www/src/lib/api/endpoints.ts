@@ -245,6 +245,20 @@ export const updateEscalationRequest = async (
 	return json.data;
 };
 
+export const deleteEscalationRequest = async (
+	api: API,
+	escalationRequestId: string,
+) => {
+	const response = await api["escalation-requests"][
+		":escalationRequestId"
+	].$delete({
+		param: { escalationRequestId },
+	});
+	const json = await response.json();
+	if (!json.success) throw new Error(json.error.message, { cause: response });
+	return json.data;
+};
+
 export const getPositions = async (api: API, electionId: string) => {
 	const response = await api.elections[":electionId"].positions.$get({
 		param: { electionId },

@@ -24,11 +24,9 @@ export default async function UserManagementPage() {
 			{/* Heading */}
 			<div className="flex items-center justify-between">
 				<div>
-					<h1 className="text-3xl font-semibold tracking-tight mb-2">
-						User Management
-					</h1>
+					<h1 className="text-3xl font-semibold tracking-tight mb-2">Users</h1>
 					<p className="text-sm text-muted-foreground">
-						Manage all users in this system.
+						View all users in this system.
 					</p>
 				</div>
 			</div>
@@ -45,7 +43,6 @@ export default async function UserManagementPage() {
 								<TableHead>Name</TableHead>
 								<TableHead>Email Address</TableHead>
 								<TableHead>Club and Role</TableHead>
-								<TableHead className="w-px whitespace-nowrap">Action</TableHead>
 							</TableRow>
 						</TableHeader>
 						<TableBody className="**:data-[slot=table-cell]:first:w-8">
@@ -82,14 +79,6 @@ export default async function UserManagementPage() {
 													})}
 												</div>
 											)}
-										</TableCell>
-										<TableCell className="w-px whitespace-nowrap">
-											<div className="flex gap-x-2">
-												<Button variant="destructive" size={"sm"}>
-													Delete
-													<IconTrash />
-												</Button>
-											</div>
 										</TableCell>
 									</TableRow>
 								);

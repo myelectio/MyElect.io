@@ -16,6 +16,7 @@ import {
 	TableRow,
 } from "@/components/ui/table";
 import {
+	deleteEscalationRequest,
 	getEscalationRequests,
 	getProfile,
 	updateEscalationRequest,
@@ -32,6 +33,16 @@ const toggleRequestStatus = async (
 		await getServerApi(),
 		`${escalationRequestId}`,
 		{ status },
+	);
+	refresh();
+};
+
+const cancelRequest = async (escalationRequestId: number) => {
+	"use server";
+
+	await deleteEscalationRequest(
+		await getServerApi(),
+		`${escalationRequestId}`,
 	);
 	refresh();
 };
@@ -56,15 +67,17 @@ export default async function ReviewRequestsPage() {
 							"View all role escalation requests you submitted."}
 					</p>
 				</div>
-				<div>
-					<Button
-						nativeButton={false}
-						render={<Link href="/role-escalation/request" />}
-					>
-						<IconPlus />
-						Request role escalation
-					</Button>
-				</div>
+				{!profile.isSuperAdmin && (
+					<div>
+						<Button
+							nativeButton={false}
+							render={<Link href="/role-escalation/request" />}
+						>
+							<IconPlus />
+							Request role escalation
+						</Button>
+					</div>
+				)}
 			</div>
 			{/* Admins */}
 			{escalationRequests.length === 0 ? (
@@ -85,10 +98,12 @@ export default async function ReviewRequestsPage() {
 							{escalationRequests.map((request, index) => (
 								<TableRow key={request.id}>
 									<TableCell className="font-medium">{index + 1}</TableCell>
-									<TableCell className="font-medium">
-										{request.user &&
-											`${request.user.firstName} ${request.user.lastName}`}
-									</TableCell>
+									{profile.isSuperAdmin && (
+										<TableCell className="font-medium">
+											{request.user &&
+												`${request.user.firstName} ${request.user.lastName}`}
+										</TableCell>
+									)}
 									<TableCell>{request.club.name}</TableCell>
 									<TableCell>{request.reason}</TableCell>
 									<TableCell className="w-px whitespace-nowrap">
@@ -126,10 +141,21 @@ export default async function ReviewRequestsPage() {
 												</>
 											)}
 											{!profile.isSuperAdmin && (
-												<Button variant="destructive" size={"sm"}>
-													<IconTrash />
-													Cancel
-												</Button>
+												<form
+													action={cancelRequest.bind(
+														undefined,
+														request.id,
+													)}
+												>
+													<Button
+														variant="destructive"
+														size={"sm"}
+														type="submit"
+													>
+														<IconTrash />
+														Cancel
+													</Button>
+												</form>
 											)}
 										</div>
 									</TableCell>

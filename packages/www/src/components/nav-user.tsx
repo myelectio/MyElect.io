@@ -1,6 +1,7 @@
 "use client";
 
 import {
+	BadgeCheck,
 	CircleUserRoundIcon,
 	EllipsisVerticalIcon,
 	LogOutIcon,
@@ -21,6 +22,7 @@ import {
 	useSidebar,
 } from "@/components/ui/sidebar";
 import useProfile from "@/hooks/use-profile";
+import { Badge } from "./ui/badge";
 import { Skeleton } from "./ui/skeleton";
 
 export function NavUser() {
@@ -31,6 +33,7 @@ export function NavUser() {
 
 	const profileName = `${profile?.firstName} ${profile?.lastName}`;
 	const profileInitials = `${profile?.firstName?.[0] ?? ""}${profile?.lastName?.[0] ?? ""}`;
+	const isSuperAdmin = profile?.isSuperAdmin;
 	return (
 		<SidebarMenu>
 			<SidebarMenuItem>
@@ -57,7 +60,16 @@ export function NavUser() {
 									</AvatarFallback>
 								</Avatar>
 								<div className="grid flex-1 text-start text-sm leading-tight">
-									<span className="truncate font-medium">{profileName}</span>
+									<div className="flex gap-x-1">
+										<span className="truncate font-medium">{profileName}</span>
+										{isSuperAdmin && (
+											<Badge className="dark:bg-white-950 dark:text-white-300">
+												<BadgeCheck data-icon="inline-start" />
+												Super Admin
+											</Badge>
+										)}
+									</div>
+
 									<span className="truncate text-xs text-foreground/70">
 										{profile?.email}
 									</span>
