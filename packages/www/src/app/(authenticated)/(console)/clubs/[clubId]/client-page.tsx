@@ -13,6 +13,7 @@ import {
 } from "@tabler/icons-react";
 import Link from "next/link";
 import { startTransition, useMemo, useOptimistic, useState } from "react";
+import { toast } from "sonner";
 import { ConfirmationDialog } from "@/components/confirmation-dialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -353,8 +354,13 @@ export default ({
 					: membership,
 			);
 			setOptimisticClubMemberships(newClubMemberships);
-			await onClubAdminPromote?.(userId);
-			setClubMemberships(newClubMemberships);
+			try {
+				await onClubAdminPromote?.(userId);
+				setClubMemberships(newClubMemberships);
+			} catch (error) {
+				if (error instanceof Error) toast.error(error.message);
+				else toast.error("A problem occured."); // TODO: Paraphrase
+			}
 		});
 	};
 
