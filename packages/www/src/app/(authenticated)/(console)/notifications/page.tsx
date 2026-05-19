@@ -46,7 +46,7 @@ export default async function NotificationsPage() {
 						Notifications
 					</h1>
 					<p className="text-sm text-muted-foreground">
-						View all notifications available for you in this system.
+						View all notifications available for you.
 					</p>
 				</div>
 				{notifications.length > 0 && (

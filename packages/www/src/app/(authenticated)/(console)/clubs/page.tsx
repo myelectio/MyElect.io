@@ -78,7 +78,9 @@ export default async function ClubManagementPage({
 			<div className="flex items-center justify-between">
 				<div>
 					<h2 className="text-3xl font-semibold tracking-tight mb-2">Clubs</h2>
-					<p className="text-sm text-muted-foreground">View all clubs.</p>
+					<p className="text-sm text-muted-foreground">
+						View all clubs in this system.
+					</p>
 				</div>
 			</div>
 			{/* Club Management */}

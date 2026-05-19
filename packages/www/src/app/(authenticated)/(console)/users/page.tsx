@@ -18,11 +18,9 @@ export default async function UserManagementPage() {
 			{/* Heading */}
 			<div className="flex items-center justify-between">
 				<div>
-					<h1 className="text-3xl font-semibold tracking-tight mb-2">
-						User Management
-					</h1>
+					<h1 className="text-3xl font-semibold tracking-tight mb-2">Users</h1>
 					<p className="text-sm text-muted-foreground">
-						Manage all users in this system.
+						View all users in this system.
 					</p>
 				</div>
 			</div>
