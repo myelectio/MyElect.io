@@ -95,14 +95,36 @@ export default async function SuperAdminClubPage({
 			{/* Admins */}
 			<div className="flex flex-col gap-y-4">
 				<div className="flex items-center justify-between">
-					<h3 className="text-xl font-semibold tracking-tight">Club Admins</h3>
-					<Button
-						nativeButton={false}
-						render={<Link href={`/clubs/${clubId}/admins/new`} />}
-					>
-						<IconUserPlus className="size-4 mr-1" /> Add Admin
-					</Button>
+					<h3 className="text-xl font-semibold tracking-tight">
+						Club Elections
+					</h3>
+					{isClubAdmin && club.status === "ACTIVE" && (
+						<Button
+							nativeButton={false}
+							render={<Link href={`/elections/new?club=${clubId}`} />}
+						>
+							<IconPlus className="size-4 mr-1" /> Create new election
+						</Button>
+					)}
 				</div>
+				<ClubElectionsList elections={clubElections} />
+			</div>
+			{/* Admins */}
+			{(profile.isSuperAdmin || isClubAdmin) && (
+				<div className="flex flex-col gap-y-4">
+					<div className="flex items-center justify-between">
+						<h3 className="text-xl font-semibold tracking-tight">
+							Club Admins
+						</h3>
+						{profile.isSuperAdmin && (
+							<Button
+								nativeButton={false}
+								render={<Link href={`/clubs/${clubId}/admins/new`} />}
+							>
+								<IconUserPlus className="size-4 mr-1" /> Add admin
+							</Button>
+						)}
+					</div>
 
 				{clubAdmins.length === 0 ? (
 					<p className="text-sm text-muted-foreground">

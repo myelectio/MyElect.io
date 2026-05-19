@@ -1,29 +1,46 @@
-"use client";
+import { revalidatePath } from "next/cache";
+import { notFound, redirect } from "next/navigation";
+import {
+	addClubMembership,
+	getClub,
+	getClubAdmins,
+	getClubMembers,
+	getProfile,
+	getUsers,
+} from "@/lib/api/endpoints";
+import getServerApi from "@/lib/api/server";
+import { NewClubMembershipClientPage } from "../../_components/new-membership-client-page";
 
-import { IconCancel, IconUserPlus } from "@tabler/icons-react";
-import { useParams, useRouter } from "next/navigation";
-import { useState, useTransition } from "react";
-import { addMembership } from "@/actions/clubs";
-import { Button } from "@/components/ui/button";
-import { Field, FieldLabel } from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
+export default async function NewClubAdminPage({
+	params,
+}: {
+	params: Promise<{ clubId: string }>;
+}) {
+	const { clubId } = await params;
 
-export default function AddAdminPage() {
-	const params = useParams<{ clubId: string }>();
-	const router = useRouter();
-	const clubId = Number(params.clubId);
+	const api = await getServerApi();
+	const [club, admins, members, users] = await Promise.all([
+		getClub(api, clubId),
+		getClubAdmins(api, clubId),
+		getClubMembers(api, clubId),
+		getUsers(api),
+	]);
+	if (!club) notFound();
 
-	const [studentId, setStudentId] = useState("");
-	const [isPending, startTransition] = useTransition();
+	const taken = new Set([
+		...admins.map((m) => m.user.id),
+		...members.map((m) => m.user.id),
+	]);
 
-	const handleSubmit = () => {
-		const id = Number(studentId);
-		if (!id) return;
-		startTransition(async () => {
-			await addMembership(clubId, id, "ADMIN");
-			router.push(`/clubs/${clubId}/admins`);
+	async function handleSubmit(formData: { userId: number }) {
+		"use server";
+		await addClubMembership(await getServerApi(), clubId, {
+			userId: formData.userId,
+			role: "ADMIN",
 		});
-	};
+		revalidatePath(`/clubs/${clubId}`);
+		redirect(`/clubs/${clubId}`);
+	}
 
 	return (
 		<div className="flex flex-col gap-y-8">
