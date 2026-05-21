@@ -2580,6 +2580,10 @@ type AppType = import("hono/hono-base").HonoBase<
 export const createClient = hc<AppType>;
 
 type ClientType = ReturnType<typeof createClient>;
+export type BallotData = Extract<
+	InferResponseType<ClientType["elections"][":electionId"]["verify"]["$get"]>,
+	{ success: true }
+>["data"];
 export type Club = Extract<
 	InferResponseType<ClientType["clubs"][":clubId"]["$get"]>,
 	{ success: true }
@@ -2601,6 +2605,7 @@ export type ElectionPosition = Extract<
 	>,
 	{ success: true }
 >["data"][0];
+export type VotingMethod = ElectionPosition["method"];
 export type ElectionCandidate = Extract<
 	InferResponseType<
 		ClientType["elections"][":electionId"]["positions"][":positionId"]["candidates"]["$get"]
@@ -2611,5 +2616,3 @@ export type User = Extract<
 	InferResponseType<ClientType["users"][":userId"]["$get"]>,
 	{ success: true }
 >["data"];
-
-export type VotingMethod = ElectionPosition["method"];

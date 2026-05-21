@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import type getApi from "./internal";
 
-type API = ReturnType<typeof getApi>;
+export type API = ReturnType<typeof getApi>;
 
 export const getClubs = async (api: API) => {
 	if (process.env.NODE_ENV === "development") console.debug("API: getClubs");
