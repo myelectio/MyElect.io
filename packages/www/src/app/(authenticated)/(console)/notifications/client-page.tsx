@@ -2,10 +2,11 @@
 
 import type { Notification } from "@myelect.io/client";
 import { IconTrash } from "@tabler/icons-react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence } from "motion/react";
 import { startTransition, useCallback, useOptimistic, useState } from "react";
 import { toast } from "sonner";
 import { ConfirmationDialog } from "@/components/confirmation-dialog";
+import { MotionDiv } from "@/components/motion";
 import { Button } from "@/components/ui/button";
 import {
 	Card,
@@ -102,7 +103,7 @@ export const NotificationList = ({
 						key={notification.id}
 						notification={notification}
 						onNotificationDelete={() => onNotificationDelete(notification.id)}
-						render={<motion.div layout />}
+						render={<MotionDiv layout />}
 					/>
 				))}
 			</AnimatePresence>

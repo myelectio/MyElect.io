@@ -1,15 +1,21 @@
+import type { Club, Election, ElectionStatus } from "@myelect.io/client";
 import { IconEye } from "@tabler/icons-react";
+import { AnimatePresence } from "motion/react";
 import Link from "next/link";
+import { useMemo } from "react";
+import { MotionNextLink } from "@/components/motion";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
 	Card,
+	CardAction,
 	CardContent,
 	CardDescription,
 	CardHeader,
 	CardTitle,
 } from "@/components/ui/card";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
 	getClubs,
 	getClubsAsAdmin,
@@ -18,13 +24,120 @@ import {
 	getProfile,
 } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
-import { cn } from "@/lib/utils";
+import { getSearchParam } from "@/lib/utils";
+
+type ClubCardProps = {
+	club: Club;
+	elections: Pick<Election, "status">[];
+	isSuperAdmin: boolean;
+};
+
+const ClubCard = ({ club, elections, isSuperAdmin }: ClubCardProps) => {
+	const electionCountByStatus = useMemo(() => {
+		const count: { [K in ElectionStatus]: number } = {
+			ACTIVE: 0,
+			PENDING: 0,
+			DRAFT: 0,
+			ENDED: 0,
+		};
+		for (const election of elections) ++count[election.status];
+		return count;
+	}, [elections]);
+
+	return (
+		<Card
+			key={club.id}
+			className="hover:bg-muted/50 transition-colors h-full"
+			render={<MotionNextLink layout href={`/clubs/${club.id}`} />}
+		>
+			<CardHeader>
+				<Avatar
+					size="lg"
+					className="size-20 shrink-0 rounded-md after:rounded-md mb-1"
+				>
+					{club.logoURL && (
+						<AvatarImage
+							src={club.logoURL}
+							alt={`${club.name} logo`}
+							className="rounded-md"
+						/>
+					)}
+					<AvatarFallback className="rounded-md text-base">
+						{club.shortName[0]}
+					</AvatarFallback>
+				</Avatar>
+				<CardTitle className="text-xl font-semibold tracking-tight">
+					{club.shortName}
+				</CardTitle>
+				<CardDescription>{club.name}</CardDescription>
+				{isSuperAdmin && (
+					<CardAction>
+						{club.status === "INACTIVE" && (
+							<Badge className="bg-red-100 text-red-700">Inactive</Badge>
+						)}
+					</CardAction>
+				)}
+			</CardHeader>
+			<CardContent className="flex flex-col gap-2 text-xs mt-auto">
+				<div className="flex gap-2 text-xs">
+					<Badge className="bg-green-100 text-green-700">
+						Active: {electionCountByStatus.ACTIVE}
+					</Badge>
+					{isSuperAdmin && (
+						<>
+							<Badge className="bg-blue-100 text-blue-700">
+								Scheduled: {electionCountByStatus.PENDING}
+							</Badge>
+							<Badge className="bg-yellow-100 text-yellow-700">
+								Draft: {electionCountByStatus.DRAFT}
+							</Badge>
+						</>
+					)}
+					<Badge className="bg-gray-100 text-gray-700">
+						Ended: {electionCountByStatus.ENDED}
+					</Badge>
+				</div>
+			</CardContent>
+		</Card>
+	);
+};
+
+type ClubListProps = {
+	clubs: Club[];
+	elections: Pick<Election, "clubId" | "status">[];
+	isSuperAdmin: boolean;
+};
+
+const ClubList = ({ clubs, elections, isSuperAdmin }: ClubListProps) => {
+	const electionsByClubId = useMemo(() => {
+		const map = new Map<Club["id"], Pick<Election, "status">[]>();
+		for (const election of elections) {
+			const clubElections = map.get(election.clubId) ?? [];
+			clubElections.push(election);
+			map.set(election.clubId, clubElections);
+		}
+		return map;
+	}, [elections]);
+
+	return (
+		<div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+			<AnimatePresence>
+				{clubs.map((club) => (
+					<ClubCard
+						key={club.id}
+						club={club}
+						elections={electionsByClubId.get(club.id) ?? []}
+						isSuperAdmin={isSuperAdmin}
+					/>
+				))}
+			</AnimatePresence>
+		</div>
+	);
+};
 
 type ClubsFilter = "all" | "admin" | "member";
 
-export default async function ClubManagementPage({
-	searchParams: searchParamsPromise,
-}: PageProps<"/clubs">) {
+export default async ({ searchParams }: PageProps<"/clubs">) => {
 	const api = await getServerApi();
 	const [profile, adminClubs, elections] = await Promise.all([
 		getProfile(api),
@@ -34,19 +147,17 @@ export default async function ClubManagementPage({
 	const isClubAdmin = adminClubs.length > 0;
 	const isSuperAdmin = profile.isSuperAdmin;
 
-	const searchParams = await searchParamsPromise;
-	// biome-ignore lint/complexity/useLiteralKeys: ts(4111)
-	const requested = searchParams["as"] as string | undefined;
+	const as = getSearchParam(await searchParams, "as");
 	const defaultFilter: ClubsFilter = isSuperAdmin
 		? "all"
 		: isClubAdmin
 			? "admin"
 			: "member";
 	const filter: ClubsFilter =
-		(requested === "all" && isSuperAdmin) ||
-		(requested === "admin" && isClubAdmin) ||
-		requested === "member"
-			? (requested as ClubsFilter)
+		(as === "all" && isSuperAdmin) ||
+		(as === "admin" && isClubAdmin) ||
+		as === "member"
+			? (as as ClubsFilter)
 			: defaultFilter;
 
 	const clubs =
@@ -120,98 +231,28 @@ export default async function ClubManagementPage({
 						Clubs you are participating
 					</h3>
 					{tabs.length > 1 && (
-						<div className="inline-flex rounded-lg border bg-background p-0.5">
-							{tabs.map((tab) => {
-								const active = tab.value === filter;
-								return (
-									<Button
+						<Tabs value={filter}>
+							<TabsList>
+								{tabs.map((tab) => (
+									<TabsTrigger
 										key={tab.value}
-										variant={active ? "secondary" : "ghost"}
-										size="sm"
+										value={tab.value}
 										nativeButton={false}
-										aria-pressed={active}
-										className={cn(
-											"rounded-md",
-											!active && "text-muted-foreground",
-										)}
 										render={<Link href={tab.href} />}
 									>
 										{tab.label}
-									</Button>
-								);
-							})}
-						</div>
+									</TabsTrigger>
+								))}
+							</TabsList>
+						</Tabs>
 					)}
 				</div>
-				<div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-					{clubs.map((club) => {
-						const clubElections = elections.filter((e) => e.clubId === club.id);
-						const ongoing = clubElections.filter(
-							(e) => e.status === "ACTIVE",
-						).length;
-						const upcoming = clubElections.filter(
-							(e) => e.status === "PENDING",
-						).length;
-						const past = clubElections.filter(
-							(e) => e.status === "ENDED",
-						).length;
-
-						return (
-							<Link key={club.id} href={`/clubs/${club.id}`}>
-								<Card className="hover:bg-muted/50 transition-colors h-full">
-									<CardHeader>
-										<Avatar
-											size="lg"
-											className="size-20 shrink-0 rounded-md after:rounded-md mb-1"
-										>
-											{club?.logoURL && (
-												<AvatarImage
-													src={club.logoURL}
-													alt={`${club.name} logo`}
-													className="rounded-md"
-												/>
-											)}
-											<AvatarFallback className="rounded-md text-base">
-												{club?.shortName?.[0] ?? "?"}
-											</AvatarFallback>
-										</Avatar>
-										<CardTitle className="text-xl font-semibold tracking-tight">
-											{club.shortName}
-										</CardTitle>
-										<CardDescription>{club.name}</CardDescription>
-									</CardHeader>
-									<CardContent className="flex flex-col gap-2 text-xs mt-auto">
-										{profile.isSuperAdmin && (
-											<div>
-												<Badge
-													className={
-														club.status === "ACTIVE"
-															? "bg-green-100 text-green-700"
-															: "bg-red-100 text-red-700"
-													}
-												>
-													{club.status === "ACTIVE" ? "Active" : "Inactive"}
-												</Badge>
-											</div>
-										)}
-										<div className="flex gap-2 text-xs">
-											<Badge className="bg-blue-100 text-blue-700">
-												Ongoing: {ongoing}
-											</Badge>
-											<Badge className="bg-yellow-100 text-yellow-700">
-												Upcoming: {upcoming}
-											</Badge>
-											<Badge className="bg-gray-100 text-gray-600">
-												Past: {past}
-											</Badge>
-										</div>
-									</CardContent>
-								</Card>
-							</Link>
-						);
-					})}
-				</div>
+				<ClubList
+					clubs={clubs}
+					elections={elections}
+					isSuperAdmin={isSuperAdmin}
+				/>
 			</div>
 		</div>
 	);
-}
+};
