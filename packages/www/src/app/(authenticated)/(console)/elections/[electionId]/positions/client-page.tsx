@@ -9,6 +9,7 @@ import {
 import { format } from "date-fns";
 import Link from "next/link";
 import { useTransition } from "react";
+import { ConfirmationDialog } from "@/components/confirmation-dialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -217,17 +218,23 @@ export function PositionsListClientPage({
 											>
 												<IconPencil />
 											</Button>
-											<Button
-												variant="ghost"
-												size="sm"
-												type="button"
-												onClick={() =>
+											<ConfirmationDialog
+												title={`Delete position "${position.title}"?`}
+												description="This will permanently remove the position and any candidates assigned to it. This action cannot be undone."
+												confirmLabel="Delete"
+												onConfirm={() =>
 													startTransition(() => onDelete(`${position.id}`))
 												}
-												disabled={isPending}
 											>
-												<IconTrash />
-											</Button>
+												<Button
+													variant="ghost"
+													size="sm"
+													type="button"
+													disabled={isPending}
+												>
+													<IconTrash />
+												</Button>
+											</ConfirmationDialog>
 										</div>
 									</CardAction>
 								</CardHeader>
