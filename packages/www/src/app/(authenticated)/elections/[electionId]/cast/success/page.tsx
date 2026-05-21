@@ -1,4 +1,4 @@
-import { IconCheck } from "@tabler/icons-react";
+import { IconArrowBackUp, IconCheck } from "@tabler/icons-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import {
@@ -18,10 +18,12 @@ export default async ({
 
 	return (
 		<div className="flex min-h-svh items-center justify-center p-8">
-			<Card className="w-full max-w-md text-center">
-				<CardHeader className="items-center gap-2">
-					<div className="flex size-12 items-center justify-center rounded-full bg-green-100 text-green-600 dark:bg-green-900 dark:text-green-400">
-						<IconCheck size={28} />
+			<Card className="w-full max-w-md">
+				<CardHeader className="flex flex-col items-center gap-4 text-center">
+					<div className="items-center">
+						<div className="flex size-12 items-center justify-center rounded-full bg-green-100 text-green-600 dark:bg-green-900 dark:text-green-400">
+							<IconCheck size={24} />
+						</div>
 					</div>
 					<CardTitle>Your vote has been recorded</CardTitle>
 					<CardDescription>
@@ -34,7 +36,7 @@ export default async ({
 						nativeButton={false}
 						render={<Link href={`/elections/${electionId}`} />}
 					>
-						Return to election
+						<IconArrowBackUp /> Return to election
 					</Button>
 				</CardFooter>
 			</Card>

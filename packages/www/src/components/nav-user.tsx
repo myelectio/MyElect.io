@@ -47,7 +47,7 @@ export function NavUser({ profile, isSuperAdmin }: Props) {
 						}
 					>
 						{isPending ? (
-							<Skeleton className="size-8 rounded-lg" />
+							<Skeleton className="size-8 rounded-full" />
 						) : (
 							<Avatar className="size-8 rounded-lg">
 								<AvatarImage src={avatar} alt={profileName} />

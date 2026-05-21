@@ -37,7 +37,9 @@ export default async ({
 			<p className="text-xs text-muted-foreground mb-1">
 				Question {positionIndex + 1} of {positions.length}
 			</p>
-			<h1 className="text-xl font-bold mb-6">{position.title}</h1>
+			<h1 className="text-xl font-bold tracking-tight mb-6">
+				{position.title}
+			</h1>
 			<Suspense>
 				<RandomizedCandidateSelection
 					positionId={position.id}
