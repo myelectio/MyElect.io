@@ -16,6 +16,7 @@ import {
 	type CardProps,
 	CardTitle,
 } from "@/components/ui/card";
+import { Toaster } from "@/components/ui/sonner";
 
 type NotificationCardProps = CardProps & {
 	notification: Notification;
@@ -88,24 +89,25 @@ export const NotificationList = ({
 		</div>
 
 		{/* Notifications */}
-		{!notifications.length ? (
-			<p className="text-sm text-muted-foreground">
-				No notifications available.
-			</p>
-		) : (
-			<div className="flex flex-col gap-y-4">
-				<AnimatePresence>
-					{notifications.map((notification) => (
-						<NotificationCard
-							key={notification.id}
-							notification={notification}
-							onNotificationDelete={() => onNotificationDelete(notification.id)}
-							render={<motion.div layout />}
-						/>
-					))}
-				</AnimatePresence>
-			</div>
-		)}
+		<AnimatePresence>
+			{!notifications.length && (
+				<p className="text-sm text-muted-foreground">
+					No notifications available.
+				</p>
+			)}
+		</AnimatePresence>
+		<div className="flex flex-col gap-y-4">
+			<AnimatePresence>
+				{notifications.map((notification) => (
+					<NotificationCard
+						key={notification.id}
+						notification={notification}
+						onNotificationDelete={() => onNotificationDelete(notification.id)}
+						render={<motion.div layout />}
+					/>
+				))}
+			</AnimatePresence>
+		</div>
 	</div>
 );
 
@@ -166,10 +168,13 @@ export default ({
 	);
 
 	return (
-		<NotificationList
-			notifications={optimisticNotifications}
-			onNotificationsDelete={handleNotificationsDelete}
-			onNotificationDelete={handleNotificationDelete}
-		/>
+		<>
+			<NotificationList
+				notifications={optimisticNotifications}
+				onNotificationsDelete={handleNotificationsDelete}
+				onNotificationDelete={handleNotificationDelete}
+			/>
+			<Toaster />
+		</>
 	);
 };
