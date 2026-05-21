@@ -2616,6 +2616,10 @@ export type Notification = Extract<
 	InferResponseType<ClientType["notifications"][":notificationId"]["$get"]>,
 	{ success: true }
 >["data"];
+export type AccessibilitySettings = Extract<
+	InferResponseType<ClientType["settings"]["accessibility"]["$get"]>,
+	{ success: true }
+>["data"];
 export type User = Extract<
 	InferResponseType<ClientType["users"][":userId"]["$get"]>,
 	{ success: true }

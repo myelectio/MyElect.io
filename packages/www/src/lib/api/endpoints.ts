@@ -447,6 +447,29 @@ export const deleteCandidate = async (
 	return json.data;
 };
 
+export const getAccessibilitySettings = async (api: API) => {
+	const response = await api.settings.accessibility.$get();
+	if (process.env.NODE_ENV === "development")
+		console.debug("API: getAccessibilitySettings", response.status);
+	const json = await response.json();
+	return json.data;
+};
+
+export const updateAccessibilitySettings = async (
+	api: API,
+	accessibilitySettingsUpdate: Parameters<
+		API["settings"]["accessibility"]["$patch"]
+	>[0]["json"],
+) => {
+	const response = await api.settings.accessibility.$patch({
+		json: accessibilitySettingsUpdate,
+	});
+	if (process.env.NODE_ENV === "development")
+		console.debug("API: updateAccessibilitySettings", response.status);
+	const json = await response.json();
+	return json.data;
+};
+
 export const getUsers = async (api: API) => {
 	const response = await api.users.$get();
 	if (process.env.NODE_ENV === "development")

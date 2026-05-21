@@ -1,11 +1,16 @@
 "use client";
 
+import type { AccessibilitySettings } from "@myelect.io/client";
 import { IconCheck } from "@tabler/icons-react";
+import { useQueryClient } from "@tanstack/react-query";
+import { startTransition, useCallback, useMemo, useOptimistic } from "react";
+import { toast } from "sonner";
 import { useAccessibility } from "@/components/accessibility-provider";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { Slider } from "@/components/ui/slider";
+import { Spinner } from "@/components/ui/spinner";
 import { Switch } from "@/components/ui/switch";
 
 interface SettingRowProps {
@@ -36,134 +41,175 @@ function SettingRow({
 	);
 }
 
-export default function AccessibilityClientPage() {
-	const { settings, updateSetting, saveSettings, isSaving, isDirty } =
-		useAccessibility();
+type Props = {
+	onSettingsChange: (settings: AccessibilitySettings) => Promise<void>;
+};
 
-	async function handleSave() {
-		await saveSettings();
-	}
+export default ({ onSettingsChange }: Props) => {
+	const queryClient = useQueryClient();
+	const [isSaving, setSaving] = useOptimistic(false);
+	const { settings, appendOverride } = useAccessibility();
+
+	const handleSave = useCallback(() => {
+		startTransition(async () => {
+			setSaving(true);
+			try {
+				await onSettingsChange(settings);
+				queryClient.setQueryData(["accessibility-settings"], settings);
+				toast.success("Settings saved");
+			} catch {
+				toast.error("Settings saving failed");
+			}
+		});
+	}, [setSaving, onSettingsChange, settings, queryClient]);
+
+	const handleChange = useMemo(
+		(): {
+			[K in keyof AccessibilitySettings]: (
+				value: AccessibilitySettings[K],
+			) => void;
+		} => ({
+			fontSize: (value) => appendOverride("fontSize", value),
+			fontFamily: (value) => appendOverride("fontFamily", value),
+			lineSpacing: (value) => appendOverride("lineSpacing", value),
+			wordSpacing: (value) => appendOverride("wordSpacing", value),
+			highContrast: (value) => appendOverride("highContrast", value),
+			reduceMotion: (value) => appendOverride("reduceMotion", value),
+			pointerSize: (value) => appendOverride("pointerSize", value),
+		}),
+		[appendOverride],
+	);
 
 	return (
 		<div className="space-y-1">
-			<div className="rounded-lg border bg-card divide-y">
-				{/* Font size slider */}
-				<div className="py-4 px-4 space-y-4">
-					<div className="flex items-center justify-between">
-						<div className="space-y-0.5">
-							<Label className="text-base font-medium">Font size</Label>
-							<p className="text-sm text-muted-foreground">
-								Scale all text up or down
-							</p>
-						</div>
-						<span className="text-sm font-semibold tabular-nums w-12 text-right">
-							{settings.fontSize}%
-						</span>
-					</div>
-					<div className="flex items-center gap-3">
-						<span className="text-xs text-muted-foreground w-8">80%</span>
-						<Slider
-							min={80}
-							max={150}
-							step={5}
-							value={settings.fontSize}
-							onValueChange={(val) =>
-								updateSetting("fontSize", Array.isArray(val) ? val[0] : val)
-							}
-							className="flex-1"
-							aria-label="Font size"
-						/>
-						<span className="text-xs text-muted-foreground w-10">150%</span>
-					</div>
-					{/* Live preview */}
-					<p
-						className="text-muted-foreground rounded-md bg-muted px-3 py-2 text-sm"
-						aria-live="polite"
-					>
-						Preview: The quick brown fox jumps over the lazy dog.
-					</p>
-				</div>
-
-				<div className="px-4">
-					<SettingRow
-						id="dyslexic-font"
-						label="Dyslexic-friendly font"
-						description="Switches to OpenDyslexic, designed to improve readability"
-						checked={settings.dyslexicFont}
-						onCheckedChange={(v) => updateSetting("dyslexicFont", v)}
-					/>
-				</div>
-				<div className="px-4">
-					<SettingRow
-						id="line-spacing"
-						label="Increased line spacing"
-						description="Adds more space between lines of text"
-						checked={settings.lineSpacing}
-						onCheckedChange={(v) => updateSetting("lineSpacing", v)}
-					/>
-				</div>
-				<div className="px-4">
-					<SettingRow
-						id="word-spacing"
-						label="Increased word spacing"
-						description="Adds more space between words and letters"
-						checked={settings.wordSpacing}
-						onCheckedChange={(v) => updateSetting("wordSpacing", v)}
-					/>
-				</div>
-			</div>
-
-			<section className="space-y-1">
-				<h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-					Display
-				</h2>
+			<form>
 				<div className="rounded-lg border bg-card divide-y">
+					{/* Font size slider */}
+					<div className="py-4 px-4 space-y-4">
+						<div className="flex items-center justify-between">
+							<div className="space-y-0.5">
+								<Label className="text-base font-medium">Font size</Label>
+								<p className="text-sm text-muted-foreground">
+									Scale all text up or down
+								</p>
+							</div>
+							<span className="text-sm font-semibold tabular-nums w-12 text-right">
+								{Math.round(settings.fontSize * 100)}%
+							</span>
+						</div>
+						<div className="flex items-center gap-3">
+							<span className="text-xs text-muted-foreground w-8">80%</span>
+							<Slider
+								min={0.8}
+								max={1.5}
+								step={0.05}
+								value={settings.fontSize}
+								onValueChange={handleChange.fontSize}
+								className="flex-1"
+								aria-label="Font size"
+							/>
+							<span className="text-xs text-muted-foreground w-10">150%</span>
+						</div>
+						{/* Live preview */}
+						<p
+							className="text-muted-foreground rounded-md bg-muted px-3 py-2 text-sm"
+							aria-live="polite"
+						>
+							Preview: The quick brown fox jumps over the lazy dog.
+						</p>
+					</div>
+
 					<div className="px-4">
 						<SettingRow
-							id="high-contrast"
-							label="High contrast"
-							description="Increases contrast to make content easier to distinguish"
-							checked={settings.highContrast}
-							onCheckedChange={(v) => updateSetting("highContrast", v)}
+							id="dyslexic-font"
+							label="Dyslexic-friendly font"
+							description="Switches to OpenDyslexic, designed to improve readability"
+							checked={settings.fontFamily === "OPENDYSLEXIC"}
+							onCheckedChange={(checked) =>
+								handleChange.fontFamily(checked ? "OPENDYSLEXIC" : "DEFAULT")
+							}
 						/>
 					</div>
 					<div className="px-4">
 						<SettingRow
-							id="reduce-motion"
-							label="Reduce motion"
-							description="Minimises animations and transitions throughout the app"
-							checked={settings.reduceMotion}
-							onCheckedChange={(v) => updateSetting("reduceMotion", v)}
+							id="line-spacing"
+							label="Increased line spacing"
+							description="Adds more space between lines of text"
+							checked={settings.lineSpacing === "LARGE"}
+							onCheckedChange={(checked) =>
+								handleChange.lineSpacing(checked ? "LARGE" : "DEFAULT")
+							}
 						/>
 					</div>
 					<div className="px-4">
 						<SettingRow
-							id="cursor-size"
-							label="Large cursor"
-							description="Uses a larger cursor for easier visibility"
-							checked={settings.cursorSize}
-							onCheckedChange={(v) => updateSetting("cursorSize", v)}
+							id="word-spacing"
+							label="Increased word spacing"
+							description="Adds more space between words and letters"
+							checked={settings.wordSpacing === "LARGE"}
+							onCheckedChange={(checked) =>
+								handleChange.wordSpacing(checked ? "LARGE" : "DEFAULT")
+							}
 						/>
 					</div>
 				</div>
-			</section>
 
-			<Separator />
+				<section className="space-y-1">
+					<h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+						Display
+					</h2>
+					<div className="rounded-lg border bg-card divide-y">
+						<div className="px-4">
+							<SettingRow
+								id="high-contrast"
+								label="High contrast"
+								description="Increases contrast to make content easier to distinguish"
+								checked={settings.highContrast}
+								onCheckedChange={handleChange.highContrast}
+							/>
+						</div>
+						<div className="px-4">
+							<SettingRow
+								id="reduce-motion"
+								label="Reduce motion"
+								description="Minimises animations and transitions throughout the app"
+								checked={settings.reduceMotion}
+								onCheckedChange={handleChange.reduceMotion}
+							/>
+						</div>
+						<div className="px-4">
+							<SettingRow
+								id="cursor-size"
+								label="Large cursor"
+								description="Uses a larger cursor for easier visibility"
+								checked={settings.pointerSize === "LARGE"}
+								onCheckedChange={(checked) =>
+									handleChange.pointerSize(checked ? "LARGE" : "DEFAULT")
+								}
+							/>
+						</div>
+					</div>
+				</section>
 
-			<div className="flex items-center justify-between">
-				<p className="text-sm text-muted-foreground">
-					{isDirty ? "You have unsaved changes" : "All changes saved"}
-				</p>
-				<Button onClick={handleSave} disabled={!isDirty || isSaving}>
-					{isSaving ? (
-						"Saving..."
-					) : (
-						<>
-							<IconCheck size={16} /> Save settings
-						</>
-					)}
-				</Button>
-			</div>
+				<Separator />
+
+				<div className="flex items-center justify-between">
+					{/* <p className="text-sm text-muted-foreground">
+						{isDirty ? "You have unsaved changes" : "All changes saved"}
+					</p> */}
+					<Button onClick={handleSave} disabled={isSaving}>
+						{isSaving ? (
+							<>
+								<Spinner /> Saving...
+							</>
+						) : (
+							<>
+								<IconCheck className="size-4" /> Save settings
+							</>
+						)}
+					</Button>
+				</div>
+			</form>
 		</div>
 	);
-}
+};

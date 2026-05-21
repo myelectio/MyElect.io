@@ -1,6 +1,7 @@
+import { updateAccessibilitySettingsAction } from "./actions";
 import AccessibilityClientPage from "./client-page";
 
-export default function AccessibilityPage() {
+export default () => {
 	return (
 		<div className="flex flex-col gap-y-4">
 			<section>
@@ -16,8 +17,10 @@ export default function AccessibilityPage() {
 				<h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
 					Text
 				</h2>
-				<AccessibilityClientPage />
+				<AccessibilityClientPage
+					onSettingsChange={updateAccessibilitySettingsAction}
+				/>
 			</section>
 		</div>
 	);
-}
+};

@@ -1,31 +1,44 @@
-export interface AccessibilitySettings {
-	dyslexicFont: boolean;
-	fontSize: number;
-	reduceMotion: boolean;
-	highContrast: boolean;
-	cursorSize: boolean;
-	lineSpacing: boolean;
-	wordSpacing: boolean;
-}
+import type { AccessibilitySettings } from "@myelect.io/client";
+import type { CSSProperties } from "react";
 
-export const defaultSettings: AccessibilitySettings = {
-	dyslexicFont: false,
-	fontSize: 100,
-	reduceMotion: false,
-	highContrast: false,
-	cursorSize: false,
-	lineSpacing: false,
-	wordSpacing: false,
+const CLASS_NAME_FONT_FAMILY_OPENDYSLEXIC = "font-dyslexic";
+const CLASS_NAME_REDUCE_MOTION = "reduce-motion";
+const CLASS_NAME_HIGH_CONTRAST = "high-contrast";
+const CLASS_NAME_POINTER_SIZE_LARGE = "cursor-large";
+const CLASS_NAME_LINE_SPACING_LARGE = "line-spacing";
+const CLASS_NAME_WORD_SPACING_LARGE = "word-spacing";
+
+export const accessibilityClasses = (settings: AccessibilitySettings) => {
+	const classList = [];
+	if (settings.fontFamily === "OPENDYSLEXIC")
+		classList.push(CLASS_NAME_FONT_FAMILY_OPENDYSLEXIC);
+	if (settings.reduceMotion) classList.push(CLASS_NAME_REDUCE_MOTION);
+	if (settings.highContrast) classList.push(CLASS_NAME_HIGH_CONTRAST);
+	if (settings.pointerSize === "LARGE")
+		classList.push(CLASS_NAME_POINTER_SIZE_LARGE);
+	if (settings.lineSpacing === "LARGE")
+		classList.push(CLASS_NAME_LINE_SPACING_LARGE);
+	if (settings.wordSpacing === "LARGE")
+		classList.push(CLASS_NAME_WORD_SPACING_LARGE);
+	return classList;
 };
 
+export const accessibilityStyles = (settings: AccessibilitySettings) =>
+	({
+		"--a11y-font-size": `${settings.fontSize * 100}%`,
+	}) as CSSProperties;
+
 export function applyAccessibilitySettings(settings: AccessibilitySettings) {
-	const body = document.documentElement;
+	const body = document.body;
 
 	// Dyslexic font
-	body.classList.toggle("font-dyslexic", settings.dyslexicFont);
+	body.classList.toggle(
+		"font-dyslexic",
+		settings.fontFamily === "OPENDYSLEXIC",
+	);
 
 	// Font size via CSS variable
-	body.style.setProperty("--a11y-font-size", `${settings.fontSize}%`);
+	body.style.setProperty("--a11y-font-size", `${settings.fontSize * 100}%`);
 
 	// Reduce motion
 	body.classList.toggle("reduce-motion", settings.reduceMotion);
@@ -34,11 +47,11 @@ export function applyAccessibilitySettings(settings: AccessibilitySettings) {
 	body.classList.toggle("high-contrast", settings.highContrast);
 
 	// Cursor size
-	body.classList.toggle("cursor-large", settings.cursorSize);
+	body.classList.toggle("cursor-large", settings.pointerSize === "LARGE");
 
 	// Line spacing
-	body.classList.toggle("line-spacing", settings.lineSpacing);
+	body.classList.toggle("line-spacing", settings.lineSpacing === "LARGE");
 
 	// Word spacing
-	body.classList.toggle("word-spacing", settings.wordSpacing);
+	body.classList.toggle("word-spacing", settings.wordSpacing === "LARGE");
 }

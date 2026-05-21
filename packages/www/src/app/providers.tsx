@@ -7,7 +7,7 @@ import {
 	QueryClientProvider,
 } from "@tanstack/react-query";
 import type { PropsWithChildren } from "react";
-import { AccessibilityProvider } from "@/components/accessibility-provider";
+import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
 function makeQueryClient() {
@@ -47,9 +47,10 @@ export default function Providers({ children }: PropsWithChildren) {
 
 	return (
 		<QueryClientProvider client={queryClient}>
-			<AccessibilityProvider>
-				<TooltipProvider>{children}</TooltipProvider>
-			</AccessibilityProvider>
+			<TooltipProvider>
+				{children}
+				<Toaster />
+			</TooltipProvider>
 		</QueryClientProvider>
 	);
 }

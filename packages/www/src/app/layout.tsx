@@ -44,6 +44,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
 	return (
 		<html lang="en">
 			<body
+				suppressHydrationWarning
 				className={`${geistSans.variable} ${geistMono.variable} ${opendyslexic.variable} antialiased`}
 			>
 				{currentUser?.uid !== undefined ? (

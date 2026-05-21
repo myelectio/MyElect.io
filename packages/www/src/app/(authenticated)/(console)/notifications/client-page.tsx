@@ -16,7 +16,6 @@ import {
 	type CardProps,
 	CardTitle,
 } from "@/components/ui/card";
-import { Toaster } from "@/components/ui/sonner";
 
 type NotificationCardProps = CardProps & {
 	notification: Notification;
@@ -168,13 +167,10 @@ export default ({
 	);
 
 	return (
-		<>
-			<NotificationList
-				notifications={optimisticNotifications}
-				onNotificationsDelete={handleNotificationsDelete}
-				onNotificationDelete={handleNotificationDelete}
-			/>
-			<Toaster />
-		</>
+		<NotificationList
+			notifications={optimisticNotifications}
+			onNotificationsDelete={handleNotificationsDelete}
+			onNotificationDelete={handleNotificationDelete}
+		/>
 	);
 };
