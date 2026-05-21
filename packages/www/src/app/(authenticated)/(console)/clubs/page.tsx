@@ -96,7 +96,7 @@ export default async function ClubManagementPage({
 									Role escalation requests
 								</CardTitle>
 								<CardDescription>
-									Review and approve pending role escalation requests.
+									Review pending role escalation requests.
 								</CardDescription>
 							</CardHeader>
 							<CardContent className="items-end">

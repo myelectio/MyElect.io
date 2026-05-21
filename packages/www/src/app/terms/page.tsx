@@ -8,7 +8,7 @@ import {
 	CardTitle,
 } from "@/components/ui/card";
 import { APP_NAME } from "@/lib/config";
-import { LandingFooter } from "../about/landing-footer";
+import LandingFooter from "../about/landing-footer";
 
 export const metadata = {
 	title: `Terms of Service — ${APP_NAME}`,

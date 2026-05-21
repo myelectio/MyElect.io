@@ -4,6 +4,7 @@ import {
 	IconCalendar,
 	IconCancel,
 	IconDeviceFloppy,
+	IconUsersGroup,
 } from "@tabler/icons-react";
 import { useForm } from "@tanstack/react-form";
 import { format } from "date-fns";
@@ -70,7 +71,7 @@ export function EditElectionClientPage({
 		<div className="mx-auto flex w-full max-w-2xl flex-col gap-y-6">
 			<div>
 				<h2 className="text-3xl font-semibold tracking-tight mb-2">
-					Edit Election
+					Edit election
 				</h2>
 				<p className="text-sm text-muted-foreground">
 					Update the election details and schedule.
@@ -190,6 +191,7 @@ export function EditElectionClientPage({
 							nativeButton={false}
 							render={<Link href={`/elections/${electionId}/positions`} />}
 						>
+							<IconUsersGroup />
 							Manage positions
 						</Button>
 					</CardFooter>

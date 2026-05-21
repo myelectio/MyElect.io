@@ -1,6 +1,11 @@
 "use client";
 
-import { IconPencil, IconPlus, IconTrash } from "@tabler/icons-react";
+import {
+	IconCheck,
+	IconPencil,
+	IconPlus,
+	IconTrash,
+} from "@tabler/icons-react";
 import { format } from "date-fns";
 import Link from "next/link";
 import { useTransition } from "react";
@@ -74,20 +79,33 @@ export function PositionsListClientPage({
 
 	return (
 		<div className="mx-auto flex w-full max-w-4xl flex-col gap-y-8">
-			<section className="flex flex-col gap-y-3">
+			<div>
+				<h2 className="text-3xl font-semibold tracking-tight mb-1">
+					{election.title}
+				</h2>
+				<p className="text-sm text-muted-foreground">
+					Manage the positions and candidates being voted on in this election.
+				</p>
+			</div>
+			<section className="flex flex-col gap-y-4">
 				<div>
-					<h2 className="text-3xl font-semibold tracking-tight mb-1">
-						{election.title}
-					</h2>
+					<h3 className="text-xl font-semibold tracking-tight">Overview</h3>
 					<p className="text-sm text-muted-foreground">
-						Manage the positions and candidates being voted on in this election.
+						General information about this election.
 					</p>
 				</div>
 
 				<Card>
 					<CardHeader>
-						<CardTitle>Overview</CardTitle>
-						<CardDescription>{election.clubName}</CardDescription>
+						<CardDescription>
+							{election.description ? (
+								<p className="text-sm">{election.description}</p>
+							) : (
+								<p className="text-sm text-muted-foreground italic">
+									No description.
+								</p>
+							)}
+						</CardDescription>
 						<CardAction>
 							<Badge variant={statusVariant[election.status]}>
 								{election.status}
@@ -95,13 +113,6 @@ export function PositionsListClientPage({
 						</CardAction>
 					</CardHeader>
 					<CardContent className="flex flex-col gap-y-5">
-						{election.description ? (
-							<p className="text-sm">{election.description}</p>
-						) : (
-							<p className="text-sm text-muted-foreground italic">
-								No description.
-							</p>
-						)}
 						<Separator />
 						<div className="grid grid-cols-2 gap-x-4 gap-y-5 text-sm md:grid-cols-4">
 							<div>
@@ -174,7 +185,7 @@ export function PositionsListClientPage({
 								}
 							>
 								<IconPlus />
-								Add Position
+								Add position
 							</Button>
 						</CardContent>
 					</Card>
@@ -231,7 +242,7 @@ export function PositionsListClientPage({
 							render={<Link href={`/elections/${electionId}/positions/new`} />}
 						>
 							<IconPlus />
-							Add Position
+							Add position
 						</Button>
 					</div>
 				)}
@@ -245,6 +256,7 @@ export function PositionsListClientPage({
 					nativeButton={false}
 					render={<Link href={`/elections/${electionId}`} />}
 				>
+					<IconCheck />
 					Done
 				</Button>
 			</div>
