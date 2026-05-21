@@ -67,14 +67,19 @@ export default async function VotingInformation({
 					>
 						<IconShieldCheck /> Verify ballot
 					</Button>
-					{electionActive && (
-						<Button
-							nativeButton={false}
-							render={<Link href={`/elections/${electionId}/cast`} />}
-						>
-							<IconFileCheck /> Cast your vote
-						</Button>
-					)}
+					{electionActive &&
+						(election.canCastVote ? (
+							<Button
+								nativeButton={false}
+								render={<Link href={`/elections/${electionId}/cast`} />}
+							>
+								<IconFileCheck /> Cast your vote
+							</Button>
+						) : (
+							<Button disabled>
+								<IconFileCheck /> You have voted
+							</Button>
+						))}
 				</div>
 			</div>
 			<ElectionCard election={election}></ElectionCard>

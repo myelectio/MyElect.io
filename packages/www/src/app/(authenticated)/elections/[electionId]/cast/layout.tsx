@@ -5,6 +5,8 @@ import { getClub, getElection } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
 import { AnswerProvider } from "./form";
 
+const UserHasVoted = () => <h1>You have voted in this election</h1>;
+
 export default async ({
 	params,
 	children,
@@ -15,6 +17,7 @@ export default async ({
 	if (!election) notFound();
 	if (election.status === "ENDED") redirect(`/elections/${electionId}/closed`);
 	if (election.status === "PENDING") redirect(`/elections/${electionId}`);
+	if (!election.canCastVote) return <UserHasVoted />;
 	const club = await getClub(api, `${election.clubId}`);
 	if (!club) notFound();
 
