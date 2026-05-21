@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import {
 	deletePosition,
 	getCandidates,
-	getClub,
 	getElection,
 	getPositions,
 } from "@/lib/api/endpoints";
@@ -33,27 +32,23 @@ export default async function PositionsListPage({
 		winnersCount: number;
 	}[];
 
-	const [club, candidatesPerPosition] = await Promise.all([
-		getClub(api, `${election.clubId}`),
-		Promise.all(
-			typedPositions.map(async (p) => {
-				const resp = await getCandidates(api, electionId, `${p.id}`);
-				const list = Array.isArray(resp)
-					? resp
-					: ((resp as { data?: unknown[] }).data ?? []);
-				return list as {
-					user: {
-						id: number;
-						firstName: string;
-						lastName: string;
-						email: string;
-					};
-					manifesto: string;
-				}[];
-			}),
-		),
-	]);
-	if (!club) notFound();
+	const candidatesPerPosition = await Promise.all(
+		typedPositions.map(async (p) => {
+			const resp = await getCandidates(api, electionId, `${p.id}`);
+			const list = Array.isArray(resp)
+				? resp
+				: ((resp as { data?: unknown[] }).data ?? []);
+			return list as {
+				user: {
+					id: number;
+					firstName: string;
+					lastName: string;
+					email: string;
+				};
+				manifesto: string;
+			}[];
+		}),
+	);
 
 	const positionsWithCandidates = typedPositions.map((p, i) => ({
 		...p,
@@ -79,14 +74,7 @@ export default async function PositionsListPage({
 	return (
 		<PositionsListClientPage
 			electionId={electionId}
-			election={{
-				title: election.title,
-				description: election.description,
-				status: election.status,
-				startedAt: election.startedAt ?? null,
-				endedAt: election.endedAt ?? null,
-				clubName: club.name,
-			}}
+			election={election}
 			positions={positionsWithCandidates}
 			totalCandidates={totalCandidates}
 			onDelete={handleDelete}

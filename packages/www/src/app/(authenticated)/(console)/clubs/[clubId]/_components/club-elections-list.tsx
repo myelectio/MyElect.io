@@ -15,7 +15,7 @@ const filters: { value: Filter; label: string }[] = [
 ];
 
 type Props = {
-	elections: Election[];
+	elections: Omit<Election, "canCastVote">[];
 };
 
 export function ClubElectionsList({ elections }: Props) {

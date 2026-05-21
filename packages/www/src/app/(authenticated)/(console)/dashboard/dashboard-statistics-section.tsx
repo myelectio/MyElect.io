@@ -17,7 +17,7 @@ export default function StatisticsSection({
 	elections,
 }: {
 	clubs: Club[];
-	elections: Election[];
+	elections: Omit<Election, "canCastVote">[];
 }) {
 	const stats = [
 		{

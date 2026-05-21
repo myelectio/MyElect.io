@@ -1,5 +1,6 @@
 "use client";
 
+import type { Election, ElectionStatus } from "@myelect.io/client";
 import {
 	IconCheck,
 	IconPencil,
@@ -36,29 +37,21 @@ type Position = {
 	candidates: CandidateSummary[];
 };
 
-type ElectionOverview = {
-	title: string;
-	description: string;
-	status: "ACTIVE" | "PENDING" | "ENDED";
-	startedAt: string | null;
-	endedAt: string | null;
-	clubName: string;
-};
-
 type Props = {
 	electionId: string;
-	election: ElectionOverview;
+	election: Omit<Election, "canCastVote">;
 	positions: Position[];
 	totalCandidates: number;
 	onDelete: (positionId: string) => void;
 };
 
 const statusVariant: Record<
-	ElectionOverview["status"],
+	ElectionStatus,
 	"default" | "secondary" | "outline"
 > = {
-	ACTIVE: "default",
+	DRAFT: "secondary",
 	PENDING: "secondary",
+	ACTIVE: "default",
 	ENDED: "outline",
 };
 
@@ -119,13 +112,17 @@ export function PositionsListClientPage({
 							<div>
 								<p className="text-xs text-muted-foreground mb-1">Start</p>
 								<p className="font-medium">
-									{formatDateTime(election.startedAt)}
+									{election.startedAt
+										? formatDateTime(election.startedAt)
+										: "Unset"}
 								</p>
 							</div>
 							<div>
 								<p className="text-xs text-muted-foreground mb-1">End</p>
 								<p className="font-medium">
-									{formatDateTime(election.endedAt)}
+									{election.endedAt
+										? formatDateTime(election.endedAt)
+										: "Unset"}
 								</p>
 							</div>
 							<div>

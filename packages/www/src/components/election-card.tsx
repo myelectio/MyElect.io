@@ -18,7 +18,10 @@ import {
 } from "./ui/card";
 
 type ElectionCardProps = {
-	election: Election;
+	election: Pick<
+		Election,
+		"clubId" | "title" | "status" | "startedAt" | "endedAt"
+	>;
 	href?: string;
 };
 
