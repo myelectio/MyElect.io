@@ -39,7 +39,7 @@ type Props = {
 	isClubAdmin: boolean;
 
 	initialClub: Club;
-	initialClubElections: Election[];
+	initialClubElections: Omit<Election, "canCastVote">[];
 	initialClubMemberships: ClubMembership[];
 	onClubStatusChange: (status: Club["status"]) => Promise<void>;
 	onClubAdminPromote: (userId: User["id"]) => Promise<void>;
@@ -72,13 +72,14 @@ type ClubDetailProps = {
 	isClubAdmin: boolean;
 
 	club: Club;
-	clubElections: Election[];
+	clubElections: Omit<Election, "canCastVote">[];
 	clubMemberships: ClubMembership[];
 	onClubStatusChange: (status: Club["status"]) => void;
 	onClubAdminPromote: (userId: User["id"]) => void;
 	onClubAdminDemote: (userId: User["id"]) => void;
 	onClubMemberRemove: (userId: User["id"]) => void;
 };
+
 const ClubDetail = ({
 	isSuperAdmin,
 	isClubAdmin,

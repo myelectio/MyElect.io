@@ -11,7 +11,11 @@ import {
 	CarouselPrevious,
 } from "@/components/ui/carousel";
 
-export function ElectionsSection({ elections }: { elections: Election[] }) {
+export function ElectionsSection({
+	elections,
+}: {
+	elections: Omit<Election, "canCastVote">[];
+}) {
 	const activeElections = elections.filter(
 		(election) => election.status === "ACTIVE",
 	);
@@ -40,7 +44,11 @@ export function ElectionsSection({ elections }: { elections: Election[] }) {
 		</div>
 	);
 }
-function ElectionCardCarousel({ elections }: { elections: Election[] }) {
+function ElectionCardCarousel({
+	elections,
+}: {
+	elections: Omit<Election, "canCastVote">[];
+}) {
 	return (
 		<Carousel
 			opts={{
