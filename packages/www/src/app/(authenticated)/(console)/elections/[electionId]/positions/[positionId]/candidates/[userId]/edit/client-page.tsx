@@ -79,7 +79,9 @@ export function EditCandidateClientPage({
 							>
 								{(field) => (
 									<Field
-										data-invalid={field.state.meta.errors.length > 0 || undefined}
+										data-invalid={
+											field.state.meta.errors.length > 0 || undefined
+										}
 									>
 										<FieldLabel htmlFor={field.name}>Manifesto</FieldLabel>
 										<Textarea

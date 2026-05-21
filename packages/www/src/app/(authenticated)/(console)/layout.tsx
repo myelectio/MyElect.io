@@ -9,9 +9,9 @@ export default async function ConsoleLayout({ children }: LayoutProps<"/">) {
 	const api = await getServerApi();
 	const [profile, adminClubs] = await Promise.all([
 		getProfile(api),
-		getClubsAsAdmin(api)
-	])
-	const isSuperAdmin = profile.isSuperAdmin
+		getClubsAsAdmin(api),
+	]);
+	const isSuperAdmin = profile.isSuperAdmin;
 	const isClubAdmin = !!adminClubs.length;
 
 	return (
