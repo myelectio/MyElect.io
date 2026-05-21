@@ -4,31 +4,33 @@ import type getApi from "./internal";
 export type API = ReturnType<typeof getApi>;
 
 export const getClubs = async (api: API) => {
-	if (process.env.NODE_ENV === "development") console.debug("API: getClubs");
 	const response = await api.clubs.$get({ query: {} });
+	if (process.env.NODE_ENV === "development")
+		console.debug("API: getClubs", response.status);
 	const json = await response.json();
 	return json.data;
 };
 
 export const getClubsAsAdmin = async (api: API) => {
-	if (process.env.NODE_ENV === "development")
-		console.debug("API: getClubsAsAdmin");
 	const response = await api.clubs.$get({ query: { as: "ADMIN" } });
+	if (process.env.NODE_ENV === "development")
+		console.debug("API: getClubsAsAdmin", response.status);
 	const json = await response.json();
 	return json.data;
 };
 
 export const getClubsAsMember = async (api: API) => {
-	if (process.env.NODE_ENV === "development")
-		console.debug("API: getClubsAsMember");
 	const response = await api.clubs.$get({ query: { as: "MEMBER" } });
+	if (process.env.NODE_ENV === "development")
+		console.debug("API: getClubsAsMember", response.status);
 	const json = await response.json();
 	return json.data;
 };
 
 export const getClub = async (api: API, clubId: string) => {
-	if (process.env.NODE_ENV === "development") console.debug("API: getClub");
 	const response = await api.clubs[":clubId"].$get({ param: { clubId } });
+	if (process.env.NODE_ENV === "development")
+		console.debug("API: getClub", response.status);
 	if (response.status === 404) return null;
 	const json = await response.json();
 	return json.data;
@@ -39,22 +41,23 @@ export const updateClub = async (
 	clubId: string,
 	clubUpdate: Parameters<API["clubs"][":clubId"]["$patch"]>[0]["json"],
 ) => {
-	if (process.env.NODE_ENV === "development") console.debug("API: updateClub");
 	const response = await api.clubs[":clubId"].$patch({
 		param: { clubId },
 		json: clubUpdate,
 	});
+	if (process.env.NODE_ENV === "development")
+		console.debug("API: updateClub", response.status);
 	const json = await response.json();
 	if (!json.success) throw new Error(json.error.message, { cause: response });
 	return json.data;
 };
 
 export const getClubMemberships = async (api: API, clubId: string) => {
-	if (process.env.NODE_ENV === "development")
-		console.debug("API: getClubMemberships");
 	const response = await api.clubs[":clubId"].members.$get({
 		param: { clubId },
 	});
+	if (process.env.NODE_ENV === "development")
+		console.debug("API: getClubMemberships", response.status);
 	const json = await response.json();
 	return json.data;
 };
@@ -78,11 +81,11 @@ export const getClubMembership = async (
 	clubId: string,
 	userId: string,
 ) => {
-	if (process.env.NODE_ENV === "development")
-		console.debug("API: getClubMembership");
 	const response = await api.clubs[":clubId"].members[":userId"].$get({
 		param: { clubId, userId },
 	});
+	if (process.env.NODE_ENV === "development")
+		console.debug("API: getClubMembership", response.status);
 	if (response.status === 404) return null;
 	const json = await response.json();
 	return json.data;
@@ -95,12 +98,12 @@ export const addClubMembership = async (
 		API["clubs"][":clubId"]["members"]["$post"]
 	>[0]["json"],
 ) => {
-	if (process.env.NODE_ENV === "development")
-		console.debug("API: addClubMembership");
 	const response = await api.clubs[":clubId"].members.$post({
 		param: { clubId },
 		json: clubMembershipInit,
 	});
+	if (process.env.NODE_ENV === "development")
+		console.debug("API: addClubMembership", response.status);
 	const json = await response.json();
 	if (!json.success) throw new Error(json.error.message, { cause: response });
 	return json.data;
@@ -111,12 +114,12 @@ export const promoteClubAdmin = async (
 	clubId: string,
 	userId: string,
 ) => {
-	if (process.env.NODE_ENV === "development")
-		console.debug("API: promoteClubAdmin");
 	const response = await api.clubs[":clubId"].members[":userId"].$patch({
 		param: { clubId, userId },
 		json: { role: "ADMIN" },
 	});
+	if (process.env.NODE_ENV === "development")
+		console.debug("API: promoteClubAdmin", response.status);
 	const json = await response.json();
 	if (!json.success) throw new Error(json.error.message, { cause: response });
 	return json.data;
@@ -127,12 +130,12 @@ export const demoteClubAdmin = async (
 	clubId: string,
 	userId: string,
 ) => {
-	if (process.env.NODE_ENV === "development")
-		console.debug("API: demoteClubAdmin");
 	const response = await api.clubs[":clubId"].members[":userId"].$patch({
 		param: { clubId, userId },
 		json: { role: "MEMBER" },
 	});
+	if (process.env.NODE_ENV === "development")
+		console.debug("API: demoteClubAdmin", response.status);
 	const json = await response.json();
 	if (!json.success) throw new Error(json.error.message, { cause: response });
 	return json.data;
@@ -144,12 +147,12 @@ export const updateClubMembership = async (
 	userId: string,
 	role: "MEMBER" | "ADMIN",
 ) => {
-	if (process.env.NODE_ENV === "development")
-		console.debug("API: updateClubMembership");
 	const response = await api.clubs[":clubId"].members[":userId"].$patch({
 		param: { clubId, userId },
 		json: { role },
 	});
+	if (process.env.NODE_ENV === "development")
+		console.debug("API: updateClubMembership", response.status);
 	const json = await response.json();
 	if (!json.success) throw new Error(json.error.message, { cause: response });
 	return json.data;
@@ -160,28 +163,28 @@ export const deleteClubMembership = async (
 	clubId: string,
 	userId: string,
 ) => {
-	if (process.env.NODE_ENV === "development")
-		console.debug("API: deleteClubMembership");
 	const response = await api.clubs[":clubId"].members[":userId"].$delete({
 		param: { clubId, userId },
 	});
+	if (process.env.NODE_ENV === "development")
+		console.debug("API: deleteClubMembership", response.status);
 	const json = await response.json();
 	if (!json.success) throw new Error(json.error.message, { cause: response });
 	return json.data;
 };
 
 export const getClubElections = async (api: API, clubId: string) => {
-	if (process.env.NODE_ENV === "development")
-		console.debug("API: getClubElections");
 	const response = await api.elections.$get({ query: { clubId } });
+	if (process.env.NODE_ENV === "development")
+		console.debug("API: getClubElections", response.status);
 	const json = await response.json();
 	return json.data;
 };
 
 export const getElections = async (api: API) => {
-	if (process.env.NODE_ENV === "development")
-		console.debug("API: getElections");
 	const response = await api.elections.$get({ query: {} });
+	if (process.env.NODE_ENV === "development")
+		console.debug("API: getElections", response.status);
 	const json = await response.json();
 	return json.data;
 };
@@ -190,9 +193,9 @@ export const createElection = async (
 	api: API,
 	electionInit: Parameters<API["elections"]["$post"]>[0]["json"],
 ) => {
-	if (process.env.NODE_ENV === "development")
-		console.debug("API: createElection");
 	const response = await api.elections.$post({ json: electionInit });
+	if (process.env.NODE_ENV === "development")
+		console.debug("API: createElection", response.status);
 	const json = await response.json();
 	if (!json.success) throw new Error(json.error.message, { cause: response });
 	return json.data;
@@ -203,22 +206,23 @@ export const updateElection = async (
 	electionId: string,
 	data: Parameters<API["elections"][":electionId"]["$patch"]>[0]["json"],
 ) => {
-	if (process.env.NODE_ENV === "development")
-		console.debug("API: updateElection");
 	const response = await api.elections[":electionId"].$patch({
 		param: { electionId },
 		json: data,
 	});
+	if (process.env.NODE_ENV === "development")
+		console.debug("API: updateElection", response.status);
 	const json = await response.json();
 	if (!json.success) throw new Error(json.error.message, { cause: response });
 	return json.data;
 };
 
 export const getElection = async (api: API, electionId: string) => {
-	if (process.env.NODE_ENV === "development") console.debug("API: getElection");
 	const response = await api.elections[":electionId"].$get({
 		param: { electionId },
 	});
+	if (process.env.NODE_ENV === "development")
+		console.debug("API: getElection", response.status);
 	if (response.status === 404) return null;
 	const json = await response.json();
 	return json.data;
@@ -242,11 +246,11 @@ export const isClubAdminOf = async (api: API, clubId: string) => {
 };
 
 export const getEscalationRequests = async (api: API) => {
-	if (process.env.NODE_ENV === "development")
-		console.debug("API: getEscalationRequests");
 	const response = await api["escalation-requests"].$get({
 		query: { status: "PENDING" },
 	});
+	if (process.env.NODE_ENV === "development")
+		console.debug("API: getEscalationRequests", response.status);
 	const json = await response.json();
 	return json.data;
 };
@@ -258,12 +262,12 @@ export const createEscalationRequest = async (
 		API["clubs"][":clubId"]["escalations"]["$post"]
 	>[0]["json"],
 ) => {
-	if (process.env.NODE_ENV === "development")
-		console.debug("API: createEscalationRequest");
 	const response = await api.clubs[":clubId"].escalations.$post({
 		param: { clubId },
 		json: escalationRequestInit,
 	});
+	if (process.env.NODE_ENV === "development")
+		console.debug("API: createEscalationRequest", response.status);
 	const json = await response.json();
 	if (!json.success) throw new Error(json.error.message, { cause: response });
 	return json.data;
@@ -276,14 +280,14 @@ export const updateEscalationRequest = async (
 		API["escalation-requests"][":escalationRequestId"]["$patch"]
 	>[0]["json"],
 ) => {
-	if (process.env.NODE_ENV === "development")
-		console.debug("API: updateEscalationRequest");
 	const response = await api["escalation-requests"][
 		":escalationRequestId"
 	].$patch({
 		param: { escalationRequestId },
 		json: escalationRequestUpdate,
 	});
+	if (process.env.NODE_ENV === "development")
+		console.debug("API: updateEscalationRequest", response.status);
 	const json = await response.json();
 	if (!json.success) throw new Error(json.error.message, { cause: response });
 	return json.data;
@@ -293,24 +297,24 @@ export const deleteEscalationRequest = async (
 	api: API,
 	escalationRequestId: string,
 ) => {
-	if (process.env.NODE_ENV === "development")
-		console.debug("API: deleteEscalationRequest");
 	const response = await api["escalation-requests"][
 		":escalationRequestId"
 	].$delete({
 		param: { escalationRequestId },
 	});
+	if (process.env.NODE_ENV === "development")
+		console.debug("API: deleteEscalationRequest", response.status);
 	const json = await response.json();
 	if (!json.success) throw new Error(json.error.message, { cause: response });
 	return json.data;
 };
 
 export const getPositions = async (api: API, electionId: string) => {
-	if (process.env.NODE_ENV === "development")
-		console.debug("API: getPositions");
 	const response = await api.elections[":electionId"].positions.$get({
 		param: { electionId },
 	});
+	if (process.env.NODE_ENV === "development")
+		console.debug("API: getPositions", response.status);
 	if (response.status === 404) notFound();
 	const json = await response.json();
 	return json.data;
@@ -323,12 +327,12 @@ export const createPosition = async (
 		API["elections"][":electionId"]["positions"]["$post"]
 	>[0]["json"],
 ) => {
-	if (process.env.NODE_ENV === "development")
-		console.debug("API: createPosition");
 	const response = await api.elections[":electionId"].positions.$post({
 		param: { electionId },
 		json: positionInit,
 	});
+	if (process.env.NODE_ENV === "development")
+		console.debug("API: createPosition", response.status);
 	const json = await response.json();
 	if (!json.success) throw new Error(json.error.message, { cause: response });
 	return json.data;
@@ -342,11 +346,11 @@ export const updatePosition = async (
 		API["elections"][":electionId"]["positions"][":positionId"]["$patch"]
 	>[0]["json"],
 ) => {
-	if (process.env.NODE_ENV === "development")
-		console.debug("API: updatePosition");
 	const response = await api.elections[":electionId"].positions[
 		":positionId"
 	].$patch({ param: { electionId, positionId }, json: positionUpdate });
+	if (process.env.NODE_ENV === "development")
+		console.debug("API: updatePosition", response.status);
 	const json = await response.json();
 	if (!json.success) throw new Error(json.error.message, { cause: response });
 	return json.data;
@@ -357,11 +361,11 @@ export const deletePosition = async (
 	electionId: string,
 	positionId: string,
 ) => {
-	if (process.env.NODE_ENV === "development")
-		console.debug("API: deletePosition");
 	const response = await api.elections[":electionId"].positions[
 		":positionId"
 	].$delete({ param: { electionId, positionId } });
+	if (process.env.NODE_ENV === "development")
+		console.debug("API: deletePosition", response.status);
 	const json = await response.json();
 	if (!json.success) throw new Error(json.error.message, { cause: response });
 	return json.data;
@@ -372,11 +376,11 @@ export const getCandidates = async (
 	electionId: string,
 	positionId: string,
 ) => {
-	if (process.env.NODE_ENV === "development")
-		console.debug("API: getCandidates");
 	const response = await api.elections[":electionId"].positions[
 		":positionId"
 	].candidates.$get({ param: { electionId, positionId } });
+	if (process.env.NODE_ENV === "development")
+		console.debug("API: getCandidates", response.status);
 	if (response.status === 404) notFound();
 	const json = await response.json();
 	return json.data;
@@ -390,14 +394,14 @@ export const createCandidate = async (
 		API["elections"][":electionId"]["positions"][":positionId"]["candidates"]["$post"]
 	>[0]["json"],
 ) => {
-	if (process.env.NODE_ENV === "development")
-		console.debug("API: createCandidate");
 	const response = await api.elections[":electionId"].positions[
 		":positionId"
 	].candidates.$post({
 		param: { electionId, positionId },
 		json: candidateInit,
 	});
+	if (process.env.NODE_ENV === "development")
+		console.debug("API: createCandidate", response.status);
 	const json = await response.json();
 	if (!json.success) throw new Error(json.error.message, { cause: response });
 	return json.data;
@@ -412,14 +416,14 @@ export const updateCandidate = async (
 		API["elections"][":electionId"]["positions"][":positionId"]["candidates"][":userId"]["$patch"]
 	>[0]["json"],
 ) => {
-	if (process.env.NODE_ENV === "development")
-		console.debug("API: updateCandidate");
 	const response = await api.elections[":electionId"].positions[
 		":positionId"
 	].candidates[":userId"].$patch({
 		param: { electionId, positionId, userId },
 		json: candidateUpdate,
 	});
+	if (process.env.NODE_ENV === "development")
+		console.debug("API: updateCandidate", response.status);
 	const json = await response.json();
 	if (!json.success) throw new Error(json.error.message, { cause: response });
 	return json.data;
@@ -431,29 +435,31 @@ export const deleteCandidate = async (
 	positionId: string,
 	userId: string,
 ) => {
-	if (process.env.NODE_ENV === "development")
-		console.debug("API: deleteCandidate");
 	const response = await api.elections[":electionId"].positions[
 		":positionId"
 	].candidates[":userId"].$delete({
 		param: { electionId, positionId, userId },
 	});
+	if (process.env.NODE_ENV === "development")
+		console.debug("API: deleteCandidate", response.status);
 	const json = await response.json();
 	if (!json.success) throw new Error(json.error.message, { cause: response });
 	return json.data;
 };
 
 export const getUsers = async (api: API) => {
-	if (process.env.NODE_ENV === "development") console.debug("API: getUsers");
 	const response = await api.users.$get();
+	if (process.env.NODE_ENV === "development")
+		console.debug("API: getUsers", response.status);
 	const json = await response.json();
 	if (!json.success) throw new Error(json.error.message, { cause: response });
 	return json.data;
 };
 
 export const getUser = async (api: API, userId: string) => {
-	if (process.env.NODE_ENV === "development") console.debug("API: getUser");
 	const response = await api.users[":userId"].$get({ param: { userId } });
+	if (process.env.NODE_ENV === "development")
+		console.debug("API: getUser", response.status);
 	if (response.status === 404) return null;
 	const json = await response.json();
 	if (!json.success) throw new Error(json.error.message, { cause: response });
@@ -461,37 +467,37 @@ export const getUser = async (api: API, userId: string) => {
 };
 
 export const getNotifications = async (api: API) => {
-	if (process.env.NODE_ENV === "development")
-		console.debug("API: getNotifications");
 	const response = await api.notifications.$get({ query: {} });
+	if (process.env.NODE_ENV === "development")
+		console.debug("API: getNotifications", response.status);
 	const json = await response.json();
 	return json.data;
 };
 export const deleteNotification = async (api: API, notificationId: string) => {
-	if (process.env.NODE_ENV === "development")
-		console.debug("API: deleteNotification");
 	const response = await api.notifications[":notificationId"].$delete({
 		param: { notificationId },
 	});
+	if (process.env.NODE_ENV === "development")
+		console.debug("API: deleteNotification", response.status);
 	const json = await response.json();
 	if (!json.success) throw new Error(json.error.message, { cause: response });
 	return json.data;
 };
 
 export const clearNotifications = async (api: API) => {
-	if (process.env.NODE_ENV === "development")
-		console.debug("API: clearNotifications");
 	const response = await api.notifications.$delete();
+	if (process.env.NODE_ENV === "development")
+		console.debug("API: clearNotifications", response.status);
 	const json = await response.json();
 	return json.data;
 };
 
 export const requestVotingToken = async (api: API, electionId: string) => {
-	if (process.env.NODE_ENV === "development")
-		console.debug("API: requestVotingToken");
 	const response = await api.elections[":electionId"].request.$post({
 		param: { electionId },
 	});
+	if (process.env.NODE_ENV === "development")
+		console.debug("API: requestVotingToken", response.status);
 	if (response.status === 200) {
 		const json = await response.json();
 		return json.data.token;
@@ -501,7 +507,7 @@ export const requestVotingToken = async (api: API, electionId: string) => {
 		.catch(() => ({ message: "Failed to request voting token." }));
 };
 
-export const castBallot = (
+export const castBallot = async (
 	api: API,
 	electionId: string,
 	token: string,
@@ -511,11 +517,13 @@ export const castBallot = (
 		preference: number;
 	}[],
 ) => {
-	if (process.env.NODE_ENV === "development") console.debug("API: castBallot");
-	return api.elections[":electionId"].cast.$post({
+	const response = await api.elections[":electionId"].cast.$post({
 		param: { electionId },
 		json: { token, votes },
 	});
+	if (process.env.NODE_ENV === "development")
+		console.debug("API: castBallot", response.status);
+	return response;
 };
 
 export const verifyBallot = async (
@@ -523,12 +531,12 @@ export const verifyBallot = async (
 	electionId: string,
 	token: string,
 ) => {
-	if (process.env.NODE_ENV === "development")
-		console.debug("API: verifyBallot");
 	const response = await api.elections[":electionId"].verify.$get({
 		param: { electionId },
 		query: { token },
 	});
+	if (process.env.NODE_ENV === "development")
+		console.debug("API: verifyBallot", response.status);
 	const json = await response.json();
 	if (!json.success) throw new Error(json.error.message, { cause: response });
 	return json.data;
