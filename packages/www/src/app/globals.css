@@ -163,7 +163,7 @@
 }
 
 /* Font size scaling */
-html {
+:root {
 	font-size: var(--a11y-font-size, 100%);
 }
 

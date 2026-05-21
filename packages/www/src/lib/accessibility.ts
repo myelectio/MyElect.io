@@ -29,29 +29,39 @@ export const accessibilityStyles = (settings: AccessibilitySettings) =>
 	}) as CSSProperties;
 
 export function applyAccessibilitySettings(settings: AccessibilitySettings) {
-	const body = document.body;
-
 	// Dyslexic font
-	body.classList.toggle(
+	document.body.classList.toggle(
 		"font-dyslexic",
 		settings.fontFamily === "OPENDYSLEXIC",
 	);
 
 	// Font size via CSS variable
-	body.style.setProperty("--a11y-font-size", `${settings.fontSize * 100}%`);
+	document.documentElement.style.setProperty(
+		"--a11y-font-size",
+		`${settings.fontSize * 100}%`,
+	);
 
 	// Reduce motion
-	body.classList.toggle("reduce-motion", settings.reduceMotion);
+	document.body.classList.toggle("reduce-motion", settings.reduceMotion);
 
 	// High contrast
-	body.classList.toggle("high-contrast", settings.highContrast);
+	document.body.classList.toggle("high-contrast", settings.highContrast);
 
 	// Cursor size
-	body.classList.toggle("cursor-large", settings.pointerSize === "LARGE");
+	document.body.classList.toggle(
+		"cursor-large",
+		settings.pointerSize === "LARGE",
+	);
 
 	// Line spacing
-	body.classList.toggle("line-spacing", settings.lineSpacing === "LARGE");
+	document.body.classList.toggle(
+		"line-spacing",
+		settings.lineSpacing === "LARGE",
+	);
 
 	// Word spacing
-	body.classList.toggle("word-spacing", settings.wordSpacing === "LARGE");
+	document.body.classList.toggle(
+		"word-spacing",
+		settings.wordSpacing === "LARGE",
+	);
 }
