@@ -1,13 +1,11 @@
 "use client";
 
 import type { Club } from "@myelect.io/client";
-import { IconCalendar, IconCancel, IconCheck } from "@tabler/icons-react";
+import { IconCancel, IconCheck } from "@tabler/icons-react";
 import { useForm } from "@tanstack/react-form";
-import { format } from "date-fns";
 import Link from "next/link";
-import { type ComponentProps, useMemo, useState } from "react";
+import { useMemo } from "react";
 import { Button } from "@/components/ui/button";
-import { Calendar } from "@/components/ui/calendar";
 import {
 	Card,
 	CardContent,
@@ -21,15 +19,8 @@ import {
 	FieldError,
 	FieldGroup,
 	FieldLabel,
-	FieldLegend,
-	FieldSet,
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import {
-	Popover,
-	PopoverContent,
-	PopoverTrigger,
-} from "@/components/ui/popover";
 import {
 	Select,
 	SelectContent,
@@ -201,7 +192,7 @@ export default function NewElectionClientPage({
 							)}
 						</form.Field>
 
-						<form.Field name="startedAt">
+						{/* <form.Field name="startedAt">
 							{(field) => {
 								const today = new Date();
 								const yesterday = new Date(
@@ -266,7 +257,7 @@ export default function NewElectionClientPage({
 									}}
 								</form.Field>
 							)}
-						</form.Subscribe>
+						</form.Subscribe> */}
 					</FieldGroup>
 				</CardContent>
 				<CardFooter className="justify-end gap-2">
@@ -289,90 +280,90 @@ export default function NewElectionClientPage({
 	);
 }
 
-function DateTimeField({
-	label,
-	value,
-	onChange,
-	disabled,
-	errors,
-}: {
-	label: string;
-	value: string;
-	onChange: (next: string) => void;
-} & Pick<ComponentProps<typeof Calendar>, "disabled"> &
-	Pick<ComponentProps<typeof FieldError>, "errors">) {
-	const [open, setOpen] = useState(false);
-	const current = value ? new Date(value) : undefined;
-	const timeValue = current ? format(current, "HH:mm") : "";
-	const hasErrors = !!errors?.some((error) => error?.message);
+// function DateTimeField({
+// 	label,
+// 	value,
+// 	onChange,
+// 	disabled,
+// 	errors,
+// }: {
+// 	label: string;
+// 	value: string;
+// 	onChange: (next: string) => void;
+// } & Pick<ComponentProps<typeof Calendar>, "disabled"> &
+// 	Pick<ComponentProps<typeof FieldError>, "errors">) {
+// 	const [open, setOpen] = useState(false);
+// 	const current = value ? new Date(value) : undefined;
+// 	const timeValue = current ? format(current, "HH:mm") : "";
+// 	const hasErrors = !!errors?.some((error) => error?.message);
 
-	const setDate = (date: Date | undefined) => {
-		if (!date) {
-			onChange("");
-			return;
-		}
-		const base = current ?? new Date();
-		const next = new Date(date);
-		next.setHours(base.getHours(), base.getMinutes(), 0, 0);
-		onChange(next.toISOString());
-	};
+// 	const setDate = (date: Date | undefined) => {
+// 		if (!date) {
+// 			onChange("");
+// 			return;
+// 		}
+// 		const base = current ?? new Date();
+// 		const next = new Date(date);
+// 		next.setHours(base.getHours(), base.getMinutes(), 0, 0);
+// 		onChange(next.toISOString());
+// 	};
 
-	const setTime = (time: string) => {
-		const parts = time.split(":");
-		const h = parseInt(parts[0] ?? "", 10);
-		const m = parseInt(parts[1] ?? "", 10);
-		if (!Number.isFinite(h) || !Number.isFinite(m)) return;
-		const next = current ? new Date(current) : new Date();
-		next.setHours(h, m, 0, 0);
-		onChange(next.toISOString());
-	};
+// 	const setTime = (time: string) => {
+// 		const parts = time.split(":");
+// 		const h = parseInt(parts[0] ?? "", 10);
+// 		const m = parseInt(parts[1] ?? "", 10);
+// 		if (!Number.isFinite(h) || !Number.isFinite(m)) return;
+// 		const next = current ? new Date(current) : new Date();
+// 		next.setHours(h, m, 0, 0);
+// 		onChange(next.toISOString());
+// 	};
 
-	return (
-		<FieldSet>
-			<FieldLegend variant="label">{label}</FieldLegend>
-			<FieldGroup className="flex-row gap-2">
-				<Field data-invalid={hasErrors || undefined}>
-					<Popover open={open} onOpenChange={setOpen}>
-						<PopoverTrigger
-							render={
-								<Button
-									variant="outline"
-									type="button"
-									className="flex-1 justify-start font-normal"
-								/>
-							}
-						>
-							<IconCalendar />
-							{current ? format(current, "PPP") : `Pick a date`}
-						</PopoverTrigger>
-						<PopoverContent
-							className="w-auto overflow-hidden p-0"
-							align="start"
-						>
-							<Calendar
-								mode="single"
-								required
-								fixedWeeks
-								selected={current}
-								{...(disabled && { disabled })}
-								onSelect={(date) => {
-									setOpen(false);
-									setDate(date);
-								}}
-							/>
-						</PopoverContent>
-					</Popover>
-				</Field>
-				<Field className="w-32">
-					<Input
-						type="time"
-						step={60}
-						value={timeValue}
-						onChange={(e) => setTime(e.target.value)}
-					/>
-				</Field>
-			</FieldGroup>
-			<FieldError {...(errors && { errors })} />
-		</FieldSet>
-	);
-}
+// 	return (
+// 		<FieldSet>
+// 			<FieldLegend variant="label">{label}</FieldLegend>
+// 			<FieldGroup className="flex-row gap-2">
+// 				<Field data-invalid={hasErrors || undefined}>
+// 					<Popover open={open} onOpenChange={setOpen}>
+// 						<PopoverTrigger
+// 							render={
+// 								<Button
+// 									variant="outline"
+// 									type="button"
+// 									className="flex-1 justify-start font-normal"
+// 								/>
+// 							}
+// 						>
+// 							<IconCalendar />
+// 							{current ? format(current, "PPP") : `Pick a date`}
+// 						</PopoverTrigger>
+// 						<PopoverContent
+// 							className="w-auto overflow-hidden p-0"
+// 							align="start"
+// 						>
+// 							<Calendar
+// 								mode="single"
+// 								required
+// 								fixedWeeks
+// 								selected={current}
+// 								{...(disabled && { disabled })}
+// 								onSelect={(date) => {
+// 									setOpen(false);
+// 									setDate(date);
+// 								}}
+// 							/>
+// 						</PopoverContent>
+// 					</Popover>
+// 				</Field>
+// 				<Field className="w-32">
+// 					<Input
+// 						type="time"
+// 						step={60}
+// 						value={timeValue}
+// 						onChange={(e) => setTime(e.target.value)}
+// 					/>
+// 				</Field>
+// 			</FieldGroup>
+// 			<FieldError {...(errors && { errors })} />
+// 		</FieldSet>
+// 	);
+// }
