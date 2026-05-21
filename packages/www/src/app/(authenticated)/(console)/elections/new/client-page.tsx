@@ -239,6 +239,9 @@ export default function NewElectionClientPage({
 										const startedAt = startedAtString.length
 											? new Date(startedAtString)
 											: undefined;
+										const beforeStartedAt = startedAt
+											? new Date(startedAt.getTime() - 1000 * 60 * 60 * 24)
+											: undefined;
 
 										const today = new Date();
 										const yesterday = new Date(
@@ -252,7 +255,7 @@ export default function NewElectionClientPage({
 												disabled={[
 													{
 														from: new Date(0),
-														to: startedAt ?? yesterday,
+														to: beforeStartedAt ?? yesterday,
 													},
 												]}
 												errors={field.state.meta.errors.map((error) => ({
