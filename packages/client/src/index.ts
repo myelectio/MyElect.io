@@ -1,13 +1,8 @@
 import { hc, type InferResponseType } from "hono/client";
-import type * as _$hono_hono_base0 from "hono/hono-base";
-import type * as _$hono_types0 from "hono/types";
-import type * as _$zod from "zod";
 
-export type ElectionStatus = "ACTIVE" | "PENDING" | "ENDED";
-
-type AppType = _$hono_hono_base0.HonoBase<
+type AppType = import("hono/hono-base").HonoBase<
 	object,
-	| _$hono_types0.MergeSchemaPath<
+	| import("hono/types").MergeSchemaPath<
 			| ({
 					"/": {
 						$get: {
@@ -19,7 +14,7 @@ type AppType = _$hono_hono_base0.HonoBase<
 							output: {
 								success: true;
 								data: {
-									id: number & _$zod.$brand<"ClubId">;
+									id: number & import("zod").$brand<"ClubId">;
 									name: string;
 									shortName: string;
 									category: string;
@@ -43,7 +38,7 @@ type AppType = _$hono_hono_base0.HonoBase<
 									output: {
 										success: true;
 										data: {
-											id: number & _$zod.$brand<"ClubId">;
+											id: number & import("zod").$brand<"ClubId">;
 											name: string;
 											shortName: string;
 											category: string;
@@ -85,7 +80,7 @@ type AppType = _$hono_hono_base0.HonoBase<
 										data: {
 											role: "MEMBER" | "ADMIN";
 											user: {
-												id: number & _$zod.$brand<"UserId">;
+												id: number & import("zod").$brand<"UserId">;
 												email: string;
 												firstName: string;
 												lastName: string;
@@ -129,13 +124,33 @@ type AppType = _$hono_hono_base0.HonoBase<
 									output: {
 										success: true;
 										data: {
-											clubId: number & _$zod.$brand<"ClubId">;
-											userId: number & _$zod.$brand<"UserId">;
+											clubId: number & import("zod").$brand<"ClubId">;
+											userId: number & import("zod").$brand<"UserId">;
 											role: "MEMBER" | "ADMIN";
 										};
 									};
 									outputFormat: "json";
 									status: 200;
+							  }
+							| {
+									input: {
+										param: {
+											clubId: string;
+											userId: string;
+										};
+									} & {
+										json: {
+											role?: "MEMBER" | "ADMIN" | undefined;
+										};
+									};
+									output: {
+										success: false;
+										error: {
+											message: string;
+										};
+									};
+									outputFormat: "json";
+									status: 403;
 							  }
 							| {
 									input: {
@@ -171,8 +186,8 @@ type AppType = _$hono_hono_base0.HonoBase<
 									output: {
 										success: true;
 										data: {
-											clubId: number & _$zod.$brand<"ClubId">;
-											userId: number & _$zod.$brand<"UserId">;
+											clubId: number & import("zod").$brand<"ClubId">;
+											userId: number & import("zod").$brand<"UserId">;
 											role: "MEMBER" | "ADMIN";
 										};
 									};
@@ -197,7 +212,7 @@ type AppType = _$hono_hono_base0.HonoBase<
 							  };
 					};
 			  })
-			| _$hono_types0.MergeSchemaPath<
+			| import("hono/types").MergeSchemaPath<
 					{
 						"/": {
 							$patch:
@@ -218,7 +233,7 @@ type AppType = _$hono_hono_base0.HonoBase<
 										output: {
 											success: true;
 											data: {
-												id: number & _$zod.$brand<"ClubId">;
+												id: number & import("zod").$brand<"ClubId">;
 												name: string;
 												shortName: string;
 												category: string;
@@ -279,7 +294,7 @@ type AppType = _$hono_hono_base0.HonoBase<
 					},
 					"/:clubId"
 			  >
-			| _$hono_types0.MergeSchemaPath<
+			| import("hono/types").MergeSchemaPath<
 					{
 						"/": {
 							$get: {
@@ -293,7 +308,7 @@ type AppType = _$hono_hono_base0.HonoBase<
 									data: {
 										role: "MEMBER" | "ADMIN";
 										user: {
-											id: number & _$zod.$brand<"UserId">;
+											id: number & import("zod").$brand<"UserId">;
 											email: string;
 											firstName: string;
 											lastName: string;
@@ -307,7 +322,7 @@ type AppType = _$hono_hono_base0.HonoBase<
 					},
 					"/:clubId/members"
 			  >
-			| _$hono_types0.MergeSchemaPath<
+			| import("hono/types").MergeSchemaPath<
 					{
 						"/": {
 							$post:
@@ -327,7 +342,7 @@ type AppType = _$hono_hono_base0.HonoBase<
 											data: {
 												role: "MEMBER" | "ADMIN";
 												user: {
-													id: number & _$zod.$brand<"UserId">;
+													id: number & import("zod").$brand<"UserId">;
 													email: string;
 													firstName: string;
 													lastName: string;
@@ -406,7 +421,7 @@ type AppType = _$hono_hono_base0.HonoBase<
 					},
 					"/:clubId/members"
 			  >
-			| _$hono_types0.MergeSchemaPath<
+			| import("hono/types").MergeSchemaPath<
 					{
 						"/": {
 							$post:
@@ -429,7 +444,7 @@ type AppType = _$hono_hono_base0.HonoBase<
 												updatedAt: string;
 												reason: string;
 												club: {
-													id: number & _$zod.$brand<"ClubId">;
+													id: number & import("zod").$brand<"ClubId">;
 													name: string;
 													shortName: string;
 													category: string;
@@ -487,7 +502,7 @@ type AppType = _$hono_hono_base0.HonoBase<
 			  >,
 			"/clubs"
 	  >
-	| _$hono_types0.MergeSchemaPath<
+	| import("hono/types").MergeSchemaPath<
 			| ({
 					"/": {
 						$get: {
@@ -499,13 +514,13 @@ type AppType = _$hono_hono_base0.HonoBase<
 							output: {
 								success: true;
 								data: {
-									id: number & _$zod.$brand<"ElectionId">;
+									id: number & import("zod").$brand<"ElectionId">;
 									createdAt: string;
 									updatedAt: string;
 									title: string;
 									description: string;
-									status: "ACTIVE" | "PENDING" | "ENDED";
-									clubId: number & _$zod.$brand<"ClubId">;
+									status: "ACTIVE" | "PENDING" | "DRAFT" | "ENDED";
+									clubId: number & import("zod").$brand<"ClubId">;
 									startedAt?: string | null | undefined;
 									endedAt?: string | null | undefined;
 								}[];
@@ -526,13 +541,14 @@ type AppType = _$hono_hono_base0.HonoBase<
 									output: {
 										success: true;
 										data: {
-											id: number & _$zod.$brand<"ElectionId">;
+											id: number & import("zod").$brand<"ElectionId">;
 											createdAt: string;
 											updatedAt: string;
 											title: string;
 											description: string;
-											status: "ACTIVE" | "PENDING" | "ENDED";
-											clubId: number & _$zod.$brand<"ClubId">;
+											status: "ACTIVE" | "PENDING" | "DRAFT" | "ENDED";
+											clubId: number & import("zod").$brand<"ClubId">;
+											canCastVote: boolean;
 											startedAt?: string | null | undefined;
 											endedAt?: string | null | undefined;
 										};
@@ -557,7 +573,7 @@ type AppType = _$hono_hono_base0.HonoBase<
 							  };
 					};
 			  })
-			| _$hono_types0.MergeSchemaPath<
+			| import("hono/types").MergeSchemaPath<
 					{
 						"/": {
 							$post:
@@ -574,13 +590,13 @@ type AppType = _$hono_hono_base0.HonoBase<
 										output: {
 											success: true;
 											data: {
-												id: number & _$zod.$brand<"ElectionId">;
+												id: number & import("zod").$brand<"ElectionId">;
 												createdAt: string;
 												updatedAt: string;
 												title: string;
 												description: string;
-												status: "ACTIVE" | "PENDING" | "ENDED";
-												clubId: number & _$zod.$brand<"ClubId">;
+												status: "ACTIVE" | "PENDING" | "DRAFT" | "ENDED";
+												clubId: number & import("zod").$brand<"ClubId">;
 												startedAt?: string | null | undefined;
 												endedAt?: string | null | undefined;
 											};
@@ -630,7 +646,7 @@ type AppType = _$hono_hono_base0.HonoBase<
 					},
 					"/"
 			  >
-			| _$hono_types0.MergeSchemaPath<
+			| import("hono/types").MergeSchemaPath<
 					{
 						"/": {
 							$patch:
@@ -645,18 +661,19 @@ type AppType = _$hono_hono_base0.HonoBase<
 												title?: string;
 												startedAt?: string | number;
 												endedAt?: string | number;
+												status?: "PENDING" | "DRAFT";
 											};
 										};
 										output: {
 											success: true;
 											data: {
-												id: number & _$zod.$brand<"ElectionId">;
+												id: number & import("zod").$brand<"ElectionId">;
 												createdAt: string;
 												updatedAt: string;
 												title: string;
 												description: string;
-												status: "ACTIVE" | "PENDING" | "ENDED";
-												clubId: number & _$zod.$brand<"ClubId">;
+												status: "ACTIVE" | "PENDING" | "DRAFT" | "ENDED";
+												clubId: number & import("zod").$brand<"ClubId">;
 												startedAt?: string | null | undefined;
 												endedAt?: string | null | undefined;
 											};
@@ -675,6 +692,7 @@ type AppType = _$hono_hono_base0.HonoBase<
 												title?: string;
 												startedAt?: string | number;
 												endedAt?: string | number;
+												status?: "PENDING" | "DRAFT";
 											};
 										};
 										output: {
@@ -697,6 +715,7 @@ type AppType = _$hono_hono_base0.HonoBase<
 												title?: string;
 												startedAt?: string | number;
 												endedAt?: string | number;
+												status?: "PENDING" | "DRAFT";
 											};
 										};
 										output: {
@@ -712,7 +731,7 @@ type AppType = _$hono_hono_base0.HonoBase<
 					},
 					"/:electionId"
 			  >
-			| _$hono_types0.MergeSchemaPath<
+			| import("hono/types").MergeSchemaPath<
 					{
 						"/": {
 							$delete:
@@ -725,13 +744,13 @@ type AppType = _$hono_hono_base0.HonoBase<
 										output: {
 											success: true;
 											data: {
-												id: number & _$zod.$brand<"ElectionId">;
+												id: number & import("zod").$brand<"ElectionId">;
 												createdAt: string;
 												updatedAt: string;
 												title: string;
 												description: string;
-												status: "ACTIVE" | "PENDING" | "ENDED";
-												clubId: number & _$zod.$brand<"ClubId">;
+												status: "ACTIVE" | "PENDING" | "DRAFT" | "ENDED";
+												clubId: number & import("zod").$brand<"ClubId">;
 												startedAt?: string | null | undefined;
 												endedAt?: string | null | undefined;
 											};
@@ -773,7 +792,7 @@ type AppType = _$hono_hono_base0.HonoBase<
 					},
 					"/:electionId"
 			  >
-			| _$hono_types0.MergeSchemaPath<
+			| import("hono/types").MergeSchemaPath<
 					{
 						"/": {
 							$get:
@@ -815,7 +834,7 @@ type AppType = _$hono_hono_base0.HonoBase<
 					},
 					"/:electionId/cryptography"
 			  >
-			| _$hono_types0.MergeSchemaPath<
+			| import("hono/types").MergeSchemaPath<
 					{
 						"/": {
 							$post:
@@ -829,9 +848,9 @@ type AppType = _$hono_hono_base0.HonoBase<
 											success: true;
 											data: {
 												description: string;
-												status: "ACTIVE" | "PENDING" | "ENDED";
+												status: "ACTIVE" | "PENDING" | "DRAFT" | "ENDED";
 												title: string;
-												clubId: number & _$zod.$brand<"ClubId">;
+												clubId: number & import("zod").$brand<"ClubId">;
 												createdAt: string;
 												updatedAt: string;
 												startedAt?: string | null | undefined;
@@ -875,7 +894,7 @@ type AppType = _$hono_hono_base0.HonoBase<
 					},
 					"/:electionId/start"
 			  >
-			| _$hono_types0.MergeSchemaPath<
+			| import("hono/types").MergeSchemaPath<
 					{
 						"/": {
 							$post:
@@ -888,13 +907,13 @@ type AppType = _$hono_hono_base0.HonoBase<
 										output: {
 											success: true;
 											data: {
-												id: number & _$zod.$brand<"ElectionId">;
+												id: number & import("zod").$brand<"ElectionId">;
 												createdAt: string;
 												updatedAt: string;
 												title: string;
 												description: string;
-												status: "ACTIVE" | "PENDING" | "ENDED";
-												clubId: number & _$zod.$brand<"ClubId">;
+												status: "ACTIVE" | "PENDING" | "DRAFT" | "ENDED";
+												clubId: number & import("zod").$brand<"ClubId">;
 												startedAt?: string | null | undefined;
 												endedAt?: string | null | undefined;
 											};
@@ -936,7 +955,7 @@ type AppType = _$hono_hono_base0.HonoBase<
 					},
 					"/:electionId/end"
 			  >
-			| _$hono_types0.MergeSchemaPath<
+			| import("hono/types").MergeSchemaPath<
 					{
 						"/": {
 							$get:
@@ -955,9 +974,9 @@ type AppType = _$hono_hono_base0.HonoBase<
 												winners: {
 													resultId: number;
 													positionId: number &
-														_$zod.$brand<"ElectionPositionId">;
+														import("zod").$brand<"ElectionPositionId">;
 													candidateId: number &
-														_$zod.$brand<"ElectionCandidateId">;
+														import("zod").$brand<"ElectionCandidateId">;
 													rank: number;
 												}[];
 												rounds: {
@@ -968,17 +987,17 @@ type AppType = _$hono_hono_base0.HonoBase<
 													tallies: {
 														roundId: number;
 														positionId: number &
-															_$zod.$brand<"ElectionPositionId">;
+															import("zod").$brand<"ElectionPositionId">;
 														candidateId: number &
-															_$zod.$brand<"ElectionCandidateId">;
+															import("zod").$brand<"ElectionCandidateId">;
 														count: number;
 													}[];
 													elliminated: {
 														roundId: number;
 														positionId: number &
-															_$zod.$brand<"ElectionPositionId">;
+															import("zod").$brand<"ElectionPositionId">;
 														candidateId: number &
-															_$zod.$brand<"ElectionCandidateId">;
+															import("zod").$brand<"ElectionCandidateId">;
 													}[];
 												}[];
 											}[];
@@ -1035,7 +1054,7 @@ type AppType = _$hono_hono_base0.HonoBase<
 					},
 					"/:electionId/results"
 			  >
-			| _$hono_types0.MergeSchemaPath<
+			| import("hono/types").MergeSchemaPath<
 					{
 						"/": {
 							$get:
@@ -1048,8 +1067,8 @@ type AppType = _$hono_hono_base0.HonoBase<
 										output: {
 											success: true;
 											data: {
-												id: number & _$zod.$brand<"ElectionPositionId">;
-												electionId: number & _$zod.$brand<"ElectionId">;
+												id: number & import("zod").$brand<"ElectionPositionId">;
+												electionId: number & import("zod").$brand<"ElectionId">;
 												title: string;
 												winnersCount: number;
 												method: "PREFERENTIAL" | "PLURALITY";
@@ -1078,7 +1097,7 @@ type AppType = _$hono_hono_base0.HonoBase<
 					},
 					"/:electionId/positions"
 			  >
-			| _$hono_types0.MergeSchemaPath<
+			| import("hono/types").MergeSchemaPath<
 					{
 						"/": {
 							$post:
@@ -1098,8 +1117,8 @@ type AppType = _$hono_hono_base0.HonoBase<
 										output: {
 											success: true;
 											data: {
-												id: number & _$zod.$brand<"ElectionPositionId">;
-												electionId: number & _$zod.$brand<"ElectionId">;
+												id: number & import("zod").$brand<"ElectionPositionId">;
+												electionId: number & import("zod").$brand<"ElectionId">;
 												title: string;
 												winnersCount: number;
 												method: "PREFERENTIAL" | "PLURALITY";
@@ -1179,7 +1198,7 @@ type AppType = _$hono_hono_base0.HonoBase<
 					},
 					"/:electionId/positions"
 			  >
-			| _$hono_types0.MergeSchemaPath<
+			| import("hono/types").MergeSchemaPath<
 					{
 						"/": {
 							$patch:
@@ -1256,7 +1275,7 @@ type AppType = _$hono_hono_base0.HonoBase<
 					},
 					"/:electionId/positions/:positionId"
 			  >
-			| _$hono_types0.MergeSchemaPath<
+			| import("hono/types").MergeSchemaPath<
 					{
 						"/": {
 							$delete:
@@ -1270,8 +1289,8 @@ type AppType = _$hono_hono_base0.HonoBase<
 										output: {
 											success: true;
 											data: {
-												id: number & _$zod.$brand<"ElectionPositionId">;
-												electionId: number & _$zod.$brand<"ElectionId">;
+												id: number & import("zod").$brand<"ElectionPositionId">;
+												electionId: number & import("zod").$brand<"ElectionId">;
 												title: string;
 												winnersCount: number;
 												method: "PREFERENTIAL" | "PLURALITY";
@@ -1317,7 +1336,7 @@ type AppType = _$hono_hono_base0.HonoBase<
 					},
 					"/:electionId/positions/:positionId"
 			  >
-			| _$hono_types0.MergeSchemaPath<
+			| import("hono/types").MergeSchemaPath<
 					{
 						"/": {
 							$get:
@@ -1331,10 +1350,11 @@ type AppType = _$hono_hono_base0.HonoBase<
 										output: {
 											success: true;
 											data: {
-												positionId: number & _$zod.$brand<"ElectionPositionId">;
+												positionId: number &
+													import("zod").$brand<"ElectionPositionId">;
 												manifesto: string;
 												user: {
-													id: number & _$zod.$brand<"UserId">;
+													id: number & import("zod").$brand<"UserId">;
 													email: string;
 													firstName: string;
 													lastName: string;
@@ -1364,7 +1384,7 @@ type AppType = _$hono_hono_base0.HonoBase<
 					},
 					"/:electionId/positions/:positionId/candidates"
 			  >
-			| _$hono_types0.MergeSchemaPath<
+			| import("hono/types").MergeSchemaPath<
 					{
 						"/": {
 							$post:
@@ -1383,8 +1403,9 @@ type AppType = _$hono_hono_base0.HonoBase<
 										output: {
 											success: true;
 											data: {
-												positionId: number & _$zod.$brand<"ElectionPositionId">;
-												userId: number & _$zod.$brand<"UserId">;
+												positionId: number &
+													import("zod").$brand<"ElectionPositionId">;
+												userId: number & import("zod").$brand<"UserId">;
 												manifesto: string;
 											};
 										};
@@ -1479,7 +1500,7 @@ type AppType = _$hono_hono_base0.HonoBase<
 					},
 					"/:electionId/positions/:positionId/candidates"
 			  >
-			| _$hono_types0.MergeSchemaPath<
+			| import("hono/types").MergeSchemaPath<
 					{
 						"/": {
 							$patch:
@@ -1498,8 +1519,9 @@ type AppType = _$hono_hono_base0.HonoBase<
 										output: {
 											success: true;
 											data: {
-												positionId: number & _$zod.$brand<"ElectionPositionId">;
-												userId: number & _$zod.$brand<"UserId">;
+												positionId: number &
+													import("zod").$brand<"ElectionPositionId">;
+												userId: number & import("zod").$brand<"UserId">;
 												manifesto: string;
 											};
 										};
@@ -1552,7 +1574,7 @@ type AppType = _$hono_hono_base0.HonoBase<
 					},
 					"/:electionId/positions/:positionId/candidates/:userId"
 			  >
-			| _$hono_types0.MergeSchemaPath<
+			| import("hono/types").MergeSchemaPath<
 					{
 						"/": {
 							$delete:
@@ -1628,7 +1650,7 @@ type AppType = _$hono_hono_base0.HonoBase<
 					},
 					"/:electionId/positions/:positionId/candidates/:userId"
 			  >
-			| _$hono_types0.MergeSchemaPath<
+			| import("hono/types").MergeSchemaPath<
 					{
 						"/": {
 							$post:
@@ -1706,7 +1728,7 @@ type AppType = _$hono_hono_base0.HonoBase<
 					},
 					"/:electionId/request"
 			  >
-			| _$hono_types0.MergeSchemaPath<
+			| import("hono/types").MergeSchemaPath<
 					{
 						"/": {
 							$post:
@@ -1724,10 +1746,10 @@ type AppType = _$hono_hono_base0.HonoBase<
 										output: {
 											success: true;
 											data: {
-												id: number & _$zod.$brand<"BallotId">;
+												id: number & import("zod").$brand<"BallotId">;
 												createdAt: string;
 												updatedAt: string;
-												electionId: number & _$zod.$brand<"ElectionId">;
+												electionId: number & import("zod").$brand<"ElectionId">;
 												sessionId: number;
 											};
 										};
@@ -1818,7 +1840,7 @@ type AppType = _$hono_hono_base0.HonoBase<
 					},
 					"/:electionId/cast"
 			  >
-			| _$hono_types0.MergeSchemaPath<
+			| import("hono/types").MergeSchemaPath<
 					{
 						"/": {
 							$get:
@@ -1915,8 +1937,8 @@ type AppType = _$hono_hono_base0.HonoBase<
 			  >,
 			"/elections"
 	  >
-	| _$hono_types0.MergeSchemaPath<
-			| _$hono_types0.MergeSchemaPath<
+	| import("hono/types").MergeSchemaPath<
+			| import("hono/types").MergeSchemaPath<
 					{
 						"/": {
 							$get: {
@@ -1936,7 +1958,7 @@ type AppType = _$hono_hono_base0.HonoBase<
 								output: {
 									success: true;
 									data: {
-										id: number & _$zod.$brand<"NotificationId">;
+										id: number & import("zod").$brand<"NotificationId">;
 										createdAt: string;
 										userId: number;
 										type:
@@ -1958,7 +1980,7 @@ type AppType = _$hono_hono_base0.HonoBase<
 					},
 					"/"
 			  >
-			| _$hono_types0.MergeSchemaPath<
+			| import("hono/types").MergeSchemaPath<
 					{
 						"/": {
 							$delete: {
@@ -1976,7 +1998,7 @@ type AppType = _$hono_hono_base0.HonoBase<
 					},
 					"/"
 			  >
-			| _$hono_types0.MergeSchemaPath<
+			| import("hono/types").MergeSchemaPath<
 					{
 						"/": {
 							$get:
@@ -1989,7 +2011,7 @@ type AppType = _$hono_hono_base0.HonoBase<
 										output: {
 											success: true;
 											data: {
-												id: number & _$zod.$brand<"NotificationId">;
+												id: number & import("zod").$brand<"NotificationId">;
 												createdAt: string;
 												userId: number;
 												type:
@@ -2026,7 +2048,7 @@ type AppType = _$hono_hono_base0.HonoBase<
 					},
 					"/:notificationId"
 			  >
-			| _$hono_types0.MergeSchemaPath<
+			| import("hono/types").MergeSchemaPath<
 					{
 						"/": {
 							$delete:
@@ -2077,36 +2099,7 @@ type AppType = _$hono_hono_base0.HonoBase<
 			  >,
 			"/notifications"
 	  >
-	| _$hono_types0.MergeSchemaPath<
-			_$hono_types0.MergeSchemaPath<
-				{
-					"/": {
-						$get: {
-							input: object;
-							output: {
-								success: true;
-								data: {
-									id: number & _$zod.$brand<"UserId">;
-									email: string;
-									firstName: string;
-									lastName: string;
-									isSuperAdmin: boolean;
-									courseCode?: string | null | undefined;
-									courseMode?: string | null | undefined;
-									courseLocation?: string | null | undefined;
-									courseStartDate?: string | null | undefined;
-								};
-							};
-							outputFormat: "json";
-							status: 200;
-						};
-					};
-				},
-				"/profile"
-			>,
-			"/settings"
-	  >
-	| _$hono_types0.MergeSchemaPath<
+	| import("hono/types").MergeSchemaPath<
 			{
 				"/escalation-requests": {
 					$get: {
@@ -2125,7 +2118,7 @@ type AppType = _$hono_hono_base0.HonoBase<
 								updatedAt: string;
 								reason: string;
 								club: {
-									id: number & _$zod.$brand<"ClubId">;
+									id: number & import("zod").$brand<"ClubId">;
 									name: string;
 									shortName: string;
 									category: string;
@@ -2140,7 +2133,7 @@ type AppType = _$hono_hono_base0.HonoBase<
 								resolvedAt?: string | null | undefined;
 								user?:
 									| {
-											id: number & _$zod.$brand<"UserId">;
+											id: number & import("zod").$brand<"UserId">;
 											email: string;
 											firstName: string;
 											lastName: string;
@@ -2175,7 +2168,7 @@ type AppType = _$hono_hono_base0.HonoBase<
 										updatedAt: string;
 										reason: string;
 										club: {
-											id: number & _$zod.$brand<"ClubId">;
+											id: number & import("zod").$brand<"ClubId">;
 											name: string;
 											shortName: string;
 											category: string;
@@ -2190,7 +2183,7 @@ type AppType = _$hono_hono_base0.HonoBase<
 										resolvedAt?: string | null | undefined;
 										user?:
 											| {
-													id: number & _$zod.$brand<"UserId">;
+													id: number & import("zod").$brand<"UserId">;
 													email: string;
 													firstName: string;
 													lastName: string;
@@ -2242,8 +2235,8 @@ type AppType = _$hono_hono_base0.HonoBase<
 										id: number;
 										createdAt: string;
 										updatedAt: string;
-										clubId: number & _$zod.$brand<"ClubId">;
-										userId: number & _$zod.$brand<"UserId">;
+										clubId: number & import("zod").$brand<"ClubId">;
+										userId: number & import("zod").$brand<"UserId">;
 										status: "PENDING" | "APPROVED" | "REJECTED";
 										reason: string;
 										resolvedById?: number | null | undefined;
@@ -2329,8 +2322,8 @@ type AppType = _$hono_hono_base0.HonoBase<
 										id: number;
 										createdAt: string;
 										updatedAt: string;
-										clubId: number & _$zod.$brand<"ClubId">;
-										userId: number & _$zod.$brand<"UserId">;
+										clubId: number & import("zod").$brand<"ClubId">;
+										userId: number & import("zod").$brand<"UserId">;
 										status: "PENDING" | "APPROVED" | "REJECTED";
 										reason: string;
 										resolvedById?: number | null | undefined;
@@ -2389,7 +2382,83 @@ type AppType = _$hono_hono_base0.HonoBase<
 			},
 			"/"
 	  >
-	| _$hono_types0.MergeSchemaPath<
+	| import("hono/types").MergeSchemaPath<
+			{
+				"/settings/profile": {
+					$get: {
+						input: object;
+						output: {
+							success: true;
+							data: {
+								id: number & import("zod").$brand<"UserId">;
+								email: string;
+								firstName: string;
+								lastName: string;
+								isSuperAdmin: boolean;
+								courseCode?: string | null | undefined;
+								courseMode?: string | null | undefined;
+								courseLocation?: string | null | undefined;
+								courseStartDate?: string | null | undefined;
+							};
+						};
+						outputFormat: "json";
+						status: 200;
+					};
+				};
+			} & {
+				"/settings/accessibility": {
+					$get: {
+						input: object;
+						output: {
+							success: true;
+							data: {
+								fontFamily: "DEFAULT" | "OPENDYSLEXIC";
+								fontSize: number;
+								reduceMotion: boolean;
+								highContrast: boolean;
+								pointerSize: "DEFAULT" | "LARGE";
+								lineSpacing: "DEFAULT" | "LARGE";
+								wordSpacing: "DEFAULT" | "LARGE";
+							};
+						};
+						outputFormat: "json";
+						status: 200;
+					};
+				};
+			} & {
+				"/settings/accessibility": {
+					$patch: {
+						input: {
+							json: {
+								fontFamily?: "DEFAULT" | "OPENDYSLEXIC";
+								fontSize?: number;
+								reduceMotion?: boolean;
+								highContrast?: boolean;
+								pointerSize?: "DEFAULT" | "LARGE";
+								lineSpacing?: "DEFAULT" | "LARGE";
+								wordSpacing?: "DEFAULT" | "LARGE";
+							};
+						};
+						output: {
+							success: true;
+							data: {
+								fontFamily: "DEFAULT" | "OPENDYSLEXIC";
+								fontSize: number;
+								reduceMotion: boolean;
+								highContrast: boolean;
+								pointerSize: "DEFAULT" | "LARGE";
+								lineSpacing: "DEFAULT" | "LARGE";
+								wordSpacing: "DEFAULT" | "LARGE";
+							};
+						};
+						outputFormat: "json";
+						status: 200;
+					};
+				};
+			},
+			"/"
+	  >
+	| import("hono/types").MergeSchemaPath<
 			{
 				"/users": {
 					$get:
@@ -2398,14 +2467,14 @@ type AppType = _$hono_hono_base0.HonoBase<
 								output: {
 									success: true;
 									data: {
-										id: number & _$zod.$brand<"UserId">;
+										id: number & import("zod").$brand<"UserId">;
 										email: string;
 										firstName: string;
 										lastName: string;
 										clubMemberships: {
 											role: "MEMBER" | "ADMIN";
 											club: {
-												id: number & _$zod.$brand<"ClubId">;
+												id: number & import("zod").$brand<"ClubId">;
 												name: string;
 												shortName: string;
 												category: string;
@@ -2446,14 +2515,14 @@ type AppType = _$hono_hono_base0.HonoBase<
 								output: {
 									success: true;
 									data: {
-										id: number & _$zod.$brand<"UserId">;
+										id: number & import("zod").$brand<"UserId">;
 										email: string;
 										firstName: string;
 										lastName: string;
 										clubMemberships: {
 											role: "MEMBER" | "ADMIN";
 											club: {
-												id: number & _$zod.$brand<"ClubId">;
+												id: number & import("zod").$brand<"ClubId">;
 												name: string;
 												shortName: string;
 												category: string;
@@ -2525,6 +2594,7 @@ export type Election = Extract<
 	InferResponseType<ClientType["elections"][":electionId"]["$get"]>,
 	{ success: true }
 >["data"];
+export type ElectionStatus = Election["status"];
 export type ElectionPosition = Extract<
 	InferResponseType<
 		ClientType["elections"][":electionId"]["positions"]["$get"]
