@@ -1,5 +1,9 @@
+import { AccessibilityProvider } from "@/components/accessibility-provider";
 import { ClientRedirect } from "@/components/client-redirect";
+import { getAccessibilitySettings } from "@/lib/api/endpoints";
+import getServerApi from "@/lib/api/server";
 import { getServerAuth } from "@/lib/firebase/server-app";
+import { fetchAccessibilitySettings } from "./actions";
 
 export default async function AuthenticatedLayout({
 	children,
@@ -7,5 +11,16 @@ export default async function AuthenticatedLayout({
 	const { currentUser } = await getServerAuth();
 	if (!currentUser) return <ClientRedirect to="/login" />;
 
-	return children;
+	const accessibilitySettings = await getAccessibilitySettings(
+		await getServerApi(),
+	);
+
+	return (
+		<AccessibilityProvider
+			fetchValue={fetchAccessibilitySettings}
+			initialValue={accessibilitySettings}
+		>
+			{children}
+		</AccessibilityProvider>
+	);
 }
