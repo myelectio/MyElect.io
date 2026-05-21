@@ -35,36 +35,32 @@ const methods = [
 	},
 ];
 
-export function LandingVotingMethods() {
-	return (
-		<section id="voting-methods" className="px-6 py-16">
-			<div className="mx-auto max-w-6xl">
-				<div className="mb-10 text-center">
-					<h2 className="text-3xl font-bold tracking-tight">
-						Flexible voting methods
-					</h2>
-					<p className="mt-2 text-muted-foreground">
-						Choose the format that fits your election, or mix and match across
-						positions.
-					</p>
-				</div>
-				<div className="grid grid-cols-1 gap-4 *:data-[slot=card]:bg-linear-to-t *:data-[slot=card]:from-primary/5 *:data-[slot=card]:to-card *:data-[slot=card]:shadow-xs sm:grid-cols-3 dark:*:data-[slot=card]:bg-card">
-					{methods.map(({ icon: Icon, title, description, bestFor }) => (
-						<Card key={title}>
-							<CardHeader>
-								<Icon className="size-6 text-primary" />
-								<CardTitle className="text-base font-semibold">
-									{title}
-								</CardTitle>
-								<CardDescription>{description}</CardDescription>
-							</CardHeader>
-							<CardFooter className="text-sm text-muted-foreground">
-								Best for: {bestFor}
-							</CardFooter>
-						</Card>
-					))}
-				</div>
+export default () => (
+	<section id="voting-methods" className="px-6 py-16">
+		<div className="mx-auto max-w-6xl">
+			<div className="mb-10 text-center">
+				<h2 className="text-3xl font-bold tracking-tight">
+					Flexible voting methods
+				</h2>
+				<p className="mt-2 text-muted-foreground">
+					Choose the format that fits your election, or mix and match across
+					positions.
+				</p>
 			</div>
-		</section>
-	);
-}
+			<div className="grid grid-cols-1 gap-4 *:data-[slot=card]:bg-linear-to-t *:data-[slot=card]:from-primary/5 *:data-[slot=card]:to-card *:data-[slot=card]:shadow-xs sm:grid-cols-3 dark:*:data-[slot=card]:bg-card">
+				{methods.map(({ icon: Icon, title, description, bestFor }) => (
+					<Card key={title}>
+						<CardHeader>
+							<Icon className="size-6 text-primary" />
+							<CardTitle className="text-base font-semibold">{title}</CardTitle>
+							<CardDescription>{description}</CardDescription>
+						</CardHeader>
+						<CardFooter className="text-sm text-muted-foreground">
+							Best for: {bestFor}
+						</CardFooter>
+					</Card>
+				))}
+			</div>
+		</div>
+	</section>
+);
