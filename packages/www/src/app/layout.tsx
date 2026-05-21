@@ -47,11 +47,9 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
 				suppressHydrationWarning
 				className={`${geistSans.variable} ${geistMono.variable} ${opendyslexic.variable} antialiased`}
 			>
-				{currentUser?.uid !== undefined ? (
-					<AuthHandler initialUid={currentUser.uid} />
-				) : (
-					<AuthHandler />
-				)}
+				<AuthHandler
+					{...(currentUser?.uid && { initialUid: currentUser.uid })}
+				/>
 				<Providers>{children}</Providers>
 			</body>
 		</html>
