@@ -1,6 +1,6 @@
 "use client";
 
-import type { Election, ElectionStatus } from "@myelect.io/client";
+import type { Election } from "@myelect.io/client";
 import {
 	IconCheck,
 	IconPencil,
@@ -11,6 +11,7 @@ import { format } from "date-fns";
 import Link from "next/link";
 import { useTransition } from "react";
 import { ConfirmationDialog } from "@/components/confirmation-dialog";
+import ElectionStatusBadge from "@/components/election-status-badge";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -45,16 +46,6 @@ type Props = {
 	onDelete: (positionId: string) => void;
 };
 
-const statusVariant: Record<
-	ElectionStatus,
-	"default" | "secondary" | "outline"
-> = {
-	DRAFT: "secondary",
-	PENDING: "secondary",
-	ACTIVE: "default",
-	ENDED: "outline",
-};
-
 function formatDateTime(value: string | null) {
 	if (!value) return "—";
 	const d = new Date(value);
@@ -78,7 +69,7 @@ export function PositionsListClientPage({
 					{election.title}
 				</h2>
 				<p className="text-sm text-muted-foreground">
-					Manage the positions and candidates being voted on in this election.
+					Manage the positions and candidates in this election.
 				</p>
 			</div>
 			<section className="flex flex-col gap-y-4">
@@ -101,9 +92,7 @@ export function PositionsListClientPage({
 							)}
 						</CardDescription>
 						<CardAction>
-							<Badge variant={statusVariant[election.status]}>
-								{election.status}
-							</Badge>
+							<ElectionStatusBadge status={election.status} />
 						</CardAction>
 					</CardHeader>
 					<CardContent className="flex flex-col gap-y-5">

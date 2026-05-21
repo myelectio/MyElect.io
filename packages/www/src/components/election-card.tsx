@@ -1,13 +1,13 @@
 "use client";
 
 import type { Election } from "@myelect.io/client";
-import { IconCalendar, IconClock12, IconClockCheck } from "@tabler/icons-react";
+import { IconCalendar, IconClock12 } from "@tabler/icons-react";
 import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
 import getClientApi from "@/lib/api/client";
 import { getClub } from "@/lib/api/endpoints";
+import ElectionStatusBadge from "./election-status-badge";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
-import { Badge } from "./ui/badge";
 import {
 	Card,
 	CardAction,
@@ -76,22 +76,7 @@ export default function ElectionCard({ election, href }: ElectionCardProps) {
 					</div>
 				</div>
 				<CardAction>
-					{election.status === "ACTIVE" ? (
-						<Badge className="bg-blue-100 text-blue-700">
-							<IconClockCheck />
-							Active
-						</Badge>
-					) : election.status === "PENDING" ? (
-						<Badge className="bg-yellow-100 text-yellow-700">
-							<IconClockCheck />
-							Pending
-						</Badge>
-					) : (
-						<Badge className="bg-gray-100 text-gray-700">
-							<IconClockCheck />
-							Ended
-						</Badge>
-					)}
+					<ElectionStatusBadge status={election.status} />
 				</CardAction>
 			</CardHeader>
 			<CardFooter className="flex-col items-start gap-1.5 text-sm mt-auto">
