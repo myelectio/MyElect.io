@@ -10,9 +10,14 @@ import { notFound } from "next/navigation";
 import ElectionCard from "@/components/election-card";
 import { ElectionInfoCard } from "@/components/election-information";
 import { Button } from "@/components/ui/button";
-import { getElection, getPositions, isClubAdminOf } from "@/lib/api/endpoints";
+import {
+	getCandidates,
+	getElection,
+	getPositions,
+	isClubAdminOf,
+} from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
-import ElectionPositionList from "./election-position-list";
+import ElectionPositionCandidateList from "./election-position-candidate-list";
 
 export default async function VotingInformation({
 	params,
@@ -22,6 +27,12 @@ export default async function VotingInformation({
 	const election = await getElection(api, electionId);
 	if (!election) notFound();
 	const positions = await getPositions(api, electionId);
+	const positionsWithCandidates = await Promise.all(
+		positions.map(async (p) => ({
+			...p,
+			candidates: await getCandidates(api, electionId, `${p.id}`),
+		})),
+	);
 	const electionActive = election.status === "ACTIVE";
 	const electionEnded = election.status === "ENDED";
 	const canEditElection =
@@ -90,8 +101,10 @@ export default async function VotingInformation({
 				</div>
 			</div>
 			<ElectionCard election={election}></ElectionCard>
-			<ElectionPositionList positions={positions}></ElectionPositionList>
-			<ElectionInfoCard />
+			<ElectionPositionCandidateList
+				positionsWithCandidates={positionsWithCandidates}
+			></ElectionPositionCandidateList>
+			{/* <ElectionInfoCard /> */}
 		</div>
 	);
 }
