@@ -1,6 +1,6 @@
 "use client";
 
-import { IconCancel } from "@tabler/icons-react";
+import { IconArrowLeft, IconCancel, IconPlus } from "@tabler/icons-react";
 import { useForm } from "@tanstack/react-form";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -62,11 +62,21 @@ export function NewCandidateClientPage({
 	return (
 		<div className="flex flex-col gap-y-6">
 			<div>
+				<Button
+					variant="ghost"
+					nativeButton={false}
+					render={<Link href={`/elections/${electionId}/positions/${positionId}/candidates`} />}
+				>
+					<IconArrowLeft /> Back
+				</Button>
+			</div>
+			<div>
 				<h2 className="text-3xl font-semibold tracking-tight mb-2">
 					Add candidate
 				</h2>
 				<p className="text-sm text-muted-foreground">
-					Add a candidate running for <strong>{positionTitle}</strong>.
+					Add a candidate running for <strong>{positionTitle}</strong> in{" "}
+					<strong>TODO: election name</strong>.
 				</p>
 			</div>
 
@@ -168,14 +178,17 @@ export function NewCandidateClientPage({
 							nativeButton={false}
 							render={
 								<Link
-									href={`/elections/${electionId}/positions/${positionId}/edit`}
+									href={`/elections/${electionId}/positions/${positionId}/candidates`}
 								/>
 							}
 						>
 							<IconCancel />
 							Cancel
 						</Button>
-						<Button type="submit">Add candidate</Button>
+						<Button type="submit">
+							<IconPlus />
+							Add candidate
+						</Button>
 					</CardFooter>
 				</Card>
 			</form>

@@ -50,8 +50,10 @@ export default async function NewCandidatePage({
 			positionId,
 			formData,
 		);
-		revalidatePath(`/elections/${electionId}/positions/${positionId}/edit`);
-		redirect(`/elections/${electionId}/positions/${positionId}/edit`);
+		revalidatePath(
+			`/elections/${electionId}/positions/${positionId}/candidates`,
+		);
+		redirect(`/elections/${electionId}/positions/${positionId}/candidates`);
 	}
 
 	return (

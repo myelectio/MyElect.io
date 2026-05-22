@@ -1,11 +1,16 @@
 "use client";
 
-import type { Election, ElectionPosition } from "@myelect.io/client";
+import type {
+	Election,
+	ElectionCandidate,
+	ElectionPosition,
+} from "@myelect.io/client";
 import {
 	IconArrowLeft,
 	IconPencil,
 	IconPlus,
 	IconTrash,
+	IconUsersGroup,
 } from "@tabler/icons-react";
 import Link from "next/link";
 import { useTransition } from "react";
@@ -20,12 +25,13 @@ import {
 	CardHeader,
 	CardTitle,
 } from "@/components/ui/card";
+import { Item } from "@/components/ui/item";
 import { methodLabels } from "@/data/elections";
 
 type Props = {
 	electionId: string;
 	election: Omit<Election, "canCastVote">;
-	positions: ElectionPosition[];
+	positions: (ElectionPosition & { candidates: ElectionCandidate[] })[];
 	totalCandidates: number;
 	onDelete: (positionId: string) => void;
 };
@@ -63,7 +69,7 @@ export function PositionsListClientPage({
 					<Card>
 						<CardContent className="flex flex-col items-center gap-4 py-4 text-center">
 							<CardDescription>
-								No positions yet. Add the first position to start the setup.
+								No positions yet. Add the first position.
 							</CardDescription>
 							<Button
 								type="button"
@@ -83,14 +89,16 @@ export function PositionsListClientPage({
 							<Card key={position.id}>
 								<CardHeader>
 									<CardTitle>{position.title}</CardTitle>
-									<CardDescription className="flex items-center gap-2">
-										<Badge variant="secondary">
-											{methodLabels[position.method]}
-										</Badge>
-										<span>
-											{position.winnersCount} winner
-											{position.winnersCount === 1 ? "" : "s"}
-										</span>
+									<CardDescription className="flex flex-col gap-4">
+										<div className="flex gap-1">
+											<Badge variant="secondary">
+												{methodLabels[position.method]}
+											</Badge>
+											<Badge variant="secondary">
+												{position.winnersCount} winner
+												{position.winnersCount === 1 ? "" : "s"}{" "}
+											</Badge>
+										</div>
 									</CardDescription>
 									<CardAction>
 										<div className="flex items-center gap-1">
@@ -127,6 +135,37 @@ export function PositionsListClientPage({
 										</div>
 									</CardAction>
 								</CardHeader>
+								<CardContent className="flex flex-col gap-y-4">
+									<div>
+										{!position.candidates.length && (
+											<span className="text-sm text-muted-foreground">
+												No candidates added
+											</span>
+										)}
+										<div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+											{position.candidates.map((candidate) => (
+												<Item variant="outline" key={candidate.user.id}>
+													{candidate.user.firstName} {candidate.user.lastName}
+												</Item>
+											))}
+										</div>
+									</div>
+									<Button
+										type="button"
+										variant="default"
+										size="sm"
+										className="self-start"
+										nativeButton={false}
+										render={
+											<Link
+												href={`/elections/${electionId}/positions/${position.id}/candidates`}
+											/>
+										}
+									>
+										<IconUsersGroup />
+										Manage candidates
+									</Button>
+								</CardContent>
 							</Card>
 						))}
 						<Button
