@@ -1,25 +1,36 @@
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
 import { cva, type VariantProps } from "class-variance-authority";
-import type { ComponentProps } from "react";
 import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
 
-export const ItemGroup = ({ className, ...props }: ComponentProps<"ul">) => (
-	<ul
-		data-slot="item-group"
-		className={cn(
-			"group/item-group flex w-full flex-col gap-4 has-data-[size=sm]:gap-2.5 has-data-[size=xs]:gap-2",
-			className,
-		)}
-		{...props}
-	/>
-);
+export const ItemGroup = ({
+	className,
+	render,
+	...props
+}: useRender.ComponentProps<"ul">) => {
+	return useRender({
+		defaultTagName: "ul",
+		props: mergeProps<"ul">(
+			{
+				className: cn(
+					"group/item-group flex w-full flex-col gap-4 has-data-[size=sm]:gap-2.5 has-data-[size=xs]:gap-2",
+					className,
+				),
+			},
+			props,
+		),
+		render,
+		state: {
+			slot: "item-group",
+		},
+	});
+};
 
 export const ItemSeparator = ({
 	className,
 	...props
-}: ComponentProps<typeof Separator>) => (
+}: useRender.ComponentProps<typeof Separator>) => (
 	<Separator
 		data-slot="item-separator"
 		orientation="horizontal"
@@ -94,78 +105,157 @@ const itemMediaVariants = cva(
 export const ItemMedia = ({
 	className,
 	variant = "default",
+	render,
 	...props
-}: ComponentProps<"div"> & VariantProps<typeof itemMediaVariants>) => (
-	<div
-		data-slot="item-media"
-		data-variant={variant}
-		className={cn(itemMediaVariants({ variant, className }))}
-		{...props}
-	/>
-);
+}: useRender.ComponentProps<"div"> &
+	VariantProps<typeof itemMediaVariants>) => {
+	return useRender({
+		defaultTagName: "div",
+		props: mergeProps<"div">(
+			{
+				className: cn(itemMediaVariants({ variant, className })),
+			},
+			props,
+		),
+		render,
+		state: {
+			slot: "item-media",
+			variant,
+		},
+	});
+};
 
-export const ItemContent = ({ className, ...props }: ComponentProps<"div">) => (
-	<div
-		data-slot="item-content"
-		className={cn(
-			"flex flex-1 flex-col gap-1 group-data-[size=xs]/item:gap-0 [&+[data-slot=item-content]]:flex-none",
-			className,
-		)}
-		{...props}
-	/>
-);
+export const ItemContent = ({
+	className,
+	render,
+	...props
+}: useRender.ComponentProps<"div">) => {
+	return useRender({
+		defaultTagName: "div",
+		props: mergeProps<"div">(
+			{
+				className: cn(
+					"flex flex-1 flex-col gap-1 group-data-[size=xs]/item:gap-0 [&+[data-slot=item-content]]:flex-none",
+					className,
+				),
+			},
+			props,
+		),
+		render,
+		state: {
+			slot: "item-content",
+		},
+	});
+};
 
-export const ItemTitle = ({ className, ...props }: ComponentProps<"div">) => (
-	<div
-		data-slot="item-title"
-		className={cn(
-			"line-clamp-1 flex w-fit items-center gap-2 text-sm leading-snug font-medium underline-offset-4",
-			className,
-		)}
-		{...props}
-	/>
-);
+export const ItemTitle = ({
+	className,
+	render,
+	...props
+}: useRender.ComponentProps<"div">) => {
+	return useRender({
+		defaultTagName: "div",
+		props: mergeProps<"div">(
+			{
+				className: cn(
+					"line-clamp-1 flex w-fit items-center gap-2 text-sm leading-snug font-medium underline-offset-4",
+					className,
+				),
+			},
+			props,
+		),
+		render,
+		state: {
+			slot: "item-title",
+		},
+	});
+};
 
 export const ItemDescription = ({
 	className,
+	render,
 	...props
-}: ComponentProps<"p">) => (
-	<p
-		data-slot="item-description"
-		className={cn(
-			"line-clamp-2 text-start text-sm leading-normal font-normal text-muted-foreground group-data-[size=xs]/item:text-xs [&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-primary",
-			className,
-		)}
-		{...props}
-	/>
-);
+}: useRender.ComponentProps<"p">) => {
+	return useRender({
+		defaultTagName: "p",
+		props: mergeProps<"p">(
+			{
+				className: cn(
+					"line-clamp-2 text-start text-sm leading-normal font-normal text-muted-foreground group-data-[size=xs]/item:text-xs [&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-primary",
+					className,
+				),
+			},
+			props,
+		),
+		render,
+		state: {
+			slot: "item-description",
+		},
+	});
+};
 
-export const ItemActions = ({ className, ...props }: ComponentProps<"div">) => (
-	<div
-		data-slot="item-actions"
-		className={cn("flex items-center gap-2", className)}
-		{...props}
-	/>
-);
+export const ItemActions = ({
+	className,
+	render,
+	...props
+}: useRender.ComponentProps<"div">) => {
+	return useRender({
+		defaultTagName: "div",
+		props: mergeProps<"div">(
+			{
+				className: cn("flex items-center gap-2", className),
+			},
+			props,
+		),
+		render,
+		state: {
+			slot: "item-actions",
+		},
+	});
+};
 
-export const ItemHeader = ({ className, ...props }: ComponentProps<"div">) => (
-	<div
-		data-slot="item-header"
-		className={cn(
-			"flex basis-full items-center justify-between gap-2",
-			className,
-		)}
-		{...props}
-	/>
-);
+export const ItemHeader = ({
+	className,
+	render,
+	...props
+}: useRender.ComponentProps<"div">) => {
+	return useRender({
+		defaultTagName: "div",
+		props: mergeProps<"div">(
+			{
+				className: cn(
+					"flex basis-full items-center justify-between gap-2",
+					className,
+				),
+			},
+			props,
+		),
+		render,
+		state: {
+			slot: "item-header",
+		},
+	});
+};
 
-export const ItemFooter = ({ className, ...props }: ComponentProps<"div">) => (
-	<div
-		data-slot="item-footer"
-		className={cn(
-			"flex basis-full items-center justify-between gap-2",
-			className,
-		)}
-		{...props}
-	/>
-);
+export const ItemFooter = ({
+	className,
+	render,
+	...props
+}: useRender.ComponentProps<"div">) => {
+	return useRender({
+		defaultTagName: "div",
+		props: mergeProps<"div">(
+			{
+				className: cn(
+					"flex basis-full items-center justify-between gap-2",
+					className,
+				),
+			},
+			props,
+		),
+		render,
+		state: {
+			slot: "item-footer",
+		},
+	});
+};
