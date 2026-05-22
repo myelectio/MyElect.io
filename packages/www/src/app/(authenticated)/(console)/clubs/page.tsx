@@ -48,7 +48,15 @@ const ClubCard = ({ club, elections, isSuperAdmin }: ClubCardProps) => {
 		<Card
 			key={club.id}
 			className="hover:bg-muted/50 transition-colors h-full"
-			render={<MotionNextLink layout href={`/clubs/${club.id}`} />}
+			render={
+				<MotionNextLink
+					layout
+					initial={{ opacity: 0 }}
+					animate={{ opacity: 1 }}
+					exit={{ opacity: 0 }}
+					href={`/clubs/${club.id}`}
+				/>
+			}
 		>
 			<CardHeader>
 				<Avatar
