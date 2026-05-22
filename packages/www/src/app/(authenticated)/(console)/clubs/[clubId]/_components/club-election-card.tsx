@@ -9,10 +9,11 @@ import {
 	CardAction,
 	CardFooter,
 	CardHeader,
+	type CardProps,
 	CardTitle,
 } from "@/components/ui/card";
 
-type ElectionCardProps = {
+type ElectionCardProps = CardProps & {
 	election: Pick<
 		Election,
 		"clubId" | "title" | "status" | "startedAt" | "endedAt"
@@ -23,9 +24,10 @@ type ElectionCardProps = {
 export default function ClubElectionCard({
 	election,
 	href,
+	...props
 }: ElectionCardProps) {
 	return (
-		<Card className="@container/card relative">
+		<Card className="@container/card relative" {...props}>
 			{href && (
 				<Link
 					href={href}
