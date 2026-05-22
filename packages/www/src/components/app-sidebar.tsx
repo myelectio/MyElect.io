@@ -5,7 +5,6 @@ import {
 	IconBuildingCommunity,
 	IconDashboard,
 	IconFileCheck,
-	IconListDetails,
 	IconLock,
 	IconNotification,
 	IconUsers,
@@ -43,7 +42,7 @@ const data = {
 		{
 			title: "Clubs",
 			url: "/clubs",
-			icon: <IconListDetails />,
+			icon: <IconBuildingCommunity />,
 		},
 		{
 			title: "Notifications",

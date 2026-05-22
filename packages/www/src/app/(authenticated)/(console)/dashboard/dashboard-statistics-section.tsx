@@ -1,9 +1,9 @@
 import type { Club, Election } from "@myelect.io/client";
 import {
 	IconBuildingCommunity,
-	IconChartBar,
-	IconClock,
-	IconUsers,
+	IconClock12,
+	IconClockCheck,
+	IconFileCheck,
 } from "@tabler/icons-react";
 import {
 	Card,
@@ -12,7 +12,7 @@ import {
 	CardHeader,
 } from "@/components/ui/card";
 
-export default function StatisticsSection({
+export default function DashboardStatisticsSection({
 	clubs,
 	elections,
 }: {
@@ -24,25 +24,25 @@ export default function StatisticsSection({
 			label: "Managed clubs",
 			value: clubs.length,
 			icon: IconBuildingCommunity,
-			color: "text-blue-500",
+			color: "text-grey-500",
 		},
 		{
 			label: "Ongoing elections",
 			value: elections.filter((e) => e.status === "ACTIVE").length,
-			icon: IconChartBar,
-			color: "text-green-500",
+			icon: IconClockCheck,
+			color: "text-grey-500",
 		},
 		{
 			label: "Upcoming elections",
 			value: elections.filter((e) => e.status === "PENDING").length,
-			icon: IconClock,
-			color: "text-yellow-500",
+			icon: IconClock12,
+			color: "text-grey-500",
 		},
 		{
 			label: "Total elections",
 			value: elections.length,
-			icon: IconUsers,
-			color: "text-purple-500",
+			icon: IconFileCheck,
+			color: "text-grey-500",
 		},
 	];
 
