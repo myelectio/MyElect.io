@@ -41,7 +41,7 @@ export const metadata: Metadata = {
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
 	const { currentUser } = await getServerAuth();
-	const idToken = await currentUser?.getIdToken();
+	const idToken = await currentUser?.getIdToken().catch(() => undefined);
 
 	return (
 		<html suppressHydrationWarning lang="en">
