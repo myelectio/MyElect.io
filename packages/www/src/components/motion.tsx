@@ -9,3 +9,7 @@ export const MotionDiv = (props: ComponentProps<typeof motion.div>) => (
 );
 
 export const MotionNextLink = motion.create(Link);
+
+export const MotionP = (props: ComponentProps<typeof motion.p>) => (
+	<motion.p {...props} />
+);
