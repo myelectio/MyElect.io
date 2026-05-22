@@ -40,6 +40,7 @@ export const metadata: Metadata = {
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
 	const { currentUser } = await getServerAuth();
+	const idToken = await currentUser?.getIdToken();
 
 	return (
 		<html suppressHydrationWarning lang="en">
@@ -47,9 +48,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
 				suppressHydrationWarning
 				className={`${geistSans.variable} ${geistMono.variable} ${opendyslexic.variable} antialiased`}
 			>
-				<AuthHandler
-					{...(currentUser?.uid && { initialUid: currentUser.uid })}
-				/>
+				<AuthHandler {...(idToken && { initialIdToken: idToken })} />
 				<Providers>{children}</Providers>
 			</body>
 		</html>

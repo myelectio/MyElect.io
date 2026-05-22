@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { LoginForm } from "@/components/login-form";
 import { APP_NAME } from "@/lib/config";
 import { getServerAuth } from "@/lib/firebase/server-app";
 import { getSearchParam } from "@/lib/utils";
+import { LoginForm } from "./login-form";
 
 export default async ({ searchParams }: PageProps<"/login">) => {
 	const { currentUser } = await getServerAuth();
