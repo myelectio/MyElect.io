@@ -20,11 +20,13 @@ export default ({ positionsWithCandidates }: Props) => {
 	return (
 		<Card>
 			<CardHeader>
-				<CardTitle>Candidates Information</CardTitle>
+				<CardTitle>Positions and Candidates Information</CardTitle>
 			</CardHeader>
 			<CardContent className="grid grid-cols-1 lg:grid-cols-3 gap-4">
 				{!positionsWithCandidates.length && (
-					<p className="text-sm text-muted-foreground">Not available.</p>
+					<p className="text-sm text-muted-foreground">
+						Positions are not available.
+					</p>
 				)}
 				{positionsWithCandidates.map((position) => (
 					<Card key={position.id}>
@@ -43,6 +45,11 @@ export default ({ positionsWithCandidates }: Props) => {
 							</CardDescription>
 						</CardHeader>
 						<CardContent className="flex flex-col gap-2">
+							{!position.candidates.length && (
+								<p className="text-sm text-muted-foreground">
+									Candidates are not available.
+								</p>
+							)}
 							{position.candidates.map((candidate) => (
 								<Item variant="outline" key={candidate.user.id}>
 									{candidate.user.firstName} {candidate.user.lastName}
