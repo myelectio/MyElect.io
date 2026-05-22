@@ -46,10 +46,7 @@ export default function ElectionCard({ election, href }: ElectionCardProps) {
 			)}
 			<CardHeader>
 				<div className="flex items-start gap-3">
-					<Avatar
-						size="lg"
-						className="size-20 shrink-0 rounded-md after:rounded-md"
-					>
+					<Avatar size="lg" className="rounded-md after:rounded-md">
 						{club?.logoURL && (
 							<AvatarImage
 								src={club.logoURL}
@@ -57,7 +54,7 @@ export default function ElectionCard({ election, href }: ElectionCardProps) {
 								className="rounded-md"
 							/>
 						)}
-						<AvatarFallback className="rounded-md text-base">
+						<AvatarFallback className="rounded-md">
 							{club?.shortName?.[0] ?? "?"}
 						</AvatarFallback>
 					</Avatar>

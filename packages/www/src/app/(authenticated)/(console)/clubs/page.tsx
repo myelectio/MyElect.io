@@ -51,10 +51,7 @@ const ClubCard = ({ club, elections, isSuperAdmin }: ClubCardProps) => {
 			render={<MotionNextLink layout href={`/clubs/${club.id}`} />}
 		>
 			<CardHeader>
-				<Avatar
-					size="lg"
-					className="size-20 shrink-0 rounded-md after:rounded-md mb-1"
-				>
+				<Avatar size="lg" className="rounded-md after:rounded-md">
 					{club.logoURL && (
 						<AvatarImage
 							src={club.logoURL}
@@ -62,7 +59,7 @@ const ClubCard = ({ club, elections, isSuperAdmin }: ClubCardProps) => {
 							className="rounded-md"
 						/>
 					)}
-					<AvatarFallback className="rounded-md text-base">
+					<AvatarFallback className="rounded-md">
 						{club.shortName[0]}
 					</AvatarFallback>
 				</Avatar>

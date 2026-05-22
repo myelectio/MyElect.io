@@ -102,11 +102,17 @@ const ClubDetail = ({
 			{/* Heading */}
 			<div className="flex items-center justify-between">
 				<div className="flex gap-x-4">
-					<Avatar size="lg">
+					<Avatar size="lg" className="rounded-md after:rounded-md">
 						{club?.logoURL && (
-							<AvatarImage src={club.logoURL} alt={`${club.name} logo`} />
+							<AvatarImage
+								src={club.logoURL}
+								alt={`${club.name} logo`}
+								className="rounded-md"
+							/>
 						)}
-						<AvatarFallback>{club?.shortName?.[0] ?? "?"}</AvatarFallback>
+						<AvatarFallback className="rounded-md">
+							{club?.shortName?.[0] ?? "?"}
+						</AvatarFallback>
 					</Avatar>
 					<div>
 						<h1 className="text-3xl font-semibold tracking-tight mb-2">
