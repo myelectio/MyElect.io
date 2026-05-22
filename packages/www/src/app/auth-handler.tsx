@@ -1,23 +1,24 @@
 "use client";
 
 import { onIdTokenChanged } from "firebase/auth";
-import { useEffect, useState } from "react";
+import { useEffect, useRef } from "react";
 import { auth } from "@/lib/firebase/client-app";
-import { deleteSession, setSession } from "@/lib/session";
 
 type Props = {
 	initialIdToken?: string;
+	onIdTokenChange: (idToken: string | null) => void;
 };
 
-export default ({ initialIdToken }: Props) => {
-	const [idToken, setIdToken] = useState(initialIdToken);
+export default ({ initialIdToken, onIdTokenChange }: Props) => {
+	const idTokenRef = useRef(initialIdToken ?? null);
 	useEffect(() => {
 		return onIdTokenChanged(auth, async (user) => {
-			setIdToken(await user?.getIdToken());
+			const newIdToken = (await user?.getIdToken()) ?? null;
+			if (newIdToken === idTokenRef.current) return;
+			onIdTokenChange(newIdToken);
+			idTokenRef.current = newIdToken;
 		});
-	}, []);
-	if (idToken) setSession(idToken);
-	else deleteSession();
+	}, [onIdTokenChange]);
 
 	return null;
 };

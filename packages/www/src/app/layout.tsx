@@ -6,6 +6,7 @@ import { getServerAuth } from "@/lib/firebase/server-app";
 import AuthHandler from "./auth-handler";
 import Providers from "./providers";
 import "./globals.css";
+import { handleIdTokenChange } from "./actions";
 
 const geistSans = Geist({
 	variable: "--font-geist-sans",
@@ -48,7 +49,10 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
 				suppressHydrationWarning
 				className={`${geistSans.variable} ${geistMono.variable} ${opendyslexic.variable} antialiased`}
 			>
-				<AuthHandler {...(idToken && { initialIdToken: idToken })} />
+				<AuthHandler
+					{...(idToken && { initialIdToken: idToken })}
+					onIdTokenChange={handleIdTokenChange}
+				/>
 				<Providers>{children}</Providers>
 			</body>
 		</html>
