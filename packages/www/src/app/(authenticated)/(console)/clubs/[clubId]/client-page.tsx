@@ -15,6 +15,7 @@ import Link from "next/link";
 import { startTransition, useMemo, useOptimistic, useState } from "react";
 import { toast } from "sonner";
 import { ConfirmationDialog } from "@/components/confirmation-dialog";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -100,11 +101,25 @@ const ClubDetail = ({
 		<div className="flex flex-col gap-y-8">
 			{/* Heading */}
 			<div className="flex items-center justify-between">
-				<div>
-					<h1 className="text-3xl font-semibold tracking-tight mb-2">
-						{club.shortName}
-					</h1>
-					<p className="text-sm text-muted-foreground">{club.name}</p>
+				<div className="flex gap-x-4">
+					<Avatar size="lg" className="rounded-md after:rounded-md">
+						{club?.logoURL && (
+							<AvatarImage
+								src={club.logoURL}
+								alt={`${club.name} logo`}
+								className="rounded-md"
+							/>
+						)}
+						<AvatarFallback className="rounded-md">
+							{club?.shortName?.[0] ?? "?"}
+						</AvatarFallback>
+					</Avatar>
+					<div>
+						<h1 className="text-3xl font-semibold tracking-tight mb-2">
+							{club.shortName}
+						</h1>
+						<p className="text-sm text-muted-foreground">{club.name}</p>
+					</div>
 				</div>
 				{isSuperAdmin && (
 					<div className="flex gap-2">

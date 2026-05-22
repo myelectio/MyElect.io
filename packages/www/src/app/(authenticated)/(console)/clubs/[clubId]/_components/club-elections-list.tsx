@@ -3,9 +3,9 @@
 import type { Election, ElectionStatus } from "@myelect.io/client";
 import { AnimatePresence } from "motion/react";
 import { useState } from "react";
-import ElectionCard from "@/components/election-card";
 import { MotionDiv } from "@/components/motion";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import ClubElectionCard from "./club-election-card";
 
 type Filter = "ALL" | ElectionStatus;
 
@@ -44,10 +44,10 @@ export function ClubElectionsList({ elections }: Props) {
 			{!visible.length && (
 				<p className="text-sm text-muted-foreground">No elections to show.</p>
 			)}
-			<div className="flex flex-col gap-y-4">
+			<div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
 				<AnimatePresence mode="popLayout">
 					{visible.map((election) => (
-						<ElectionCard
+						<ClubElectionCard
 							key={election.id}
 							election={election}
 							href={`/elections/${election.id}`}
