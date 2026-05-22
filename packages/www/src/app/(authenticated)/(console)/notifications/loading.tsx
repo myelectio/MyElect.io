@@ -8,6 +8,7 @@ import {
 	CardHeader,
 	CardTitle,
 } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export default () => (
 	<div className="flex flex-col gap-y-8">
@@ -29,18 +30,20 @@ export default () => (
 				.map((i) => (
 					<Card key={i}>
 						<CardHeader>
-							<CardTitle className="text-base">The quick brown fox</CardTitle>
-							<CardDescription>jumps over a lazy dog.</CardDescription>
+							<CardTitle>
+								<Skeleton className="w-40 h-lh" />
+							</CardTitle>
+							<CardDescription>
+								<Skeleton className="w-60 h-lh" />
+							</CardDescription>
 							<CardAction>
-								<form>
-									<Button size="sm" variant="destructive">
-										<IconTrash className="size-4" /> Delete
-									</Button>
-								</form>
+								<Button size="sm" variant="destructive" disabled>
+									<IconTrash className="size-4" /> Delete
+								</Button>
 							</CardAction>
 						</CardHeader>
 						<CardContent>
-							The quick brown fox jumps over a lazy dog. 1234567890
+							<Skeleton className="w-100 h-lh" />
 						</CardContent>
 					</Card>
 				))}
