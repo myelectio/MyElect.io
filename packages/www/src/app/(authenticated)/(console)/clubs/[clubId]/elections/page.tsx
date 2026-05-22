@@ -50,7 +50,7 @@ export default async function ClubPage({
 						render={<Link href={`/elections/new?club=${clubId}`} />}
 					>
 						<IconPlus />
-						Create new election
+						Create election
 					</Button>
 				)}
 			</div>

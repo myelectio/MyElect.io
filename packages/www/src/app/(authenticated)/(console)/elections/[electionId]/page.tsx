@@ -8,7 +8,6 @@ import {
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ElectionCard from "@/components/election-card";
-import { ElectionInfoCard } from "@/components/election-information";
 import { Button } from "@/components/ui/button";
 import {
 	getCandidates,

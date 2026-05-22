@@ -183,7 +183,7 @@ const ClubDetail = ({
 							nativeButton={false}
 							render={<Link href={`/elections/new?club=${club.id}`} />}
 						>
-							<IconPlus className="size-4 mr-1" /> Create new election
+							<IconPlus className="size-4 mr-1" /> Create election
 						</Button>
 					)}
 				</div>

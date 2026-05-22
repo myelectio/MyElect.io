@@ -25,14 +25,13 @@ export default async function NewElectionPage({
 	const clubs = await getClubsAsAdmin(await getServerApi());
 
 	return (
-		<div className="mx-auto flex w-full max-w-2xl flex-col gap-y-6">
+		<div className="flex flex-col gap-y-8">
 			<div>
 				<h2 className="text-3xl font-semibold tracking-tight mb-2">
-					Create new election
+					Create election
 				</h2>
 				<p className="text-sm text-muted-foreground">
-					Fill in the details below to create a new voting event for your
-					organisation.
+					Fill out the details below to create a new election in your club.
 				</p>
 			</div>
 
