@@ -11,7 +11,7 @@ import { APP_NAME } from "@/lib/config";
 import LandingFooter from "../about/landing-footer";
 
 export const metadata = {
-	title: `Terms of Service — ${APP_NAME}`,
+	title: `Terms of Service &mdash; ${APP_NAME}`,
 };
 
 export default function TermsOfServicePage() {
@@ -124,7 +124,7 @@ export default function TermsOfServicePage() {
 							Each eligible voter may submit one ballot per election. Once a
 							ballot has been submitted it cannot be modified. {APP_NAME} issues
 							a voting token after ballot submission that allows you to verify
-							your vote was recorded. Keep this token confidential — anyone in
+							your vote was recorded. Keep this token confidential &mdash; anyone in
 							possession of it can verify your ballot.
 						</p>
 					</CardContent>

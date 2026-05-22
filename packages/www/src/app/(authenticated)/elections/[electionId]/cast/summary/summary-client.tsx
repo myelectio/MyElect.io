@@ -266,7 +266,7 @@ export function SummaryClient({ electionId, positions }: SummaryClientProps) {
 								</>
 							) : (
 								<>
-									<IconSend /> I have saved my token—Submit
+									<IconSend /> I have saved my token&mdash;Submit
 								</>
 							)}
 						</Button>

@@ -47,9 +47,9 @@ type Props = {
 };
 
 function formatDateTime(value: string | null) {
-	if (!value) return "—";
+	if (!value) return "\u2014";
 	const d = new Date(value);
-	if (Number.isNaN(d.getTime())) return "—";
+	if (Number.isNaN(d.getTime())) return "\u2014";
 	return format(d, "PPP p");
 }
 

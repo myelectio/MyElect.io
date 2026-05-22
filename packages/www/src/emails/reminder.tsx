@@ -42,8 +42,8 @@ export default function Reminder({
 			<Head />
 			<Preview>
 				{hasVoted
-					? `You've voted — ${electionName} closes soon`
-					: `${timeLabel} left to vote — ${electionName}`}
+					? `You've voted &mdash; ${electionName} closes soon`
+					: `${timeLabel} left to vote &mdash; ${electionName}`}
 			</Preview>
 			<Body style={body}>
 				<Container style={container}>
@@ -56,7 +56,7 @@ export default function Reminder({
 							<Heading style={h1}>You've already voted</Heading>
 							<Text style={paragraph}>Hi {recipientName},</Text>
 							<Text style={paragraph}>
-								Just a heads-up — <strong>{electionName}</strong> hosted by{" "}
+								Just a heads-up &mdash; <strong>{electionName}</strong> hosted by{" "}
 								<strong>{clubName}</strong> closes soon. You've already cast
 								your vote, so you're all set.
 							</Text>
