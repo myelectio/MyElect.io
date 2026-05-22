@@ -1,86 +1,106 @@
 "use client";
 
+import type { AccessibilitySettings } from "@myelect.io/client";
+import { useQuery } from "@tanstack/react-query";
+import Script from "next/script";
 import {
 	createContext,
-	type ReactNode,
+	type PropsWithChildren,
 	useCallback,
 	useContext,
 	useEffect,
+	useMemo,
 	useState,
 } from "react";
-import {
-	type AccessibilitySettings,
-	applyAccessibilitySettings,
-	defaultSettings,
-} from "@/lib/accessibility";
+import { applyAccessibilitySettings } from "@/lib/accessibility";
+
+type AppendAccessibilityOverride = <K extends keyof AccessibilitySettings>(
+	key: K,
+	value: AccessibilitySettings[K],
+) => void;
 
 interface AccessibilityContextValue {
 	settings: AccessibilitySettings;
-	updateSetting: <K extends keyof AccessibilitySettings>(
-		key: K,
-		value: AccessibilitySettings[K],
-	) => void;
-	saveSettings: () => Promise<void>;
-	isSaving: boolean;
-	isDirty: boolean;
+	appendOverride: AppendAccessibilityOverride;
+	clearOverride: () => void;
 }
 
 const AccessibilityContext = createContext<AccessibilityContextValue | null>(
 	null,
 );
 
-export function AccessibilityProvider({ children }: { children: ReactNode }) {
-	const [settings, setSettings] =
-		useState<AccessibilitySettings>(defaultSettings);
-	const [savedSettings, setSavedSettings] =
-		useState<AccessibilitySettings>(defaultSettings);
-	const [isSaving, setIsSaving] = useState(false);
+const AccessibilityScript = ({
+	settings,
+}: {
+	settings: AccessibilitySettings;
+}) => (
+	<Script strategy="beforeInteractive">{`(${applyAccessibilitySettings})(${JSON.stringify(settings)});`}</Script>
+);
 
-	// Apply instantly whenever settings change
-	useEffect(() => {
-		applyAccessibilitySettings(settings);
-	}, [settings]);
+type AccessibilityProviderProps = PropsWithChildren<{
+	fetchValue: () => Promise<AccessibilitySettings>;
+	initialValue?: AccessibilitySettings;
+}>;
 
-	const updateSetting = useCallback(
-		<K extends keyof AccessibilitySettings>(
-			key: K,
-			value: AccessibilitySettings[K],
-		) => {
-			setSettings((prev) => ({ ...prev, [key]: value }));
-		},
+export function AccessibilityProvider({
+	fetchValue,
+	initialValue,
+	children,
+}: AccessibilityProviderProps) {
+	const { data } = useQuery({
+		queryKey: ["accessibility-settings"],
+		queryFn: fetchValue,
+		...(initialValue && { initialData: initialValue }),
+	});
+	const settings: AccessibilitySettings = data ?? {
+		fontFamily: "DEFAULT",
+		fontSize: 1,
+		highContrast: false,
+		lineSpacing: "DEFAULT",
+		pointerSize: "DEFAULT",
+		reduceMotion: false,
+		wordSpacing: "DEFAULT",
+	};
+	const [override, setOverride] = useState<Partial<AccessibilitySettings>>({});
+	const appendOverride = useCallback<AppendAccessibilityOverride>(
+		(key, value) => setOverride((prev) => ({ ...prev, [key]: value })),
 		[],
 	);
+	const clearOverride = useCallback(() => setOverride({}), []);
+	const settingsWithOverride = useMemo(
+		() => ({ ...settings, ...override }),
+		[settings, override],
+	);
+	useEffect(
+		() => applyAccessibilitySettings(settingsWithOverride),
+		[settingsWithOverride],
+	);
 
-	const saveSettings = useCallback(async () => {
-		setIsSaving(true);
-		try {
-			await fetch("/api/accessibility", {
-				method: "POST",
-				headers: { "Content-Type": "application/json" },
-				body: JSON.stringify(settings),
-			});
-			setSavedSettings(settings);
-		} finally {
-			setIsSaving(false);
-		}
-	}, [settings]);
-
-	const isDirty = JSON.stringify(settings) !== JSON.stringify(savedSettings);
+	const value = useMemo(
+		() => ({
+			settings: settingsWithOverride,
+			appendOverride,
+			clearOverride,
+		}),
+		[appendOverride, clearOverride, settingsWithOverride],
+	);
 
 	return (
-		<AccessibilityContext.Provider
-			value={{ settings, updateSetting, saveSettings, isSaving, isDirty }}
-		>
+		<AccessibilityContext.Provider value={value}>
 			{children}
+			<AccessibilityScript settings={settingsWithOverride} />
 		</AccessibilityContext.Provider>
 	);
 }
 
 export function useAccessibility() {
-	const ctx = useContext(AccessibilityContext);
-	if (!ctx)
+	const context = useContext(AccessibilityContext);
+	if (!context)
 		throw new Error(
 			"useAccessibility must be used within AccessibilityProvider",
 		);
-	return ctx;
+
+	const { clearOverride, ...accessibility } = context;
+	useEffect(() => () => context.clearOverride(), [context.clearOverride]);
+	return accessibility;
 }

@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { getServerAuth } from "@/lib/firebase/server-app";
 import { getSearchParam } from "@/lib/utils";
-import ClientLogout from "./client";
+import LogoutPage from "./client-page";
 
 export default async ({ searchParams }: PageProps<"/logout">) => {
 	const { currentUser } = await getServerAuth();
@@ -10,5 +10,5 @@ export default async ({ searchParams }: PageProps<"/logout">) => {
 		redirect(continueUrl ?? "/");
 	}
 
-	return <ClientLogout />;
+	return <LogoutPage />;
 };

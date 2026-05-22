@@ -1,10 +1,12 @@
 "use client";
 
-import { useSearchParams } from "next/dist/client/components/navigation";
+import { onAuthStateChanged } from "firebase/auth";
 import Image from "next/image";
 import Link from "next/link";
-import type { ComponentProps } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { type ComponentProps, useEffect, useState } from "react";
 import monashLogo from "@/assets/monash-logo-mono.svg";
+import LoginButton from "@/components/login-button";
 import {
 	Card,
 	CardContent,
@@ -13,13 +15,26 @@ import {
 	CardTitle,
 } from "@/components/ui/card";
 import { FieldDescription } from "@/components/ui/field";
+import { auth } from "@/lib/firebase/client-app";
 import { cn } from "@/lib/utils";
-import LoginButton from "./login-button";
 
 export function LoginForm({ className, ...props }: ComponentProps<"div">) {
+	const router = useRouter();
 	const searchParams = useSearchParams();
-	const isUnauthorizedDomain =
-		searchParams.get("error") === "unauthorized_domain";
+	const [isUnauthorizedDomain, setUnauthorizedDomain] = useState(false);
+
+	useEffect(() => {
+		return onAuthStateChanged(auth, (user) => {
+			if (!user?.email) return;
+			if (!user.email.match(/@(?:student\.)?monash\.edu$/)) {
+				auth.signOut();
+				setUnauthorizedDomain(true);
+			}
+			const continueUrl = searchParams.get("continue");
+			router.push(continueUrl ?? "/dashboard");
+		});
+	}, [router, searchParams]);
+
 	return (
 		<div className={cn("flex flex-col gap-6", className)} {...props}>
 			<Card>
@@ -47,8 +62,9 @@ export function LoginForm({ className, ...props }: ComponentProps<"div">) {
 				</CardContent>
 			</Card>
 			<FieldDescription className="px-6 text-center">
-				By signing in, you agree to our <Link href="#">Terms of Service</Link>{" "}
-				and <Link href="#">Privacy Policy</Link>.
+				By signing in, you agree to our{" "}
+				<Link href="/terms">Terms of Service</Link> and{" "}
+				<Link href="/privacy">Privacy Policy</Link>.
 			</FieldDescription>
 		</div>
 	);

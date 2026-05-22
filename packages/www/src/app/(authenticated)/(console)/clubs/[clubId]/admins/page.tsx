@@ -1,14 +1,16 @@
 import { IconUserPlus } from "@tabler/icons-react";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
 	Card,
+	CardDescription,
 	CardHeader,
 	CardTitle,
-	CardDescription,
 } from "@/components/ui/card";
-import getApi from "@/lib/api/server";
+import { getClub, getClubAdmins } from "@/lib/api/endpoints";
+import getServerApi from "@/lib/api/server";
 
 export default async function ClubAdminsPage({
 	params,
@@ -16,22 +18,19 @@ export default async function ClubAdminsPage({
 	params: Promise<{ clubId: string }>;
 }) {
 	const { clubId } = await params;
-	const api = await getApi();
+	const api = await getServerApi();
 
-	const [club, members] = await Promise.all([
-		api.clubs.getClub({ clubId: Number(clubId) }),
-		api.clubs.getClubMemberships({ clubId: Number(clubId) }),
+	const [club, admins] = await Promise.all([
+		getClub(api, clubId),
+		getClubAdmins(api, clubId),
 	]);
-
-	const admins = members.filter((m) => m.role === "ADMIN");
+	if (!club) notFound();
 
 	return (
 		<div className="flex flex-col gap-y-8">
 			<div className="flex items-center justify-between">
 				<div>
-					<h1 className="text-3xl font-semibold tracking-tight mb-2">
-						Admins
-					</h1>
+					<h1 className="text-3xl font-semibold tracking-tight mb-2">Admins</h1>
 					<p className="text-sm text-muted-foreground">{club.name}</p>
 				</div>
 				<Button
@@ -49,13 +48,13 @@ export default async function ClubAdminsPage({
 			) : (
 				<div className="flex flex-col gap-y-2">
 					{admins.map((admin) => (
-						<Card key={admin.studentId}>
+						<Card key={admin.user.id}>
 							<CardHeader className="flex flex-row items-center justify-between">
 								<div>
 									<CardTitle className="text-base">
-										Student #{admin.studentId}
+										{admin.user.firstName} {admin.user.lastName}
 									</CardTitle>
-									<CardDescription>Club ID: {admin.clubId}</CardDescription>
+									<CardDescription>{admin.user.email}</CardDescription>
 								</div>
 								<Badge className="bg-blue-100 text-blue-700">ADMIN</Badge>
 							</CardHeader>

@@ -1,6 +1,7 @@
 "use client";
 
 import type { ElectionCandidate, VotingMethod } from "@myelect.io/client";
+import { IconArrowRight, IconFileCheck } from "@tabler/icons-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
@@ -101,7 +102,7 @@ export function CandidateSelection({
 	return (
 		<>
 			<div className="w-full">
-				<Accordion className="w-full">
+				<Accordion className="w-full mb-8">
 					{candidates.map((candidate) => {
 						const isSelected =
 							votingMethod === "PLURALITY" && selected[0] === candidate.user.id;
@@ -173,10 +174,20 @@ export function CandidateSelection({
 				</Accordion>
 			</div>
 
-			<div className="border-t bg-muted pt-4 pb-8 flex items-center justify-between fixed w-full lg:sticky bottom-0">
+			<div className="border-t bg-muted py-8 flex items-center justify-between fixed w-full lg:sticky bottom-0">
 				<p className="text-sm text-muted-foreground pr-8">{renderSummary()}</p>
 				<Button disabled={!canConfirm} onClick={handleConfirm}>
-					{positionIndex + 1 < totalPositions ? "Next" : "Review"}
+					{positionIndex + 1 < totalPositions ? (
+						<>
+							<IconArrowRight />
+							Next
+						</>
+					) : (
+						<>
+							<IconFileCheck />
+							Review
+						</>
+					)}
 				</Button>
 			</div>
 		</>

@@ -4,7 +4,6 @@ import {
 	deleteCandidate,
 	getCandidates,
 	getPositions,
-	getUsers,
 	updatePosition,
 } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
@@ -16,10 +15,9 @@ export default async function EditPositionPage({
 	const { electionId, positionId } = await params;
 
 	const api = await getServerApi();
-	const [positionsResp, candidatesResp, users] = await Promise.all([
+	const [positionsResp, candidatesResp] = await Promise.all([
 		getPositions(api, electionId),
 		getCandidates(api, electionId, positionId),
-		getUsers(api),
 	]);
 
 	const positions = Array.isArray(positionsResp)
@@ -39,6 +37,16 @@ export default async function EditPositionPage({
 	).find((p) => `${p.id}` === positionId);
 
 	if (!position) return notFound();
+
+	const typedCandidates = candidates as {
+		user: {
+			id: number;
+			firstName: string;
+			lastName: string;
+			email: string;
+		};
+		manifesto: string;
+	}[];
 
 	async function handleUpdate(formData: {
 		title: string;
@@ -67,13 +75,14 @@ export default async function EditPositionPage({
 			electionId={electionId}
 			positionId={positionId}
 			position={position}
-			candidates={(
-				candidates as { user: { id: number }; manifesto: string }[]
-			).map((c) => ({ userId: c.user.id, manifesto: c.manifesto }))}
-			users={users.map((u) => ({
-				id: u.id,
-				name: `${u.firstName} ${u.lastName}`.trim() || u.email,
-				email: u.email,
+			candidates={typedCandidates.map((c) => ({
+				userId: c.user.id,
+				manifesto: c.manifesto,
+			}))}
+			users={typedCandidates.map((c) => ({
+				id: c.user.id,
+				name: `${c.user.firstName} ${c.user.lastName}`.trim() || c.user.email,
+				email: c.user.email,
 			}))}
 			onUpdate={handleUpdate}
 			onDeleteCandidate={handleDeleteCandidate}

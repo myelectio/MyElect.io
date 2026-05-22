@@ -4,6 +4,7 @@ import { IconPencil, IconPlus, IconTrash } from "@tabler/icons-react";
 import { useForm } from "@tanstack/react-form";
 import Link from "next/link";
 import { useTransition } from "react";
+import { ConfirmationDialog } from "@/components/confirmation-dialog";
 import { Button } from "@/components/ui/button";
 import {
 	Card,
@@ -209,19 +210,24 @@ export function EditPositionClientPage({
 											>
 												<IconPencil />
 											</Button>
-											<Button
-												variant="ghost"
-												size="sm"
-												type="button"
-												onClick={() =>
+											<ConfirmationDialog
+												title={`Remove ${user?.name ?? `User #${c.userId}`} as a candidate?`}
+												confirmLabel="Remove"
+												onConfirm={() =>
 													startTransition(() =>
 														onDeleteCandidate(`${c.userId}`),
 													)
 												}
-												disabled={isPending}
 											>
-												<IconTrash />
-											</Button>
+												<Button
+													variant="ghost"
+													size="sm"
+													type="button"
+													disabled={isPending}
+												>
+													<IconTrash />
+												</Button>
+											</ConfirmationDialog>
 										</div>
 									</div>
 								);

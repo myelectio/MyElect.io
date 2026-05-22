@@ -1,5 +1,5 @@
 import type { Election } from "@myelect.io/client";
-import { IconFileCheck } from "@tabler/icons-react";
+import { IconListDetails } from "@tabler/icons-react";
 import Link from "next/link";
 import ElectionCard from "@/components/election-card";
 import { Button } from "@/components/ui/button";
@@ -11,7 +11,11 @@ import {
 	CarouselPrevious,
 } from "@/components/ui/carousel";
 
-export function ElectionsSection({ elections }: { elections: Election[] }) {
+export function DashboardElectionsSection({
+	elections,
+}: {
+	elections: Omit<Election, "canCastVote">[];
+}) {
 	const activeElections = elections.filter(
 		(election) => election.status === "ACTIVE",
 	);
@@ -33,14 +37,18 @@ export function ElectionsSection({ elections }: { elections: Election[] }) {
 					nativeButton={false}
 					render={<Link href="/elections" />}
 				>
-					<IconFileCheck /> View all elections
+					<IconListDetails /> View all elections
 				</Button>
 			</div>
 			<ElectionCardCarousel elections={activeElections} />
 		</div>
 	);
 }
-function ElectionCardCarousel({ elections }: { elections: Election[] }) {
+function ElectionCardCarousel({
+	elections,
+}: {
+	elections: Omit<Election, "canCastVote">[];
+}) {
 	return (
 		<Carousel
 			opts={{

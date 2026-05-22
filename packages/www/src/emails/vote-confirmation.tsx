@@ -33,7 +33,7 @@ export default function VoteConfirmation({
 	return (
 		<Html>
 			<Head />
-			<Preview>Your vote has been recorded — {electionName}</Preview>
+			<Preview>Your vote has been recorded &mdash; {electionName}</Preview>
 			<Body style={body}>
 				<Container style={container}>
 					<Section style={header}>

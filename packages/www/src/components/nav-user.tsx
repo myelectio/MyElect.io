@@ -1,6 +1,8 @@
 "use client";
 
+import type { User } from "@myelect.io/client";
 import {
+	BadgeCheck,
 	CircleUserRoundIcon,
 	EllipsisVerticalIcon,
 	LogOutIcon,
@@ -20,17 +22,21 @@ import {
 	SidebarMenuItem,
 	useSidebar,
 } from "@/components/ui/sidebar";
-import useProfile from "@/hooks/use-profile";
+import useAvatar from "@/hooks/use-avatar";
+import { Badge } from "./ui/badge";
 import { Skeleton } from "./ui/skeleton";
 
-export function NavUser() {
+type Props = {
+	profile: Pick<User, "email" | "firstName" | "lastName">;
+	isSuperAdmin: boolean;
+};
+
+export function NavUser({ profile, isSuperAdmin }: Props) {
 	const { isMobile } = useSidebar();
-	const { data: profile, error, isPending } = useProfile();
+	const { data: avatar, isPending } = useAvatar();
+	const profileName = `${profile.firstName} ${profile.lastName}`;
+	const profileInitials = `${profile.firstName[0]}${profile.lastName[0]}`;
 
-	if (error) return <>Error: {error.message}</>; // TODO
-
-	const profileName = `${profile?.firstName} ${profile?.lastName}`;
-	const profileInitials = `${profile?.firstName?.[0] ?? ""}${profile?.lastName?.[0] ?? ""}`;
 	return (
 		<SidebarMenu>
 			<SidebarMenuItem>
@@ -41,29 +47,30 @@ export function NavUser() {
 						}
 					>
 						{isPending ? (
-							<>
-								<Skeleton className="size-8 rounded-lg" />
-								<div className="grid flex-1 gap-1">
-									<Skeleton className="h-3 w-24" />
-									<Skeleton className="h-3 w-32" />
-								</div>
-							</>
+							<Skeleton className="size-8 rounded-full" />
 						) : (
-							<>
-								<Avatar className="size-8 rounded-lg">
-									<AvatarImage src={profile.avatar} alt={profileName} />
-									<AvatarFallback className="rounded-lg">
-										{profileInitials}
-									</AvatarFallback>
-								</Avatar>
-								<div className="grid flex-1 text-start text-sm leading-tight">
-									<span className="truncate font-medium">{profileName}</span>
-									<span className="truncate text-xs text-foreground/70">
-										{profile?.email}
-									</span>
-								</div>
-							</>
+							<Avatar className="size-8 rounded-lg">
+								<AvatarImage src={avatar} alt={profileName} />
+								<AvatarFallback className="rounded-lg">
+									{profileInitials}
+								</AvatarFallback>
+							</Avatar>
 						)}
+						<div className="grid flex-1 text-start text-sm leading-tight">
+							<div className="flex gap-x-1">
+								<span className="truncate font-medium">{profileName}</span>
+								{isSuperAdmin && (
+									<Badge className="dark:bg-white-950 dark:text-white-300">
+										<BadgeCheck data-icon="inline-start" />
+										Super Admin
+									</Badge>
+								)}
+							</div>
+
+							<span className="truncate text-xs text-foreground/70">
+								{profile.email}
+							</span>
+						</div>
 						<EllipsisVerticalIcon className="ms-auto size-4" />
 					</DropdownMenuTrigger>
 					<DropdownMenuContent

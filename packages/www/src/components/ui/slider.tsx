@@ -4,14 +4,16 @@ import { Slider as SliderPrimitive } from "@base-ui/react/slider";
 import { useMemo } from "react";
 import { cn } from "@/lib/utils";
 
-function Slider({
+function Slider<
+	Value extends number | readonly number[] = number | readonly number[],
+>({
 	className,
 	defaultValue,
 	value,
 	min = 0,
 	max = 100,
 	...props
-}: SliderPrimitive.Root.Props) {
+}: SliderPrimitive.Root.Props<Value>) {
 	const _values = useMemo(
 		() =>
 			Array.isArray(value)

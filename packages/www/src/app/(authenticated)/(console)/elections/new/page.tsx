@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { createElection, getClubsAsAdmin } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
+import { getSearchParam } from "@/lib/utils";
 import NewElectionClientPage from "./client-page";
 
 const handleSubmit = async (json: {
@@ -18,11 +19,9 @@ const handleSubmit = async (json: {
 };
 
 export default async function NewElectionPage({
-	searchParams: searchParamsPromise,
+	searchParams,
 }: PageProps<"/elections/new">) {
-	const searchParams = await searchParamsPromise;
-	// biome-ignore lint/complexity/useLiteralKeys: ts(4111)
-	const defaultClubId = (searchParams["club"] as string | undefined) ?? null;
+	const defaultClubId = getSearchParam(await searchParams, "club");
 	const clubs = await getClubsAsAdmin(await getServerApi());
 
 	return (
@@ -39,7 +38,7 @@ export default async function NewElectionPage({
 
 			<NewElectionClientPage
 				clubs={clubs}
-				defaultClubId={defaultClubId}
+				{...(defaultClubId && { defaultClubId })}
 				onSubmit={handleSubmit}
 			/>
 		</div>

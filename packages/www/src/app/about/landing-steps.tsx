@@ -27,32 +27,28 @@ const steps = [
 	},
 ];
 
-export function LandingSteps() {
-	return (
-		<section id="how-it-works" className="px-6 py-16">
-			<div className="mx-auto max-w-6xl">
-				<div className="mb-10 text-center">
-					<h2 className="text-3xl font-bold tracking-tight">How it works</h2>
-					<p className="mt-2 text-muted-foreground">
-						Up and running in three steps.
-					</p>
-				</div>
-				<div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-					{steps.map(({ step, title, description }) => (
-						<Card key={step}>
-							<CardHeader>
-								<Badge variant="secondary" className="w-fit font-mono">
-									{step}
-								</Badge>
-								<CardTitle className="text-base font-semibold">
-									{title}
-								</CardTitle>
-								<CardDescription>{description}</CardDescription>
-							</CardHeader>
-						</Card>
-					))}
-				</div>
+export default () => (
+	<section id="how-it-works" className="px-6 py-16">
+		<div className="mx-auto max-w-6xl">
+			<div className="mb-10 text-center">
+				<h2 className="text-3xl font-bold tracking-tight">How it works</h2>
+				<p className="mt-2 text-muted-foreground">
+					Up and running in three steps.
+				</p>
 			</div>
-		</section>
-	);
-}
+			<div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+				{steps.map(({ step, title, description }) => (
+					<Card key={step}>
+						<CardHeader>
+							<Badge variant="secondary" className="w-fit font-mono">
+								{step}
+							</Badge>
+							<CardTitle className="text-base font-semibold">{title}</CardTitle>
+							<CardDescription>{description}</CardDescription>
+						</CardHeader>
+					</Card>
+				))}
+			</div>
+		</div>
+	</section>
+);

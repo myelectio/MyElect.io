@@ -1,10 +1,10 @@
 "use client";
 
+import type { User } from "@myelect.io/client";
 import {
 	IconBuildingCommunity,
 	IconDashboard,
 	IconFileCheck,
-	IconListDetails,
 	IconLock,
 	IconNotification,
 	IconUsers,
@@ -42,7 +42,7 @@ const data = {
 		{
 			title: "Clubs",
 			url: "/clubs",
-			icon: <IconListDetails />,
+			icon: <IconBuildingCommunity />,
 		},
 		{
 			title: "Notifications",
@@ -75,12 +75,14 @@ const data = {
 };
 
 type AppSidebarProps = ComponentProps<typeof Sidebar> & {
+	profile: Pick<User, "email" | "firstName" | "lastName">;
 	isClubAdmin: boolean;
 	isSuperAdmin: boolean;
 	accessibleClubs: { id: number; name: string }[];
 };
 
 export function AppSidebar({
+	profile,
 	isClubAdmin,
 	isSuperAdmin,
 	accessibleClubs,
@@ -120,7 +122,7 @@ export function AppSidebar({
 				<NavSecondary items={data.navSecondary} className="mt-auto" />
 			</SidebarContent>
 			<SidebarFooter>
-				<NavUser />
+				<NavUser profile={profile} isSuperAdmin={isSuperAdmin} />
 			</SidebarFooter>
 		</Sidebar>
 	);

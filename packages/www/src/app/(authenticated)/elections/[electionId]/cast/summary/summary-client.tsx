@@ -1,7 +1,13 @@
 "use client";
 
 import type { ElectionCandidate, ElectionPosition } from "@myelect.io/client";
-import { IconCancel, IconCheck, IconCopy } from "@tabler/icons-react";
+import {
+	IconArrowLeft,
+	IconCancel,
+	IconCheck,
+	IconCopy,
+	IconSend,
+} from "@tabler/icons-react";
 import Link from "next/link";
 import { useState, useTransition } from "react";
 import { Button } from "@/components/ui/button";
@@ -21,6 +27,7 @@ import {
 	DialogTitle,
 } from "@/components/ui/dialog";
 import { Separator } from "@/components/ui/separator";
+import { Spinner } from "@/components/ui/spinner";
 import { getVotingToken, submitBallot } from "../actions";
 import { useAnswer } from "../form";
 
@@ -95,7 +102,9 @@ export function SummaryClient({ electionId, positions }: SummaryClientProps) {
 	return (
 		<div className="w-full max-w-lg flex flex-col gap-6">
 			<div>
-				<h1 className="text-2xl font-bold">Review your ballot</h1>
+				<h1 className="text-2xl tracking-tight font-bold">
+					Review your ballot
+				</h1>
 				<p className="text-sm text-muted-foreground mt-1">
 					Check your selections before submitting. You can go back to change any
 					answer.
@@ -185,13 +194,24 @@ export function SummaryClient({ electionId, positions }: SummaryClientProps) {
 						/>
 					}
 				>
+					<IconArrowLeft />
 					Back
 				</Button>
 				<Button
 					onClick={handleRequestToken}
 					disabled={isPending || tokenCancelled}
 				>
-					{isPending ? "Please wait…" : "Submit ballot"}
+					{isPending ? (
+						<>
+							<Spinner />
+							Please wait...
+						</>
+					) : (
+						<>
+							<IconSend />
+							Submit ballot
+						</>
+					)}
 				</Button>
 			</div>
 
@@ -230,7 +250,7 @@ export function SummaryClient({ electionId, positions }: SummaryClientProps) {
 						</Button>
 					</div>
 
-					<DialogFooter className="gap-2 sm:gap-0">
+					<DialogFooter className="gap-2">
 						<Button
 							variant="outline"
 							onClick={handleCancel}
@@ -240,7 +260,15 @@ export function SummaryClient({ electionId, positions }: SummaryClientProps) {
 							Cancel
 						</Button>
 						<Button onClick={handleSubmit} disabled={isPending}>
-							{isPending ? "Submitting…" : "I've saved my token — Submit"}
+							{isPending ? (
+								<>
+									<Spinner /> Submitting...
+								</>
+							) : (
+								<>
+									<IconSend /> I have saved my token&mdash;Submit
+								</>
+							)}
 						</Button>
 					</DialogFooter>
 				</DialogContent>

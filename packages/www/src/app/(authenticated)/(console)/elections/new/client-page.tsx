@@ -1,13 +1,11 @@
 "use client";
 
 import type { Club } from "@myelect.io/client";
-import { IconCalendar, IconCancel, IconCheck } from "@tabler/icons-react";
+import { IconCancel, IconCheck } from "@tabler/icons-react";
 import { useForm } from "@tanstack/react-form";
-import { format } from "date-fns";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { Button } from "@/components/ui/button";
-import { Calendar } from "@/components/ui/calendar";
 import {
 	Card,
 	CardContent,
@@ -24,11 +22,6 @@ import {
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import {
-	Popover,
-	PopoverContent,
-	PopoverTrigger,
-} from "@/components/ui/popover";
-import {
 	Select,
 	SelectContent,
 	SelectGroup,
@@ -40,11 +33,11 @@ import { Textarea } from "@/components/ui/textarea";
 
 type Props = {
 	clubs: Club[];
-	defaultClubId?: string | null;
+	defaultClubId?: string;
 	onSubmit: (formData: {
 		title: string;
 		description: string;
-		clubId: number;
+		clubId: Club["id"];
 		startedAt?: string;
 		endedAt?: string;
 	}) => void;
@@ -52,18 +45,15 @@ type Props = {
 
 export default function NewElectionClientPage({
 	clubs,
-	defaultClubId = null,
+	defaultClubId,
 	onSubmit,
 }: Props) {
 	const clubIdItems = useMemo(
-		() =>
-			(clubs ?? []).map((club) => ({ label: club.name, value: `${club.id}` })),
+		() => clubs.map((club) => ({ label: club.name, value: club.id })),
 		[clubs],
 	);
 	const initialClubId =
-		defaultClubId && clubIdItems.some((c) => c.value === defaultClubId)
-			? defaultClubId
-			: "";
+		clubs.find((club) => `${club.id}` === defaultClubId)?.id ?? null;
 
 	const form = useForm({
 		defaultValues: {
@@ -77,7 +67,7 @@ export default function NewElectionClientPage({
 			onSubmit({
 				title: value.title,
 				description: value.description,
-				clubId: parseInt(value.clubId, 10),
+				clubId: value.clubId as NonNullable<typeof initialClubId>,
 				...(value.startedAt ? { startedAt: value.startedAt } : {}),
 				...(value.endedAt ? { endedAt: value.endedAt } : {}),
 			}),
@@ -103,19 +93,22 @@ export default function NewElectionClientPage({
 						<form.Field
 							name="clubId"
 							validators={{
-								onChange: ({ value }) =>
-									value.trim().length === 0 ? "Club is required." : undefined,
+								onChange: ({ value }) => {
+									if (value === undefined) return "Club is required.";
+									return undefined;
+								},
 							}}
 						>
 							{(field) => (
-								<Field
-									data-invalid={field.state.meta.errors.length > 0 || undefined}
-								>
+								<Field data-invalid={!field.state.meta.isValid}>
 									<FieldLabel htmlFor={field.name}>Club</FieldLabel>
 									<Select
+										id={field.name}
+										name={field.name}
 										items={clubIdItems}
-										value={field.state.value || null}
-										onValueChange={(value) => field.handleChange(value ?? "")}
+										value={field.state.value}
+										onValueChange={(value) => field.handleChange(value)}
+										aria-invalid={!field.state.meta.isValid}
 									>
 										<SelectTrigger>
 											<SelectValue placeholder="Select a club" />
@@ -131,9 +124,9 @@ export default function NewElectionClientPage({
 										</SelectContent>
 									</Select>
 									<FieldError
-										errors={field.state.meta.errors.map((error) =>
-											typeof error === "string" ? { message: error } : error,
-										)}
+										errors={field.state.meta.errors.map((error) => ({
+											...(error && { message: error }),
+										}))}
 									/>
 								</Field>
 							)}
@@ -149,22 +142,20 @@ export default function NewElectionClientPage({
 							}}
 						>
 							{(field) => (
-								<Field
-									data-invalid={field.state.meta.errors.length > 0 || undefined}
-								>
+								<Field data-invalid={!field.state.meta.isValid}>
 									<FieldLabel htmlFor={field.name}>Election name</FieldLabel>
 									<Input
 										id={field.name}
 										name={field.name}
-										placeholder="e.g. 2026 Executive Election"
 										value={field.state.value}
 										onChange={(e) => field.handleChange(e.target.value)}
-										aria-invalid={field.state.meta.errors.length > 0}
+										placeholder="e.g. 2026 Executive Election"
+										aria-invalid={!field.state.meta.isValid}
 									/>
 									<FieldError
-										errors={field.state.meta.errors.map((error) =>
-											typeof error === "string" ? { message: error } : error,
-										)}
+										errors={field.state.meta.errors.map((error) => ({
+											...(error && { message: error }),
+										}))}
 									/>
 								</Field>
 							)}
@@ -187,55 +178,86 @@ export default function NewElectionClientPage({
 									<Textarea
 										id={field.name}
 										name={field.name}
-										placeholder="What is this election about?"
 										value={field.state.value}
 										onChange={(e) => field.handleChange(e.target.value)}
-										aria-invalid={field.state.meta.errors.length > 0}
+										placeholder="What is this election about?"
+										aria-invalid={!field.state.meta.isValid}
 									/>
 									<FieldError
-										errors={field.state.meta.errors.map((error) =>
-											typeof error === "string" ? { message: error } : error,
-										)}
+										errors={field.state.meta.errors.map((error) => ({
+											...(error && { message: error }),
+										}))}
 									/>
 								</Field>
 							)}
 						</form.Field>
 
-						<form.Field name="startedAt">
-							{(field) => (
-								<DateTimeField
-									label="Start"
-									value={field.state.value}
-									onChange={field.handleChange}
-								/>
-							)}
+						{/* <form.Field name="startedAt">
+							{(field) => {
+								const today = new Date();
+								const yesterday = new Date(
+									today.getTime() - 1000 * 60 * 60 * 24,
+								);
+
+								return (
+									<DateTimeField
+										label="Start"
+										value={field.state.value}
+										onChange={field.handleChange}
+										disabled={[{ from: new Date(0), to: yesterday }]}
+									/>
+								);
+							}}
 						</form.Field>
 
-						<form.Field
-							name="endedAt"
-							validators={{
-								onChangeListenTo: ["startedAt"],
-								onChange: ({ value, fieldApi }) => {
-									if (!value) return undefined;
-									const start = fieldApi.form.getFieldValue("startedAt");
-									if (!start) return undefined;
-									return new Date(value) <= new Date(start)
-										? "End must be after start."
-										: undefined;
-								},
-							}}
-						>
-							{(field) => (
-								<DateTimeField
-									label="End"
-									value={field.state.value}
-									onChange={field.handleChange}
-									errors={field.state.meta.errors.map((error) =>
-										typeof error === "string" ? { message: error } : error,
-									)}
-								/>
+						<form.Subscribe selector={(state) => state.values.startedAt}>
+							{(startedAtString) => (
+								<form.Field
+									name="endedAt"
+									validators={{
+										onChangeListenTo: ["startedAt"],
+										onChange: ({ value, fieldApi }) => {
+											if (!value) return undefined;
+											const start = fieldApi.form.getFieldValue("startedAt");
+											if (!start) return undefined;
+											if (new Date(value) <= new Date(start))
+												return "End must be after start.";
+											return undefined;
+										},
+									}}
+								>
+									{(field) => {
+										const startedAt = startedAtString.length
+											? new Date(startedAtString)
+											: undefined;
+										const beforeStartedAt = startedAt
+											? new Date(startedAt.getTime() - 1000 * 60 * 60 * 24)
+											: undefined;
+
+										const today = new Date();
+										const yesterday = new Date(
+											today.getTime() - 1000 * 60 * 60 * 24,
+										);
+										return (
+											<DateTimeField
+												label="End"
+												value={field.state.value}
+												onChange={field.handleChange}
+												disabled={[
+													{
+														from: new Date(0),
+														to: beforeStartedAt ?? yesterday,
+													},
+												]}
+												errors={field.state.meta.errors.map((error) => ({
+													...(error && { message: error }),
+												}))}
+											/>
+										);
+									}}
+								</form.Field>
 							)}
-						</form.Field>
+						</form.Subscribe> */}
 					</FieldGroup>
 				</CardContent>
 				<CardFooter className="justify-end gap-2">
@@ -258,86 +280,90 @@ export default function NewElectionClientPage({
 	);
 }
 
-function DateTimeField({
-	label,
-	value,
-	onChange,
-	errors,
-}: {
-	label: string;
-	value: string;
-	onChange: (next: string) => void;
-	errors?: ({ message: string } | undefined)[];
-}) {
-	const [open, setOpen] = useState(false);
-	const current = value ? new Date(value) : undefined;
-	const timeValue = current ? format(current, "HH:mm") : "";
-	const hasErrors = !!errors?.some(Boolean);
+// function DateTimeField({
+// 	label,
+// 	value,
+// 	onChange,
+// 	disabled,
+// 	errors,
+// }: {
+// 	label: string;
+// 	value: string;
+// 	onChange: (next: string) => void;
+// } & Pick<ComponentProps<typeof Calendar>, "disabled"> &
+// 	Pick<ComponentProps<typeof FieldError>, "errors">) {
+// 	const [open, setOpen] = useState(false);
+// 	const current = value ? new Date(value) : undefined;
+// 	const timeValue = current ? format(current, "HH:mm") : "";
+// 	const hasErrors = !!errors?.some((error) => error?.message);
 
-	const setDate = (date: Date | undefined) => {
-		if (!date) {
-			onChange("");
-			return;
-		}
-		const base = current ?? new Date();
-		const next = new Date(date);
-		next.setHours(base.getHours(), base.getMinutes(), 0, 0);
-		onChange(next.toISOString());
-	};
+// 	const setDate = (date: Date | undefined) => {
+// 		if (!date) {
+// 			onChange("");
+// 			return;
+// 		}
+// 		const base = current ?? new Date();
+// 		const next = new Date(date);
+// 		next.setHours(base.getHours(), base.getMinutes(), 0, 0);
+// 		onChange(next.toISOString());
+// 	};
 
-	const setTime = (time: string) => {
-		const parts = time.split(":");
-		const h = parseInt(parts[0] ?? "", 10);
-		const m = parseInt(parts[1] ?? "", 10);
-		if (!Number.isFinite(h) || !Number.isFinite(m)) return;
-		const next = current ? new Date(current) : new Date();
-		next.setHours(h, m, 0, 0);
-		onChange(next.toISOString());
-	};
+// 	const setTime = (time: string) => {
+// 		const parts = time.split(":");
+// 		const h = parseInt(parts[0] ?? "", 10);
+// 		const m = parseInt(parts[1] ?? "", 10);
+// 		if (!Number.isFinite(h) || !Number.isFinite(m)) return;
+// 		const next = current ? new Date(current) : new Date();
+// 		next.setHours(h, m, 0, 0);
+// 		onChange(next.toISOString());
+// 	};
 
-	return (
-		<Field data-invalid={hasErrors || undefined}>
-			<FieldLabel>{label}</FieldLabel>
-			<FieldGroup className="flex-row gap-2">
-				<Popover open={open} onOpenChange={setOpen}>
-					<PopoverTrigger
-						render={
-							<Button
-								variant="outline"
-								type="button"
-								className="flex-1 justify-start font-normal"
-							>
-								<IconCalendar />
-								{current ? format(current, "PPP") : `Pick a date`}
-							</Button>
-						}
-					/>
-					<PopoverContent className="w-auto overflow-hidden p-0" align="start">
-						<Calendar
-							mode="single"
-							fixedWeeks
-							selected={current}
-							defaultMonth={current ?? new Date()}
-							onSelect={(date) => {
-								setDate(date);
-								setOpen(false);
-							}}
-						/>
-					</PopoverContent>
-				</Popover>
-				<Input
-					type="time"
-					step={60}
-					value={timeValue}
-					onChange={(e) => setTime(e.target.value)}
-					className="w-32"
-				/>
-			</FieldGroup>
-			{hasErrors && errors && (
-				<FieldError
-					errors={errors.filter((e): e is { message: string } => !!e)}
-				/>
-			)}
-		</Field>
-	);
-}
+// 	return (
+// 		<FieldSet>
+// 			<FieldLegend variant="label">{label}</FieldLegend>
+// 			<FieldGroup className="flex-row gap-2">
+// 				<Field data-invalid={hasErrors || undefined}>
+// 					<Popover open={open} onOpenChange={setOpen}>
+// 						<PopoverTrigger
+// 							render={
+// 								<Button
+// 									variant="outline"
+// 									type="button"
+// 									className="flex-1 justify-start font-normal"
+// 								/>
+// 							}
+// 						>
+// 							<IconCalendar />
+// 							{current ? format(current, "PPP") : `Pick a date`}
+// 						</PopoverTrigger>
+// 						<PopoverContent
+// 							className="w-auto overflow-hidden p-0"
+// 							align="start"
+// 						>
+// 							<Calendar
+// 								mode="single"
+// 								required
+// 								fixedWeeks
+// 								selected={current}
+// 								{...(disabled && { disabled })}
+// 								onSelect={(date) => {
+// 									setOpen(false);
+// 									setDate(date);
+// 								}}
+// 							/>
+// 						</PopoverContent>
+// 					</Popover>
+// 				</Field>
+// 				<Field className="w-32">
+// 					<Input
+// 						type="time"
+// 						step={60}
+// 						value={timeValue}
+// 						onChange={(e) => setTime(e.target.value)}
+// 					/>
+// 				</Field>
+// 			</FieldGroup>
+// 			<FieldError {...(errors && { errors })} />
+// 		</FieldSet>
+// 	);
+// }

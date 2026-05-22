@@ -1,9 +1,17 @@
 "use client";
 
-import { IconPencil, IconPlus, IconTrash } from "@tabler/icons-react";
+import type { Election } from "@myelect.io/client";
+import {
+	IconCheck,
+	IconPencil,
+	IconPlus,
+	IconTrash,
+} from "@tabler/icons-react";
 import { format } from "date-fns";
 import Link from "next/link";
 import { useTransition } from "react";
+import { ConfirmationDialog } from "@/components/confirmation-dialog";
+import ElectionStatusBadge from "@/components/election-status-badge";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -30,36 +38,18 @@ type Position = {
 	candidates: CandidateSummary[];
 };
 
-type ElectionOverview = {
-	title: string;
-	description: string;
-	status: "ACTIVE" | "PENDING" | "ENDED";
-	startedAt: string | null;
-	endedAt: string | null;
-	clubName: string;
-};
-
 type Props = {
 	electionId: string;
-	election: ElectionOverview;
+	election: Omit<Election, "canCastVote">;
 	positions: Position[];
 	totalCandidates: number;
 	onDelete: (positionId: string) => void;
 };
 
-const statusVariant: Record<
-	ElectionOverview["status"],
-	"default" | "secondary" | "outline"
-> = {
-	ACTIVE: "default",
-	PENDING: "secondary",
-	ENDED: "outline",
-};
-
 function formatDateTime(value: string | null) {
-	if (!value) return "—";
+	if (!value) return "\u2014";
 	const d = new Date(value);
-	if (Number.isNaN(d.getTime())) return "—";
+	if (Number.isNaN(d.getTime())) return "\u2014";
 	return format(d, "PPP p");
 }
 
@@ -74,46 +64,54 @@ export function PositionsListClientPage({
 
 	return (
 		<div className="mx-auto flex w-full max-w-4xl flex-col gap-y-8">
-			<section className="flex flex-col gap-y-3">
+			<div>
+				<h2 className="text-3xl font-semibold tracking-tight mb-1">
+					{election.title}
+				</h2>
+				<p className="text-sm text-muted-foreground">
+					Manage the positions and candidates in this election.
+				</p>
+			</div>
+			<section className="flex flex-col gap-y-4">
 				<div>
-					<h2 className="text-3xl font-semibold tracking-tight mb-1">
-						{election.title}
-					</h2>
+					<h3 className="text-xl font-semibold tracking-tight">Overview</h3>
 					<p className="text-sm text-muted-foreground">
-						Manage the positions and candidates being voted on in this election.
+						General information about this election.
 					</p>
 				</div>
 
 				<Card>
 					<CardHeader>
-						<CardTitle>Overview</CardTitle>
-						<CardDescription>{election.clubName}</CardDescription>
+						<CardDescription>
+							{election.description ? (
+								<p className="text-sm">{election.description}</p>
+							) : (
+								<p className="text-sm text-muted-foreground italic">
+									No description.
+								</p>
+							)}
+						</CardDescription>
 						<CardAction>
-							<Badge variant={statusVariant[election.status]}>
-								{election.status}
-							</Badge>
+							<ElectionStatusBadge status={election.status} />
 						</CardAction>
 					</CardHeader>
 					<CardContent className="flex flex-col gap-y-5">
-						{election.description ? (
-							<p className="text-sm">{election.description}</p>
-						) : (
-							<p className="text-sm text-muted-foreground italic">
-								No description.
-							</p>
-						)}
 						<Separator />
 						<div className="grid grid-cols-2 gap-x-4 gap-y-5 text-sm md:grid-cols-4">
 							<div>
 								<p className="text-xs text-muted-foreground mb-1">Start</p>
 								<p className="font-medium">
-									{formatDateTime(election.startedAt)}
+									{election.startedAt
+										? formatDateTime(election.startedAt)
+										: "Unset"}
 								</p>
 							</div>
 							<div>
 								<p className="text-xs text-muted-foreground mb-1">End</p>
 								<p className="font-medium">
-									{formatDateTime(election.endedAt)}
+									{election.endedAt
+										? formatDateTime(election.endedAt)
+										: "Unset"}
 								</p>
 							</div>
 							<div>
@@ -174,7 +172,7 @@ export function PositionsListClientPage({
 								}
 							>
 								<IconPlus />
-								Add Position
+								Add position
 							</Button>
 						</CardContent>
 					</Card>
@@ -206,17 +204,23 @@ export function PositionsListClientPage({
 											>
 												<IconPencil />
 											</Button>
-											<Button
-												variant="ghost"
-												size="sm"
-												type="button"
-												onClick={() =>
+											<ConfirmationDialog
+												title={`Delete position "${position.title}"?`}
+												description="This will permanently remove the position and any candidates assigned to it. This action cannot be undone."
+												confirmLabel="Delete"
+												onConfirm={() =>
 													startTransition(() => onDelete(`${position.id}`))
 												}
-												disabled={isPending}
 											>
-												<IconTrash />
-											</Button>
+												<Button
+													variant="ghost"
+													size="sm"
+													type="button"
+													disabled={isPending}
+												>
+													<IconTrash />
+												</Button>
+											</ConfirmationDialog>
 										</div>
 									</CardAction>
 								</CardHeader>
@@ -231,7 +235,7 @@ export function PositionsListClientPage({
 							render={<Link href={`/elections/${electionId}/positions/new`} />}
 						>
 							<IconPlus />
-							Add Position
+							Add position
 						</Button>
 					</div>
 				)}
@@ -245,6 +249,7 @@ export function PositionsListClientPage({
 					nativeButton={false}
 					render={<Link href={`/elections/${electionId}`} />}
 				>
+					<IconCheck />
 					Done
 				</Button>
 			</div>

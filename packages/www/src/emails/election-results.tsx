@@ -34,7 +34,7 @@ export default function ElectionResults({
 	return (
 		<Html>
 			<Head />
-			<Preview>Results are in — {electionName}</Preview>
+			<Preview>Results are in &mdash; {electionName}</Preview>
 			<Body style={body}>
 				<Container style={container}>
 					<Section style={header}>

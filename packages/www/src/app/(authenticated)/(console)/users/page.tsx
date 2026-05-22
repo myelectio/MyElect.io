@@ -1,3 +1,4 @@
+import { redirect } from "next/navigation";
 import {
 	Table,
 	TableBody,
@@ -6,11 +7,14 @@ import {
 	TableHeader,
 	TableRow,
 } from "@/components/ui/table";
-import { getUsers } from "@/lib/api/endpoints";
+import { getProfile, getUsers } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
 
 export default async function UserManagementPage() {
 	const api = await getServerApi();
+	const profile = await getProfile(api);
+	if (!profile.isSuperAdmin) redirect("/dashboard");
+
 	const users = await getUsers(api);
 
 	return (
@@ -18,11 +22,9 @@ export default async function UserManagementPage() {
 			{/* Heading */}
 			<div className="flex items-center justify-between">
 				<div>
-					<h1 className="text-3xl font-semibold tracking-tight mb-2">
-						User Management
-					</h1>
+					<h1 className="text-3xl font-semibold tracking-tight mb-2">Users</h1>
 					<p className="text-sm text-muted-foreground">
-						Manage all users in this system.
+						View all users in this system.
 					</p>
 				</div>
 			</div>

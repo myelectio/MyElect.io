@@ -7,10 +7,11 @@ import getServerApi from "@/lib/api/server";
 
 export default async function ConsoleLayout({ children }: LayoutProps<"/">) {
 	const api = await getServerApi();
-	const isSuperAdmin = await getProfile(api).then(
-		(profile) => profile.isSuperAdmin,
-	);
-	const adminClubs = await getClubsAsAdmin(api);
+	const [profile, adminClubs] = await Promise.all([
+		getProfile(api),
+		getClubsAsAdmin(api),
+	]);
+	const isSuperAdmin = profile.isSuperAdmin;
 	const isClubAdmin = !!adminClubs.length;
 
 	return (
@@ -25,6 +26,7 @@ export default async function ConsoleLayout({ children }: LayoutProps<"/">) {
 		>
 			<AppSidebar
 				variant="inset"
+				profile={profile}
 				isClubAdmin={isClubAdmin}
 				isSuperAdmin={isSuperAdmin}
 				accessibleClubs={adminClubs}

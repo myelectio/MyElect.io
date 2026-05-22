@@ -1,6 +1,6 @@
 "use client";
 
-import { IconCancel } from "@tabler/icons-react";
+import { IconCancel, IconPlus } from "@tabler/icons-react";
 import { useForm } from "@tanstack/react-form";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -61,7 +61,7 @@ export function NewPositionClientPage({
 		<div className="mx-auto flex w-full max-w-2xl flex-col gap-y-6">
 			<div>
 				<h2 className="text-3xl font-semibold tracking-tight mb-2">
-					Add Position
+					Add position
 				</h2>
 				<p className="text-sm text-muted-foreground">
 					Add a new position for <strong>{electionTitle}</strong>.
@@ -75,9 +75,9 @@ export function NewPositionClientPage({
 			>
 				<Card>
 					<CardHeader>
-						<CardTitle>Position Details</CardTitle>
+						<CardTitle>Position details</CardTitle>
 						<CardDescription>
-							Set the name, voting method, and number of winners.
+							Set the position name, voting method, and number of winners.
 						</CardDescription>
 					</CardHeader>
 					<CardContent>
@@ -85,7 +85,7 @@ export function NewPositionClientPage({
 							<form.Field name="title">
 								{(field) => (
 									<Field>
-										<FieldLabel htmlFor={field.name}>Position Name</FieldLabel>
+										<FieldLabel htmlFor={field.name}>Position name</FieldLabel>
 										<Input
 											id={field.name}
 											name={field.name}
@@ -100,9 +100,13 @@ export function NewPositionClientPage({
 							<form.Field name="method">
 								{(field) => (
 									<Field>
-										<FieldLabel htmlFor={field.name}>Voting Method</FieldLabel>
+										<FieldLabel htmlFor={field.name}>Voting method</FieldLabel>
 										<Select
 											value={field.state.value}
+											items={[
+												{ value: "PLURALITY", label: "Plurality" },
+												{ value: "PREFERENTIAL", label: "Preferential" },
+											]}
 											onValueChange={(value) =>
 												field.handleChange(
 													(value ?? "PLURALITY") as
@@ -158,7 +162,10 @@ export function NewPositionClientPage({
 							<IconCancel />
 							Cancel
 						</Button>
-						<Button type="submit">Add Position</Button>
+						<Button type="submit">
+							<IconPlus />
+							Add position
+						</Button>
 					</CardFooter>
 				</Card>
 			</form>

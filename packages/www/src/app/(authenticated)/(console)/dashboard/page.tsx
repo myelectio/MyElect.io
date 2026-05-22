@@ -1,4 +1,4 @@
-import { ElectionsSection } from "@/app/(authenticated)/(console)/dashboard/elections-section";
+import { DashboardElectionsSection } from "@/app/(authenticated)/(console)/dashboard/dashboard-elections-section";
 import { getClubsAsAdmin, getElections, getProfile } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
 import DashboardStatisticsSection from "./dashboard-statistics-section";
@@ -20,7 +20,7 @@ export default async function DashboardPage() {
 			{(isClubAdmin || isSuperAdmin) && (
 				<DashboardStatisticsSection clubs={adminClubs} elections={elections} />
 			)}
-			<ElectionsSection elections={elections} />
+			<DashboardElectionsSection elections={elections} />
 		</div>
 	);
 }

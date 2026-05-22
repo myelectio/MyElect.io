@@ -1,4 +1,4 @@
-// TODO: Replace with DB query — getElectionResult(electionId)
+// TODO: Replace with DB query &mdash; getElectionResult(electionId)
 
 export type CandidateResult = {
 	id: string;
