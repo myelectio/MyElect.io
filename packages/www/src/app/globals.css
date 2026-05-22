@@ -167,16 +167,6 @@
 	font-size: var(--a11y-font-size, 100%);
 }
 
-/* Reduce motion */
-.reduce-motion *,
-.reduce-motion *::before,
-.reduce-motion *::after {
-	animation-duration: 0.01ms;
-	animation-iteration-count: 1;
-	transition-duration: 0.01ms;
-	scroll-behavior: auto;
-}
-
 /* High contrast */
 .high-contrast {
 	filter: contrast(1.5);

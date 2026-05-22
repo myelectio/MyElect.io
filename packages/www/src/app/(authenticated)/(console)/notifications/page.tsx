@@ -1,6 +1,10 @@
 import { getNotifications } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
-import { deleteNotificationAction, deleteNotificationsAction } from "./actions";
+import {
+	deleteNotificationAction,
+	deleteNotificationsAction,
+	getNotificationsAction,
+} from "./actions";
 import NotificationsPage from "./client-page";
 
 export default async () => {
@@ -9,6 +13,7 @@ export default async () => {
 
 	return (
 		<NotificationsPage
+			fetchNotifications={getNotificationsAction}
 			initialNotifications={notifications}
 			onNotificationsDelete={deleteNotificationsAction}
 			onNotificationDelete={deleteNotificationAction}
