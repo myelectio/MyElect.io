@@ -56,8 +56,8 @@ export default function Reminder({
 							<Heading style={h1}>You've already voted</Heading>
 							<Text style={paragraph}>Hi {recipientName},</Text>
 							<Text style={paragraph}>
-								Just a heads-up &mdash; <strong>{electionName}</strong> hosted by{" "}
-								<strong>{clubName}</strong> closes soon. You've already cast
+								Just a heads-up &mdash; <strong>{electionName}</strong> hosted
+								by <strong>{clubName}</strong> closes soon. You've already cast
 								your vote, so you're all set.
 							</Text>
 

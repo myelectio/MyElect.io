@@ -96,8 +96,8 @@ export default function PrivacyPolicyPage() {
 							Your individual ballot is not linked to your identity in our
 							records. After you cast your vote you are issued a private voting
 							token that you alone hold. The token is the only way to look up
-							the contents of your ballot &mdash; without it, your votes cannot be
-							traced back to you by the platform or its administrators.
+							the contents of your ballot &mdash; without it, your votes cannot
+							be traced back to you by the platform or its administrators.
 						</p>
 					</CardContent>
 				</Card>
@@ -176,8 +176,8 @@ export default function PrivacyPolicyPage() {
 						<p>
 							You have the right to access, correct, or request deletion of your
 							personal data. Because ballots are anonymised, individual ballots
-							cannot be retrieved or deleted by us once submitted &mdash; only you can
-							verify them using your voting token.
+							cannot be retrieved or deleted by us once submitted &mdash; only
+							you can verify them using your voting token.
 						</p>
 						<p>
 							To exercise these rights, contact the {APP_NAME} team via your

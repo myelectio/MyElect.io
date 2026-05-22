@@ -124,8 +124,8 @@ export default function TermsOfServicePage() {
 							Each eligible voter may submit one ballot per election. Once a
 							ballot has been submitted it cannot be modified. {APP_NAME} issues
 							a voting token after ballot submission that allows you to verify
-							your vote was recorded. Keep this token confidential &mdash; anyone in
-							possession of it can verify your ballot.
+							your vote was recorded. Keep this token confidential &mdash;
+							anyone in possession of it can verify your ballot.
 						</p>
 					</CardContent>
 				</Card>
