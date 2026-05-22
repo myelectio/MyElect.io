@@ -14,10 +14,11 @@ import {
 	CardDescription,
 	CardFooter,
 	CardHeader,
+	type CardProps,
 	CardTitle,
 } from "./ui/card";
 
-type ElectionCardProps = {
+type ElectionCardProps = CardProps & {
 	election: Pick<
 		Election,
 		"clubId" | "title" | "status" | "startedAt" | "endedAt"
@@ -25,7 +26,11 @@ type ElectionCardProps = {
 	href?: string;
 };
 
-export default function ElectionCard({ election, href }: ElectionCardProps) {
+export default function ElectionCard({
+	election,
+	href,
+	...props
+}: ElectionCardProps) {
 	const { data: club } = useQuery({
 		queryKey: ["clubs", election.clubId],
 		queryFn: async () => {
@@ -36,7 +41,7 @@ export default function ElectionCard({ election, href }: ElectionCardProps) {
 	});
 
 	return (
-		<Card className="@container/card relative">
+		<Card className="@container/card relative" {...props}>
 			{href && (
 				<Link
 					href={href}

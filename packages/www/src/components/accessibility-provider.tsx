@@ -2,6 +2,7 @@
 
 import type { AccessibilitySettings } from "@myelect.io/client";
 import { useQuery } from "@tanstack/react-query";
+import Script from "next/script";
 import {
 	createContext,
 	type PropsWithChildren,
@@ -33,7 +34,7 @@ const AccessibilityScript = ({
 }: {
 	settings: AccessibilitySettings;
 }) => (
-	<script>{`(${applyAccessibilitySettings})(${JSON.stringify(settings)});`}</script>
+	<Script strategy="beforeInteractive">{`(${applyAccessibilitySettings})(${JSON.stringify(settings)});`}</Script>
 );
 
 type AccessibilityProviderProps = PropsWithChildren<{

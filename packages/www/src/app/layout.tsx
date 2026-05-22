@@ -6,6 +6,7 @@ import { getServerAuth } from "@/lib/firebase/server-app";
 import AuthHandler from "./auth-handler";
 import Providers from "./providers";
 import "./globals.css";
+import { handleIdTokenChange } from "./actions";
 
 const geistSans = Geist({
 	variable: "--font-geist-sans",
@@ -40,6 +41,7 @@ export const metadata: Metadata = {
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
 	const { currentUser } = await getServerAuth();
+	const idToken = await currentUser?.getIdToken().catch(() => undefined);
 
 	return (
 		<html suppressHydrationWarning lang="en">
@@ -48,7 +50,8 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
 				className={`${geistSans.variable} ${geistMono.variable} ${opendyslexic.variable} antialiased`}
 			>
 				<AuthHandler
-					{...(currentUser?.uid && { initialUid: currentUser.uid })}
+					{...(idToken && { initialIdToken: idToken })}
+					onIdTokenChange={handleIdTokenChange}
 				/>
 				<Providers>{children}</Providers>
 			</body>

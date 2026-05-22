@@ -9,7 +9,8 @@ export default async function AuthenticatedLayout({
 	children,
 }: LayoutProps<"/">) {
 	const { currentUser } = await getServerAuth();
-	if (!currentUser) return <ClientRedirect to="/login" />;
+	if (!(await currentUser?.getIdToken().catch(() => undefined)))
+		return <ClientRedirect to="/login" />;
 
 	const accessibilitySettings = await getAccessibilitySettings(
 		await getServerApi(),

@@ -6,7 +6,7 @@ import { AnimatePresence } from "motion/react";
 import { startTransition, useCallback, useOptimistic, useState } from "react";
 import { toast } from "sonner";
 import { ConfirmationDialog } from "@/components/confirmation-dialog";
-import { MotionDiv } from "@/components/motion";
+import { MotionDiv, MotionP } from "@/components/motion";
 import { Button } from "@/components/ui/button";
 import {
 	Card,
@@ -38,16 +38,14 @@ const NotificationCard = ({
 				})}
 			</CardDescription>
 			<CardAction>
-				<form>
-					<ConfirmationDialog
-						title={`Delete this notification?`}
-						onConfirm={onNotificationDelete}
-					>
-						<Button size="sm" variant="destructive">
-							<IconTrash className="size-4" /> Delete
-						</Button>
-					</ConfirmationDialog>
-				</form>
+				<ConfirmationDialog
+					title={`Delete this notification?`}
+					onConfirm={onNotificationDelete}
+				>
+					<Button size="sm" variant="destructive">
+						<IconTrash className="size-4" /> Delete
+					</Button>
+				</ConfirmationDialog>
 			</CardAction>
 		</CardHeader>
 		<CardContent>{notification.body}</CardContent>
@@ -91,9 +89,12 @@ export const NotificationList = ({
 		{/* Notifications */}
 		<AnimatePresence>
 			{!notifications.length && (
-				<p className="text-sm text-muted-foreground">
+				<MotionP
+					exit={{ opacity: 0 }}
+					className="text-sm text-muted-foreground"
+				>
 					No notifications available.
-				</p>
+				</MotionP>
 			)}
 		</AnimatePresence>
 		<div className="flex flex-col gap-y-4">
@@ -103,7 +104,7 @@ export const NotificationList = ({
 						key={notification.id}
 						notification={notification}
 						onNotificationDelete={() => onNotificationDelete(notification.id)}
-						render={<MotionDiv layout />}
+						render={<MotionDiv layout exit={{ opacity: 0 }} />}
 					/>
 				))}
 			</AnimatePresence>
