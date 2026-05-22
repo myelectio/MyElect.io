@@ -34,7 +34,7 @@ export default async ({
 
 	return (
 		<div className="flex flex-col mt-8 items-center mb-32 lg:mb-8">
-			<p className="text-xs text-muted-foreground mb-1">
+			<p className="text-xs text-muted-foreground mb-2">
 				Question {positionIndex + 1} of {positions.length}
 			</p>
 			<h1 className="text-xl font-bold tracking-tight mb-6">

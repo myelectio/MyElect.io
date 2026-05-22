@@ -60,10 +60,10 @@ export function NewCandidateClientPage({
 	}));
 
 	return (
-		<div className="mx-auto flex w-full max-w-2xl flex-col gap-y-6">
+		<div className="flex flex-col gap-y-6">
 			<div>
 				<h2 className="text-3xl font-semibold tracking-tight mb-2">
-					Add Candidate
+					Add candidate
 				</h2>
 				<p className="text-sm text-muted-foreground">
 					Add a candidate running for <strong>{positionTitle}</strong>.
@@ -175,7 +175,7 @@ export function NewCandidateClientPage({
 							<IconCancel />
 							Cancel
 						</Button>
-						<Button type="submit">Add Candidate</Button>
+						<Button type="submit">Add candidate</Button>
 					</CardFooter>
 				</Card>
 			</form>

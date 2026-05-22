@@ -214,7 +214,7 @@ const ClubDetail = ({
 						<div className="flex flex-col gap-y-2">
 							{clubAdmins.map((admin) => (
 								<Card key={admin.user.email}>
-									<CardHeader className="flex flex-row items-center justify-between">
+									<CardHeader className="flex items-center justify-between">
 										<div>
 											<CardTitle className="text-base">
 												{admin.user.firstName} {admin.user.lastName}

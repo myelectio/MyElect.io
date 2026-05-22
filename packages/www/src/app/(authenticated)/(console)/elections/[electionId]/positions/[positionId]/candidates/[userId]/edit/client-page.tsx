@@ -1,6 +1,6 @@
 "use client";
 
-import { IconCancel } from "@tabler/icons-react";
+import { IconCancel, IconDeviceFloppy } from "@tabler/icons-react";
 import { useForm } from "@tanstack/react-form";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -117,7 +117,10 @@ export function EditCandidateClientPage({
 							<IconCancel />
 							Cancel
 						</Button>
-						<Button type="submit">Save Changes</Button>
+						<Button type="submit">
+							<IconDeviceFloppy />
+							Save changes
+						</Button>
 					</CardFooter>
 				</Card>
 			</form>

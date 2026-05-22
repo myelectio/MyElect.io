@@ -59,7 +59,7 @@ export default function DashboardStatisticsSection({
 			<div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
 				{stats.map((stat) => (
 					<Card key={stat.label}>
-						<CardHeader className="flex flex-row items-center justify-between">
+						<CardHeader className="flex items-center justify-between">
 							<CardDescription>{stat.label}</CardDescription>
 							<stat.icon className={`size-5 ${stat.color}`} />
 						</CardHeader>

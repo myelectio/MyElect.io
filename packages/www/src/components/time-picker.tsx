@@ -46,7 +46,7 @@ export function DatePickerTime({
 
 	return (
 		<FieldGroup className="max-w-xs">
-			<div className="flex flex-row gap-2">
+			<div className="flex gap-2">
 				<Field>
 					<FieldLabel className="justify-between" htmlFor="date-picker">
 						{label}

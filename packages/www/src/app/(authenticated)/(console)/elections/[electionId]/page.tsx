@@ -10,8 +10,9 @@ import { notFound } from "next/navigation";
 import ElectionCard from "@/components/election-card";
 import { ElectionInfoCard } from "@/components/election-information";
 import { Button } from "@/components/ui/button";
-import { getElection, isClubAdminOf } from "@/lib/api/endpoints";
+import { getElection, getPositions, isClubAdminOf } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
+import ElectionPositionList from "./election-position-list";
 
 export default async function VotingInformation({
 	params,
@@ -20,6 +21,7 @@ export default async function VotingInformation({
 	const api = await getServerApi();
 	const election = await getElection(api, electionId);
 	if (!election) notFound();
+	const positions = await getPositions(api, electionId);
 	const electionActive = election.status === "ACTIVE";
 	const electionEnded = election.status === "ENDED";
 	const canEditElection =
@@ -30,10 +32,12 @@ export default async function VotingInformation({
 	);
 
 	return (
-		<div className="flex flex-col gap-y-8">
-			<div className="flex flex-row items-center justify-between">
-				<h2 className="text-3xl font-semibold tracking-tight">Election</h2>
-				<div className="flex flex-row gap-2">
+		<div className="flex flex-col gap-y-8 mb-2">
+			<div className="flex justify-between">
+				<h2 className="text-3xl font-semibold tracking-tight">
+					{election.title}
+				</h2>
+				<div className="flex gap-2">
 					{canViewElectionStatistics && canEditElection && (
 						<Button
 							variant="outline"
@@ -86,6 +90,7 @@ export default async function VotingInformation({
 				</div>
 			</div>
 			<ElectionCard election={election}></ElectionCard>
+			<ElectionPositionList positions={positions}></ElectionPositionList>
 			<ElectionInfoCard />
 		</div>
 	);

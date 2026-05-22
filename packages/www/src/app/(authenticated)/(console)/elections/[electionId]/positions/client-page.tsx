@@ -1,17 +1,15 @@
 "use client";
 
-import type { Election } from "@myelect.io/client";
+import type { Election, ElectionPosition } from "@myelect.io/client";
 import {
-	IconCheck,
+	IconArrowLeft,
 	IconPencil,
 	IconPlus,
 	IconTrash,
 } from "@tabler/icons-react";
-import { format } from "date-fns";
 import Link from "next/link";
 import { useTransition } from "react";
 import { ConfirmationDialog } from "@/components/confirmation-dialog";
-import ElectionStatusBadge from "@/components/election-status-badge";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -22,145 +20,48 @@ import {
 	CardHeader,
 	CardTitle,
 } from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
-
-type CandidateSummary = {
-	userId: number;
-	name: string;
-	email: string;
-};
-
-type Position = {
-	id: number;
-	title: string;
-	method: string;
-	winnersCount: number;
-	candidates: CandidateSummary[];
-};
+import { methodLabels } from "@/data/elections";
 
 type Props = {
 	electionId: string;
 	election: Omit<Election, "canCastVote">;
-	positions: Position[];
+	positions: ElectionPosition[];
 	totalCandidates: number;
 	onDelete: (positionId: string) => void;
 };
-
-function formatDateTime(value: string | null) {
-	if (!value) return "\u2014";
-	const d = new Date(value);
-	if (Number.isNaN(d.getTime())) return "\u2014";
-	return format(d, "PPP p");
-}
 
 export function PositionsListClientPage({
 	electionId,
 	election,
 	positions,
-	totalCandidates,
 	onDelete,
 }: Props) {
 	const [isPending, startTransition] = useTransition();
 
 	return (
-		<div className="mx-auto flex w-full max-w-4xl flex-col gap-y-8">
+		<div className="flex flex-col gap-y-8">
 			<div>
-				<h2 className="text-3xl font-semibold tracking-tight mb-1">
-					{election.title}
+				<Button
+					variant="ghost"
+					nativeButton={false}
+					render={<Link href={`/elections/${electionId}/edit`} />}
+				>
+					<IconArrowLeft /> Back
+				</Button>
+			</div>
+			<div>
+				<h2 className="text-3xl font-semibold tracking-tight mb-2">
+					Manage positions
 				</h2>
 				<p className="text-sm text-muted-foreground">
-					Manage the positions and candidates in this election.
+					Manage the positions and candidates in{" "}
+					<strong>{election.title}</strong>.
 				</p>
 			</div>
 			<section className="flex flex-col gap-y-4">
-				<div>
-					<h3 className="text-xl font-semibold tracking-tight">Overview</h3>
-					<p className="text-sm text-muted-foreground">
-						General information about this election.
-					</p>
-				</div>
-
-				<Card>
-					<CardHeader>
-						<CardDescription>
-							{election.description ? (
-								<p className="text-sm">{election.description}</p>
-							) : (
-								<p className="text-sm text-muted-foreground italic">
-									No description.
-								</p>
-							)}
-						</CardDescription>
-						<CardAction>
-							<ElectionStatusBadge status={election.status} />
-						</CardAction>
-					</CardHeader>
-					<CardContent className="flex flex-col gap-y-5">
-						<Separator />
-						<div className="grid grid-cols-2 gap-x-4 gap-y-5 text-sm md:grid-cols-4">
-							<div>
-								<p className="text-xs text-muted-foreground mb-1">Start</p>
-								<p className="font-medium">
-									{election.startedAt
-										? formatDateTime(election.startedAt)
-										: "Unset"}
-								</p>
-							</div>
-							<div>
-								<p className="text-xs text-muted-foreground mb-1">End</p>
-								<p className="font-medium">
-									{election.endedAt
-										? formatDateTime(election.endedAt)
-										: "Unset"}
-								</p>
-							</div>
-							<div>
-								<p className="text-xs text-muted-foreground mb-1">Positions</p>
-								<p className="font-medium">{positions.length}</p>
-							</div>
-							<div>
-								<p className="text-xs text-muted-foreground mb-1">Candidates</p>
-								<p className="font-medium">{totalCandidates}</p>
-							</div>
-						</div>
-						{!!totalCandidates && (
-							<>
-								<Separator />
-								<div className="flex flex-col gap-y-4">
-									{positions
-										.filter((p) => p.candidates.length)
-										.map((position) => (
-											<div key={position.id}>
-												<p className="text-xs text-muted-foreground mb-2">
-													{position.title}
-												</p>
-												<div className="flex flex-wrap gap-1.5">
-													{position.candidates.map((c) => (
-														<Badge key={c.userId} variant="outline">
-															{c.name}
-														</Badge>
-													))}
-												</div>
-											</div>
-										))}
-								</div>
-							</>
-						)}
-					</CardContent>
-				</Card>
-			</section>
-
-			<section className="flex flex-col gap-y-3">
-				<div>
-					<h3 className="text-xl font-semibold tracking-tight">Positions</h3>
-					<p className="text-sm text-muted-foreground">
-						Add positions and assign candidates to each.
-					</p>
-				</div>
-
 				{positions.length === 0 ? (
 					<Card>
-						<CardContent className="flex flex-col items-center gap-3 py-10 text-center">
+						<CardContent className="flex flex-col items-center gap-4 py-4 text-center">
 							<CardDescription>
 								No positions yet. Add the first position to start the setup.
 							</CardDescription>
@@ -183,7 +84,9 @@ export function PositionsListClientPage({
 								<CardHeader>
 									<CardTitle>{position.title}</CardTitle>
 									<CardDescription className="flex items-center gap-2">
-										<Badge variant="secondary">{position.method}</Badge>
+										<Badge variant="secondary">
+											{methodLabels[position.method]}
+										</Badge>
 										<span>
 											{position.winnersCount} winner
 											{position.winnersCount === 1 ? "" : "s"}
@@ -192,7 +95,7 @@ export function PositionsListClientPage({
 									<CardAction>
 										<div className="flex items-center gap-1">
 											<Button
-												variant="ghost"
+												variant="secondary"
 												size="sm"
 												type="button"
 												nativeButton={false}
@@ -213,7 +116,7 @@ export function PositionsListClientPage({
 												}
 											>
 												<Button
-													variant="ghost"
+													variant="destructive"
 													size="sm"
 													type="button"
 													disabled={isPending}
@@ -226,10 +129,9 @@ export function PositionsListClientPage({
 								</CardHeader>
 							</Card>
 						))}
-
 						<Button
 							type="button"
-							variant="outline"
+							variant="default"
 							className="self-start"
 							nativeButton={false}
 							render={<Link href={`/elections/${electionId}/positions/new`} />}
@@ -240,19 +142,6 @@ export function PositionsListClientPage({
 					</div>
 				)}
 			</section>
-
-			<Separator />
-
-			<div className="flex items-center justify-end">
-				<Button
-					type="button"
-					nativeButton={false}
-					render={<Link href={`/elections/${electionId}`} />}
-				>
-					<IconCheck />
-					Done
-				</Button>
-			</div>
 		</div>
 	);
 }

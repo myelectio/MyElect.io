@@ -51,7 +51,7 @@ export default async function ClubMembersPage({
 				<div className="flex flex-col gap-y-2">
 					{members.map((member) => (
 						<Card key={member.user.id}>
-							<CardHeader className="flex flex-row items-center justify-between">
+							<CardHeader className="flex items-center justify-between">
 								<div>
 									<CardTitle className="text-base">
 										{member.user.firstName} {member.user.lastName}

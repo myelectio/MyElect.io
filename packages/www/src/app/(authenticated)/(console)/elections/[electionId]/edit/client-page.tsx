@@ -1,6 +1,8 @@
 "use client";
 
+import type { Election } from "@myelect.io/client";
 import {
+	IconArrowLeft,
 	IconCalendar,
 	IconCancel,
 	IconDeviceFloppy,
@@ -36,7 +38,7 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 
 type Props = {
-	electionId: string;
+	election: Election;
 	defaultValues: {
 		title: string;
 		description: string;
@@ -52,7 +54,7 @@ type Props = {
 };
 
 export function EditElectionClientPage({
-	electionId,
+	election,
 	defaultValues,
 	onSubmit,
 }: Props) {
@@ -68,13 +70,33 @@ export function EditElectionClientPage({
 	});
 
 	return (
-		<div className="mx-auto flex w-full max-w-2xl flex-col gap-y-6">
+		<div className="flex flex-col gap-y-8">
 			<div>
-				<h2 className="text-3xl font-semibold tracking-tight mb-2">
-					Edit election
-				</h2>
+				<Button
+					variant="ghost"
+					nativeButton={false}
+					render={<Link href={`/elections/${election.id}`} />}
+				>
+					<IconArrowLeft /> Back
+				</Button>
+			</div>
+			<div>
+				<div className="flex justify-between mb-2">
+					<h2 className="text-3xl font-semibold tracking-tight">
+						Edit election
+					</h2>
+					<Button
+						variant="outline"
+						type="button"
+						nativeButton={false}
+						render={<Link href={`/elections/${election.id}/positions`} />}
+					>
+						<IconUsersGroup />
+						Manage positions
+					</Button>
+				</div>
 				<p className="text-sm text-muted-foreground">
-					Update the election details and schedule.
+					Update the details and schedule of <strong>{election.title}</strong>.
 				</p>
 			</div>
 
@@ -176,7 +198,7 @@ export function EditElectionClientPage({
 							variant="outline"
 							type="button"
 							nativeButton={false}
-							render={<Link href={`/elections/${electionId}`} />}
+							render={<Link href={`/elections/${election.id}`} />}
 						>
 							<IconCancel />
 							Cancel
@@ -184,15 +206,6 @@ export function EditElectionClientPage({
 						<Button type="submit">
 							<IconDeviceFloppy />
 							Save changes
-						</Button>
-						<Button
-							variant="outline"
-							type="button"
-							nativeButton={false}
-							render={<Link href={`/elections/${electionId}/positions`} />}
-						>
-							<IconUsersGroup />
-							Manage positions
 						</Button>
 					</CardFooter>
 				</Card>

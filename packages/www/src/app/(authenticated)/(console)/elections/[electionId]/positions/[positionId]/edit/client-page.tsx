@@ -1,6 +1,13 @@
 "use client";
 
-import { IconPencil, IconPlus, IconTrash } from "@tabler/icons-react";
+import {
+	IconArrowLeft,
+	IconCancel,
+	IconDeviceFloppy,
+	IconPencil,
+	IconPlus,
+	IconTrash,
+} from "@tabler/icons-react";
 import { useForm } from "@tanstack/react-form";
 import Link from "next/link";
 import { useTransition } from "react";
@@ -28,6 +35,7 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "@/components/ui/select";
+import { methodLabels } from "@/data/elections";
 
 type Position = {
 	id: number;
@@ -80,10 +88,19 @@ export function EditPositionClientPage({
 	});
 
 	return (
-		<div className="mx-auto flex w-full max-w-3xl flex-col gap-y-6">
+		<div className="flex flex-col gap-y-8">
+			<div>
+				<Button
+					variant="ghost"
+					nativeButton={false}
+					render={<Link href={`/elections/${electionId}/positions`} />}
+				>
+					<IconArrowLeft /> Back
+				</Button>
+			</div>
 			<div>
 				<h2 className="text-3xl font-semibold tracking-tight mb-2">
-					Edit Position
+					Edit position
 				</h2>
 				<p className="text-sm text-muted-foreground">
 					Edit details for <strong>{position.title}</strong> and manage its
@@ -95,18 +112,21 @@ export function EditPositionClientPage({
 				action={(formData) => {
 					form.handleSubmit(formData);
 				}}
-				className="flex flex-col gap-y-6"
+				className="flex flex-col gap-y-8"
 			>
 				<Card>
 					<CardHeader>
-						<CardTitle>Position Details</CardTitle>
+						<CardTitle>Position details</CardTitle>
+						<CardDescription>
+							Edit the position name, voting method, and number of winners.
+						</CardDescription>
 					</CardHeader>
 					<CardContent>
 						<FieldGroup>
 							<form.Field name="title">
 								{(field) => (
 									<Field>
-										<FieldLabel htmlFor={field.name}>Position Name</FieldLabel>
+										<FieldLabel htmlFor={field.name}>Position name</FieldLabel>
 										<Input
 											id={field.name}
 											name={field.name}
@@ -120,15 +140,12 @@ export function EditPositionClientPage({
 							<form.Field name="method">
 								{(field) => (
 									<Field>
-										<FieldLabel htmlFor={field.name}>Voting Method</FieldLabel>
+										<FieldLabel htmlFor={field.name}>Voting method</FieldLabel>
 										<Select
+											items={methodLabels}
 											value={field.state.value}
 											onValueChange={(value) =>
-												field.handleChange(
-													(value ?? "PLURALITY") as
-														| "PREFERENTIAL"
-														| "PLURALITY",
-												)
+												field.handleChange(value ?? "PLURALITY")
 											}
 										>
 											<SelectTrigger>
@@ -170,12 +187,30 @@ export function EditPositionClientPage({
 					</CardContent>
 				</Card>
 
+				<div className="flex items-center justify-end gap-2">
+					<Button
+						variant="outline"
+						type="button"
+						nativeButton={false}
+						render={<Link href={`/elections/${electionId}/positions`} />}
+					>
+						<IconCancel />
+						Cancel
+					</Button>
+					<Button type="submit">
+						<IconDeviceFloppy />
+						Save changes
+					</Button>
+				</div>
+
 				<Card>
 					<CardHeader>
 						<CardTitle>Candidates</CardTitle>
-						<CardDescription>People running for this position.</CardDescription>
+						<CardDescription>
+							List of all candidates running for this position.
+						</CardDescription>
 					</CardHeader>
-					<CardContent className="flex flex-col gap-y-2">
+					<CardContent className="flex flex-col gap-y-4">
 						{candidates.length === 0 ? (
 							<p className="text-sm text-muted-foreground">
 								No candidates yet.
@@ -198,7 +233,7 @@ export function EditPositionClientPage({
 										</div>
 										<div className="flex shrink-0 items-center gap-1">
 											<Button
-												variant="ghost"
+												variant="secondary"
 												size="sm"
 												type="button"
 												nativeButton={false}
@@ -220,7 +255,7 @@ export function EditPositionClientPage({
 												}
 											>
 												<Button
-													variant="ghost"
+													variant="destructive"
 													size="sm"
 													type="button"
 													disabled={isPending}
@@ -235,7 +270,7 @@ export function EditPositionClientPage({
 						)}
 						<Button
 							type="button"
-							variant="outline"
+							variant="default"
 							size="sm"
 							className="self-start"
 							nativeButton={false}
@@ -246,22 +281,10 @@ export function EditPositionClientPage({
 							}
 						>
 							<IconPlus />
-							Add Candidate
+							Add candidate
 						</Button>
 					</CardContent>
 				</Card>
-
-				<div className="flex items-center justify-end gap-2 border-t pt-4">
-					<Button
-						variant="outline"
-						type="button"
-						nativeButton={false}
-						render={<Link href={`/elections/${electionId}/positions`} />}
-					>
-						Back
-					</Button>
-					<Button type="submit">Save Changes</Button>
-				</div>
 			</form>
 		</div>
 	);

@@ -1,6 +1,6 @@
 "use client";
 
-import { IconCancel, IconPlus } from "@tabler/icons-react";
+import { IconArrowLeft, IconCancel, IconPlus } from "@tabler/icons-react";
 import { useForm } from "@tanstack/react-form";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -58,10 +58,19 @@ export function NewPositionClientPage({
 	});
 
 	return (
-		<div className="mx-auto flex w-full max-w-2xl flex-col gap-y-6">
+		<div className="flex flex-col gap-y-8">
+			<div>
+				<Button
+					variant="ghost"
+					nativeButton={false}
+					render={<Link href={`/elections/${electionId}/positions`} />}
+				>
+					<IconArrowLeft /> Back
+				</Button>
+			</div>
 			<div>
 				<h2 className="text-3xl font-semibold tracking-tight mb-2">
-					Add position
+					New position
 				</h2>
 				<p className="text-sm text-muted-foreground">
 					Add a new position for <strong>{electionTitle}</strong>.
