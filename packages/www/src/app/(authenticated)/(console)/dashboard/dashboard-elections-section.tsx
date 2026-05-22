@@ -1,5 +1,5 @@
 import type { Election } from "@myelect.io/client";
-import { IconFileCheck } from "@tabler/icons-react";
+import { IconListDetails } from "@tabler/icons-react";
 import Link from "next/link";
 import ElectionCard from "@/components/election-card";
 import { Button } from "@/components/ui/button";
@@ -11,7 +11,7 @@ import {
 	CarouselPrevious,
 } from "@/components/ui/carousel";
 
-export function ElectionsSection({
+export function DashboardElectionsSection({
 	elections,
 }: {
 	elections: Omit<Election, "canCastVote">[];
@@ -37,7 +37,7 @@ export function ElectionsSection({
 					nativeButton={false}
 					render={<Link href="/elections" />}
 				>
-					<IconFileCheck /> View all elections
+					<IconListDetails /> View all elections
 				</Button>
 			</div>
 			<ElectionCardCarousel elections={activeElections} />
