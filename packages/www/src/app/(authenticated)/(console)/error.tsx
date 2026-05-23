@@ -27,8 +27,12 @@ export default function ConsoleError({
 				</section>
 			)}
 			<section className="flex flex-col items-center">
-				<Button onClick={unstable_retry}>Back to Dashboard</Button>
-				<Button nativeButton={false} render={<Link href="/dashboard" />}>
+				<Button onClick={unstable_retry}>Try again</Button>
+				<Button
+					variant="secondary"
+					nativeButton={false}
+					render={<Link href="/dashboard" />}
+				>
 					Back to Dashboard
 				</Button>
 			</section>
