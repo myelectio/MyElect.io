@@ -19,6 +19,13 @@ type AppType = import("hono/hono-base").HonoBase<
 									shortName: string;
 									category: string;
 									status: "ACTIVE" | "INACTIVE";
+									_count: {
+										memberships: number;
+									};
+									memberships: {
+										userId: number & import("zod").$brand<"UserId">;
+										role: "MEMBER" | "ADMIN";
+									}[];
 									logoURL?: string | null | undefined;
 								}[];
 							};
@@ -523,6 +530,7 @@ type AppType = import("hono/hono-base").HonoBase<
 									clubId: number & import("zod").$brand<"ClubId">;
 									startedAt?: string | null | undefined;
 									endedAt?: string | null | undefined;
+									computedAt?: string | null | undefined;
 								}[];
 							};
 							outputFormat: "json";
@@ -551,6 +559,7 @@ type AppType = import("hono/hono-base").HonoBase<
 											canCastVote: boolean;
 											startedAt?: string | null | undefined;
 											endedAt?: string | null | undefined;
+											computedAt?: string | null | undefined;
 										};
 									};
 									outputFormat: "json";
@@ -572,80 +581,174 @@ type AppType = import("hono/hono-base").HonoBase<
 									status: 404;
 							  };
 					};
+			  } & {
+					"/": {
+						$post:
+							| {
+									input: {
+										json: {
+											description: string;
+											clubId: number;
+											title: string;
+											startedAt?: string | number;
+											endedAt?: string | number;
+										};
+									};
+									output: {
+										success: true;
+										data: {
+											id: number & import("zod").$brand<"ElectionId">;
+											createdAt: string;
+											updatedAt: string;
+											title: string;
+											description: string;
+											status: "ACTIVE" | "PENDING" | "DRAFT" | "ENDED";
+											clubId: number & import("zod").$brand<"ClubId">;
+											startedAt?: string | null | undefined;
+											endedAt?: string | null | undefined;
+											computedAt?: string | null | undefined;
+										};
+									};
+									outputFormat: "json";
+									status: 201;
+							  }
+							| {
+									input: {
+										json: {
+											description: string;
+											clubId: number;
+											title: string;
+											startedAt?: string | number;
+											endedAt?: string | number;
+										};
+									};
+									output: {
+										success: false;
+										error: {
+											message: string;
+										};
+									};
+									outputFormat: "json";
+									status: 400;
+							  }
+							| {
+									input: {
+										json: {
+											description: string;
+											clubId: number;
+											title: string;
+											startedAt?: string | number;
+											endedAt?: string | number;
+										};
+									};
+									output: {
+										success: false;
+										error: {
+											message: string;
+										};
+									};
+									outputFormat: "json";
+									status: 404;
+							  };
+					};
+			  } & {
+					"/:electionId/positions": {
+						$post:
+							| {
+									input: {
+										param: {
+											electionId: string;
+										};
+									} & {
+										json: {
+											title: string;
+											method?: "PREFERENTIAL" | "PLURALITY" | undefined;
+											winnersCount?: number | undefined;
+											order?: number | undefined;
+										};
+									};
+									output: {
+										success: true;
+										data: {
+											id: number & import("zod").$brand<"ElectionPositionId">;
+											electionId: number & import("zod").$brand<"ElectionId">;
+											title: string;
+											winnersCount: number;
+											method: "PREFERENTIAL" | "PLURALITY";
+											order: number;
+										};
+									};
+									outputFormat: "json";
+									status: 201;
+							  }
+							| {
+									input: {
+										param: {
+											electionId: string;
+										};
+									} & {
+										json: {
+											title: string;
+											method?: "PREFERENTIAL" | "PLURALITY" | undefined;
+											winnersCount?: number | undefined;
+											order?: number | undefined;
+										};
+									};
+									output: {
+										success: false;
+										error: {
+											message: string;
+										};
+									};
+									outputFormat: "json";
+									status: 400;
+							  }
+							| {
+									input: {
+										param: {
+											electionId: string;
+										};
+									} & {
+										json: {
+											title: string;
+											method?: "PREFERENTIAL" | "PLURALITY" | undefined;
+											winnersCount?: number | undefined;
+											order?: number | undefined;
+										};
+									};
+									output: {
+										success: false;
+										error: {
+											message: string;
+										};
+									};
+									outputFormat: "json";
+									status: 404;
+							  }
+							| {
+									input: {
+										param: {
+											electionId: string;
+										};
+									} & {
+										json: {
+											title: string;
+											method?: "PREFERENTIAL" | "PLURALITY" | undefined;
+											winnersCount?: number | undefined;
+											order?: number | undefined;
+										};
+									};
+									output: {
+										success: false;
+										error: {
+											message: string;
+										};
+									};
+									outputFormat: "json";
+									status: 409;
+							  };
+					};
 			  })
-			| import("hono/types").MergeSchemaPath<
-					{
-						"/": {
-							$post:
-								| {
-										input: {
-											json: {
-												description: string;
-												title: string;
-												clubId: number;
-												startedAt?: string | number;
-												endedAt?: string | number;
-											};
-										};
-										output: {
-											success: true;
-											data: {
-												id: number & import("zod").$brand<"ElectionId">;
-												createdAt: string;
-												updatedAt: string;
-												title: string;
-												description: string;
-												status: "ACTIVE" | "PENDING" | "DRAFT" | "ENDED";
-												clubId: number & import("zod").$brand<"ClubId">;
-												startedAt?: string | null | undefined;
-												endedAt?: string | null | undefined;
-											};
-										};
-										outputFormat: "json";
-										status: 201;
-								  }
-								| {
-										input: {
-											json: {
-												description: string;
-												title: string;
-												clubId: number;
-												startedAt?: string | number;
-												endedAt?: string | number;
-											};
-										};
-										output: {
-											success: false;
-											error: {
-												message: string;
-											};
-										};
-										outputFormat: "json";
-										status: 400;
-								  }
-								| {
-										input: {
-											json: {
-												description: string;
-												title: string;
-												clubId: number;
-												startedAt?: string | number;
-												endedAt?: string | number;
-											};
-										};
-										output: {
-											success: false;
-											error: {
-												message: string;
-											};
-										};
-										outputFormat: "json";
-										status: 404;
-								  };
-						};
-					},
-					"/"
-			  >
 			| import("hono/types").MergeSchemaPath<
 					{
 						"/": {
@@ -676,6 +779,7 @@ type AppType = import("hono/hono-base").HonoBase<
 												clubId: number & import("zod").$brand<"ClubId">;
 												startedAt?: string | null | undefined;
 												endedAt?: string | null | undefined;
+												computedAt?: string | null | undefined;
 											};
 										};
 										outputFormat: "json";
@@ -753,6 +857,7 @@ type AppType = import("hono/hono-base").HonoBase<
 												clubId: number & import("zod").$brand<"ClubId">;
 												startedAt?: string | null | undefined;
 												endedAt?: string | null | undefined;
+												computedAt?: string | null | undefined;
 											};
 										};
 										outputFormat: "json";
@@ -849,12 +954,13 @@ type AppType = import("hono/hono-base").HonoBase<
 											data: {
 												description: string;
 												status: "ACTIVE" | "PENDING" | "DRAFT" | "ENDED";
-												title: string;
 												clubId: number & import("zod").$brand<"ClubId">;
+												title: string;
 												createdAt: string;
 												updatedAt: string;
 												startedAt?: string | null | undefined;
 												endedAt?: string | null | undefined;
+												computedAt?: string | null | undefined;
 											};
 										};
 										outputFormat: "json";
@@ -916,6 +1022,7 @@ type AppType = import("hono/hono-base").HonoBase<
 												clubId: number & import("zod").$brand<"ClubId">;
 												startedAt?: string | null | undefined;
 												endedAt?: string | null | undefined;
+												computedAt?: string | null | undefined;
 											};
 										};
 										outputFormat: "json";
@@ -1092,107 +1199,6 @@ type AppType = import("hono/hono-base").HonoBase<
 										};
 										outputFormat: "json";
 										status: 404;
-								  };
-						};
-					},
-					"/:electionId/positions"
-			  >
-			| import("hono/types").MergeSchemaPath<
-					{
-						"/": {
-							$post:
-								| {
-										input: {
-											param: {
-												electionId: string;
-											};
-										} & {
-											json: {
-												title: string;
-												method?: "PREFERENTIAL" | "PLURALITY" | undefined;
-												winnersCount?: number | undefined;
-												order?: number | undefined;
-											};
-										};
-										output: {
-											success: true;
-											data: {
-												id: number & import("zod").$brand<"ElectionPositionId">;
-												electionId: number & import("zod").$brand<"ElectionId">;
-												title: string;
-												winnersCount: number;
-												method: "PREFERENTIAL" | "PLURALITY";
-												order: number;
-											};
-										};
-										outputFormat: "json";
-										status: 201;
-								  }
-								| {
-										input: {
-											param: {
-												electionId: string;
-											};
-										} & {
-											json: {
-												title: string;
-												method?: "PREFERENTIAL" | "PLURALITY" | undefined;
-												winnersCount?: number | undefined;
-												order?: number | undefined;
-											};
-										};
-										output: {
-											success: false;
-											error: {
-												message: string;
-											};
-										};
-										outputFormat: "json";
-										status: 400;
-								  }
-								| {
-										input: {
-											param: {
-												electionId: string;
-											};
-										} & {
-											json: {
-												title: string;
-												method?: "PREFERENTIAL" | "PLURALITY" | undefined;
-												winnersCount?: number | undefined;
-												order?: number | undefined;
-											};
-										};
-										output: {
-											success: false;
-											error: {
-												message: string;
-											};
-										};
-										outputFormat: "json";
-										status: 404;
-								  }
-								| {
-										input: {
-											param: {
-												electionId: string;
-											};
-										} & {
-											json: {
-												title: string;
-												method?: "PREFERENTIAL" | "PLURALITY" | undefined;
-												winnersCount?: number | undefined;
-												order?: number | undefined;
-											};
-										};
-										output: {
-											success: false;
-											error: {
-												message: string;
-											};
-										};
-										outputFormat: "json";
-										status: 409;
 								  };
 						};
 					},
@@ -1857,15 +1863,12 @@ type AppType = import("hono/hono-base").HonoBase<
 										output: {
 											success: true;
 											data: {
-												election: {
-													id: number;
-													title: string;
-												};
 												ballot: {
-													id: number;
 													votes: {
-														positionId: number;
-														candidateId: number;
+														positionId: number &
+															import("zod").$brand<"ElectionPositionId">;
+														candidateId: number &
+															import("zod").$brand<"ElectionCandidateId">;
 														preference: number;
 													}[];
 												};
@@ -2068,9 +2071,9 @@ type AppType = import("hono/hono-base").HonoBase<
 													| "ESCALATION_REJECTED"
 													| "MEMBER_ADDED"
 													| "BALLOT_CONFIRMED";
+												userId: number;
 												title: string;
 												body: string;
-												userId: number;
 												createdAt: string;
 												metadata?: string | null | undefined;
 											};
