@@ -36,8 +36,7 @@ export default async function VotingInformation({
 	);
 	const electionActive = election.status === "ACTIVE";
 	const electionEnded = election.status === "ENDED";
-	const canEditElection =
-		election.status === "PENDING" || election.status === "DRAFT";
+	const canEditElection = election.status === "DRAFT";
 	const canViewElectionStatistics = await isClubAdminOf(
 		api,
 		`${election.clubId}`,
