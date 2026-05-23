@@ -3,6 +3,7 @@ import { notFound, redirect } from "next/navigation";
 import {
 	deleteCandidate,
 	getCandidates,
+	getElection,
 	getPositions,
 	updatePosition,
 } from "@/lib/api/endpoints";
@@ -15,38 +16,15 @@ export default async function PositionCandidatesPage({
 	const { electionId, positionId } = await params;
 
 	const api = await getServerApi();
-	const [positionsResp, candidatesResp] = await Promise.all([
+	const [election, positions, candidates] = await Promise.all([
+		getElection(api, electionId),
 		getPositions(api, electionId),
 		getCandidates(api, electionId, positionId),
 	]);
+	if (!election) notFound();
 
-	const positions = Array.isArray(positionsResp)
-		? positionsResp
-		: ((positionsResp as { data?: unknown[] }).data ?? []);
-	const candidates = Array.isArray(candidatesResp)
-		? candidatesResp
-		: ((candidatesResp as { data?: unknown[] }).data ?? []);
-
-	const position = (
-		positions as {
-			id: number;
-			title: string;
-			method: "PREFERENTIAL" | "PLURALITY";
-			winnersCount: number;
-		}[]
-	).find((p) => `${p.id}` === positionId);
-
+	const position = positions.find((p) => `${p.id}` === positionId);
 	if (!position) return notFound();
-
-	const typedCandidates = candidates as {
-		user: {
-			id: number;
-			firstName: string;
-			lastName: string;
-			email: string;
-		};
-		manifesto: string;
-	}[];
 
 	async function handleUpdate(formData: {
 		title: string;
@@ -72,14 +50,14 @@ export default async function PositionCandidatesPage({
 
 	return (
 		<EditPositionClientPage
-			electionId={electionId}
+			election={election}
 			positionId={positionId}
 			position={position}
-			candidates={typedCandidates.map((c) => ({
+			candidates={candidates.map((c) => ({
 				userId: c.user.id,
 				manifesto: c.manifesto,
 			}))}
-			users={typedCandidates.map((c) => ({
+			users={candidates.map((c) => ({
 				id: c.user.id,
 				name: `${c.user.firstName} ${c.user.lastName}`.trim() || c.user.email,
 				email: c.user.email,

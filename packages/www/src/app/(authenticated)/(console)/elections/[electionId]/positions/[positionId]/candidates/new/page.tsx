@@ -33,7 +33,6 @@ export default async function NewCandidatePage({
 	const position = (positions as { id: number; title: string }[]).find(
 		(p) => `${p.id}` === positionId,
 	);
-
 	if (!position) return notFound();
 
 	const memberships = await getClubMemberships(api, `${election.clubId}`);
@@ -58,7 +57,7 @@ export default async function NewCandidatePage({
 
 	return (
 		<NewCandidateClientPage
-			electionId={electionId}
+			election={election}
 			positionId={positionId}
 			positionTitle={position.title}
 			users={memberships

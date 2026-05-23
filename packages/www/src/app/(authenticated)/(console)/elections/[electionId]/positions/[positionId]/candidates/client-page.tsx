@@ -1,5 +1,6 @@
 "use client";
 
+import type { Election } from "@myelect.io/client";
 import {
 	IconArrowLeft,
 	IconPencil,
@@ -32,7 +33,7 @@ type Candidate = { userId: number; manifesto: string };
 type UserOption = { id: number; name: string; email: string };
 
 type Props = {
-	electionId: string;
+	election: Election;
 	positionId: string;
 	position: Position;
 	candidates: Candidate[];
@@ -46,7 +47,7 @@ type Props = {
 };
 
 export function EditPositionClientPage({
-	electionId,
+	election,
 	positionId,
 	position,
 	candidates,
@@ -77,7 +78,7 @@ export function EditPositionClientPage({
 				<Button
 					variant="ghost"
 					nativeButton={false}
-					render={<Link href={`/elections/${electionId}/positions`} />}
+					render={<Link href={`/elections/${election.id}/positions`} />}
 				>
 					<IconArrowLeft /> Back
 				</Button>
@@ -88,7 +89,7 @@ export function EditPositionClientPage({
 				</h2>
 				<p className="text-sm text-muted-foreground">
 					Manage candidates of <strong>{position.title}</strong> in {""}
-					<strong>TODO: election name</strong>
+					<strong>{election.title}</strong>
 				</p>
 			</div>
 
@@ -109,7 +110,7 @@ export function EditPositionClientPage({
 								nativeButton={false}
 								render={
 									<Link
-										href={`/elections/${electionId}/positions/${positionId}/candidates/new`}
+										href={`/elections/${election.id}/positions/${positionId}/candidates/new`}
 									/>
 								}
 							>
@@ -138,7 +139,7 @@ export function EditPositionClientPage({
 													nativeButton={false}
 													render={
 														<Link
-															href={`/elections/${electionId}/positions/${positionId}/candidates/${c.userId}/edit`}
+															href={`/elections/${election.id}/positions/${positionId}/candidates/${c.userId}/edit`}
 														/>
 													}
 												>
@@ -175,7 +176,7 @@ export function EditPositionClientPage({
 							nativeButton={false}
 							render={
 								<Link
-									href={`/elections/${electionId}/positions/${positionId}/candidates/new`}
+									href={`/elections/${election.id}/positions/${positionId}/candidates/new`}
 								/>
 							}
 						>
