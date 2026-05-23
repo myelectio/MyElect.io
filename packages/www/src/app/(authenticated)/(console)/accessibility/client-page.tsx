@@ -82,7 +82,7 @@ export default ({ onSettingsChange }: Props) => {
 	return (
 		<div>
 			<form className="space-y-8">
-				<section className="space-y-1">
+				<section className="space-y-2">
 					<h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
 						Text
 					</h2>
@@ -158,7 +158,7 @@ export default ({ onSettingsChange }: Props) => {
 					</div>
 				</section>
 
-				<section className="space-y-1">
+				<section className="space-y-2">
 					<h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
 						Display
 					</h2>

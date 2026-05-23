@@ -88,29 +88,30 @@ export const NotificationList = ({
 				)}
 			</div>
 		</div>
-
-		{/* Notifications */}
-		<AnimatePresence>
-			{!notifications.length && (
-				<MotionP
-					exit={{ opacity: 0 }}
-					className="text-sm text-muted-foreground"
-				>
-					No notifications available.
-				</MotionP>
-			)}
-		</AnimatePresence>
-		<div className="flex flex-col gap-y-4">
+		<div>
+			{/* Notifications */}
 			<AnimatePresence>
-				{notifications.map((notification) => (
-					<NotificationCard
-						key={notification.id}
-						notification={notification}
-						onNotificationDelete={() => onNotificationDelete(notification.id)}
-						render={<MotionDiv layout exit={{ opacity: 0 }} />}
-					/>
-				))}
+				{!notifications.length && (
+					<MotionP
+						exit={{ opacity: 0 }}
+						className="text-sm text-muted-foreground"
+					>
+						No notifications available.
+					</MotionP>
+				)}
 			</AnimatePresence>
+			<div className="flex flex-col gap-y-4">
+				<AnimatePresence>
+					{notifications.map((notification) => (
+						<NotificationCard
+							key={notification.id}
+							notification={notification}
+							onNotificationDelete={() => onNotificationDelete(notification.id)}
+							render={<MotionDiv layout exit={{ opacity: 0 }} />}
+						/>
+					))}
+				</AnimatePresence>
+			</div>
 		</div>
 	</div>
 );
