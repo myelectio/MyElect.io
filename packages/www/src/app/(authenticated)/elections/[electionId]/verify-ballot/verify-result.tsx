@@ -61,7 +61,7 @@ export const VerifyResult = async ({
 						<IconCheck size={24} />
 					</div>
 					<CardTitle>Ballot verified</CardTitle>
-					<CardDescription>{ballot.election.title}</CardDescription>
+					<CardDescription>{election.title}</CardDescription>
 				</CardHeader>
 			</Card>
 

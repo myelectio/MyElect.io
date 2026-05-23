@@ -2,7 +2,7 @@
 
 import { IconShieldCheck, IconZoomCheck } from "@tabler/icons-react";
 import { useRouter } from "next/navigation";
-import { useRef } from "react";
+import { type SubmitEvent, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import {
 	Card,
@@ -24,7 +24,7 @@ export function TokenForm({ electionId, error }: TokenFormProps) {
 	const router = useRouter();
 	const inputRef = useRef<HTMLInputElement>(null);
 
-	function handleSubmit(e: React.FormEvent) {
+	function handleSubmit(e: SubmitEvent) {
 		e.preventDefault();
 		const token = inputRef.current?.value.trim();
 		if (!token) return;

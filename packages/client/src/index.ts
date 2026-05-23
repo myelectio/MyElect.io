@@ -1082,8 +1082,7 @@ type AppType = import("hono/hono-base").HonoBase<
 													resultId: number;
 													positionId: number &
 														import("zod").$brand<"ElectionPositionId">;
-													candidateId: number &
-														import("zod").$brand<"UserId">;
+													candidateId: number & import("zod").$brand<"UserId">;
 													rank: number;
 												}[];
 												rounds: {
