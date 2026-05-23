@@ -11,6 +11,7 @@ import {
 	AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
+import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
 import { useAnswer } from "../../form";
 
@@ -102,7 +103,7 @@ export function CandidateSelection({
 	return (
 		<>
 			<div className="w-full">
-				<Accordion className="w-full mb-8">
+				<Accordion className="w-full">
 					{candidates.map((candidate) => {
 						const isSelected =
 							votingMethod === "PLURALITY" && selected[0] === candidate.user.id;
@@ -173,22 +174,26 @@ export function CandidateSelection({
 					})}
 				</Accordion>
 			</div>
-
-			<div className="border-t bg-muted py-8 flex items-center justify-between fixed w-full lg:sticky bottom-0">
-				<p className="text-sm text-muted-foreground pr-8">{renderSummary()}</p>
-				<Button disabled={!canConfirm} onClick={handleConfirm}>
-					{positionIndex + 1 < totalPositions ? (
-						<>
-							<IconArrowRight />
-							Next
-						</>
-					) : (
-						<>
-							<IconFileCheck />
-							Review
-						</>
-					)}
-				</Button>
+			<div className="bg-muted px-4 lg:px-0 fixed w-full lg:sticky bottom-0">
+				<Separator />
+				<div className=" flex items-center justify-between py-6">
+					<p className="text-sm text-muted-foreground pr-8">
+						{renderSummary()}
+					</p>
+					<Button disabled={!canConfirm} onClick={handleConfirm}>
+						{positionIndex + 1 < totalPositions ? (
+							<>
+								<IconArrowRight />
+								Next
+							</>
+						) : (
+							<>
+								<IconFileCheck />
+								Review
+							</>
+						)}
+					</Button>
+				</div>
 			</div>
 		</>
 	);
