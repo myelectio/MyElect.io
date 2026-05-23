@@ -11,7 +11,7 @@ export function ElectionRules() {
 						<IconAlertTriangle />
 					</ItemMedia>
 					<ItemContent>
-						<ItemTitle>You can vote only once.</ItemTitle>
+						<ItemTitle>You may submit only one ballot.</ItemTitle>
 					</ItemContent>
 				</Item>
 				<Item variant="outline" size="sm">
@@ -19,7 +19,10 @@ export function ElectionRules() {
 						<IconAlertTriangle />
 					</ItemMedia>
 					<ItemContent>
-						<ItemTitle>Submitted ballots cannot be changed.</ItemTitle>
+						<ItemTitle>
+							Once submitted, ballots are final and cannot be changed or
+							withdrawn.
+						</ItemTitle>
 					</ItemContent>
 				</Item>
 			</div>

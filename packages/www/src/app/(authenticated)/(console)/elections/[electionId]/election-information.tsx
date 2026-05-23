@@ -5,14 +5,19 @@ import { IconCalendar, IconClock12 } from "@tabler/icons-react";
 import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Card, CardContent, type CardProps } from "@/components/ui/card";
+import {
+	Card,
+	CardContent,
+	CardFooter,
+	type CardProps,
+} from "@/components/ui/card";
 import getClientApi from "@/lib/api/client";
 import { getClub } from "@/lib/api/endpoints";
 
 type ElectionCardProps = CardProps & {
 	election: Pick<
 		Election,
-		"clubId" | "title" | "status" | "startedAt" | "endedAt"
+		"clubId" | "title" | "status" | "startedAt" | "endedAt" | "description"
 	>;
 	href?: string;
 };
@@ -35,10 +40,12 @@ export default function ElectionInformation({
 		<div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
 			<div className="flex flex-col gap-4">
 				<h3 className="text-xl font-semibold tracking-tight">
-					Election Organiser
+					Election Information
 				</h3>
 				<Card className="@container/card relative" {...props}>
-					<CardContent className="flex items-center gap-2">
+					<CardContent>{election.description}</CardContent>
+					<CardFooter className="flex items-center gap-2">
+						Organised by:
 						<Avatar size="lg" className="rounded-md after:rounded-md">
 							{club?.logoURL && (
 								<AvatarImage
@@ -57,7 +64,7 @@ export default function ElectionInformation({
 						>
 							{club?.name}
 						</Link>
-					</CardContent>
+					</CardFooter>
 				</Card>
 			</div>
 			<div className="flex flex-col gap-4">
