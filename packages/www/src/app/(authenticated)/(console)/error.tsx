@@ -16,7 +16,7 @@ export default function ConsoleError({
 		<main className="flex flex-col gap-8">
 			<section className="flex flex-col items-center">
 				<IconExclamationCircle className="stroke-red-700 size-24" />
-				<h1 className="text-2xl">Oops, something wrong just happened</h1>
+				<h2 className="text-2xl">Oops, something wrong just happened</h2>
 				<p>Try again later as we investigate about this.</p>
 			</section>
 			{process.env.NODE_ENV === "development" && (

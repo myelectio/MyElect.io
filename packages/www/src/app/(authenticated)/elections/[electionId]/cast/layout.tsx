@@ -38,9 +38,9 @@ export default async ({
 										className="h-16 w-auto"
 									/>
 								)}
-								<h2 className="text-3xl font-semibold tracking-tight">
+								<h1 className="text-3xl font-semibold tracking-tight">
 									{election.title}
-								</h2>
+								</h1>
 								<p className="text-sm text-balance text-muted-foreground">
 									{club.name}
 								</p>

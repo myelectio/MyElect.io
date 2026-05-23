@@ -23,9 +23,9 @@ export function DashboardElectionsSection({
 		<div>
 			<div className="flex flex-col lg:flex-row mb-4 gap-4">
 				<div className="flex-1">
-					<h3 className="text-2xl font-semibold tracking-tight mb-2">
+					<h2 className="text-2xl font-semibold tracking-tight mb-2">
 						Elections
-					</h3>
+					</h2>
 					<p className="text-sm text-muted-foreground">
 						{activeElections.length > 0
 							? "Active elections you are currently participating in."

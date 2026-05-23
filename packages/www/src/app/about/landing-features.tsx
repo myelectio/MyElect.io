@@ -15,7 +15,7 @@ export default () => (
 	<section id="features" className="bg-muted/40 px-6 py-16">
 		<div className="mx-auto max-w-6xl">
 			<div className="mb-10 text-center">
-				<h2 className="text-3xl font-bold tracking-tight">Built for trust</h2>
+				<h1 className="text-3xl font-bold tracking-tight">Built for trust</h1>
 				<p className="mt-2 text-muted-foreground">
 					Every feature is designed around fairness and transparency.
 				</p>

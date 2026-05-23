@@ -19,9 +19,9 @@ export function ElectionDemographicsAccessDenied({
 					<IconLock className="size-8" />
 				</div>
 				<div className="max-w-md space-y-2">
-					<h1 className="text-2xl font-semibold tracking-tight">
+					<h2 className="text-2xl font-semibold tracking-tight">
 						Statistics are not available
-					</h1>
+					</h2>
 					<p className="text-sm text-muted-foreground">{description}</p>
 				</div>
 				<Button

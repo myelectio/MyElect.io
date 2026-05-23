@@ -79,9 +79,9 @@ export default async function ElectionResultPage({
 
 					<section className="space-y-4">
 						<div>
-							<h2 className="text-xl font-semibold">
+							<h3 className="text-xl font-semibold">
 								Vote Breakdown by Position
-							</h2>
+							</h3>
 							<p className="mt-1 text-sm text-muted-foreground">
 								Final candidate totals for each ballot contest.
 							</p>

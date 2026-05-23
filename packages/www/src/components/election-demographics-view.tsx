@@ -165,7 +165,7 @@ export async function ElectionDemographicsView({
 
 					<section className="space-y-4">
 						<div>
-							<h2 className="text-xl font-semibold">Voter Demographics</h2>
+							<h3 className="text-xl font-semibold">Voter Demographics</h3>
 							<p className="mt-1 text-sm text-muted-foreground">
 								Aggregate turnout by demographic group.
 							</p>

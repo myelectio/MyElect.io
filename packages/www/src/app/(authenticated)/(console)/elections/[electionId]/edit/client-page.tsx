@@ -82,9 +82,9 @@ export function EditElectionClientPage({
 			</div>
 			<div>
 				<div className="flex justify-between mb-2">
-					<h2 className="text-3xl font-semibold tracking-tight">
+					<h1 className="text-3xl font-semibold tracking-tight">
 						Edit election
-					</h2>
+					</h1>
 					<Button
 						variant="outline"
 						type="button"

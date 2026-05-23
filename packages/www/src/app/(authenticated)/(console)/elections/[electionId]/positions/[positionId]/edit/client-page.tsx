@@ -87,9 +87,9 @@ export function EditPositionClientPage({
 				</Button>
 			</div>
 			<div>
-				<h2 className="text-3xl font-semibold tracking-tight mb-2">
+				<h1 className="text-3xl font-semibold tracking-tight mb-2">
 					Edit position
-				</h2>
+				</h1>
 				<p className="text-sm text-muted-foreground">
 					Edit details for <strong>{position.title}</strong> and manage its
 					candidates.

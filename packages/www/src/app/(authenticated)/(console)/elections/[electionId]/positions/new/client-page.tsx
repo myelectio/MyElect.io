@@ -69,9 +69,9 @@ export function NewPositionClientPage({
 				</Button>
 			</div>
 			<div>
-				<h2 className="text-3xl font-semibold tracking-tight mb-2">
+				<h1 className="text-3xl font-semibold tracking-tight mb-2">
 					New position
-				</h2>
+				</h1>
 				<p className="text-sm text-muted-foreground">
 					Add a new position for <strong>{electionTitle}</strong>.
 				</p>

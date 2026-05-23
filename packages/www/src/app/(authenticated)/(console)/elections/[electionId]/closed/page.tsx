@@ -34,9 +34,9 @@ export default async function ElectionClosedPage({
 					</div>
 				</div>
 				<div>
-					<h2 className="text-3xl font-semibold tracking-tight mb-2">
+					<h1 className="text-3xl font-semibold tracking-tight mb-2">
 						Voting has ended
-					</h2>
+					</h1>
 					<p className="text-muted-foreground">
 						Thank you to everyone who participated.
 					</p>

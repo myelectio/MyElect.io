@@ -76,9 +76,9 @@ export function NewCandidateClientPage({
 				</Button>
 			</div>
 			<div>
-				<h2 className="text-3xl font-semibold tracking-tight mb-2">
+				<h1 className="text-3xl font-semibold tracking-tight mb-2">
 					Add candidate
-				</h2>
+				</h1>
 				<p className="text-sm text-muted-foreground">
 					Add a candidate running for <strong>{positionTitle}</strong> in{" "}
 					<strong>{election.title}</strong>.

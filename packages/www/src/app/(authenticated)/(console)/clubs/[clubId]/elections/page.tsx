@@ -37,9 +37,9 @@ export default async function ClubPage({
 			{/* Heading */}
 			<div className="flex">
 				<div className="flex-1">
-					<h2 className="text-3xl font-semibold tracking-tight mb-2">
+					<h1 className="text-3xl font-semibold tracking-tight mb-2">
 						{club.name}'s Elections
-					</h2>
+					</h1>
 					<p className="text-sm text-muted-foreground">
 						View all elections managed by this club.
 					</p>
@@ -58,9 +58,9 @@ export default async function ClubPage({
 			{/* Ongoing, Upcoming, and Past Elections */}
 			{sections.map((section) => (
 				<div key={section.title} className="flex flex-col gap-y-4">
-					<h4 className="text-2xl font-semibold tracking-tight">
+					<h2 className="text-2xl font-semibold tracking-tight">
 						{section.title}
-					</h4>
+					</h2>
 					{section.elections.length === 0 ? (
 						<p className="text-sm text-muted-foreground">No elections found.</p>
 					) : (

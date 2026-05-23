@@ -205,7 +205,7 @@ export default async ({ searchParams }: PageProps<"/clubs">) => {
 			{/* Heading */}
 			<div className="flex items-center justify-between">
 				<div>
-					<h2 className="text-3xl font-semibold tracking-tight mb-2">Clubs</h2>
+					<h1 className="text-3xl font-semibold tracking-tight mb-2">Clubs</h1>
 					<p className="text-sm text-muted-foreground">
 						View all clubs in this system.
 					</p>

@@ -43,9 +43,9 @@ export default () => (
 	<section id="who-its-for" className="bg-muted/40 px-6 py-16">
 		<div className="mx-auto max-w-6xl">
 			<div className="mb-10 text-center">
-				<h2 className="text-3xl font-bold tracking-tight">
+				<h1 className="text-3xl font-bold tracking-tight">
 					Built for every Monash club
-				</h2>
+				</h1>
 				<p className="mt-2 text-muted-foreground">
 					Whether you have 10 members or 500, {APP_NAME} scales to your
 					organisation.
