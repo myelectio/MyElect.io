@@ -66,7 +66,7 @@ export const NotificationList = ({
 }: NotificationListProps) => (
 	<div className="flex flex-col gap-y-8">
 		{/* Heading */}
-		<div className="flex items-center justify-between">
+		<div className="flex flex-col lg:flex-row lg:justify-between gap-4">
 			<div>
 				<h1 className="text-3xl font-semibold tracking-tight mb-2">
 					Notifications
@@ -75,16 +75,18 @@ export const NotificationList = ({
 					View all notifications available for you.
 				</p>
 			</div>
-			{notifications.length > 0 && (
-				<ConfirmationDialog
-					title="Delete all notifications?"
-					onConfirm={onNotificationsDelete}
-				>
-					<Button variant="destructive">
-						<IconTrash className="size-4" /> Delete all
-					</Button>
-				</ConfirmationDialog>
-			)}
+			<div>
+				{notifications.length > 0 && (
+					<ConfirmationDialog
+						title="Delete all notifications?"
+						onConfirm={onNotificationsDelete}
+					>
+						<Button variant="destructive">
+							<IconTrash className="size-4" /> Delete all
+						</Button>
+					</ConfirmationDialog>
+				)}
+			</div>
 		</div>
 
 		{/* Notifications */}
