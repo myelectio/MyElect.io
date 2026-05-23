@@ -1,7 +1,4 @@
-import { IconArrowLeft } from "@tabler/icons-react";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Button } from "@/components/ui/button";
 import {
 	Card,
 	CardContent,
@@ -16,6 +13,7 @@ import {
 	getResults,
 } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
+import BackButton from "../back-button";
 import PluralityResult from "./plurality-result";
 import PreferentialResult from "./preferential-result";
 
@@ -46,14 +44,7 @@ export default async function ElectionResultPage({
 		<div className="space-y-8">
 			<div className="flex flex-col gap-y-4">
 				<div>
-					<Button
-						variant="outline"
-						nativeButton={false}
-						render={<Link href="." />}
-					>
-						<IconArrowLeft />
-						Back to election
-					</Button>
+					<BackButton electionId={electionId} />
 				</div>
 				<div>
 					<h1 className="text-3xl font-semibold tracking-tight">

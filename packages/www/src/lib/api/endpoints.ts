@@ -229,6 +229,7 @@ export const getClubElections = async (api: API, clubId: string) => {
 	return json.data;
 };
 
+//#region Elections
 export const getElections = async (api: API) => {
 	const response = await api.elections.$get({ query: {} });
 	if (process.env.NODE_ENV === "development" && !response.ok)
@@ -237,6 +238,21 @@ export const getElections = async (api: API) => {
 			response.status,
 			await response.clone().text(),
 		);
+	const json = await response.json();
+	return json.data;
+};
+
+export const getElection = async (api: API, electionId: string) => {
+	const response = await api.elections[":electionId"].$get({
+		param: { electionId },
+	});
+	if (process.env.NODE_ENV === "development" && !response.ok)
+		console.error(
+			"API: getElection",
+			response.status,
+			await response.clone().text(),
+		);
+	if (response.status === 404) return null;
 	const json = await response.json();
 	return json.data;
 };
@@ -276,21 +292,7 @@ export const updateElection = async (
 	if (!json.success) throw new Error(json.error.message, { cause: response });
 	return json.data;
 };
-
-export const getElection = async (api: API, electionId: string) => {
-	const response = await api.elections[":electionId"].$get({
-		param: { electionId },
-	});
-	if (process.env.NODE_ENV === "development" && !response.ok)
-		console.error(
-			"API: getElection",
-			response.status,
-			await response.clone().text(),
-		);
-	if (response.status === 404) return null;
-	const json = await response.json();
-	return json.data;
-};
+//#endregion
 
 export const getProfile = async (api: API) => {
 	const response = await api.settings.profile.$get();
@@ -605,6 +607,21 @@ export const deleteCandidate = async (
 	return json.data;
 };
 //#endregion
+
+export const getElectionDemographics = async (api: API, electionId: string) => {
+	const response = await api.elections[":electionId"].demographics.$get({
+		param: { electionId },
+	});
+	if (process.env.NODE_ENV === "development" && !response.ok)
+		console.error(
+			"API: getElectionDemographics",
+			response.status,
+			await response.clone().text(),
+		);
+	const json = await response.json();
+	if (!json.success) throw new Error(json.error.message, { cause: response });
+	return json.data;
+};
 
 export const getAccessibilitySettings = async (api: API) => {
 	const response = await api.settings.accessibility.$get();

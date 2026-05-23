@@ -35,7 +35,13 @@ const AccessibilityScript = ({
 }: {
 	settings: AccessibilitySettings;
 }) => (
-	<Script strategy="beforeInteractive">{`(${applyAccessibilitySettings})(${JSON.stringify(settings)});`}</Script>
+	<Script
+		strategy="beforeInteractive"
+		// biome-ignore lint/security/noDangerouslySetInnerHtml: Suppress React script mount warnings
+		dangerouslySetInnerHTML={{
+			__html: `(${applyAccessibilitySettings})(${JSON.stringify(settings)});`,
+		}}
+	/>
 );
 
 type AccessibilityProviderProps = PropsWithChildren<{
@@ -106,6 +112,6 @@ export function useAccessibility() {
 		);
 
 	const { clearOverride, ...accessibility } = context;
-	useEffect(() => () => context.clearOverride(), [context.clearOverride]);
+	useEffect(() => () => clearOverride(), [clearOverride]);
 	return accessibility;
 }

@@ -1,4 +1,4 @@
-// TODO: Replace with DB query &mdash; getElectionResult(electionId)
+// TODO: Replace with DB query getElectionResult(electionId)
 
 export type CandidateResult = {
 	id: string;
@@ -47,7 +47,7 @@ export type ElectionResult = {
 	positions: PositionResult[];
 };
 
-export const results: ElectionResult[] = [
+export const results = [
 	{
 		electionId: "1",
 		generatedAt: "2026-03-29T18:00:00+11:00",
@@ -854,7 +854,7 @@ export const results: ElectionResult[] = [
 			},
 		],
 	},
-];
+] as const satisfies ElectionResult[];
 
 export function getTurnoutRate(actualVoters: number, eligibleVoters: number) {
 	if (eligibleVoters === 0) {

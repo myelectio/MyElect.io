@@ -1436,6 +1436,76 @@ type AppType = import("hono/hono-base").HonoBase<
 									status: 409;
 							  };
 					};
+			  } & {
+					"/:electionId/demographics": {
+						$get:
+							| {
+									input: {
+										param: {
+											electionId: string;
+										};
+									};
+									output: {
+										success: true;
+										data: {
+											eligibleVoters: number;
+											actualVoters: number;
+											demographics: [
+												{
+													key: "faculty";
+													label: string;
+													description: string;
+													buckets: {
+														id: string;
+														label: string;
+														eligibleVoters: number;
+														actualVoters: number;
+													}[];
+												},
+												{
+													key: "yearLevel";
+													label: string;
+													description: string;
+													buckets: {
+														id: string;
+														label: string;
+														eligibleVoters: number;
+														actualVoters: number;
+													}[];
+												},
+												{
+													key: "campus";
+													label: string;
+													description: string;
+													buckets: {
+														id: string;
+														label: string;
+														eligibleVoters: number;
+														actualVoters: number;
+													}[];
+												},
+											];
+										};
+									};
+									outputFormat: "json";
+									status: 200;
+							  }
+							| {
+									input: {
+										param: {
+											electionId: string;
+										};
+									};
+									output: {
+										success: false;
+										error: {
+											message: string;
+										};
+									};
+									outputFormat: "json";
+									status: 404;
+							  };
+					};
 			  })
 			| import("hono/types").MergeSchemaPath<
 					{
@@ -2693,6 +2763,12 @@ export type ElectionResult = Extract<
 	InferResponseType<ClientType["elections"][":electionId"]["results"]["$get"]>,
 	{ success: true }
 >["data"][0];
+export type ElectionDemographics = Extract<
+	InferResponseType<
+		ClientType["elections"][":electionId"]["demographics"]["$get"]
+	>,
+	{ success: true }
+>["data"];
 export type Notification = Extract<
 	InferResponseType<ClientType["notifications"][":notificationId"]["$get"]>,
 	{ success: true }
