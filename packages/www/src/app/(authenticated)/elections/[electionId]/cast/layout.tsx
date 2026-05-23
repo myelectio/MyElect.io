@@ -1,11 +1,53 @@
+import type { Election } from "@myelect.io/client";
+import { IconArrowBackUp, IconCircleCheckFilled } from "@tabler/icons-react";
 import Image from "next/image";
+import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+	Card,
+	CardDescription,
+	CardFooter,
+	CardHeader,
+	CardTitle,
+} from "@/components/ui/card";
 import { getClub, getElection } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
 import { AnswerProvider } from "./form";
 
-const UserHasVoted = () => <h1>You have voted in this election</h1>;
+const UserHasVoted = ({
+	electionId,
+}: {
+	election: Pick<Election, "title">;
+	electionId: string;
+}) => (
+	<div className="flex min-h-svh items-center justify-center p-8">
+		<Card className="w-full max-w-md">
+			<CardHeader className="flex flex-col items-center gap-y-2 text-center">
+				<div className="items-center">
+					<div className="flex size-12 items-center justify-center rounded-full text-green-600 dark:text-green-400">
+						<IconCircleCheckFilled size={48} />
+					</div>
+				</div>
+				<CardTitle className="text-2xl font-semibold tracking-tight">
+					Your have voted
+				</CardTitle>
+				<CardDescription>
+					Your ballot has been submitted anonymously.
+				</CardDescription>
+			</CardHeader>
+			<CardFooter className="justify-center">
+				<Button
+					nativeButton={false}
+					render={<Link href={`/elections/${electionId}`} />}
+				>
+					<IconArrowBackUp /> Return to election
+				</Button>
+			</CardFooter>
+		</Card>
+	</div>
+);
 
 export default async ({
 	params,
@@ -17,7 +59,6 @@ export default async ({
 	if (!election) notFound();
 	if (election.status === "ENDED") redirect(`/elections/${electionId}/closed`);
 	if (election.status === "PENDING") redirect(`/elections/${electionId}`);
-	if (!election.canCastVote) return <UserHasVoted />;
 	const club = await getClub(api, `${election.clubId}`);
 	if (!club) notFound();
 
@@ -67,7 +108,11 @@ export default async ({
 				</div>
 			</div>
 			<div className="bg-muted dark:brightness-[0.2] dark:grayscale overflow-y-auto px-8">
-				<AnswerProvider>{children}</AnswerProvider>
+				{!election.canCastVote ? (
+					<UserHasVoted election={election} electionId={electionId} />
+				) : (
+					<AnswerProvider>{children}</AnswerProvider>
+				)}
 			</div>
 		</div>
 	);

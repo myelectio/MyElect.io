@@ -67,7 +67,7 @@ export const VerifyResult = async ({
 						size={48}
 					/>
 					<CardTitle className="text-2xl font-semibold tracking-tight">
-						Ballot verified
+						The ballot is verified
 					</CardTitle>
 					<CardDescription>{election.title}</CardDescription>
 				</CardHeader>
