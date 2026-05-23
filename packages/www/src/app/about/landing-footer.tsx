@@ -9,13 +9,22 @@ export default () => (
 				<p className="text-sm font-medium">{APP_NAME}</p>
 				<nav className="flex gap-4 text-sm text-muted-foreground">
 					<Link
-						href="/login"
+						href="/dashboard"
 						className="transition-colors hover:text-foreground"
 					>
-						Sign in
-					</Link>
-					<Link href="/" className="transition-colors hover:text-foreground">
 						Dashboard
+					</Link>
+					<Link
+						href="/privacy"
+						className="transition-colors hover:text-foreground"
+					>
+						Terms of service
+					</Link>
+					<Link
+						href="/privacy"
+						className="transition-colors hover:text-foreground"
+					>
+						Privacy policy
 					</Link>
 				</nav>
 			</div>
