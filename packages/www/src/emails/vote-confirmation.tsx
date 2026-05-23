@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import {
 	Body,
 	Container,
@@ -103,14 +104,14 @@ VoteConfirmation.defaultProps = {
 	],
 };
 
-const body: React.CSSProperties = {
+const body: CSSProperties = {
 	backgroundColor: "#f8fafc",
 	fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
 	margin: 0,
 	padding: "32px 0",
 };
 
-const container: React.CSSProperties = {
+const container: CSSProperties = {
 	maxWidth: "560px",
 	margin: "0 auto",
 	backgroundColor: "#ffffff",
@@ -119,12 +120,12 @@ const container: React.CSSProperties = {
 	boxShadow: "0 1px 3px rgba(0,0,0,0.08)",
 };
 
-const header: React.CSSProperties = {
+const header: CSSProperties = {
 	backgroundColor: "#0f172a",
 	padding: "24px 40px",
 };
 
-const logo: React.CSSProperties = {
+const logo: CSSProperties = {
 	color: "#ffffff",
 	fontSize: "20px",
 	fontWeight: "700",
@@ -132,11 +133,11 @@ const logo: React.CSSProperties = {
 	letterSpacing: "-0.3px",
 };
 
-const content: React.CSSProperties = {
+const content: CSSProperties = {
 	padding: "40px 40px 32px",
 };
 
-const badge: React.CSSProperties = {
+const badge: CSSProperties = {
 	backgroundColor: "#dcfce7",
 	borderRadius: "20px",
 	display: "inline-block",
@@ -144,14 +145,14 @@ const badge: React.CSSProperties = {
 	padding: "6px 14px",
 };
 
-const badgeText: React.CSSProperties = {
+const badgeText: CSSProperties = {
 	color: "#16a34a",
 	fontSize: "13px",
 	fontWeight: "600",
 	margin: 0,
 };
 
-const h1: React.CSSProperties = {
+const h1: CSSProperties = {
 	color: "#0f172a",
 	fontSize: "24px",
 	fontWeight: "700",
@@ -159,21 +160,21 @@ const h1: React.CSSProperties = {
 	letterSpacing: "-0.3px",
 };
 
-const paragraph: React.CSSProperties = {
+const paragraph: CSSProperties = {
 	color: "#374151",
 	fontSize: "15px",
 	lineHeight: "1.6",
 	margin: "0 0 16px",
 };
 
-const summaryBox: React.CSSProperties = {
+const summaryBox: CSSProperties = {
 	border: "1px solid #e2e8f0",
 	borderRadius: "6px",
 	marginBottom: "16px",
 	overflow: "hidden",
 };
 
-const summaryLabel: React.CSSProperties = {
+const summaryLabel: CSSProperties = {
 	color: "#6b7280",
 	fontSize: "11px",
 	fontWeight: "600",
@@ -185,32 +186,32 @@ const summaryLabel: React.CSSProperties = {
 	borderBottom: "1px solid #e2e8f0",
 };
 
-const voteRow: React.CSSProperties = {
+const voteRow: CSSProperties = {
 	padding: "12px 16px",
 	borderBottom: "1px solid #f1f5f9",
 };
 
-const positionText: React.CSSProperties = {
+const positionText: CSSProperties = {
 	color: "#6b7280",
 	fontSize: "12px",
 	margin: "0 0 2px",
 };
 
-const candidateText: React.CSSProperties = {
+const candidateText: CSSProperties = {
 	color: "#1e293b",
 	fontSize: "14px",
 	fontWeight: "600",
 	margin: 0,
 };
 
-const infoBox: React.CSSProperties = {
+const infoBox: CSSProperties = {
 	backgroundColor: "#f8fafc",
 	borderRadius: "6px",
 	padding: "16px 20px",
 	marginBottom: "20px",
 };
 
-const infoLabel: React.CSSProperties = {
+const infoLabel: CSSProperties = {
 	color: "#6b7280",
 	fontSize: "11px",
 	fontWeight: "600",
@@ -219,30 +220,30 @@ const infoLabel: React.CSSProperties = {
 	margin: "0 0 6px",
 };
 
-const infoValue: React.CSSProperties = {
+const infoValue: CSSProperties = {
 	color: "#1e293b",
 	fontSize: "15px",
 	fontWeight: "600",
 	margin: 0,
 };
 
-const confidentialNote: React.CSSProperties = {
+const confidentialNote: CSSProperties = {
 	color: "#9ca3af",
 	fontSize: "12px",
 	lineHeight: "1.5",
 	margin: 0,
 };
 
-const hr: React.CSSProperties = {
+const hr: CSSProperties = {
 	borderColor: "#e2e8f0",
 	margin: "0",
 };
 
-const footer: React.CSSProperties = {
+const footer: CSSProperties = {
 	padding: "24px 40px",
 };
 
-const footerText: React.CSSProperties = {
+const footerText: CSSProperties = {
 	color: "#9ca3af",
 	fontSize: "12px",
 	lineHeight: "1.5",
