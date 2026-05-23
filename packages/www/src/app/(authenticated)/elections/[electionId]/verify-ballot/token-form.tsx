@@ -1,6 +1,11 @@
 "use client";
 
-import { IconShieldCheck, IconZoomCheck } from "@tabler/icons-react";
+import {
+	IconArrowBackUp,
+	IconShieldCheck,
+	IconZoomCheck,
+} from "@tabler/icons-react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { type SubmitEvent, useRef } from "react";
 import { Button } from "@/components/ui/button";
@@ -8,12 +13,12 @@ import {
 	Card,
 	CardContent,
 	CardDescription,
-	CardFooter,
 	CardHeader,
 	CardTitle,
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Separator } from "@/components/ui/separator";
 
 interface TokenFormProps {
 	electionId: string;
@@ -34,45 +39,56 @@ export function TokenForm({ electionId, error }: TokenFormProps) {
 	}
 
 	return (
-		<Card className="w-full max-w-md">
-			<CardHeader className="flex flex-col items-center gap-4 text-center">
-				<div className="items-center">
-					<div className="flex size-12 items-center justify-center rounded-full bg-muted">
-						<IconShieldCheck size={24} className="text-muted-foreground" />
-					</div>
-				</div>
-				<CardTitle className="text-xl font-semibold tracking-tight">
-					Verify your ballot
-				</CardTitle>
-				<CardDescription>
-					Enter the voting token you received when you cast your ballot to
-					verify your vote was recorded correctly.
-				</CardDescription>
-			</CardHeader>
-			<form onSubmit={handleSubmit}>
-				<CardContent className="flex flex-col gap-2">
-					<div className="flex flex-col gap-2 mb-4">
-						<Label className="mb-1" htmlFor="token">
-							Voting token
-						</Label>
-						<Input
-							id="token"
-							ref={inputRef}
-							placeholder="Paste your token here"
-							autoComplete="off"
-							spellCheck={false}
-							className="font-mono text-sm"
-						/>
-						{error && <p className="text-sm text-destructive">{error}</p>}
-					</div>
-				</CardContent>
-				<CardFooter className="justify-end">
+		<div className="w-full max-w-lg flex flex-col gap-8">
+			<Card>
+				<CardHeader className="flex flex-col items-center gap-2 text-center">
+					<IconShieldCheck size={48} />
+					<CardTitle className="text-2xl font-semibold tracking-tight">
+						Verify ballot
+					</CardTitle>
+					<CardDescription className="text-balance">
+						Enter the voting token you received when you cast your vote to
+						verify if your ballot was recorded correctly
+					</CardDescription>
+				</CardHeader>
+			</Card>
+			<form className="flex flex-col gap-8" onSubmit={handleSubmit}>
+				<Card>
+					<CardContent className="flex flex-col gap-2">
+						<div className="flex flex-col gap-2">
+							<Label className="mb-1" htmlFor="token">
+								Voting token
+							</Label>
+							<Input
+								id="token"
+								ref={inputRef}
+								placeholder="Paste your token here"
+								autoComplete="off"
+								spellCheck={false}
+								className="font-mono text-sm"
+							/>
+							{error && <p className="text-sm text-destructive">{error}</p>}
+						</div>
+					</CardContent>
+				</Card>
+
+				<Separator />
+
+				<div className="flex justify-between items-center">
+					<Button
+						variant="outline"
+						nativeButton={false}
+						render={<Link href={`/elections/${electionId}`} />}
+					>
+						<IconArrowBackUp />
+						Return to election
+					</Button>
 					<Button type="submit">
 						<IconZoomCheck />
 						Verify
 					</Button>
-				</CardFooter>
+				</div>
 			</form>
-		</Card>
+		</div>
 	);
 }
