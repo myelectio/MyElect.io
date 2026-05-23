@@ -1,4 +1,7 @@
-import type { ElectionCandidate, ElectionPosition } from "@myelect.io/client";
+import type {
+	ElectionCandidateWithId,
+	ElectionPositionWithId,
+} from "@myelect.io/client";
 import { Badge } from "@/components/ui/badge";
 import {
 	Card,
@@ -11,8 +14,11 @@ import { Item } from "@/components/ui/item";
 import { methodLabels } from "@/data/elections";
 
 type Props = {
-	positionsWithCandidates: (ElectionPosition & {
-		candidates: ElectionCandidate[];
+	positionsWithCandidates: (Pick<
+		ElectionPositionWithId,
+		"id" | "title" | "method" | "winnersCount"
+	> & {
+		candidates: ElectionCandidateWithId[];
 	})[];
 };
 
@@ -53,7 +59,7 @@ export default ({ positionsWithCandidates }: Props) => {
 								</p>
 							)}
 							{position.candidates.map((candidate) => (
-								<Item variant="muted" key={candidate.user.id} size="xs">
+								<Item variant="muted" key={candidate.userId} size="xs">
 									{candidate.user.firstName} {candidate.user.lastName}
 								</Item>
 							))}

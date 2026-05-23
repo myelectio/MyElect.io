@@ -1,6 +1,6 @@
 "use client";
 
-import type { Election } from "@myelect.io/client";
+import type { Election, ElectionPosition } from "@myelect.io/client";
 import { IconArrowLeft, IconCancel, IconPlus } from "@tabler/icons-react";
 import { useForm } from "@tanstack/react-form";
 import Link from "next/link";
@@ -32,17 +32,19 @@ import { Textarea } from "@/components/ui/textarea";
 type UserOption = { id: number; name: string; email: string };
 
 type Props = {
-	election: Election;
+	electionId: string;
+	election: Pick<Election, "title">;
 	positionId: string;
-	positionTitle: string;
+	position: Pick<ElectionPosition, "title">;
 	users: UserOption[];
 	onSubmit: (formData: { userId: number; manifesto: string }) => void;
 };
 
 export function NewCandidateClientPage({
+	electionId,
 	election,
 	positionId,
-	positionTitle,
+	position,
 	users,
 	onSubmit,
 }: Props) {
@@ -68,7 +70,7 @@ export function NewCandidateClientPage({
 					nativeButton={false}
 					render={
 						<Link
-							href={`/elections/${election.id}/positions/${positionId}/candidates`}
+							href={`/elections/${electionId}/positions/${positionId}/candidates`}
 						/>
 					}
 				>
@@ -80,7 +82,7 @@ export function NewCandidateClientPage({
 					Add candidate
 				</h1>
 				<p className="text-sm text-muted-foreground">
-					Add a candidate running for <strong>{positionTitle}</strong> in{" "}
+					Add a candidate running for <strong>{position.title}</strong> in{" "}
 					<strong>{election.title}</strong>.
 				</p>
 			</div>
@@ -183,7 +185,7 @@ export function NewCandidateClientPage({
 							nativeButton={false}
 							render={
 								<Link
-									href={`/elections/${election.id}/positions/${positionId}/candidates`}
+									href={`/elections/${electionId}/positions/${positionId}/candidates`}
 								/>
 							}
 						>

@@ -45,22 +45,26 @@ const sortTallies = (
 type Props = {
 	api?: API;
 	result: ElectionResult;
-	position: ElectionPosition;
+	electionId: string;
+	positionId: string;
+	position: Pick<ElectionPosition, "title">;
 };
 
-export default async ({ api, result, position }: Props) => {
+export default async ({
+	api,
+	result,
+	electionId,
+	positionId,
+	position,
+}: Props) => {
 	if (!api) api = await getServerApi();
-	const candidates = await getCandidates(
-		api,
-		`${position.electionId}`,
-		`${position.id}`,
-	);
+	const candidates = await getCandidates(api, electionId, positionId);
 	const chartData = sortTallies(
 		(result.rounds[0] as ElectionResult["rounds"][number]).tallies,
 		result.winners,
 	).map((tally) => {
 		const candidate = candidates.find(
-			(candidate) => candidate.user.id === tally.candidateId,
+			(candidate) => candidate.userId === tally.candidateId,
 		) as ElectionCandidate;
 
 		return {

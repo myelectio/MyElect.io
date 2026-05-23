@@ -19,11 +19,6 @@ export default async ({
 	const position = positions.find((p) => `${p.id}` === `${positionId}`);
 	if (!position) throw new Error("Position not found");
 
-	const candidatesWithNames = candidates.map((c) => ({
-		...c,
-		name: `${c.user.firstName} ${c.user.lastName}`.trim() || c.user.email,
-	}));
-
 	const positionIndex = positions.findIndex(
 		(p) => `${p.id}` === `${positionId}`,
 	);
@@ -46,7 +41,7 @@ export default async ({
 				<RandomizedCandidateSelection
 					positionId={position.id}
 					votingMethod={position.method}
-					candidates={candidatesWithNames}
+					candidates={candidates}
 					nextHref={nextHref}
 					positionIndex={positionIndex}
 					totalPositions={positions.length}

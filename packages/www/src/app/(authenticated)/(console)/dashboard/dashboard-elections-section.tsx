@@ -1,4 +1,4 @@
-import type { Election } from "@myelect.io/client";
+import type { ElectionWithId } from "@myelect.io/client";
 import { IconListDetails } from "@tabler/icons-react";
 import Link from "next/link";
 import ElectionCard from "@/components/election-card";
@@ -14,7 +14,7 @@ import {
 export function DashboardElectionsSection({
 	elections,
 }: {
-	elections: Omit<Election, "canCastVote">[];
+	elections: Omit<ElectionWithId, "canCastVote">[];
 }) {
 	const activeElections = elections.filter(
 		(election) => election.status === "ACTIVE",
@@ -49,7 +49,7 @@ export function DashboardElectionsSection({
 function ElectionCardCarousel({
 	elections,
 }: {
-	elections: Omit<Election, "canCastVote">[];
+	elections: Omit<ElectionWithId, "canCastVote">[];
 }) {
 	return (
 		<Carousel

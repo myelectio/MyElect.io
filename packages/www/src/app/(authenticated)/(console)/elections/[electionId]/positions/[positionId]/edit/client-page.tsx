@@ -1,5 +1,6 @@
 "use client";
 
+import type { ElectionPosition } from "@myelect.io/client";
 import {
 	IconArrowLeft,
 	IconCancel,
@@ -32,28 +33,14 @@ import {
 } from "@/components/ui/select";
 import { methodLabels } from "@/data/elections";
 
-type Position = {
-	id: number;
-	title: string;
-	method: "PREFERENTIAL" | "PLURALITY";
-	winnersCount: number;
-};
-
-type Candidate = { userId: number; manifesto: string };
-type UserOption = { id: number; name: string; email: string };
-
 type Props = {
 	electionId: string;
-	positionId: string;
-	position: Position;
-	candidates: Candidate[];
-	users: UserOption[];
+	position: ElectionPosition;
 	onUpdate: (values: {
 		title: string;
 		method: "PREFERENTIAL" | "PLURALITY";
 		winnersCount: number;
 	}) => void;
-	onDeleteCandidate: (userId: string) => void;
 };
 
 export function EditPositionClientPage({

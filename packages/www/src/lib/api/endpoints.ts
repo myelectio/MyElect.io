@@ -391,6 +391,7 @@ export const deleteEscalationRequest = async (
 	return json.data;
 };
 
+//#region Election Positions
 export const getPositions = async (api: API, electionId: string) => {
 	const response = await api.elections[":electionId"].positions.$get({
 		param: { electionId },
@@ -402,6 +403,27 @@ export const getPositions = async (api: API, electionId: string) => {
 			await response.clone().text(),
 		);
 	if (response.status === 404) notFound();
+	const json = await response.json();
+	return json.data;
+};
+
+export const getPosition = async (
+	api: API,
+	electionId: string,
+	positionId: string,
+) => {
+	const response = await api.elections[":electionId"].positions[
+		":positionId"
+	].$get({
+		param: { electionId, positionId },
+	});
+	if (process.env.NODE_ENV === "development" && !response.ok)
+		console.error(
+			"API: getPosition",
+			response.status,
+			await response.clone().text(),
+		);
+	if (response.status === 404) return null;
 	const json = await response.json();
 	return json.data;
 };
@@ -468,7 +490,9 @@ export const deletePosition = async (
 	if (!json.success) throw new Error(json.error.message, { cause: response });
 	return json.data;
 };
+//#endregion
 
+//#region Election Candidates
 export const getCandidates = async (
 	api: API,
 	electionId: string,
@@ -484,6 +508,26 @@ export const getCandidates = async (
 			await response.clone().text(),
 		);
 	if (response.status === 404) notFound();
+	const json = await response.json();
+	return json.data;
+};
+
+export const getCandidate = async (
+	api: API,
+	electionId: string,
+	positionId: string,
+	userId: string,
+) => {
+	const response = await api.elections[":electionId"].positions[
+		":positionId"
+	].candidates[":userId"].$get({ param: { electionId, positionId, userId } });
+	if (process.env.NODE_ENV === "development" && !response.ok)
+		console.error(
+			"API: getCandidate",
+			response.status,
+			await response.clone().text(),
+		);
+	if (response.status === 404) return null;
 	const json = await response.json();
 	return json.data;
 };
@@ -560,6 +604,7 @@ export const deleteCandidate = async (
 	if (!json.success) throw new Error(json.error.message, { cause: response });
 	return json.data;
 };
+//#endregion
 
 export const getAccessibilitySettings = async (api: API) => {
 	const response = await api.settings.accessibility.$get();

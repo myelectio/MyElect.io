@@ -1,4 +1,8 @@
-import type { ElectionCandidate, ElectionResult } from "@myelect.io/client";
+import type {
+	ElectionCandidate,
+	ElectionCandidateWithId,
+	ElectionResult,
+} from "@myelect.io/client";
 import { Bar, BarChart, XAxis, YAxis } from "recharts";
 import {
 	type ChartConfig,
@@ -16,7 +20,7 @@ const chartConfig = {
 
 type Props = {
 	round: ElectionResult["rounds"][number];
-	candidates: ElectionCandidate[];
+	candidates: ElectionCandidateWithId[];
 };
 
 export default ({ round, candidates }: Props) => {
@@ -24,7 +28,7 @@ export default ({ round, candidates }: Props) => {
 		.sort((a, b) => b.count - a.count)
 		.map((tally) => {
 			const candidate = candidates.find(
-				(candidate) => candidate.user.id === tally.candidateId,
+				(candidate) => candidate.userId === tally.candidateId,
 			) as ElectionCandidate;
 
 			return {

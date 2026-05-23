@@ -2,8 +2,8 @@
 
 import type {
 	Election,
-	ElectionCandidate,
-	ElectionPosition,
+	ElectionCandidateWithId,
+	ElectionPositionWithId,
 } from "@myelect.io/client";
 import {
 	IconArrowLeft,
@@ -31,7 +31,12 @@ import { methodLabels } from "@/data/elections";
 type Props = {
 	electionId: string;
 	election: Omit<Election, "canCastVote">;
-	positions: (ElectionPosition & { candidates: ElectionCandidate[] })[];
+	positions: (Pick<
+		ElectionPositionWithId,
+		"id" | "title" | "method" | "winnersCount"
+	> & {
+		candidates: ElectionCandidateWithId[];
+	})[];
 	totalCandidates: number;
 	onDelete: (positionId: string) => void;
 };
@@ -144,7 +149,7 @@ export function PositionsListClientPage({
 										)}
 										<div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
 											{position.candidates.map((candidate) => (
-												<Item variant="outline" key={candidate.user.id}>
+												<Item variant="outline" key={candidate.userId}>
 													{candidate.user.firstName} {candidate.user.lastName}
 												</Item>
 											))}

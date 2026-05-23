@@ -1,6 +1,10 @@
 "use client";
 
-import type { Election } from "@myelect.io/client";
+import type {
+	Election,
+	ElectionCandidateWithId,
+	ElectionPosition,
+} from "@myelect.io/client";
 import {
 	IconArrowLeft,
 	IconPencil,
@@ -22,22 +26,12 @@ import {
 	ItemTitle,
 } from "@/components/ui/item";
 
-type Position = {
-	id: number;
-	title: string;
-	method: "PREFERENTIAL" | "PLURALITY";
-	winnersCount: number;
-};
-
-type Candidate = { userId: number; manifesto: string };
-type UserOption = { id: number; name: string; email: string };
-
 type Props = {
+	electionId: string;
 	election: Election;
 	positionId: string;
-	position: Position;
-	candidates: Candidate[];
-	users: UserOption[];
+	position: Pick<ElectionPosition, "title" | "method" | "winnersCount">;
+	candidates: ElectionCandidateWithId[];
 	onUpdate: (values: {
 		title: string;
 		method: "PREFERENTIAL" | "PLURALITY";
@@ -47,16 +41,15 @@ type Props = {
 };
 
 export function EditPositionClientPage({
+	electionId,
 	election,
 	positionId,
 	position,
 	candidates,
-	users,
 	onUpdate,
 	onDeleteCandidate,
 }: Props) {
 	const [isPending, startTransition] = useTransition();
-	const userById = new Map(users.map((u) => [u.id, u]));
 
 	const form = useForm({
 		defaultValues: {
@@ -78,7 +71,7 @@ export function EditPositionClientPage({
 				<Button
 					variant="ghost"
 					nativeButton={false}
-					render={<Link href={`/elections/${election.id}/positions`} />}
+					render={<Link href={`/elections/${electionId}/positions`} />}
 				>
 					<IconArrowLeft /> Back
 				</Button>
@@ -110,7 +103,7 @@ export function EditPositionClientPage({
 								nativeButton={false}
 								render={
 									<Link
-										href={`/elections/${election.id}/positions/${positionId}/candidates/new`}
+										href={`/elections/${electionId}/positions/${positionId}/candidates/new`}
 									/>
 								}
 							>
@@ -122,12 +115,13 @@ export function EditPositionClientPage({
 				) : (
 					<div className="flex flex-col gap-y-4">
 						{candidates.map((c) => {
-							const user = userById.get(c.userId);
 							return (
 								<ItemGroup key={c.userId}>
 									<Item variant="outline" size="sm">
 										<ItemContent>
-											<ItemTitle>{user?.name ?? `User #${c.userId}`}</ItemTitle>
+											<ItemTitle>
+												{c.user.firstName} {c.user.lastName}
+											</ItemTitle>
 											<ItemDescription>{c.manifesto}</ItemDescription>
 										</ItemContent>
 										<ItemActions>
@@ -139,20 +133,20 @@ export function EditPositionClientPage({
 													nativeButton={false}
 													render={
 														<Link
-															href={`/elections/${election.id}/positions/${positionId}/candidates/${c.userId}/edit`}
+															href={`/elections/${electionId}/positions/${positionId}/candidates/${c.userId}/edit`}
 														/>
 													}
 												>
 													<IconPencil />
 												</Button>
 												<ConfirmationDialog
-													title={`Remove ${user?.name ?? `User #${c.userId}`} as a candidate?`}
+													title={`Remove ${c.user.firstName} ${c.user.lastName} as a candidate?`}
 													confirmLabel="Remove"
-													onConfirm={() =>
-														startTransition(() =>
-															onDeleteCandidate(`${c.userId}`),
-														)
-													}
+													onConfirm={() => {
+														startTransition(() => {
+															onDeleteCandidate(`${c.userId}`);
+														});
+													}}
 												>
 													<Button
 														variant="destructive"
@@ -176,7 +170,7 @@ export function EditPositionClientPage({
 							nativeButton={false}
 							render={
 								<Link
-									href={`/elections/${election.id}/positions/${positionId}/candidates/new`}
+									href={`/elections/${electionId}/positions/${positionId}/candidates/new`}
 								/>
 							}
 						>

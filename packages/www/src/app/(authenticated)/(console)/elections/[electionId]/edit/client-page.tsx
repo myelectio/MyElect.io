@@ -38,7 +38,8 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 
 type Props = {
-	election: Election;
+	electionId: string;
+	election: Pick<Election, "title">;
 	defaultValues: {
 		title: string;
 		description: string;
@@ -54,6 +55,7 @@ type Props = {
 };
 
 export function EditElectionClientPage({
+	electionId,
 	election,
 	defaultValues,
 	onSubmit,
@@ -75,7 +77,7 @@ export function EditElectionClientPage({
 				<Button
 					variant="ghost"
 					nativeButton={false}
-					render={<Link href={`/elections/${election.id}`} />}
+					render={<Link href={`/elections/${electionId}`} />}
 				>
 					<IconArrowLeft /> Back
 				</Button>
@@ -89,7 +91,7 @@ export function EditElectionClientPage({
 						variant="outline"
 						type="button"
 						nativeButton={false}
-						render={<Link href={`/elections/${election.id}/positions`} />}
+						render={<Link href={`/elections/${electionId}/positions`} />}
 					>
 						<IconUsersGroup />
 						Manage positions
@@ -198,7 +200,7 @@ export function EditElectionClientPage({
 							variant="outline"
 							type="button"
 							nativeButton={false}
-							render={<Link href={`/elections/${election.id}`} />}
+							render={<Link href={`/elections/${electionId}`} />}
 						>
 							<IconCancel />
 							Cancel

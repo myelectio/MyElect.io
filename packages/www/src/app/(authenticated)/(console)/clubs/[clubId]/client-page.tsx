@@ -1,6 +1,11 @@
 "use client";
 
-import type { Club, ClubMembership, Election, User } from "@myelect.io/client";
+import type {
+	Club,
+	ClubMembership,
+	ElectionWithId,
+	User,
+} from "@myelect.io/client";
 import {
 	IconArrowBigDownLines,
 	IconArrowBigUpLines,
@@ -40,7 +45,7 @@ type Props = {
 	isClubAdmin: boolean;
 
 	initialClub: Club;
-	initialClubElections: Omit<Election, "canCastVote">[];
+	initialClubElections: Omit<ElectionWithId, "canCastVote">[];
 	initialClubMemberships: ClubMembership[];
 	onClubStatusChange: (status: Club["status"]) => Promise<void>;
 	onClubAdminPromote: (userId: User["id"]) => Promise<void>;
@@ -73,7 +78,7 @@ type ClubDetailProps = {
 	isClubAdmin: boolean;
 
 	club: Club;
-	clubElections: Omit<Election, "canCastVote">[];
+	clubElections: Omit<ElectionWithId, "canCastVote">[];
 	clubMemberships: ClubMembership[];
 	onClubStatusChange: (status: Club["status"]) => void;
 	onClubAdminPromote: (userId: User["id"]) => void;

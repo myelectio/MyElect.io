@@ -57,9 +57,10 @@ export default async function NewCandidatePage({
 
 	return (
 		<NewCandidateClientPage
+			electionId={electionId}
 			election={election}
 			positionId={positionId}
-			positionTitle={position.title}
+			position={position}
 			users={memberships
 				.filter((m) => !taken.has(m.user.id))
 				.map((m) => ({

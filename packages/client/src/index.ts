@@ -549,13 +549,12 @@ type AppType = import("hono/hono-base").HonoBase<
 									output: {
 										success: true;
 										data: {
-											id: number & import("zod").$brand<"ElectionId">;
-											createdAt: string;
-											updatedAt: string;
-											title: string;
 											description: string;
 											status: "ACTIVE" | "PENDING" | "DRAFT" | "ENDED";
 											clubId: number & import("zod").$brand<"ClubId">;
+											title: string;
+											createdAt: string;
+											updatedAt: string;
 											canCastVote: boolean;
 											startedAt?: string | null | undefined;
 											endedAt?: string | null | undefined;
@@ -639,6 +638,224 @@ type AppType = import("hono/hono-base").HonoBase<
 											title: string;
 											startedAt?: string | number;
 											endedAt?: string | number;
+										};
+									};
+									output: {
+										success: false;
+										error: {
+											message: string;
+										};
+									};
+									outputFormat: "json";
+									status: 404;
+							  };
+					};
+			  } & {
+					"/:electionId": {
+						$patch:
+							| {
+									input: {
+										param: {
+											electionId: string;
+										};
+									} & {
+										json: {
+											description?: string;
+											title?: string;
+											startedAt?: string | number;
+											endedAt?: string | number;
+											status?: "PENDING" | "DRAFT";
+										};
+									};
+									output: {
+										success: true;
+										data: {
+											description: string;
+											status: "ACTIVE" | "PENDING" | "DRAFT" | "ENDED";
+											clubId: number & import("zod").$brand<"ClubId">;
+											title: string;
+											createdAt: string;
+											updatedAt: string;
+											startedAt?: string | null | undefined;
+											endedAt?: string | null | undefined;
+											computedAt?: string | null | undefined;
+										};
+									};
+									outputFormat: "json";
+									status: 200;
+							  }
+							| {
+									input: {
+										param: {
+											electionId: string;
+										};
+									} & {
+										json: {
+											description?: string;
+											title?: string;
+											startedAt?: string | number;
+											endedAt?: string | number;
+											status?: "PENDING" | "DRAFT";
+										};
+									};
+									output: {
+										success: false;
+										error: {
+											message: string;
+										};
+									};
+									outputFormat: "json";
+									status: 400;
+							  }
+							| {
+									input: {
+										param: {
+											electionId: string;
+										};
+									} & {
+										json: {
+											description?: string;
+											title?: string;
+											startedAt?: string | number;
+											endedAt?: string | number;
+											status?: "PENDING" | "DRAFT";
+										};
+									};
+									output: {
+										success: false;
+										error: {
+											message: string;
+										};
+									};
+									outputFormat: "json";
+									status: 404;
+							  };
+					};
+			  } & {
+					"/:electionId": {
+						$delete:
+							| {
+									input: {
+										param: {
+											electionId: string;
+										};
+									};
+									output: {
+										success: true;
+										data: {
+											description: string;
+											status: "ACTIVE" | "PENDING" | "DRAFT" | "ENDED";
+											clubId: number & import("zod").$brand<"ClubId">;
+											title: string;
+											createdAt: string;
+											updatedAt: string;
+											startedAt?: string | null | undefined;
+											endedAt?: string | null | undefined;
+											computedAt?: string | null | undefined;
+										};
+									};
+									outputFormat: "json";
+									status: 200;
+							  }
+							| {
+									input: {
+										param: {
+											electionId: string;
+										};
+									};
+									output: {
+										success: false;
+										error: {
+											message: string;
+										};
+									};
+									outputFormat: "json";
+									status: 400;
+							  }
+							| {
+									input: {
+										param: {
+											electionId: string;
+										};
+									};
+									output: {
+										success: false;
+										error: {
+											message: string;
+										};
+									};
+									outputFormat: "json";
+									status: 404;
+							  };
+					};
+			  } & {
+					"/:electionId/positions": {
+						$get:
+							| {
+									input: {
+										param: {
+											electionId: string;
+										};
+									};
+									output: {
+										success: true;
+										data: {
+											method: "PREFERENTIAL" | "PLURALITY";
+											id: number & import("zod").$brand<"ElectionPositionId">;
+											title: string;
+											winnersCount: number;
+											order: number;
+										}[];
+									};
+									outputFormat: "json";
+									status: 200;
+							  }
+							| {
+									input: {
+										param: {
+											electionId: string;
+										};
+									};
+									output: {
+										success: false;
+										error: {
+											message: string;
+										};
+									};
+									outputFormat: "json";
+									status: 404;
+							  };
+					};
+			  } & {
+					"/:electionId/positions/:positionId": {
+						$get:
+							| {
+									input: {
+										param: {
+											electionId: string;
+											positionId: string;
+										};
+									};
+									output: {
+										success: true;
+										data: {
+											method: "PREFERENTIAL" | "PLURALITY";
+											title: string;
+											winnersCount: number;
+											order: number;
+											_count: {
+												candidates: number;
+											};
+										};
+									};
+									outputFormat: "json";
+									status: 200;
+							  }
+							| {
+									input: {
+										param: {
+											electionId: string;
+											positionId: string;
 										};
 									};
 									output: {
@@ -748,155 +965,478 @@ type AppType = import("hono/hono-base").HonoBase<
 									status: 409;
 							  };
 					};
+			  } & {
+					"/:electionId/positions/:positionId": {
+						$patch:
+							| {
+									input: {
+										param: {
+											electionId: string;
+											positionId: string;
+										};
+									} & {
+										json: {
+											method?: "PREFERENTIAL" | "PLURALITY" | undefined;
+											title?: string;
+											winnersCount?: number | undefined;
+										};
+									};
+									output: {
+										success: true;
+										data: {
+											method: "PREFERENTIAL" | "PLURALITY";
+											title: string;
+											winnersCount: number;
+											order: number;
+										};
+									};
+									outputFormat: "json";
+									status: 200;
+							  }
+							| {
+									input: {
+										param: {
+											electionId: string;
+											positionId: string;
+										};
+									} & {
+										json: {
+											method?: "PREFERENTIAL" | "PLURALITY" | undefined;
+											title?: string;
+											winnersCount?: number | undefined;
+										};
+									};
+									output: {
+										success: false;
+										error: {
+											message: string;
+										};
+									};
+									outputFormat: "json";
+									status: 400;
+							  }
+							| {
+									input: {
+										param: {
+											electionId: string;
+											positionId: string;
+										};
+									} & {
+										json: {
+											method?: "PREFERENTIAL" | "PLURALITY" | undefined;
+											title?: string;
+											winnersCount?: number | undefined;
+										};
+									};
+									output: {
+										success: false;
+										error: {
+											message: string;
+										};
+									};
+									outputFormat: "json";
+									status: 404;
+							  };
+					};
+			  } & {
+					"/:electionId/positions/:positionId": {
+						$delete:
+							| {
+									input: {
+										param: {
+											electionId: string;
+											positionId: string;
+										};
+									};
+									output: {
+										success: true;
+										data: {
+											method: "PREFERENTIAL" | "PLURALITY";
+											title: string;
+											winnersCount: number;
+											order: number;
+										};
+									};
+									outputFormat: "json";
+									status: 200;
+							  }
+							| {
+									input: {
+										param: {
+											electionId: string;
+											positionId: string;
+										};
+									};
+									output: {
+										success: false;
+										error: {
+											message: string;
+										};
+									};
+									outputFormat: "json";
+									status: 400;
+							  }
+							| {
+									input: {
+										param: {
+											electionId: string;
+											positionId: string;
+										};
+									};
+									output: {
+										success: false;
+										error: {
+											message: string;
+										};
+									};
+									outputFormat: "json";
+									status: 404;
+							  };
+					};
+			  } & {
+					"/:electionId/positions/:positionId/candidates": {
+						$get:
+							| {
+									input: {
+										param: {
+											electionId: string;
+											positionId: string;
+										};
+									};
+									output: {
+										success: true;
+										data: {
+											userId: number & import("zod").$brand<"UserId">;
+											manifesto: string;
+											user: {
+												firstName: string;
+												lastName: string;
+											};
+										}[];
+									};
+									outputFormat: "json";
+									status: 200;
+							  }
+							| {
+									input: {
+										param: {
+											electionId: string;
+											positionId: string;
+										};
+									};
+									output: {
+										success: false;
+										error: {
+											message: string;
+										};
+									};
+									outputFormat: "json";
+									status: 404;
+							  };
+					};
+			  } & {
+					"/:electionId/positions/:positionId/candidates/:userId": {
+						$get:
+							| {
+									input: {
+										param: {
+											electionId: string;
+											positionId: string;
+											userId: string;
+										};
+									};
+									output: {
+										success: true;
+										data: {
+											manifesto: string;
+											user: {
+												firstName: string;
+												lastName: string;
+											};
+										};
+									};
+									outputFormat: "json";
+									status: 200;
+							  }
+							| {
+									input: {
+										param: {
+											electionId: string;
+											positionId: string;
+											userId: string;
+										};
+									};
+									output: {
+										success: false;
+										error: {
+											message: string;
+										};
+									};
+									outputFormat: "json";
+									status: 404;
+							  };
+					};
+			  } & {
+					"/:electionId/positions/:positionId/candidates": {
+						$post:
+							| {
+									input: {
+										param: {
+											positionId: string;
+											electionId: string;
+										};
+									} & {
+										json: {
+											userId: number;
+											manifesto: string;
+										};
+									};
+									output: {
+										success: true;
+										data: {
+											manifesto: string;
+											user: {
+												firstName: string;
+												lastName: string;
+											};
+										};
+									};
+									outputFormat: "json";
+									status: 201;
+							  }
+							| {
+									input: {
+										param: {
+											positionId: string;
+											electionId: string;
+										};
+									} & {
+										json: {
+											userId: number;
+											manifesto: string;
+										};
+									};
+									output: {
+										success: false;
+										error: {
+											message: string;
+										};
+									};
+									outputFormat: "json";
+									status: 400;
+							  }
+							| {
+									input: {
+										param: {
+											positionId: string;
+											electionId: string;
+										};
+									} & {
+										json: {
+											userId: number;
+											manifesto: string;
+										};
+									};
+									output: {
+										success: false;
+										error: {
+											message: string;
+										};
+									};
+									outputFormat: "json";
+									status: 403;
+							  }
+							| {
+									input: {
+										param: {
+											positionId: string;
+											electionId: string;
+										};
+									} & {
+										json: {
+											userId: number;
+											manifesto: string;
+										};
+									};
+									output: {
+										success: false;
+										error: {
+											message: string;
+										};
+									};
+									outputFormat: "json";
+									status: 404;
+							  }
+							| {
+									input: {
+										param: {
+											positionId: string;
+											electionId: string;
+										};
+									} & {
+										json: {
+											userId: number;
+											manifesto: string;
+										};
+									};
+									output: {
+										success: false;
+										error: {
+											message: string;
+										};
+									};
+									outputFormat: "json";
+									status: 409;
+							  };
+					};
+			  } & {
+					"/:electionId/positions/:positionId/candidates/:userId": {
+						$patch:
+							| {
+									input: {
+										param: {
+											electionId: string;
+											positionId: string;
+											userId: string;
+										};
+									} & {
+										json: {
+											manifesto?: string;
+										};
+									};
+									output: {
+										success: true;
+										data: {
+											manifesto: string;
+											user: {
+												firstName: string;
+												lastName: string;
+											};
+										};
+									};
+									outputFormat: "json";
+									status: 200;
+							  }
+							| {
+									input: {
+										param: {
+											electionId: string;
+											positionId: string;
+											userId: string;
+										};
+									} & {
+										json: {
+											manifesto?: string;
+										};
+									};
+									output: {
+										success: false;
+										error: {
+											message: string;
+										};
+									};
+									outputFormat: "json";
+									status: 400;
+							  }
+							| {
+									input: {
+										param: {
+											electionId: string;
+											positionId: string;
+											userId: string;
+										};
+									} & {
+										json: {
+											manifesto?: string;
+										};
+									};
+									output: {
+										success: false;
+										error: {
+											message: string;
+										};
+									};
+									outputFormat: "json";
+									status: 404;
+							  };
+					};
+			  } & {
+					"/:electionId/positions/:positionId/candidates/:userId": {
+						$delete:
+							| {
+									input: {
+										param: {
+											electionId: string;
+											positionId: string;
+											userId: string;
+										};
+									};
+									output: {
+										success: true;
+										data: {
+											manifesto: string;
+											user: {
+												firstName: string;
+												lastName: string;
+											};
+										};
+									};
+									outputFormat: "json";
+									status: 200;
+							  }
+							| {
+									input: {
+										param: {
+											electionId: string;
+											positionId: string;
+											userId: string;
+										};
+									};
+									output: {
+										success: false;
+										error: {
+											message: string;
+										};
+									};
+									outputFormat: "json";
+									status: 400;
+							  }
+							| {
+									input: {
+										param: {
+											electionId: string;
+											positionId: string;
+											userId: string;
+										};
+									};
+									output: {
+										success: false;
+										error: {
+											message: string;
+										};
+									};
+									outputFormat: "json";
+									status: 404;
+							  }
+							| {
+									input: {
+										param: {
+											electionId: string;
+											positionId: string;
+											userId: string;
+										};
+									};
+									output: {
+										success: false;
+										error: {
+											message: string;
+										};
+									};
+									outputFormat: "json";
+									status: 409;
+							  };
+					};
 			  })
-			| import("hono/types").MergeSchemaPath<
-					{
-						"/": {
-							$patch:
-								| {
-										input: {
-											param: {
-												electionId: string;
-											};
-										} & {
-											json: {
-												description?: string;
-												title?: string;
-												startedAt?: string | number;
-												endedAt?: string | number;
-												status?: "PENDING" | "DRAFT";
-											};
-										};
-										output: {
-											success: true;
-											data: {
-												id: number & import("zod").$brand<"ElectionId">;
-												createdAt: string;
-												updatedAt: string;
-												title: string;
-												description: string;
-												status: "ACTIVE" | "PENDING" | "DRAFT" | "ENDED";
-												clubId: number & import("zod").$brand<"ClubId">;
-												startedAt?: string | null | undefined;
-												endedAt?: string | null | undefined;
-												computedAt?: string | null | undefined;
-											};
-										};
-										outputFormat: "json";
-										status: 200;
-								  }
-								| {
-										input: {
-											param: {
-												electionId: string;
-											};
-										} & {
-											json: {
-												description?: string;
-												title?: string;
-												startedAt?: string | number;
-												endedAt?: string | number;
-												status?: "PENDING" | "DRAFT";
-											};
-										};
-										output: {
-											success: false;
-											error: {
-												message: string;
-											};
-										};
-										outputFormat: "json";
-										status: 400;
-								  }
-								| {
-										input: {
-											param: {
-												electionId: string;
-											};
-										} & {
-											json: {
-												description?: string;
-												title?: string;
-												startedAt?: string | number;
-												endedAt?: string | number;
-												status?: "PENDING" | "DRAFT";
-											};
-										};
-										output: {
-											success: false;
-											error: {
-												message: string;
-											};
-										};
-										outputFormat: "json";
-										status: 404;
-								  };
-						};
-					},
-					"/:electionId"
-			  >
-			| import("hono/types").MergeSchemaPath<
-					{
-						"/": {
-							$delete:
-								| {
-										input: {
-											param: {
-												electionId: string;
-											};
-										};
-										output: {
-											success: true;
-											data: {
-												id: number & import("zod").$brand<"ElectionId">;
-												createdAt: string;
-												updatedAt: string;
-												title: string;
-												description: string;
-												status: "ACTIVE" | "PENDING" | "DRAFT" | "ENDED";
-												clubId: number & import("zod").$brand<"ClubId">;
-												startedAt?: string | null | undefined;
-												endedAt?: string | null | undefined;
-												computedAt?: string | null | undefined;
-											};
-										};
-										outputFormat: "json";
-										status: 200;
-								  }
-								| {
-										input: {
-											param: {
-												electionId: string;
-											};
-										};
-										output: {
-											success: false;
-											error: {
-												message: string;
-											};
-										};
-										outputFormat: "json";
-										status: 400;
-								  }
-								| {
-										input: {
-											param: {
-												electionId: string;
-											};
-										};
-										output: {
-											success: false;
-											error: {
-												message: string;
-											};
-										};
-										outputFormat: "json";
-										status: 404;
-								  };
-						};
-					},
-					"/:electionId"
-			  >
 			| import("hono/types").MergeSchemaPath<
 					{
 						"/": {
@@ -1159,501 +1699,6 @@ type AppType = import("hono/hono-base").HonoBase<
 						};
 					},
 					"/:electionId/results"
-			  >
-			| import("hono/types").MergeSchemaPath<
-					{
-						"/": {
-							$get:
-								| {
-										input: {
-											param: {
-												electionId: string;
-											};
-										};
-										output: {
-											success: true;
-											data: {
-												id: number & import("zod").$brand<"ElectionPositionId">;
-												electionId: number & import("zod").$brand<"ElectionId">;
-												title: string;
-												winnersCount: number;
-												method: "PREFERENTIAL" | "PLURALITY";
-												order: number;
-											}[];
-										};
-										outputFormat: "json";
-										status: 200;
-								  }
-								| {
-										input: {
-											param: {
-												electionId: string;
-											};
-										};
-										output: {
-											success: false;
-											error: {
-												message: string;
-											};
-										};
-										outputFormat: "json";
-										status: 404;
-								  };
-						};
-					},
-					"/:electionId/positions"
-			  >
-			| import("hono/types").MergeSchemaPath<
-					{
-						"/": {
-							$patch:
-								| {
-										input: {
-											param: {
-												electionId: string;
-												positionId: string;
-											};
-										} & {
-											json: {
-												method?: "PREFERENTIAL" | "PLURALITY" | undefined;
-												title?: string;
-												winnersCount?: number | undefined;
-											};
-										};
-										output: {
-											success: true;
-											data: {
-												method: "PREFERENTIAL" | "PLURALITY";
-												title: string;
-												winnersCount: number;
-												order: number;
-											};
-										};
-										outputFormat: "json";
-										status: 200;
-								  }
-								| {
-										input: {
-											param: {
-												electionId: string;
-												positionId: string;
-											};
-										} & {
-											json: {
-												method?: "PREFERENTIAL" | "PLURALITY" | undefined;
-												title?: string;
-												winnersCount?: number | undefined;
-											};
-										};
-										output: {
-											success: false;
-											error: {
-												message: string;
-											};
-										};
-										outputFormat: "json";
-										status: 400;
-								  }
-								| {
-										input: {
-											param: {
-												electionId: string;
-												positionId: string;
-											};
-										} & {
-											json: {
-												method?: "PREFERENTIAL" | "PLURALITY" | undefined;
-												title?: string;
-												winnersCount?: number | undefined;
-											};
-										};
-										output: {
-											success: false;
-											error: {
-												message: string;
-											};
-										};
-										outputFormat: "json";
-										status: 404;
-								  };
-						};
-					},
-					"/:electionId/positions/:positionId"
-			  >
-			| import("hono/types").MergeSchemaPath<
-					{
-						"/": {
-							$delete:
-								| {
-										input: {
-											param: {
-												electionId: string;
-												positionId: string;
-											};
-										};
-										output: {
-											success: true;
-											data: {
-												id: number & import("zod").$brand<"ElectionPositionId">;
-												electionId: number & import("zod").$brand<"ElectionId">;
-												title: string;
-												winnersCount: number;
-												method: "PREFERENTIAL" | "PLURALITY";
-												order: number;
-											};
-										};
-										outputFormat: "json";
-										status: 200;
-								  }
-								| {
-										input: {
-											param: {
-												electionId: string;
-												positionId: string;
-											};
-										};
-										output: {
-											success: false;
-											error: {
-												message: string;
-											};
-										};
-										outputFormat: "json";
-										status: 400;
-								  }
-								| {
-										input: {
-											param: {
-												electionId: string;
-												positionId: string;
-											};
-										};
-										output: {
-											success: false;
-											error: {
-												message: string;
-											};
-										};
-										outputFormat: "json";
-										status: 404;
-								  };
-						};
-					},
-					"/:electionId/positions/:positionId"
-			  >
-			| import("hono/types").MergeSchemaPath<
-					{
-						"/": {
-							$get:
-								| {
-										input: {
-											param: {
-												electionId: string;
-												positionId: string;
-											};
-										};
-										output: {
-											success: true;
-											data: {
-												positionId: number &
-													import("zod").$brand<"ElectionPositionId">;
-												manifesto: string;
-												user: {
-													id: number & import("zod").$brand<"UserId">;
-													email: string;
-													firstName: string;
-													lastName: string;
-												};
-											}[];
-										};
-										outputFormat: "json";
-										status: 200;
-								  }
-								| {
-										input: {
-											param: {
-												electionId: string;
-												positionId: string;
-											};
-										};
-										output: {
-											success: false;
-											error: {
-												message: string;
-											};
-										};
-										outputFormat: "json";
-										status: 404;
-								  };
-						};
-					},
-					"/:electionId/positions/:positionId/candidates"
-			  >
-			| import("hono/types").MergeSchemaPath<
-					{
-						"/": {
-							$post:
-								| {
-										input: {
-											param: {
-												positionId: string;
-												electionId: string;
-											};
-										} & {
-											json: {
-												userId: number;
-												manifesto: string;
-											};
-										};
-										output: {
-											success: true;
-											data: {
-												positionId: number &
-													import("zod").$brand<"ElectionPositionId">;
-												userId: number & import("zod").$brand<"UserId">;
-												manifesto: string;
-											};
-										};
-										outputFormat: "json";
-										status: 201;
-								  }
-								| {
-										input: {
-											param: {
-												positionId: string;
-												electionId: string;
-											};
-										} & {
-											json: {
-												userId: number;
-												manifesto: string;
-											};
-										};
-										output: {
-											success: false;
-											error: {
-												message: string;
-											};
-										};
-										outputFormat: "json";
-										status: 400;
-								  }
-								| {
-										input: {
-											param: {
-												positionId: string;
-												electionId: string;
-											};
-										} & {
-											json: {
-												userId: number;
-												manifesto: string;
-											};
-										};
-										output: {
-											success: false;
-											error: {
-												message: string;
-											};
-										};
-										outputFormat: "json";
-										status: 403;
-								  }
-								| {
-										input: {
-											param: {
-												positionId: string;
-												electionId: string;
-											};
-										} & {
-											json: {
-												userId: number;
-												manifesto: string;
-											};
-										};
-										output: {
-											success: false;
-											error: {
-												message: string;
-											};
-										};
-										outputFormat: "json";
-										status: 404;
-								  }
-								| {
-										input: {
-											param: {
-												positionId: string;
-												electionId: string;
-											};
-										} & {
-											json: {
-												userId: number;
-												manifesto: string;
-											};
-										};
-										output: {
-											success: false;
-											error: {
-												message: string;
-											};
-										};
-										outputFormat: "json";
-										status: 409;
-								  };
-						};
-					},
-					"/:electionId/positions/:positionId/candidates"
-			  >
-			| import("hono/types").MergeSchemaPath<
-					{
-						"/": {
-							$patch:
-								| {
-										input: {
-											param: {
-												electionId: string;
-												positionId: string;
-												userId: string;
-											};
-										} & {
-											json: {
-												manifesto?: string;
-											};
-										};
-										output: {
-											success: true;
-											data: {
-												positionId: number &
-													import("zod").$brand<"ElectionPositionId">;
-												userId: number & import("zod").$brand<"UserId">;
-												manifesto: string;
-											};
-										};
-										outputFormat: "json";
-										status: 200;
-								  }
-								| {
-										input: {
-											param: {
-												electionId: string;
-												positionId: string;
-												userId: string;
-											};
-										} & {
-											json: {
-												manifesto?: string;
-											};
-										};
-										output: {
-											success: false;
-											error: {
-												message: string;
-											};
-										};
-										outputFormat: "json";
-										status: 400;
-								  }
-								| {
-										input: {
-											param: {
-												electionId: string;
-												positionId: string;
-												userId: string;
-											};
-										} & {
-											json: {
-												manifesto?: string;
-											};
-										};
-										output: {
-											success: false;
-											error: {
-												message: string;
-											};
-										};
-										outputFormat: "json";
-										status: 404;
-								  };
-						};
-					},
-					"/:electionId/positions/:positionId/candidates/:userId"
-			  >
-			| import("hono/types").MergeSchemaPath<
-					{
-						"/": {
-							$delete:
-								| {
-										input: {
-											param: {
-												electionId: string;
-												positionId: string;
-												userId: string;
-											};
-										};
-										output: {
-											success: true;
-											data: {
-												manifesto: string;
-											};
-										};
-										outputFormat: "json";
-										status: 200;
-								  }
-								| {
-										input: {
-											param: {
-												electionId: string;
-												positionId: string;
-												userId: string;
-											};
-										};
-										output: {
-											success: false;
-											error: {
-												message: string;
-											};
-										};
-										outputFormat: "json";
-										status: 400;
-								  }
-								| {
-										input: {
-											param: {
-												electionId: string;
-												positionId: string;
-												userId: string;
-											};
-										};
-										output: {
-											success: false;
-											error: {
-												message: string;
-											};
-										};
-										outputFormat: "json";
-										status: 404;
-								  }
-								| {
-										input: {
-											param: {
-												electionId: string;
-												positionId: string;
-												userId: string;
-											};
-										};
-										output: {
-											success: false;
-											error: {
-												message: string;
-											};
-										};
-										outputFormat: "json";
-										status: 409;
-								  };
-						};
-					},
-					"/:electionId/positions/:positionId/candidates/:userId"
 			  >
 			| import("hono/types").MergeSchemaPath<
 					{
@@ -2600,20 +2645,50 @@ export type Election = Extract<
 	InferResponseType<ClientType["elections"][":electionId"]["$get"]>,
 	{ success: true }
 >["data"];
+export type ElectionWithId = Election &
+	Pick<
+		Extract<
+			InferResponseType<ClientType["elections"]["$get"]>,
+			{ success: true }
+		>["data"][0],
+		"id"
+	>;
+export type ElectionId = ElectionWithId["id"];
 export type ElectionStatus = Election["status"];
 export type ElectionPosition = Extract<
 	InferResponseType<
-		ClientType["elections"][":electionId"]["positions"]["$get"]
+		ClientType["elections"][":electionId"]["positions"][":positionId"]["$get"]
 	>,
 	{ success: true }
->["data"][0];
+>["data"];
+export type ElectionPositionWithId = ElectionPosition &
+	Pick<
+		Extract<
+			InferResponseType<
+				ClientType["elections"][":electionId"]["positions"]["$get"]
+			>,
+			{ success: true }
+		>["data"][0],
+		"id"
+	>;
+export type ElectionPositionId = ElectionPositionWithId["id"];
 export type VotingMethod = ElectionPosition["method"];
 export type ElectionCandidate = Extract<
 	InferResponseType<
-		ClientType["elections"][":electionId"]["positions"][":positionId"]["candidates"]["$get"]
+		ClientType["elections"][":electionId"]["positions"][":positionId"]["candidates"][":userId"]["$get"]
 	>,
 	{ success: true }
->["data"][0];
+>["data"];
+export type ElectionCandidateWithId = ElectionCandidate &
+	Pick<
+		Extract<
+			InferResponseType<
+				ClientType["elections"][":electionId"]["positions"][":positionId"]["candidates"]["$get"]
+			>,
+			{ success: true }
+		>["data"][0],
+		"userId"
+	>;
 export type ElectionResult = Extract<
 	InferResponseType<ClientType["elections"][":electionId"]["results"]["$get"]>,
 	{ success: true }
@@ -2630,3 +2705,4 @@ export type User = Extract<
 	InferResponseType<ClientType["users"][":userId"]["$get"]>,
 	{ success: true }
 >["data"];
+export type UserId = User["id"];

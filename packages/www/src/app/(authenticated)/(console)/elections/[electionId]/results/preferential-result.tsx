@@ -1,8 +1,4 @@
-import type {
-	ElectionCandidate,
-	ElectionPosition,
-	ElectionResult,
-} from "@myelect.io/client";
+import type { ElectionPosition, ElectionResult } from "@myelect.io/client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Item, ItemContent, ItemMedia, ItemTitle } from "@/components/ui/item";
 import { Separator } from "@/components/ui/separator";
@@ -13,16 +9,20 @@ import PreferentialRoundList from "./preferential-round-list";
 type Props = {
 	api?: API;
 	result: ElectionResult;
-	position: ElectionPosition;
+	electionId: string;
+	positionId: string;
+	position: Pick<ElectionPosition, "title">;
 };
 
-export default async ({ api, result, position }: Props) => {
+export default async ({
+	api,
+	result,
+	electionId,
+	positionId,
+	position,
+}: Props) => {
 	if (!api) api = await getServerApi();
-	const candidates = await getCandidates(
-		api,
-		`${position.electionId}`,
-		`${position.id}`,
-	);
+	const candidates = await getCandidates(api, electionId, positionId);
 
 	return (
 		<Card>
@@ -32,8 +32,9 @@ export default async ({ api, result, position }: Props) => {
 			<CardContent className="flex flex-col gap-2">
 				{result.winners.map((winner) => {
 					const candidate = candidates.find(
-						(candidate) => candidate.user.id === winner.candidateId,
-					) as ElectionCandidate;
+						(candidate) => candidate.userId === winner.candidateId,
+					);
+					if (!candidate) throw new Error();
 					return (
 						<Item key={winner.candidateId} variant="muted">
 							<ItemMedia>{winner.rank}</ItemMedia>

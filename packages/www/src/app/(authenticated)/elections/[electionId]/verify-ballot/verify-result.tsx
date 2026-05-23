@@ -1,4 +1,4 @@
-import type { BallotData, ElectionCandidate } from "@myelect.io/client";
+import type { BallotData } from "@myelect.io/client";
 import {
 	IconArrowBackUp,
 	IconDiscountCheckFilled,
@@ -47,12 +47,13 @@ export const VerifyResult = async ({
 			const candidates = await getCandidates(api, electionId, `${position.id}`);
 			return {
 				...position,
-				candidates: votes.map(
-					(vote) =>
-						candidates.find(
-							(candidate) => candidate.user.id === vote.candidateId,
-						) as ElectionCandidate,
-				),
+				candidates: votes.map((vote) => {
+					const candidate = candidates.find(
+						(candidate) => candidate.userId === vote.candidateId,
+					);
+					if (!candidate) throw new Error();
+					return candidate;
+				}),
 			};
 		}),
 	);
@@ -89,7 +90,7 @@ export const VerifyResult = async ({
 									<ol className="flex flex-col gap-1.5">
 										{position.candidates.map((candidate, index) => (
 											<li
-												key={candidate.user.id}
+												key={candidate.userId}
 												className="flex items-center gap-3"
 											>
 												<span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-muted text-xs font-semibold">

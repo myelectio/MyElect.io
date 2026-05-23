@@ -1,4 +1,3 @@
-import type { ElectionPosition } from "@myelect.io/client";
 import { IconArrowLeft } from "@tabler/icons-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -38,8 +37,8 @@ export default async function ElectionResultPage({
 
 	const [club, positions, results] = await Promise.all([
 		getClub(api, `${election.clubId}`),
-		getPositions(api, `${election.id}`),
-		getResults(api, `${election.id}`),
+		getPositions(api, electionId),
+		getResults(api, electionId),
 	]);
 	if (!club) notFound();
 
@@ -90,13 +89,16 @@ export default async function ElectionResultPage({
 							{results.map((result) => {
 								const position = positions.find(
 									(position) => position.id === result.positionId,
-								) as ElectionPosition;
+								);
+								if (!position) throw new Error();
 								if (position.method === "PREFERENTIAL")
 									return (
 										<PreferentialResult
 											key={result.id}
 											api={api}
 											result={result}
+											electionId={electionId}
+											positionId={`${position.id}`}
 											position={position}
 										/>
 									);
@@ -106,6 +108,8 @@ export default async function ElectionResultPage({
 											key={result.id}
 											api={api}
 											result={result}
+											electionId={electionId}
+											positionId={`${position.id}`}
 											position={position}
 										/>
 									);

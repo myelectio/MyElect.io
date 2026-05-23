@@ -50,18 +50,11 @@ export default async function PositionCandidatesPage({
 
 	return (
 		<EditPositionClientPage
+			electionId={electionId}
 			election={election}
 			positionId={positionId}
 			position={position}
-			candidates={candidates.map((c) => ({
-				userId: c.user.id,
-				manifesto: c.manifesto,
-			}))}
-			users={candidates.map((c) => ({
-				id: c.user.id,
-				name: `${c.user.firstName} ${c.user.lastName}`.trim() || c.user.email,
-				email: c.user.email,
-			}))}
+			candidates={candidates}
 			onUpdate={handleUpdate}
 			onDeleteCandidate={handleDeleteCandidate}
 		/>

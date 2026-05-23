@@ -1,6 +1,9 @@
 "use client";
 
-import type { ElectionCandidate, ElectionResult } from "@myelect.io/client";
+import type {
+	ElectionCandidateWithId,
+	ElectionResult,
+} from "@myelect.io/client";
 import { useState } from "react";
 import {
 	Pagination,
@@ -14,7 +17,7 @@ import PreferentialRoundDetail from "./preferential-round-detail";
 
 type Props = {
 	rounds: ElectionResult["rounds"];
-	candidates: ElectionCandidate[];
+	candidates: ElectionCandidateWithId[];
 };
 
 export default ({ rounds, candidates }: Props) => {

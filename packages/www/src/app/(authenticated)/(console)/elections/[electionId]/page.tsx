@@ -29,9 +29,9 @@ export default async function VotingInformation({
 	if (!election) notFound();
 	const positions = await getPositions(api, electionId);
 	const positionsWithCandidates = await Promise.all(
-		positions.map(async (p) => ({
-			...p,
-			candidates: await getCandidates(api, electionId, `${p.id}`),
+		positions.map(async (position) => ({
+			...position,
+			candidates: await getCandidates(api, electionId, `${position.id}`),
 		})),
 	);
 	const electionActive = election.status === "ACTIVE";

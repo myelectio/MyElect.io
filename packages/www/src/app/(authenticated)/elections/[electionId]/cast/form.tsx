@@ -1,5 +1,6 @@
 "use client";
 
+import type { ElectionPositionId, UserId } from "@myelect.io/client";
 import {
 	createContext,
 	type PropsWithChildren,
@@ -8,13 +9,13 @@ import {
 	useState,
 } from "react";
 
-type Answer = { positionId: number; candidateId: number };
+type Answer = { positionId: ElectionPositionId; candidateId: UserId };
 
 type AnswerContextValue = {
 	answers: Answer[];
 	setPositionAnswers: (
-		positionId: number,
-		orderedCandidateIds: number[],
+		positionId: ElectionPositionId,
+		orderedCandidateIds: UserId[],
 	) => void;
 };
 

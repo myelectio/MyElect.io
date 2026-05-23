@@ -1,6 +1,9 @@
 "use client";
 
-import type { ElectionCandidate, ElectionPosition } from "@myelect.io/client";
+import type {
+	ElectionCandidateWithId,
+	ElectionPositionWithId,
+} from "@myelect.io/client";
 import {
 	IconArrowLeft,
 	IconCancel,
@@ -31,9 +34,11 @@ import { Spinner } from "@/components/ui/spinner";
 import { getVotingToken, submitBallot } from "../actions";
 import { useAnswer } from "../form";
 
-type CandidateWithName = ElectionCandidate & { name: string };
-type PositionWithCandidates = ElectionPosition & {
-	candidates: CandidateWithName[];
+type PositionWithCandidates = Pick<
+	ElectionPositionWithId,
+	"id" | "title" | "method"
+> & {
+	candidates: ElectionCandidateWithId[];
 };
 
 interface SummaryClientProps {
@@ -52,10 +57,11 @@ export function SummaryClient({ electionId, positions }: SummaryClientProps) {
 
 	function getCandidateName(positionId: number, candidateId: number): string {
 		const position = positions.find((p) => p.id === positionId);
-		return (
-			position?.candidates.find((c) => c.user.id === candidateId)?.name ??
-			`#${candidateId}`
+		const candidate = position?.candidates.find(
+			(c) => c.userId === candidateId,
 		);
+		if (!candidate) return `#${candidateId}`;
+		return `${candidate.user.firstName} ${candidate.user.lastName}`;
 	}
 
 	function handleRequestToken() {
@@ -142,7 +148,7 @@ export function SummaryClient({ electionId, positions }: SummaryClientProps) {
 										<ol className="flex flex-col gap-1.5">
 											{positionAnswers.map((a, index) => (
 												<li
-													key={`${a.positionId}-${a.candidateId}`}
+													key={a.candidateId}
 													className="flex items-center gap-3"
 												>
 													<span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-muted text-xs font-semibold">
@@ -154,13 +160,15 @@ export function SummaryClient({ electionId, positions }: SummaryClientProps) {
 												</li>
 											))}
 										</ol>
-									) : (
+									) : position.method === "PLURALITY" ? (
 										<p className="text-sm">
 											{getCandidateName(
 												positionAnswers[0]?.positionId ?? -1,
 												positionAnswers[0]?.candidateId ?? -1,
 											)}
 										</p>
+									) : (
+										void (position.method satisfies never)
 									)
 								) : (
 									<p className="text-sm text-muted-foreground italic">
