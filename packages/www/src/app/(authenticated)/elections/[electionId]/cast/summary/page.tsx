@@ -26,7 +26,7 @@ export default async ({
 	);
 
 	return (
-		<div className="flex min-h-full items-start justify-center py-12 px-4">
+		<div className="flex min-h-full items-start justify-center py-8">
 			<SummaryClient
 				electionId={electionId}
 				positions={positionsWithCandidates}

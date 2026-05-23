@@ -100,11 +100,11 @@ export function SummaryClient({ electionId, positions }: SummaryClientProps) {
 	const lastPositionId = positions[positions.length - 1]?.id;
 
 	return (
-		<div className="w-full max-w-lg flex flex-col gap-6">
+		<div className="w-full flex flex-col gap-8">
 			<div>
-				<h1 className="text-2xl tracking-tight font-bold">
+				<h2 className="text-2xl tracking-tight font-semibold">
 					Review your ballot
-				</h1>
+				</h2>
 				<p className="text-sm text-muted-foreground mt-1">
 					Check your selections before submitting. You can go back to change any
 					answer.
@@ -155,7 +155,7 @@ export function SummaryClient({ electionId, positions }: SummaryClientProps) {
 											))}
 										</ol>
 									) : (
-										<p className="text-sm font-medium">
+										<p className="text-sm">
 											{getCandidateName(
 												positionAnswers[0]?.positionId ?? -1,
 												positionAnswers[0]?.candidateId ?? -1,
