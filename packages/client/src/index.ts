@@ -1083,7 +1083,7 @@ type AppType = import("hono/hono-base").HonoBase<
 													positionId: number &
 														import("zod").$brand<"ElectionPositionId">;
 													candidateId: number &
-														import("zod").$brand<"ElectionCandidateId">;
+														import("zod").$brand<"UserId">;
 													rank: number;
 												}[];
 												rounds: {
@@ -1096,7 +1096,7 @@ type AppType = import("hono/hono-base").HonoBase<
 														positionId: number &
 															import("zod").$brand<"ElectionPositionId">;
 														candidateId: number &
-															import("zod").$brand<"ElectionCandidateId">;
+															import("zod").$brand<"UserId">;
 														count: number;
 													}[];
 													elliminated: {
@@ -1104,7 +1104,7 @@ type AppType = import("hono/hono-base").HonoBase<
 														positionId: number &
 															import("zod").$brand<"ElectionPositionId">;
 														candidateId: number &
-															import("zod").$brand<"ElectionCandidateId">;
+															import("zod").$brand<"UserId">;
 													}[];
 												}[];
 											}[];
@@ -1868,7 +1868,7 @@ type AppType = import("hono/hono-base").HonoBase<
 														positionId: number &
 															import("zod").$brand<"ElectionPositionId">;
 														candidateId: number &
-															import("zod").$brand<"ElectionCandidateId">;
+															import("zod").$brand<"UserId">;
 														preference: number;
 													}[];
 												};
