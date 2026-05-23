@@ -96,7 +96,7 @@ ElectionResults.defaultProps = {
 		{ position: "Secretary", winner: "Priya Sharma" },
 		{ position: "Treasurer", winner: "Chris Wong" },
 	],
-	resultsUrl: "https://myelect.io/elections/123/result",
+	resultsUrl: "https://myelect.io/elections/123/results",
 };
 
 const body: CSSProperties = {

@@ -70,7 +70,7 @@ export default async function ClubPage({
 								election={election}
 								href={
 									election.status === "ENDED"
-										? `/elections/${election.id}/result`
+										? `/elections/${election.id}/results`
 										: `/elections/${election.id}`
 								}
 							/>

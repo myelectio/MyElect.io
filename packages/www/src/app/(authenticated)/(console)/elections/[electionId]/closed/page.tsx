@@ -130,7 +130,7 @@ export default async function ElectionClosedPage({
 				{election.status === "ENDED" && (
 					<Button
 						nativeButton={false}
-						render={<Link href={`/elections/${electionId}/result`} />}
+						render={<Link href={`/elections/${electionId}/results`} />}
 					>
 						<IconTrophy />
 						View result

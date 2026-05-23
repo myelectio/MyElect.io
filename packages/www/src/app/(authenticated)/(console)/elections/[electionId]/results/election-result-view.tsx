@@ -1,7 +1,7 @@
+import type { Election, ElectionPosition } from "@myelect.io/client";
 import { IconArrowLeft } from "@tabler/icons-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CandidateResultsChart } from "@/components/candidate-results-chart";
 import { Button } from "@/components/ui/button";
 import {
 	Card,
@@ -10,30 +10,29 @@ import {
 	CardHeader,
 	CardTitle,
 } from "@/components/ui/card";
-import { results } from "@/data/results";
-import { getClub, getElection } from "@/lib/api/endpoints";
+import { type ElectionResult, results as mockResults } from "@/data/results";
+import { getClub, getPositions, getResults } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
+import PluralityResult from "./plurality-result";
+import PreferentialResult from "./preferential-result";
 
 export async function ElectionResultView({
 	backHref,
 	backLabel = "Back to election",
-	electionId,
+	election,
 }: {
 	backHref: string;
 	backLabel?: string;
-	electionId: string;
+	election: Election;
 }) {
 	const api = await getServerApi();
-	const election = await getElection(api, electionId);
-	if (!election) notFound();
-	const club = await getClub(api, `${election.clubId}`);
+	const [club, positions, results] = await Promise.all([
+		getClub(api, `${election.clubId}`),
+		getPositions(api, `${election.id}`),
+		getResults(api, `${election.id}`),
+	]);
 	if (!club) notFound();
-	const result = results.find((item) => item.electionId === electionId);
-	const candidateCount =
-		result?.positions.reduce(
-			(total, position) => total + position.candidates.length,
-			0,
-		) ?? 0;
+	const mockResult = mockResults[0] as ElectionResult;
 
 	return (
 		<div className="space-y-8">
@@ -54,14 +53,14 @@ export async function ElectionResultView({
 				</Button>
 			</div>
 
-			{result ? (
+			{results ? (
 				<>
-					<div className="grid gap-4 md:grid-cols-3">
+					<div className="grid gap-4 md:grid-cols-2">
 						<Card size="sm">
 							<CardHeader>
 								<CardDescription>Votes cast</CardDescription>
 								<CardTitle className="text-2xl font-semibold tabular-nums">
-									{result.actualVoters.toLocaleString()}
+									{mockResult.actualVoters.toLocaleString()}
 								</CardTitle>
 							</CardHeader>
 						</Card>
@@ -69,15 +68,7 @@ export async function ElectionResultView({
 							<CardHeader>
 								<CardDescription>Ballot contests</CardDescription>
 								<CardTitle className="text-2xl font-semibold tabular-nums">
-									{result.positions.length}
-								</CardTitle>
-							</CardHeader>
-						</Card>
-						<Card size="sm">
-							<CardHeader>
-								<CardDescription>Candidates</CardDescription>
-								<CardTitle className="text-2xl font-semibold tabular-nums">
-									{candidateCount}
+									{mockResult.positions.length}
 								</CardTitle>
 							</CardHeader>
 						</Card>
@@ -93,18 +84,28 @@ export async function ElectionResultView({
 							</p>
 						</div>
 						<div className="grid gap-4 lg:grid-cols-2">
-							{result.positions.map((position) => (
-								<Card key={position.positionId}>
-									<CardHeader>
-										<CardTitle className="text-base">
-											{position.positionTitle}
-										</CardTitle>
-									</CardHeader>
-									<CardContent>
-										<CandidateResultsChart candidates={position.candidates} />
-									</CardContent>
-								</Card>
-							))}
+							{results.map((result) => {
+								const position = positions.find(
+									(position) => position.id === result.positionId,
+								) as ElectionPosition;
+								if (position.method === "PREFERENTIAL")
+									return (
+										<PreferentialResult
+											api={api}
+											result={result}
+											position={position}
+										/>
+									);
+								if (position.method === "PLURALITY")
+									return (
+										<PluralityResult
+											api={api}
+											result={result}
+											position={position}
+										/>
+									);
+								return void (position.method satisfies never);
+							})}
 						</div>
 					</section>
 				</>

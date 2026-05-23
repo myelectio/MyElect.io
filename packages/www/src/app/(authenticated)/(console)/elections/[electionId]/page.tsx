@@ -67,7 +67,7 @@ export default async function VotingInformation({
 						<Button
 							variant="outline"
 							nativeButton={false}
-							render={<Link href={`/elections/${electionId}/result`} />}
+							render={<Link href={`/elections/${electionId}/results`} />}
 						>
 							<IconTrophy /> View result
 						</Button>

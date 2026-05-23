@@ -2614,6 +2614,10 @@ export type ElectionCandidate = Extract<
 	>,
 	{ success: true }
 >["data"][0];
+export type ElectionResult = Extract<
+	InferResponseType<ClientType["elections"][":electionId"]["results"]["$get"]>,
+	{ success: true }
+>["data"][0];
 export type Notification = Extract<
 	InferResponseType<ClientType["notifications"][":notificationId"]["$get"]>,
 	{ success: true }

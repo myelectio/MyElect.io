@@ -4,6 +4,7 @@ import {
 	ChevronRightIcon,
 	MoreHorizontalIcon,
 } from "lucide-react";
+import Link from "next/link";
 import type { ComponentProps } from "react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -63,42 +64,62 @@ export const PaginationItem = ({
 	});
 };
 
-export const PaginationLink = ({
-	className,
+export const PaginationButton = ({
 	isActive,
 	size = "icon",
-	render,
 	...props
-}: Pick<ComponentProps<typeof Button>, "size"> &
-	useRender.ComponentProps<"a"> & {
-		isActive?: boolean;
-	}) => {
-	const element = useRender({
-		defaultTagName: "a",
-		props: mergeProps<"a">(
-			{
-				"aria-current": isActive ? "page" : undefined,
-			},
-			props,
-		),
-		render,
-		state: {
-			slot: "pagination-link",
-			active: isActive,
-		},
-	});
-	return (
-		<Button
-			variant={isActive ? "outline" : "ghost"}
-			size={size}
-			className={className}
-			nativeButton={false}
-			render={element}
-		/>
-	);
-};
+}: ComponentProps<typeof Button> & {
+	isActive?: boolean;
+}) => (
+	<Button
+		data-slot="pagination-button"
+		data-active={isActive}
+		variant={isActive ? "outline" : "ghost"}
+		size={size}
+		aria-current={isActive ? "page" : undefined}
+		{...props}
+	/>
+);
 
-export const PaginationPrevious = ({
+export const PaginationLink = ({
+	isActive,
+	size,
+	render,
+	children,
+	...props
+}: Pick<
+	ComponentProps<typeof PaginationButton>,
+	"size" | "isActive" | "render"
+> &
+	ComponentProps<typeof Link>) => (
+	<PaginationButton
+		data-slot="pagination-link"
+		{...(isActive !== undefined && { isActive })}
+		size={size}
+		nativeButton={false}
+		render={render ?? <Link {...props} />}
+	>
+		{children}
+	</PaginationButton>
+);
+
+export const PaginationPreviousButton = ({
+	className,
+	text = "Previous",
+	...props
+}: ComponentProps<typeof PaginationButton> & { text?: string }) => (
+	<PaginationButton
+		aria-label="Go to previous page"
+		size="default"
+		className={cn("ps-1.5!", className)}
+		{...props}
+	>
+		<ChevronLeftIcon data-icon="inline-start" className="rtl:rotate-180" />
+		<span className="hidden sm:block">{text}</span>
+	</PaginationButton>
+);
+
+export const PaginationPreviousLink = ({
 	className,
 	text = "Previous",
 	...props
@@ -114,7 +135,23 @@ export const PaginationPrevious = ({
 	</PaginationLink>
 );
 
-export const PaginationNext = ({
+export const PaginationNextButton = ({
+	className,
+	text = "Next",
+	...props
+}: ComponentProps<typeof PaginationButton> & { text?: string }) => (
+	<PaginationButton
+		aria-label="Go to next page"
+		size="default"
+		className={cn("pe-1.5!", className)}
+		{...props}
+	>
+		<span className="hidden sm:block">{text}</span>
+		<ChevronRightIcon data-icon="inline-end" className="rtl:rotate-180" />
+	</PaginationButton>
+);
+
+export const PaginationNextLink = ({
 	className,
 	text = "Next",
 	...props

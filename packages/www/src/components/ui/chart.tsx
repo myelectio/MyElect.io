@@ -366,6 +366,7 @@ function getPayloadConfigFromPayload(
 	return configLabelKey in config ? config[configLabelKey] : config[key];
 }
 
+export * from "recharts";
 export {
 	ChartContainer,
 	ChartLegend,
