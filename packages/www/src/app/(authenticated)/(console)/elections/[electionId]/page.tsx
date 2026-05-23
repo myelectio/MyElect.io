@@ -7,7 +7,7 @@ import {
 } from "@tabler/icons-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import ElectionCard from "@/components/election-card";
+import ElectionStatusBadge from "@/components/election-status-badge";
 import { Button } from "@/components/ui/button";
 import {
 	getCandidates,
@@ -16,7 +16,9 @@ import {
 	isClubAdminOf,
 } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
-import ElectionPositionCandidateList from "./election-position-candidate-list";
+import ElectionInformation from "./election-information";
+import ElectionPositionCandidateList from "./election-position-candidate";
+import { ElectionRules } from "./election-rules";
 
 export default async function VotingInformation({
 	params,
@@ -43,10 +45,14 @@ export default async function VotingInformation({
 
 	return (
 		<div className="flex flex-col gap-y-8 mb-2">
-			<div className="flex justify-between">
-				<h2 className="text-3xl font-semibold tracking-tight">
+			<div className="flex flex-col lg:flex-row lg:justify-between gap-4">
+				<h1 className="text-3xl font-semibold tracking-tight inline-flex flex-wrap gap-4">
 					{election.title}
-				</h2>
+					<ElectionStatusBadge
+						status={election.status}
+						className="align-center my-auto"
+					/>
+				</h1>
 				<div className="flex gap-2">
 					{canViewElectionStatistics && canEditElection && (
 						<Button
@@ -99,11 +105,11 @@ export default async function VotingInformation({
 						))}
 				</div>
 			</div>
-			<ElectionCard election={election}></ElectionCard>
+			<ElectionInformation election={election} />
+			<ElectionRules />
 			<ElectionPositionCandidateList
 				positionsWithCandidates={positionsWithCandidates}
-			></ElectionPositionCandidateList>
-			{/* <ElectionInfoCard /> */}
+			/>
 		</div>
 	);
 }
