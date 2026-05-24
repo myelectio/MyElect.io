@@ -7,7 +7,6 @@ import {
 	ChartTooltip,
 	ChartTooltipContent,
 } from "@/components/ui/chart";
-import type { CandidateResult } from "@/data/results";
 
 const chartConfig = {
 	votes: {
@@ -18,7 +17,7 @@ const chartConfig = {
 export function CandidateResultsChart({
 	candidates,
 }: {
-	candidates: CandidateResult[];
+	candidates: { id: number; isWinner: boolean }[];
 }) {
 	return (
 		<ChartContainer config={chartConfig} className="h-[200px] w-full">

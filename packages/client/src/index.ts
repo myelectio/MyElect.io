@@ -1506,6 +1506,54 @@ type AppType = import("hono/hono-base").HonoBase<
 									status: 404;
 							  };
 					};
+			  } & {
+					"/:electionId/statistics/timeline": {
+						$get:
+							| {
+									input: {
+										param: {
+											electionId: string;
+										};
+									} & {
+										query: {
+											from?: string;
+											to?: string;
+											interval?: string | undefined;
+										};
+									};
+									output: {
+										success: true;
+										data: {
+											date: string;
+											votes: number;
+											cumulativeVotes: number;
+										}[];
+									};
+									outputFormat: "json";
+									status: 200;
+							  }
+							| {
+									input: {
+										param: {
+											electionId: string;
+										};
+									} & {
+										query: {
+											from?: string;
+											to?: string;
+											interval?: string | undefined;
+										};
+									};
+									output: {
+										success: false;
+										error: {
+											message: string;
+										};
+									};
+									outputFormat: "json";
+									status: 404;
+							  };
+					};
 			  })
 			| import("hono/types").MergeSchemaPath<
 					{
@@ -2766,6 +2814,12 @@ export type ElectionResult = Extract<
 export type ElectionDemographics = Extract<
 	InferResponseType<
 		ClientType["elections"][":electionId"]["demographics"]["$get"]
+	>,
+	{ success: true }
+>["data"];
+export type ElectionTimelineStatistics = Extract<
+	InferResponseType<
+		ClientType["elections"][":electionId"]["statistics"]["timeline"]["$get"]
 	>,
 	{ success: true }
 >["data"];

@@ -11,11 +11,11 @@ import {
 	CardTitle,
 } from "@/components/ui/card";
 import { VotingTimelineChart } from "@/components/voting-timeline-chart";
-import { getTurnoutRate, results } from "@/data/results";
 import {
 	getClub,
 	getElection,
 	getElectionDemographics,
+	getElectionTimelineStatistics,
 	isClubAdminOf,
 } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
@@ -75,13 +75,14 @@ export default async ({
 			/>
 		);
 
-	const [{ eligibleVoters, actualVoters, demographics }, club] =
+	const [{ eligibleVoters, actualVoters, demographics }, votingTimeline, club] =
 		await Promise.all([
 			getElectionDemographics(api, electionId),
+			getElectionTimelineStatistics(api, electionId),
 			getClub(api, `${election.clubId}`),
 		]);
 	if (!club) notFound();
-	const participationPct = getTurnoutRate(actualVoters, eligibleVoters);
+	const participationPct = Math.round((100 * actualVoters) / eligibleVoters);
 	const notVoted = eligibleVoters - actualVoters;
 
 	return (
@@ -176,7 +177,7 @@ export default async ({
 						</CardDescription>
 					</CardHeader>
 					<CardContent>
-						<VotingTimelineChart timeline={results[0].votingTimeline} />
+						<VotingTimelineChart timeline={votingTimeline} />
 					</CardContent>
 				</Card>
 			</div>

@@ -623,6 +623,28 @@ export const getElectionDemographics = async (api: API, electionId: string) => {
 	return json.data;
 };
 
+export const getElectionTimelineStatistics = async (
+	api: API,
+	electionId: string,
+	query: Parameters<
+		API["elections"][":electionId"]["statistics"]["timeline"]["$get"]
+	>[0]["query"] = {},
+) => {
+	const response = await api.elections[":electionId"].statistics.timeline.$get({
+		param: { electionId },
+		query,
+	});
+	if (process.env.NODE_ENV === "development" && !response.ok)
+		console.error(
+			"API: getElectionTimelineStatistics",
+			response.status,
+			await response.clone().text(),
+		);
+	const json = await response.json();
+	if (!json.success) throw new Error(json.error.message, { cause: response });
+	return json.data;
+};
+
 export const getAccessibilitySettings = async (api: API) => {
 	const response = await api.settings.accessibility.$get();
 	if (process.env.NODE_ENV === "development" && !response.ok)

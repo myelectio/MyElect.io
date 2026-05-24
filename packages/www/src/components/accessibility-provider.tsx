@@ -30,18 +30,12 @@ const AccessibilityContext = createContext<AccessibilityContextValue | null>(
 	null,
 );
 
-const AccessibilityScript = ({
-	settings,
-}: {
+type AccessibilityScriptProps = {
 	settings: AccessibilitySettings;
-}) => (
-	<Script
-		strategy="beforeInteractive"
-		// biome-ignore lint/security/noDangerouslySetInnerHtml: Suppress React script mount warnings
-		dangerouslySetInnerHTML={{
-			__html: `(${applyAccessibilitySettings})(${JSON.stringify(settings)});`,
-		}}
-	/>
+};
+
+const AccessibilityScript = ({ settings }: AccessibilityScriptProps) => (
+	<Script strategy="beforeInteractive">{`(${applyAccessibilitySettings})(${JSON.stringify(settings)});`}</Script>
 );
 
 type AccessibilityProviderProps = PropsWithChildren<{
