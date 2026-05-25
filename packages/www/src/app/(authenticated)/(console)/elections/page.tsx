@@ -1,9 +1,17 @@
+import type { ElectionStatus } from "@myelect.io/client";
 import { IconPlus } from "@tabler/icons-react";
 import Link from "next/link";
-import ElectionCard from "@/components/election-card";
 import { Button } from "@/components/ui/button";
 import { getClubsAsAdmin, getElections } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
+import { ElectionsList } from "./elections-list";
+
+const STATUS_ORDER: Record<ElectionStatus, number> = {
+	ACTIVE: 0,
+	PENDING: 1,
+	ENDED: 2,
+	DRAFT: 3,
+};
 
 export default async function ElectionsPage() {
 	const api = await getServerApi();
@@ -13,9 +21,17 @@ export default async function ElectionsPage() {
 	]);
 	const adminClubIds = new Set(adminClubs.map((c) => c.id));
 	const isClubAdmin = adminClubIds.size > 0;
-	const elections = allElections.filter(
+	const visible = allElections.filter(
 		(e) => e.status !== "DRAFT" || adminClubIds.has(e.clubId),
 	);
+	const elections = [...visible].sort((a, b) => {
+		const statusDiff = STATUS_ORDER[a.status] - STATUS_ORDER[b.status];
+		if (statusDiff !== 0) return statusDiff;
+		return (
+			Number(adminClubIds.has(b.clubId)) - Number(adminClubIds.has(a.clubId))
+		);
+	});
+	const showDraftTab = elections.some((e) => e.status === "DRAFT");
 
 	return (
 		<div className="flex flex-col gap-y-8">
@@ -40,19 +56,7 @@ export default async function ElectionsPage() {
 					)}
 				</div>
 			</div>
-			<div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-				{!elections.length ? (
-					<>No elections available.</>
-				) : (
-					elections.map((election) => (
-						<ElectionCard
-							key={election.id}
-							election={election}
-							href={`/elections/${election.id}`}
-						/>
-					))
-				)}
-			</div>
+			<ElectionsList elections={elections} showDraftTab={showDraftTab} />
 		</div>
 	);
 }

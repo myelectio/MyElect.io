@@ -2,29 +2,48 @@
 
 import type { ElectionStatus, ElectionWithId } from "@myelect.io/client";
 import { AnimatePresence } from "motion/react";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { MotionDiv } from "@/components/motion";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import ClubElectionCard from "./club-election-card";
 
 type Filter = "ALL" | ElectionStatus;
 
-const filters: { value: Filter; label: string }[] = [
+const baseFilters: { value: Filter; label: string }[] = [
 	{ value: "ALL", label: "All" },
 	{ value: "ACTIVE", label: "Ongoing" },
 	{ value: "PENDING", label: "Upcoming" },
 	{ value: "ENDED", label: "Past" },
 ];
 
-type Props = {
-	elections: Omit<ElectionWithId, "canCastVote">[];
+const STATUS_ORDER: Record<ElectionStatus, number> = {
+	ACTIVE: 0,
+	PENDING: 1,
+	ENDED: 2,
+	DRAFT: 3,
 };
 
-export function ClubElectionsList({ elections }: Props) {
+type Props = {
+	elections: Omit<ElectionWithId, "canCastVote">[];
+	showDraftTab?: boolean;
+};
+
+export function ClubElectionsList({ elections, showDraftTab }: Props) {
+	const filters = showDraftTab
+		? [...baseFilters, { value: "DRAFT" as Filter, label: "Draft" }]
+		: baseFilters;
 	const [filter, setFilter] = useState<Filter>("ALL");
 
+	const sorted = useMemo(
+		() =>
+			[...elections].sort(
+				(a, b) => STATUS_ORDER[a.status] - STATUS_ORDER[b.status],
+			),
+		[elections],
+	);
+
 	const visible =
-		filter === "ALL" ? elections : elections.filter((e) => e.status === filter);
+		filter === "ALL" ? sorted : sorted.filter((e) => e.status === filter);
 
 	return (
 		<div className="flex flex-col gap-y-4">
