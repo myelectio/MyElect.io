@@ -47,7 +47,7 @@ interface SummaryClientProps {
 }
 
 export function SummaryClient({ electionId, positions }: SummaryClientProps) {
-	const { answers } = useAnswer();
+	const { answers, deletePositionAnswers } = useAnswer();
 	const [isPending, startTransition] = useTransition();
 	const [token, setToken] = useState<string | null>(null);
 	const [showDialog, setShowDialog] = useState(false);
@@ -95,6 +95,7 @@ export function SummaryClient({ electionId, positions }: SummaryClientProps) {
 		if (!token) return;
 		setError(null);
 		startTransition(async () => {
+			positions.map((position) => deletePositionAnswers(position.id));
 			const result = await submitBallot(electionId, token, answers);
 			if (result && "error" in result) {
 				setShowDialog(false);

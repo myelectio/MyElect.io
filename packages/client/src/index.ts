@@ -193,8 +193,6 @@ type AppType = import("hono/hono-base").HonoBase<
 									output: {
 										success: true;
 										data: {
-											clubId: number & import("zod").$brand<"ClubId">;
-											userId: number & import("zod").$brand<"UserId">;
 											role: "MEMBER" | "ADMIN";
 										};
 									};

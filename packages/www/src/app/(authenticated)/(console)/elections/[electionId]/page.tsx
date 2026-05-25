@@ -22,6 +22,7 @@ import {
 	updateElection,
 } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
+import { scheduleElectionAction } from "./actions";
 import ElectionInformation from "./election-information";
 import ElectionPositionCandidateList from "./election-position-candidate";
 import { ElectionRules } from "./election-rules";
@@ -63,15 +64,7 @@ export default async function VotingInformation({
 		redirect("/elections");
 	}
 
-	async function handleSchedule(formData: {
-		startedAt?: string;
-		endedAt?: string;
-	}) {
-		"use server";
-		await updateElection(await getServerApi(), electionId, formData);
-		revalidatePath(`/elections/${electionId}`);
-		redirect(`/elections/${electionId}`);
-	}
+	const handleSchedule = scheduleElectionAction.bind(undefined, electionId);
 
 	return (
 		<div className="flex flex-col gap-y-8 mb-2">
@@ -129,10 +122,6 @@ export default async function VotingInformation({
 					{canEditElection && (
 						<ElectionScheduleDialog
 							electionTitle={election.title}
-							defaultValues={{
-								startedAt: "",
-								endedAt: "",
-							}}
 							onSubmit={handleSchedule}
 						>
 							<Button>

@@ -30,33 +30,28 @@ import {
 	PopoverTrigger,
 } from "@/components/ui/popover";
 
-interface ElectionScheduleDialogProps {
+type ElectionScheduleDialogProps = {
 	electionTitle: string;
 	confirmLabel?: string;
+	onSubmit: (formData: { startedAt: string; endedAt: string }) => void;
 	children: ReactElement;
-	defaultValues: {
-		startedAt: string;
-		endedAt: string;
-	};
-	onSubmit: (formData: { startedAt?: string; endedAt?: string }) => void;
-}
+};
 
 export function ElectionScheduleDialog({
 	electionTitle,
 	onSubmit,
-	defaultValues,
 	children,
 }: ElectionScheduleDialogProps) {
 	const [open, setOpen] = useState(false);
 
 	const form = useForm({
-		defaultValues,
+		defaultValues: {
+			startedAt: "",
+			endedAt: "",
+		},
 		onSubmit: ({ value }) => {
 			setOpen(false);
-			return onSubmit({
-				...(value.startedAt ? { startedAt: value.startedAt } : {}),
-				...(value.endedAt ? { endedAt: value.endedAt } : {}),
-			});
+			onSubmit(value);
 		},
 	});
 
@@ -79,7 +74,18 @@ export function ElectionScheduleDialog({
 						</DialogDescription>
 					</DialogHeader>
 					<FieldGroup>
-						<form.Field name="startedAt">
+						<form.Field
+							name="startedAt"
+							listeners={{
+								onChange: ({ value }) => {
+									const startedAt = new Date(value);
+									const endedAt = new Date(form.getFieldValue("endedAt"));
+									if (endedAt >= startedAt) return;
+									endedAt.setTime(startedAt.getTime() + 1000 * 60 * 60);
+									form.setFieldValue("endedAt", endedAt.toISOString());
+								},
+							}}
+						>
 							{(field) => (
 								<DateTimeField
 									label="Start"

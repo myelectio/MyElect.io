@@ -1,13 +1,12 @@
-import { revalidatePath } from "next/cache";
-import { notFound, redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import {
-	createCandidate,
 	getCandidates,
 	getClubMemberships,
 	getElection,
 	getPositions,
 } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
+import { createCandidateAction } from "./actions";
 import { NewCandidateClientPage } from "./client-page";
 
 export default async function NewCandidatePage({
@@ -16,19 +15,12 @@ export default async function NewCandidatePage({
 	const { electionId, positionId } = await params;
 
 	const api = await getServerApi();
-	const [positionsResp, candidatesResp, election] = await Promise.all([
+	const [positions, candidates, election] = await Promise.all([
 		getPositions(api, electionId),
 		getCandidates(api, electionId, positionId),
 		getElection(api, electionId),
 	]);
 	if (!election) return notFound();
-
-	const positions = Array.isArray(positionsResp)
-		? positionsResp
-		: ((positionsResp as { data?: unknown[] }).data ?? []);
-	const candidates = Array.isArray(candidatesResp)
-		? candidatesResp
-		: ((candidatesResp as { data?: unknown[] }).data ?? []);
 
 	const position = (positions as { id: number; title: string }[]).find(
 		(p) => `${p.id}` === positionId,
@@ -36,22 +28,13 @@ export default async function NewCandidatePage({
 	if (!position) return notFound();
 
 	const memberships = await getClubMemberships(api, `${election.clubId}`);
+	const taken = new Set(candidates.map((c) => c.userId));
 
-	const taken = new Set(
-		(candidates as { userId: number }[]).map((c) => c.userId),
+	const handleSubmit = createCandidateAction.bind(
+		undefined,
+		electionId,
+		positionId,
 	);
-
-	async function handleSubmit(formData: { userId: number; manifesto: string }) {
-		"use server";
-		await createCandidate(
-			await getServerApi(),
-			electionId,
-			positionId,
-			formData,
-		);
-		revalidatePath(`/elections/${electionId}/positions`);
-		redirect(`/elections/${electionId}/positions`);
-	}
 
 	return (
 		<NewCandidateClientPage
