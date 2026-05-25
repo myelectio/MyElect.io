@@ -7,12 +7,11 @@ import { Button } from "@/components/ui/button";
 import { getClub, getClubElections, isClubAdminOf } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
 
-const statusOrder = ["ACTIVE", "PENDING", "ENDED"] satisfies ElectionStatus[];
-
-const sectionTitleMap: Record<string, string> = {
-	Ongoing: "Ongoing elections",
-	Upcoming: "Upcoming elections",
-	Closed: "Past elections",
+const sectionTitleMap: Record<ElectionStatus, string> = {
+	ACTIVE: "Ongoing elections",
+	PENDING: "Upcoming elections",
+	ENDED: "Past elections",
+	DRAFT: "Draft elections",
 };
 
 export default async function ClubPage({
@@ -27,6 +26,9 @@ export default async function ClubPage({
 	]);
 	if (!club) notFound();
 
+	const statusOrder: ElectionStatus[] = isClubAdmin
+		? ["ACTIVE", "PENDING", "ENDED", "DRAFT"]
+		: ["ACTIVE", "PENDING", "ENDED"];
 	const sections = statusOrder.map((status) => ({
 		title: sectionTitleMap[status],
 		elections: clubElections.filter((e) => e.status === status),
