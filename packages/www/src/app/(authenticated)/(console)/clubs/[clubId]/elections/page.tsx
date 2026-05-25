@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { getClub, getClubElections, isClubAdminOf } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
 
-const statusOrder = ["ACTIVE", "PENDING", "ENDED"] satisfies ElectionStatus[];
+const statusOrder = ["ACTIVE", "SCHEDULED", "ENDED"] satisfies ElectionStatus[];
 
 const sectionTitleMap: Record<string, string> = {
 	Ongoing: "Ongoing elections",

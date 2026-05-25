@@ -30,7 +30,7 @@ const ClubCard = ({ club, elections, isSuperAdmin }: ClubCardProps) => {
 	const electionCountByStatus = useMemo(() => {
 		const count: { [K in ElectionStatus]: number } = {
 			ACTIVE: 0,
-			PENDING: 0,
+			SCHEDULED: 0,
 			DRAFT: 0,
 			ENDED: 0,
 		};
@@ -85,7 +85,7 @@ const ClubCard = ({ club, elections, isSuperAdmin }: ClubCardProps) => {
 					{isSuperAdmin && (
 						<>
 							<Badge className="bg-blue-100 text-blue-700">
-								Scheduled: {electionCountByStatus.PENDING}
+								Scheduled: {electionCountByStatus.SCHEDULED}
 							</Badge>
 							<Badge className="bg-yellow-100 text-yellow-700">
 								Draft: {electionCountByStatus.DRAFT}

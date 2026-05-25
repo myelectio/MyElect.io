@@ -24,7 +24,7 @@ export default ({
 				Active
 			</Badge>
 		);
-	if (status === "PENDING")
+	if (status === "SCHEDULED")
 		return (
 			<Badge className={cn("bg-blue-100 text-blue-700", className)} {...props}>
 				<IconClock12 />

@@ -526,7 +526,7 @@ type AppType = import("hono/hono-base").HonoBase<
 									updatedAt: string;
 									title: string;
 									description: string;
-									status: "ACTIVE" | "PENDING" | "DRAFT" | "ENDED";
+									status: "ACTIVE" | "SCHEDULED" | "DRAFT" | "ENDED";
 									clubId: number & import("zod").$brand<"ClubId">;
 									startedAt?: string | null | undefined;
 									endedAt?: string | null | undefined;
@@ -550,7 +550,7 @@ type AppType = import("hono/hono-base").HonoBase<
 										success: true;
 										data: {
 											description: string;
-											status: "ACTIVE" | "PENDING" | "DRAFT" | "ENDED";
+											status: "ACTIVE" | "SCHEDULED" | "DRAFT" | "ENDED";
 											clubId: number & import("zod").$brand<"ClubId">;
 											title: string;
 											createdAt: string;
@@ -601,7 +601,7 @@ type AppType = import("hono/hono-base").HonoBase<
 											updatedAt: string;
 											title: string;
 											description: string;
-											status: "ACTIVE" | "PENDING" | "DRAFT" | "ENDED";
+											status: "ACTIVE" | "SCHEDULED" | "DRAFT" | "ENDED";
 											clubId: number & import("zod").$brand<"ClubId">;
 											startedAt?: string | null | undefined;
 											endedAt?: string | null | undefined;
@@ -664,14 +664,14 @@ type AppType = import("hono/hono-base").HonoBase<
 											title?: string;
 											startedAt?: string | number;
 											endedAt?: string | number;
-											status?: "PENDING" | "DRAFT";
+											status?: "SCHEDULED" | "DRAFT";
 										};
 									};
 									output: {
 										success: true;
 										data: {
 											description: string;
-											status: "ACTIVE" | "PENDING" | "DRAFT" | "ENDED";
+											status: "ACTIVE" | "SCHEDULED" | "DRAFT" | "ENDED";
 											clubId: number & import("zod").$brand<"ClubId">;
 											title: string;
 											createdAt: string;
@@ -695,7 +695,7 @@ type AppType = import("hono/hono-base").HonoBase<
 											title?: string;
 											startedAt?: string | number;
 											endedAt?: string | number;
-											status?: "PENDING" | "DRAFT";
+											status?: "SCHEDULED" | "DRAFT";
 										};
 									};
 									output: {
@@ -718,7 +718,7 @@ type AppType = import("hono/hono-base").HonoBase<
 											title?: string;
 											startedAt?: string | number;
 											endedAt?: string | number;
-											status?: "PENDING" | "DRAFT";
+											status?: "SCHEDULED" | "DRAFT";
 										};
 									};
 									output: {
@@ -744,7 +744,7 @@ type AppType = import("hono/hono-base").HonoBase<
 										success: true;
 										data: {
 											description: string;
-											status: "ACTIVE" | "PENDING" | "DRAFT" | "ENDED";
+											status: "ACTIVE" | "SCHEDULED" | "DRAFT" | "ENDED";
 											clubId: number & import("zod").$brand<"ClubId">;
 											title: string;
 											createdAt: string;
@@ -1611,7 +1611,7 @@ type AppType = import("hono/hono-base").HonoBase<
 											success: true;
 											data: {
 												description: string;
-												status: "ACTIVE" | "PENDING" | "DRAFT" | "ENDED";
+												status: "ACTIVE" | "SCHEDULED" | "DRAFT" | "ENDED";
 												clubId: number & import("zod").$brand<"ClubId">;
 												title: string;
 												createdAt: string;
@@ -1676,7 +1676,7 @@ type AppType = import("hono/hono-base").HonoBase<
 												updatedAt: string;
 												title: string;
 												description: string;
-												status: "ACTIVE" | "PENDING" | "DRAFT" | "ENDED";
+												status: "ACTIVE" | "SCHEDULED" | "DRAFT" | "ENDED";
 												clubId: number & import("zod").$brand<"ClubId">;
 												startedAt?: string | null | undefined;
 												endedAt?: string | null | undefined;

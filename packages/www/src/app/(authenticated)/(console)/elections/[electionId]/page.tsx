@@ -39,7 +39,7 @@ export default async function VotingInformation({
 	);
 	const electionActive = election.status === "ACTIVE";
 	const electionEnded = election.status === "ENDED";
-	const electionPending = election.status === "PENDING";
+	const electionScheduled = election.status === "SCHEDULED";
 	const canEditElection = election.status === "DRAFT";
 	const canViewElectionStatistics = await isClubAdminOf(
 		api,
@@ -72,7 +72,7 @@ export default async function VotingInformation({
 							<IconEdit /> Edit election
 						</Button>
 					)}
-					{canViewElectionStatistics && electionPending && (
+					{canViewElectionStatistics && electionScheduled && (
 						<RevertToDraftButton onConfirm={handleRevertToDraft} />
 					)}
 					{electionEnded && (

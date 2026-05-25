@@ -58,7 +58,7 @@ export default async ({
 	const election = await getElection(api, electionId);
 	if (!election) notFound();
 	if (election.status === "ENDED") redirect(`/elections/${electionId}/closed`);
-	if (election.status === "PENDING") redirect(`/elections/${electionId}`);
+	if (election.status === "SCHEDULED") redirect(`/elections/${electionId}`);
 	const club = await getClub(api, `${election.clubId}`);
 	if (!club) notFound();
 

@@ -69,7 +69,7 @@ export default function ClubElectionCard({
 						if (election.status === "ENDED") return "Closed";
 						if (!election.startedAt && !election.endedAt) return "Undefined";
 						const ref =
-							election.status === "PENDING"
+							election.status === "SCHEDULED"
 								? new Date(election.startedAt ?? "").getTime()
 								: new Date(election.endedAt ?? "").getTime();
 						const ms = ref - Date.now();
@@ -84,7 +84,7 @@ export default function ClubElectionCard({
 						else if (hours > 0) label = p(hours, "hour");
 						else if (minutes > 0) label = p(minutes, "minute");
 						else label = p(seconds, "second");
-						return election.status === "PENDING"
+						return election.status === "SCHEDULED"
 							? `Opens in ${label}`
 							: `${label} remaining`;
 					})()}

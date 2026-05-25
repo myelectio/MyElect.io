@@ -12,7 +12,7 @@ type Filter = "ALL" | ElectionStatus;
 const filters: { value: Filter; label: string }[] = [
 	{ value: "ALL", label: "All" },
 	{ value: "ACTIVE", label: "Ongoing" },
-	{ value: "PENDING", label: "Upcoming" },
+	{ value: "SCHEDULED", label: "Scheduled" },
 	{ value: "ENDED", label: "Past" },
 ];
 
