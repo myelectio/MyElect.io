@@ -7,7 +7,7 @@ import { LoginForm } from "./login-form";
 
 export default async ({ searchParams }: PageProps<"/login">) => {
 	const { currentUser } = await getServerAuth();
-	if (currentUser) {
+	if (await currentUser?.getIdToken().catch(() => undefined)) {
 		const continueUrl = getSearchParam(await searchParams, "continue");
 		redirect(continueUrl ?? "/dashboard");
 	}

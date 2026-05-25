@@ -1,7 +1,7 @@
 "use client";
 
 import type { Club } from "@myelect.io/client";
-import { IconCancel, IconCheck } from "@tabler/icons-react";
+import { IconCancel, IconPlus } from "@tabler/icons-react";
 import { useForm } from "@tanstack/react-form";
 import Link from "next/link";
 import { useMemo } from "react";
@@ -271,7 +271,7 @@ export default function NewElectionClientPage({
 						Cancel
 					</Button>
 					<Button type="submit">
-						<IconCheck />
+						<IconPlus />
 						Create election
 					</Button>
 				</CardFooter>

@@ -11,7 +11,7 @@ import { APP_NAME } from "@/lib/config";
 import LandingFooter from "../about/landing-footer";
 
 export const metadata = {
-	title: `Privacy Policy &mdash; ${APP_NAME}`,
+	title: `Privacy Policy \u2014 ${APP_NAME}`,
 };
 
 export default function PrivacyPolicyPage() {
@@ -23,12 +23,11 @@ export default function PrivacyPolicyPage() {
 						{APP_NAME}
 					</Link>
 					<Button
-						variant="outline"
 						size="sm"
 						nativeButton={false}
-						render={<Link href="/login" />}
+						render={<Link href="/dashboard" />}
 					>
-						Sign in
+						Dashboard
 					</Button>
 				</div>
 			</header>

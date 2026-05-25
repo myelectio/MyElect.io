@@ -49,9 +49,9 @@ export default function DashboardStatisticsSection({
 	return (
 		<div>
 			<div className="mb-4">
-				<h3 className="text-2xl font-semibold tracking-tight mb-2">
+				<h2 className="text-2xl font-semibold tracking-tight mb-2">
 					Statistics
-				</h3>
+				</h2>
 				<p className="text-sm text-muted-foreground">
 					Statistics of all clubs and elections you manage.
 				</p>
@@ -59,12 +59,12 @@ export default function DashboardStatisticsSection({
 			<div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
 				{stats.map((stat) => (
 					<Card key={stat.label}>
-						<CardHeader className="flex flex-row items-center justify-between">
+						<CardHeader className="flex items-center justify-between">
 							<CardDescription>{stat.label}</CardDescription>
 							<stat.icon className={`size-5 ${stat.color}`} />
 						</CardHeader>
 						<CardContent>
-							<p className="text-3xl font-bold">{stat.value}</p>
+							<h1 className="text-3xl font-bold">{stat.value}</h1>
 						</CardContent>
 					</Card>
 				))}

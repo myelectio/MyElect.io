@@ -14,11 +14,11 @@ export default async function ElectionsPage() {
 
 	return (
 		<div className="flex flex-col gap-y-8">
-			<div className="flex w-full">
+			<div className="flex flex-col lg:flex-row gap-y-4">
 				<div className="flex-1">
-					<h2 className="text-3xl font-semibold tracking-tight mb-2">
+					<h1 className="text-3xl font-semibold tracking-tight mb-2">
 						Elections
-					</h2>
+					</h1>
 					<p className="text-sm text-muted-foreground">
 						View all ongoing, past, and upcoming elections.
 					</p>

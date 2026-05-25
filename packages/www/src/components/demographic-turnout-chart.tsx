@@ -1,5 +1,6 @@
 "use client";
 
+import type { ElectionDemographics } from "@myelect.io/client";
 import {
 	Bar,
 	BarChart,
@@ -16,7 +17,6 @@ import {
 	ChartTooltip,
 	ChartTooltipContent,
 } from "@/components/ui/chart";
-import type { DemographicBreakdown } from "@/data/results";
 
 const chartConfig = {
 	actualVoters: {
@@ -40,7 +40,7 @@ function getBucketTurnout(actualVoters: number, eligibleVoters: number) {
 export function DemographicTurnoutChart({
 	breakdown,
 }: {
-	breakdown: DemographicBreakdown;
+	breakdown: ElectionDemographics["demographics"][number];
 }) {
 	const chartData = breakdown.buckets.map((bucket) => ({
 		...bucket,

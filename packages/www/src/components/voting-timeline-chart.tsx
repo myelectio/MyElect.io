@@ -1,5 +1,6 @@
 "use client";
 
+import type { ElectionTimelineStatistics } from "@myelect.io/client";
 import {
 	Bar,
 	CartesianGrid,
@@ -16,7 +17,6 @@ import {
 	ChartTooltip,
 	ChartTooltipContent,
 } from "@/components/ui/chart";
-import type { VotingTimelinePoint } from "@/data/results";
 
 const dateFormatter = new Intl.DateTimeFormat("en-AU", {
 	day: "numeric",
@@ -47,7 +47,7 @@ function formatDate(value: string | number) {
 export function VotingTimelineChart({
 	timeline,
 }: {
-	timeline: VotingTimelinePoint[];
+	timeline: ElectionTimelineStatistics;
 }) {
 	return (
 		<ChartContainer config={chartConfig} className="aspect-auto h-70 w-full">

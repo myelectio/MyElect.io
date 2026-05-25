@@ -18,7 +18,12 @@ export default async function NewPositionPage({
 		winnersCount: number;
 	}) {
 		"use server";
-		await createPosition(await getServerApi(), electionId, formData);
+		try {
+			await createPosition(await getServerApi(), electionId, formData);
+		} catch (error) {
+			if (error instanceof Error) throw { message: error.message };
+			throw error;
+		}
 		revalidatePath(`/elections/${electionId}/positions`);
 		redirect(`/elections/${electionId}/positions`);
 	}

@@ -39,9 +39,9 @@ export default () => (
 	<section id="voting-methods" className="px-6 py-16">
 		<div className="mx-auto max-w-6xl">
 			<div className="mb-10 text-center">
-				<h2 className="text-3xl font-bold tracking-tight">
+				<h1 className="text-3xl font-bold tracking-tight">
 					Flexible voting methods
-				</h2>
+				</h1>
 				<p className="mt-2 text-muted-foreground">
 					Choose the format that fits your election, or mix and match across
 					positions.

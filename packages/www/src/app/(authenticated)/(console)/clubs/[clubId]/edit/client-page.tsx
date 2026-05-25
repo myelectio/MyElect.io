@@ -39,9 +39,9 @@ export function EditClubClientPage({ clubId, defaultValues, onSubmit }: Props) {
 	return (
 		<div className="mx-auto flex w-full max-w-2xl flex-col gap-y-6">
 			<div>
-				<h2 className="text-3xl font-semibold tracking-tight mb-2">
+				<h1 className="text-3xl font-semibold tracking-tight mb-2">
 					Edit Club
-				</h2>
+				</h1>
 				<p className="text-sm text-muted-foreground">
 					Update the club's name and short name.
 				</p>

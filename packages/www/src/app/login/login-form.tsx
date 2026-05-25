@@ -52,7 +52,7 @@ export function LoginForm({ className, ...props }: ComponentProps<"div">) {
 						<LoginButton />
 
 						<p
-							className={`text-center text-xs ${isUnauthorizedDomain ? "text-destructive" : "text-muted-foreground"}`}
+							className={`text-center text-xs ${isUnauthorizedDomain ? "text-destructive" : "text-muted-foreground"} text-balance`}
 						>
 							Only <span className="font-medium">@monash.edu</span> or{" "}
 							<span className="font-medium">@student.monash.edu</span> accounts
@@ -61,10 +61,10 @@ export function LoginForm({ className, ...props }: ComponentProps<"div">) {
 					</div>
 				</CardContent>
 			</Card>
-			<FieldDescription className="px-6 text-center">
+			<FieldDescription className="text-center text-balance">
 				By signing in, you agree to our{" "}
-				<Link href="/terms">Terms of Service</Link> and{" "}
-				<Link href="/privacy">Privacy Policy</Link>.
+				<Link href="/terms">terms of service</Link> and{" "}
+				<Link href="/privacy">privacy policy</Link>.
 			</FieldDescription>
 		</div>
 	);

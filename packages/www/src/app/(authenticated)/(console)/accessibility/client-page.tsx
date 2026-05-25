@@ -3,7 +3,7 @@
 import type { AccessibilitySettings } from "@myelect.io/client";
 import { IconCheck } from "@tabler/icons-react";
 import { useQueryClient } from "@tanstack/react-query";
-import { startTransition, useCallback, useMemo, useOptimistic } from "react";
+import { useCallback, useMemo, useTransition } from "react";
 import { toast } from "sonner";
 import { useAccessibility } from "@/components/accessibility-provider";
 import { Button } from "@/components/ui/button";
@@ -46,12 +46,11 @@ type Props = {
 
 export default ({ onSettingsChange }: Props) => {
 	const queryClient = useQueryClient();
-	const [isSaving, setSaving] = useOptimistic(false);
+	const [isSaving, startTransition] = useTransition();
 	const { settings, appendOverride } = useAccessibility();
 
 	const handleSave = useCallback(() => {
 		startTransition(async () => {
-			setSaving(true);
 			try {
 				await onSettingsChange(settings);
 				queryClient.setQueryData(["accessibility-settings"], settings);
@@ -60,7 +59,7 @@ export default ({ onSettingsChange }: Props) => {
 				toast.error("Settings saving failed");
 			}
 		});
-	}, [setSaving, onSettingsChange, settings, queryClient]);
+	}, [onSettingsChange, settings, queryClient]);
 
 	const handleChange = useMemo(
 		(): {
@@ -82,7 +81,7 @@ export default ({ onSettingsChange }: Props) => {
 	return (
 		<div>
 			<form className="space-y-8">
-				<section className="space-y-1">
+				<section className="space-y-2">
 					<h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
 						Text
 					</h2>
@@ -158,7 +157,7 @@ export default ({ onSettingsChange }: Props) => {
 					</div>
 				</section>
 
-				<section className="space-y-1">
+				<section className="space-y-2">
 					<h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
 						Display
 					</h2>

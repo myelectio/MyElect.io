@@ -15,49 +15,18 @@ export default async function PositionsListPage({
 	const { electionId } = await params;
 
 	const api = await getServerApi();
-	const [election, positionsResp] = await Promise.all([
+	const [election, positions] = await Promise.all([
 		getElection(api, electionId),
 		getPositions(api, electionId),
 	]);
 	if (!election) notFound();
 
-	const positions = Array.isArray(positionsResp)
-		? positionsResp
-		: ((positionsResp as { data?: unknown[] }).data ?? []);
-
-	const typedPositions = positions as {
-		id: number;
-		title: string;
-		method: string;
-		winnersCount: number;
-	}[];
-
-	const candidatesPerPosition = await Promise.all(
-		typedPositions.map(async (p) => {
-			const resp = await getCandidates(api, electionId, `${p.id}`);
-			const list = Array.isArray(resp)
-				? resp
-				: ((resp as { data?: unknown[] }).data ?? []);
-			return list as {
-				user: {
-					id: number;
-					firstName: string;
-					lastName: string;
-					email: string;
-				};
-				manifesto: string;
-			}[];
-		}),
-	);
-
-	const positionsWithCandidates = typedPositions.map((p, i) => ({
-		...p,
-		candidates: (candidatesPerPosition[i] ?? []).map((c) => ({
-			userId: c.user.id,
-			name: `${c.user.firstName} ${c.user.lastName}`.trim() || c.user.email,
-			email: c.user.email,
+	const positionsWithCandidates = await Promise.all(
+		positions.map(async (p) => ({
+			...p,
+			candidates: await getCandidates(api, electionId, `${p.id}`),
 		})),
-	}));
+	);
 
 	const totalCandidates = positionsWithCandidates.reduce(
 		(sum, p) => sum + p.candidates.length,

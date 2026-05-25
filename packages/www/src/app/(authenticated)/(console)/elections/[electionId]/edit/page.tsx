@@ -34,6 +34,7 @@ export default async function EditElectionPage({
 	return (
 		<EditElectionClientPage
 			electionId={electionId}
+			election={election}
 			defaultValues={{
 				title: election.title,
 				description: election.description,

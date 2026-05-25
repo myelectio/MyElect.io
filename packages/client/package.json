@@ -33,7 +33,7 @@
 		"directory": "packages/client"
 	},
 	"dependencies": {
-		"hono": "^4.12.21",
+		"hono": "^4.12.22",
 		"zod": "^4.4.3"
 	}
 }

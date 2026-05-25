@@ -2,8 +2,9 @@
 
 import type { Notification } from "@myelect.io/client";
 import { IconTrash } from "@tabler/icons-react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { AnimatePresence } from "motion/react";
-import { startTransition, useCallback, useOptimistic, useState } from "react";
+import { startTransition, useCallback } from "react";
 import { toast } from "sonner";
 import { ConfirmationDialog } from "@/components/confirmation-dialog";
 import { MotionDiv, MotionP } from "@/components/motion";
@@ -65,7 +66,7 @@ export const NotificationList = ({
 }: NotificationListProps) => (
 	<div className="flex flex-col gap-y-8">
 		{/* Heading */}
-		<div className="flex items-center justify-between">
+		<div className="flex flex-col lg:flex-row lg:justify-between gap-4">
 			<div>
 				<h1 className="text-3xl font-semibold tracking-tight mb-2">
 					Notifications
@@ -74,68 +75,79 @@ export const NotificationList = ({
 					View all notifications available for you.
 				</p>
 			</div>
-			{notifications.length > 0 && (
-				<ConfirmationDialog
-					title="Delete all notifications?"
-					onConfirm={onNotificationsDelete}
-				>
-					<Button variant="destructive">
-						<IconTrash className="size-4" /> Delete all
-					</Button>
-				</ConfirmationDialog>
-			)}
+			<div>
+				{notifications.length > 0 && (
+					<ConfirmationDialog
+						title="Delete all notifications?"
+						onConfirm={onNotificationsDelete}
+					>
+						<Button variant="destructive">
+							<IconTrash className="size-4" /> Delete all
+						</Button>
+					</ConfirmationDialog>
+				)}
+			</div>
 		</div>
-
-		{/* Notifications */}
-		<AnimatePresence>
-			{!notifications.length && (
-				<MotionP
-					exit={{ opacity: 0 }}
-					className="text-sm text-muted-foreground"
-				>
-					No notifications available.
-				</MotionP>
-			)}
-		</AnimatePresence>
-		<div className="flex flex-col gap-y-4">
+		<div>
+			{/* Notifications */}
 			<AnimatePresence>
-				{notifications.map((notification) => (
-					<NotificationCard
-						key={notification.id}
-						notification={notification}
-						onNotificationDelete={() => onNotificationDelete(notification.id)}
-						render={<MotionDiv layout exit={{ opacity: 0 }} />}
-					/>
-				))}
+				{!notifications.length && (
+					<MotionP
+						exit={{ opacity: 0 }}
+						className="text-sm text-muted-foreground"
+					>
+						No notifications available.
+					</MotionP>
+				)}
 			</AnimatePresence>
+			<div className="flex flex-col gap-y-4">
+				<AnimatePresence>
+					{notifications.map((notification) => (
+						<NotificationCard
+							key={notification.id}
+							notification={notification}
+							onNotificationDelete={() => onNotificationDelete(notification.id)}
+							render={<MotionDiv layout exit={{ opacity: 0 }} />}
+						/>
+					))}
+				</AnimatePresence>
+			</div>
 		</div>
 	</div>
 );
 
 type Props = {
+	fetchNotifications: () => Promise<Notification[]>;
 	initialNotifications: Notification[];
 	onNotificationsDelete: () => Promise<void>;
 	onNotificationDelete: (notificationId: Notification["id"]) => Promise<void>;
 };
 
 export default ({
+	fetchNotifications,
 	initialNotifications,
 	onNotificationsDelete,
 	onNotificationDelete,
 }: Props) => {
-	const [notifications, setNotifications] = useState(initialNotifications);
-	const [optimisticNotifications, setOptimisticNotifications] =
-		useOptimistic(notifications);
+	const queryClient = useQueryClient();
+	const { data: notifications } = useQuery({
+		queryKey: ["notifications"],
+		queryFn: fetchNotifications,
+		initialData: initialNotifications,
+		refetchInterval: 30_000,
+		refetchIntervalInBackground: true,
+	});
 
 	const handleNotificationsDelete = useCallback(() => {
 		startTransition(async () => {
-			const newNotifications = [] satisfies Notification[];
-			setOptimisticNotifications(newNotifications);
+			const prevNotifications = notifications;
+			const nextNotifications = [] satisfies Notification[];
+			queryClient.setQueryData(["notifications"], nextNotifications);
 			try {
 				await onNotificationsDelete();
-				setNotifications(newNotifications);
 				toast.success("Notifications deleted");
 			} catch (error) {
+				queryClient.setQueryData(["notifications"], prevNotifications);
 				toast.error(
 					error instanceof Error
 						? error.message
@@ -143,20 +155,21 @@ export default ({
 				);
 			}
 		});
-	}, [onNotificationsDelete, setOptimisticNotifications]);
+	}, [onNotificationsDelete, queryClient, notifications]);
 
 	const handleNotificationDelete = useCallback(
 		(notificationId: Notification["id"]) => {
 			startTransition(async () => {
-				const newNotifications = optimisticNotifications.filter(
+				const prevNotifications = notifications;
+				const nextNotifications = prevNotifications.filter(
 					(notification) => notification.id !== notificationId,
 				);
-				setOptimisticNotifications(newNotifications);
+				queryClient.setQueryData(["notifications"], nextNotifications);
 				try {
 					await onNotificationDelete(notificationId);
-					setNotifications(newNotifications);
 					toast.success("Notification deleted");
 				} catch (error) {
+					queryClient.setQueryData(["notifications"], prevNotifications);
 					toast.error(
 						error instanceof Error
 							? error.message
@@ -165,12 +178,12 @@ export default ({
 				}
 			});
 		},
-		[onNotificationDelete, optimisticNotifications, setOptimisticNotifications],
+		[onNotificationDelete, queryClient, notifications],
 	);
 
 	return (
 		<NotificationList
-			notifications={optimisticNotifications}
+			notifications={notifications}
 			onNotificationsDelete={handleNotificationsDelete}
 			onNotificationDelete={handleNotificationDelete}
 		/>

@@ -1,6 +1,6 @@
 "use client";
 
-import type { Election, ElectionStatus } from "@myelect.io/client";
+import type { ElectionStatus, ElectionWithId } from "@myelect.io/client";
 import { AnimatePresence } from "motion/react";
 import { useState } from "react";
 import { MotionDiv } from "@/components/motion";
@@ -17,7 +17,7 @@ const filters: { value: Filter; label: string }[] = [
 ];
 
 type Props = {
-	elections: Omit<Election, "canCastVote">[];
+	elections: Omit<ElectionWithId, "canCastVote">[];
 };
 
 export function ClubElectionsList({ elections }: Props) {

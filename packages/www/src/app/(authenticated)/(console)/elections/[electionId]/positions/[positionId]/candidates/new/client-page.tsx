@@ -1,6 +1,7 @@
 "use client";
 
-import { IconCancel } from "@tabler/icons-react";
+import type { Election, ElectionPosition } from "@myelect.io/client";
+import { IconArrowLeft, IconCancel, IconPlus } from "@tabler/icons-react";
 import { useForm } from "@tanstack/react-form";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -32,16 +33,18 @@ type UserOption = { id: number; name: string; email: string };
 
 type Props = {
 	electionId: string;
+	election: Pick<Election, "title">;
 	positionId: string;
-	positionTitle: string;
+	position: Pick<ElectionPosition, "title">;
 	users: UserOption[];
 	onSubmit: (formData: { userId: number; manifesto: string }) => void;
 };
 
 export function NewCandidateClientPage({
 	electionId,
+	election,
 	positionId,
-	positionTitle,
+	position,
 	users,
 	onSubmit,
 }: Props) {
@@ -60,13 +63,27 @@ export function NewCandidateClientPage({
 	}));
 
 	return (
-		<div className="mx-auto flex w-full max-w-2xl flex-col gap-y-6">
+		<div className="flex flex-col gap-y-6">
 			<div>
-				<h2 className="text-3xl font-semibold tracking-tight mb-2">
-					Add Candidate
-				</h2>
+				<Button
+					variant="ghost"
+					nativeButton={false}
+					render={
+						<Link
+							href={`/elections/${electionId}/positions/${positionId}/candidates`}
+						/>
+					}
+				>
+					<IconArrowLeft /> Back
+				</Button>
+			</div>
+			<div>
+				<h1 className="text-3xl font-semibold tracking-tight mb-2">
+					Add candidate
+				</h1>
 				<p className="text-sm text-muted-foreground">
-					Add a candidate running for <strong>{positionTitle}</strong>.
+					Add a candidate running for <strong>{position.title}</strong> in{" "}
+					<strong>{election.title}</strong>.
 				</p>
 			</div>
 
@@ -168,14 +185,17 @@ export function NewCandidateClientPage({
 							nativeButton={false}
 							render={
 								<Link
-									href={`/elections/${electionId}/positions/${positionId}/edit`}
+									href={`/elections/${electionId}/positions/${positionId}/candidates`}
 								/>
 							}
 						>
 							<IconCancel />
 							Cancel
 						</Button>
-						<Button type="submit">Add Candidate</Button>
+						<Button type="submit">
+							<IconPlus />
+							Add candidate
+						</Button>
 					</CardFooter>
 				</Card>
 			</form>

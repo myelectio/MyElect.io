@@ -36,15 +36,11 @@ export default () => (
 			</nav>
 			<div className="flex items-center gap-2">
 				<Button
-					variant="outline"
 					size="sm"
 					nativeButton={false}
-					render={<Link href="/login" />}
+					render={<Link href="/dashboard" />}
 				>
-					Sign in
-				</Button>
-				<Button size="sm" nativeButton={false} render={<Link href="/login" />}>
-					Get started
+					Dashboard
 				</Button>
 			</div>
 		</div>

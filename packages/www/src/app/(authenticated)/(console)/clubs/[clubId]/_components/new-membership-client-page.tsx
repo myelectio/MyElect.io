@@ -58,9 +58,9 @@ export function NewClubMembershipClientPage({
 	return (
 		<div className="mx-auto flex w-full max-w-2xl flex-col gap-y-6">
 			<div>
-				<h2 className="text-3xl font-semibold tracking-tight mb-2">
+				<h1 className="text-3xl font-semibold tracking-tight mb-2">
 					Add {roleLabel}
-				</h2>
+				</h1>
 				<p className="text-sm text-muted-foreground">
 					Add a new {roleLabel.toLowerCase()} to <strong>{clubName}</strong>.
 				</p>

@@ -2,6 +2,7 @@
 
 import type { AccessibilitySettings } from "@myelect.io/client";
 import { useQuery } from "@tanstack/react-query";
+import { MotionConfig } from "motion/react";
 import Script from "next/script";
 import {
 	createContext,
@@ -29,11 +30,11 @@ const AccessibilityContext = createContext<AccessibilityContextValue | null>(
 	null,
 );
 
-const AccessibilityScript = ({
-	settings,
-}: {
+type AccessibilityScriptProps = {
 	settings: AccessibilitySettings;
-}) => (
+};
+
+const AccessibilityScript = ({ settings }: AccessibilityScriptProps) => (
 	<Script strategy="beforeInteractive">{`(${applyAccessibilitySettings})(${JSON.stringify(settings)});`}</Script>
 );
 
@@ -87,7 +88,11 @@ export function AccessibilityProvider({
 
 	return (
 		<AccessibilityContext.Provider value={value}>
-			{children}
+			<MotionConfig
+				reducedMotion={settingsWithOverride.reduceMotion ? "always" : "never"}
+			>
+				{children}
+			</MotionConfig>
 			<AccessibilityScript settings={settingsWithOverride} />
 		</AccessibilityContext.Provider>
 	);
@@ -101,6 +106,6 @@ export function useAccessibility() {
 		);
 
 	const { clearOverride, ...accessibility } = context;
-	useEffect(() => () => context.clearOverride(), [context.clearOverride]);
+	useEffect(() => () => clearOverride(), [clearOverride]);
 	return accessibility;
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { IconCancel } from "@tabler/icons-react";
+import { IconCancel, IconDeviceFloppy } from "@tabler/icons-react";
 import { useForm } from "@tanstack/react-form";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -47,9 +47,9 @@ export function EditCandidateClientPage({
 	return (
 		<div className="mx-auto flex w-full max-w-2xl flex-col gap-y-6">
 			<div>
-				<h2 className="text-3xl font-semibold tracking-tight mb-2">
+				<h1 className="text-3xl font-semibold tracking-tight mb-2">
 					Edit Candidate
-				</h2>
+				</h1>
 				<p className="text-sm text-muted-foreground">
 					Update the manifesto for <strong>{candidate.name}</strong> running for{" "}
 					<strong>{positionTitle}</strong>.
@@ -117,7 +117,10 @@ export function EditCandidateClientPage({
 							<IconCancel />
 							Cancel
 						</Button>
-						<Button type="submit">Save Changes</Button>
+						<Button type="submit">
+							<IconDeviceFloppy />
+							Save changes
+						</Button>
 					</CardFooter>
 				</Card>
 			</form>

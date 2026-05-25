@@ -23,12 +23,11 @@ export default function TermsOfServicePage() {
 						{APP_NAME}
 					</Link>
 					<Button
-						variant="outline"
 						size="sm"
 						nativeButton={false}
-						render={<Link href="/login" />}
+						render={<Link href="/dashboard" />}
 					>
-						Sign in
+						Dashboard
 					</Button>
 				</div>
 			</header>

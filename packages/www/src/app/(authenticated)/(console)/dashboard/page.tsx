@@ -15,7 +15,7 @@ export default async function DashboardPage() {
 	return (
 		<div className="flex flex-col gap-y-8">
 			<div>
-				<h2 className="text-3xl font-semibold tracking-tight">Dashboard</h2>
+				<h1 className="text-3xl font-semibold tracking-tight">Dashboard</h1>
 			</div>
 			{(isClubAdmin || isSuperAdmin) && (
 				<DashboardStatisticsSection clubs={adminClubs} elections={elections} />

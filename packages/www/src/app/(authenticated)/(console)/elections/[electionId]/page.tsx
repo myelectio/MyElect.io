@@ -7,11 +7,18 @@ import {
 } from "@tabler/icons-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import ElectionCard from "@/components/election-card";
-import { ElectionInfoCard } from "@/components/election-information";
+import ElectionStatusBadge from "@/components/election-status-badge";
 import { Button } from "@/components/ui/button";
-import { getElection, isClubAdminOf } from "@/lib/api/endpoints";
+import {
+	getCandidates,
+	getElection,
+	getMyClubMembership,
+	getPositions,
+} from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
+import ElectionInformation from "./election-information";
+import ElectionPositionCandidateList from "./election-position-candidate";
+import { ElectionRules } from "./election-rules";
 
 export default async function VotingInformation({
 	params,
@@ -20,21 +27,29 @@ export default async function VotingInformation({
 	const api = await getServerApi();
 	const election = await getElection(api, electionId);
 	if (!election) notFound();
-	const electionActive = election.status === "ACTIVE";
-	const electionEnded = election.status === "ENDED";
-	const canEditElection =
-		election.status === "PENDING" || election.status === "DRAFT";
-	const canViewElectionStatistics = await isClubAdminOf(
-		api,
-		`${election.clubId}`,
+	const [positions, membership] = await Promise.all([
+		getPositions(api, electionId),
+		getMyClubMembership(api, `${election.clubId}`),
+	]);
+	const positionsWithCandidates = await Promise.all(
+		positions.map(async (position) => ({
+			...position,
+			candidates: await getCandidates(api, electionId, `${position.id}`),
+		})),
 	);
+	const isClubAdmin = membership?.role === "ADMIN";
+	const canEditElection = isClubAdmin && election.status === "DRAFT";
+	const canViewElectionStatistics = isClubAdmin;
 
 	return (
-		<div className="flex flex-col gap-y-8">
-			<div className="flex flex-row items-center justify-between">
-				<h2 className="text-3xl font-semibold tracking-tight">Election</h2>
-				<div className="flex flex-row gap-2">
-					{canViewElectionStatistics && canEditElection && (
+		<div className="flex flex-col gap-y-8 mb-2">
+			<div className="flex flex-wrap gap-4 items-center">
+				<h1 className="text-3xl font-semibold tracking-tight">
+					{election.title}
+				</h1>
+				<ElectionStatusBadge status={election.status} className="me-auto" />
+				<div className="flex flex-wrap gap-2">
+					{canEditElection && (
 						<Button
 							variant="outline"
 							nativeButton={false}
@@ -43,16 +58,16 @@ export default async function VotingInformation({
 							<IconEdit /> Edit election
 						</Button>
 					)}
-					{electionEnded && (
+					{election.status === "ENDED" && (
 						<Button
 							variant="outline"
 							nativeButton={false}
-							render={<Link href={`/elections/${electionId}/result`} />}
+							render={<Link href={`/elections/${electionId}/results`} />}
 						>
 							<IconTrophy /> View result
 						</Button>
 					)}
-					{canViewElectionStatistics && electionEnded && (
+					{canViewElectionStatistics && election.status === "ENDED" && (
 						<Button
 							variant="outline"
 							nativeButton={false}
@@ -61,16 +76,19 @@ export default async function VotingInformation({
 							<IconGraph /> View demographics
 						</Button>
 					)}
-					{!canEditElection && (
-						<Button
-							variant="outline"
-							nativeButton={false}
-							render={<Link href={`/elections/${electionId}/verify-ballot`} />}
-						>
-							<IconShieldCheck /> Verify ballot
-						</Button>
-					)}
-					{electionActive &&
+					{membership &&
+						(election.status === "ACTIVE" || election.status === "ENDED") && (
+							<Button
+								variant="outline"
+								nativeButton={false}
+								render={
+									<Link href={`/elections/${electionId}/verify-ballot`} />
+								}
+							>
+								<IconShieldCheck /> Verify ballot
+							</Button>
+						)}
+					{election.status === "ACTIVE" &&
 						(election.canCastVote ? (
 							<Button
 								nativeButton={false}
@@ -85,8 +103,16 @@ export default async function VotingInformation({
 						))}
 				</div>
 			</div>
-			<ElectionCard election={election}></ElectionCard>
-			<ElectionInfoCard />
+			<ElectionInformation election={election} />
+			<ElectionRules />
+			<ElectionPositionCandidateList
+				positions={positionsWithCandidates}
+				{...(canEditElection && {
+					viewPositionsUrl: `./${electionId}/positions`,
+					editPositionUrl: (positionId) =>
+						`./${electionId}/positions/${positionId}/edit`,
+				})}
+			/>
 		</div>
 	);
 }

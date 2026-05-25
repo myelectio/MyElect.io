@@ -1,10 +1,13 @@
 "use client";
 
-import { IconPencil, IconPlus, IconTrash } from "@tabler/icons-react";
+import type { ElectionPosition } from "@myelect.io/client";
+import {
+	IconArrowLeft,
+	IconCancel,
+	IconDeviceFloppy,
+} from "@tabler/icons-react";
 import { useForm } from "@tanstack/react-form";
 import Link from "next/link";
-import { useTransition } from "react";
-import { ConfirmationDialog } from "@/components/confirmation-dialog";
 import { Button } from "@/components/ui/button";
 import {
 	Card,
@@ -28,43 +31,23 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "@/components/ui/select";
-
-type Position = {
-	id: number;
-	title: string;
-	method: "PREFERENTIAL" | "PLURALITY";
-	winnersCount: number;
-};
-
-type Candidate = { userId: number; manifesto: string };
-type UserOption = { id: number; name: string; email: string };
+import { methodLabels } from "@/data/elections";
 
 type Props = {
 	electionId: string;
-	positionId: string;
-	position: Position;
-	candidates: Candidate[];
-	users: UserOption[];
+	position: ElectionPosition;
 	onUpdate: (values: {
 		title: string;
 		method: "PREFERENTIAL" | "PLURALITY";
 		winnersCount: number;
 	}) => void;
-	onDeleteCandidate: (userId: string) => void;
 };
 
 export function EditPositionClientPage({
 	electionId,
-	positionId,
 	position,
-	candidates,
-	users,
 	onUpdate,
-	onDeleteCandidate,
 }: Props) {
-	const [isPending, startTransition] = useTransition();
-	const userById = new Map(users.map((u) => [u.id, u]));
-
 	const form = useForm({
 		defaultValues: {
 			title: position.title,
@@ -80,11 +63,20 @@ export function EditPositionClientPage({
 	});
 
 	return (
-		<div className="mx-auto flex w-full max-w-3xl flex-col gap-y-6">
+		<div className="flex flex-col gap-y-8">
 			<div>
-				<h2 className="text-3xl font-semibold tracking-tight mb-2">
-					Edit Position
-				</h2>
+				<Button
+					variant="ghost"
+					nativeButton={false}
+					render={<Link href={`/elections/${electionId}/positions`} />}
+				>
+					<IconArrowLeft /> Back
+				</Button>
+			</div>
+			<div>
+				<h1 className="text-3xl font-semibold tracking-tight mb-2">
+					Edit position
+				</h1>
 				<p className="text-sm text-muted-foreground">
 					Edit details for <strong>{position.title}</strong> and manage its
 					candidates.
@@ -95,18 +87,21 @@ export function EditPositionClientPage({
 				action={(formData) => {
 					form.handleSubmit(formData);
 				}}
-				className="flex flex-col gap-y-6"
+				className="flex flex-col gap-y-8"
 			>
 				<Card>
 					<CardHeader>
-						<CardTitle>Position Details</CardTitle>
+						<CardTitle>Position details</CardTitle>
+						<CardDescription>
+							Edit the position name, voting method, and number of winners.
+						</CardDescription>
 					</CardHeader>
 					<CardContent>
 						<FieldGroup>
 							<form.Field name="title">
 								{(field) => (
 									<Field>
-										<FieldLabel htmlFor={field.name}>Position Name</FieldLabel>
+										<FieldLabel htmlFor={field.name}>Position name</FieldLabel>
 										<Input
 											id={field.name}
 											name={field.name}
@@ -120,15 +115,12 @@ export function EditPositionClientPage({
 							<form.Field name="method">
 								{(field) => (
 									<Field>
-										<FieldLabel htmlFor={field.name}>Voting Method</FieldLabel>
+										<FieldLabel htmlFor={field.name}>Voting method</FieldLabel>
 										<Select
+											items={methodLabels}
 											value={field.state.value}
 											onValueChange={(value) =>
-												field.handleChange(
-													(value ?? "PLURALITY") as
-														| "PREFERENTIAL"
-														| "PLURALITY",
-												)
+												field.handleChange(value ?? "PLURALITY")
 											}
 										>
 											<SelectTrigger>
@@ -170,97 +162,20 @@ export function EditPositionClientPage({
 					</CardContent>
 				</Card>
 
-				<Card>
-					<CardHeader>
-						<CardTitle>Candidates</CardTitle>
-						<CardDescription>People running for this position.</CardDescription>
-					</CardHeader>
-					<CardContent className="flex flex-col gap-y-2">
-						{candidates.length === 0 ? (
-							<p className="text-sm text-muted-foreground">
-								No candidates yet.
-							</p>
-						) : (
-							candidates.map((c) => {
-								const user = userById.get(c.userId);
-								return (
-									<div
-										key={c.userId}
-										className="flex items-center justify-between gap-3 rounded-md border bg-muted/40 px-3 py-2"
-									>
-										<div className="min-w-0 flex-1">
-											<p className="truncate text-sm font-medium">
-												{user?.name ?? `User #${c.userId}`}
-											</p>
-											<p className="truncate text-xs text-muted-foreground">
-												{user?.email ?? ""}
-											</p>
-										</div>
-										<div className="flex shrink-0 items-center gap-1">
-											<Button
-												variant="ghost"
-												size="sm"
-												type="button"
-												nativeButton={false}
-												render={
-													<Link
-														href={`/elections/${electionId}/positions/${positionId}/candidates/${c.userId}/edit`}
-													/>
-												}
-											>
-												<IconPencil />
-											</Button>
-											<ConfirmationDialog
-												title={`Remove ${user?.name ?? `User #${c.userId}`} as a candidate?`}
-												confirmLabel="Remove"
-												onConfirm={() =>
-													startTransition(() =>
-														onDeleteCandidate(`${c.userId}`),
-													)
-												}
-											>
-												<Button
-													variant="ghost"
-													size="sm"
-													type="button"
-													disabled={isPending}
-												>
-													<IconTrash />
-												</Button>
-											</ConfirmationDialog>
-										</div>
-									</div>
-								);
-							})
-						)}
-						<Button
-							type="button"
-							variant="outline"
-							size="sm"
-							className="self-start"
-							nativeButton={false}
-							render={
-								<Link
-									href={`/elections/${electionId}/positions/${positionId}/candidates/new`}
-								/>
-							}
-						>
-							<IconPlus />
-							Add Candidate
-						</Button>
-					</CardContent>
-				</Card>
-
-				<div className="flex items-center justify-end gap-2 border-t pt-4">
+				<div className="flex items-center justify-end gap-2">
 					<Button
 						variant="outline"
 						type="button"
 						nativeButton={false}
 						render={<Link href={`/elections/${electionId}/positions`} />}
 					>
-						Back
+						<IconCancel />
+						Cancel
 					</Button>
-					<Button type="submit">Save Changes</Button>
+					<Button type="submit">
+						<IconDeviceFloppy />
+						Save changes
+					</Button>
 				</div>
 			</form>
 		</div>

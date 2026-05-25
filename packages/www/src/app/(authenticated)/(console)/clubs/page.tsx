@@ -16,13 +16,7 @@ import {
 	CardTitle,
 } from "@/components/ui/card";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import {
-	getClubs,
-	getClubsAsAdmin,
-	getClubsAsMember,
-	getElections,
-	getProfile,
-} from "@/lib/api/endpoints";
+import { getClubs, getElections, getProfile } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
 import { getSearchParam } from "@/lib/utils";
 
@@ -144,12 +138,16 @@ type ClubsFilter = "all" | "admin" | "member";
 
 export default async ({ searchParams }: PageProps<"/clubs">) => {
 	const api = await getServerApi();
-	const [profile, adminClubs, elections] = await Promise.all([
+	const [profile, clubs, elections] = await Promise.all([
 		getProfile(api),
-		getClubsAsAdmin(api),
+		getClubs(api),
 		getElections(api),
 	]);
-	const isClubAdmin = adminClubs.length > 0;
+	const isClubAdmin = !!clubs
+		.flatMap((club) => club.memberships)
+		.filter((membership) => membership.userId === profile.id)
+		.map((membership) => membership.role)
+		.filter((role) => role === "ADMIN").length;
 	const isSuperAdmin = profile.isSuperAdmin;
 
 	const as = getSearchParam(await searchParams, "as");
@@ -165,12 +163,26 @@ export default async ({ searchParams }: PageProps<"/clubs">) => {
 			? (as as ClubsFilter)
 			: defaultFilter;
 
-	const clubs =
+	const filteredClubs =
 		filter === "all"
-			? await getClubs(api)
+			? clubs
 			: filter === "admin"
-				? adminClubs
-				: await getClubsAsMember(api);
+				? clubs.filter(
+						(club) =>
+							club.memberships.filter(
+								(membership) =>
+									membership.userId === profile.id &&
+									membership.role === "ADMIN",
+							).length,
+					)
+				: clubs.filter(
+						(club) =>
+							club.memberships.filter(
+								(membership) =>
+									membership.userId === profile.id &&
+									membership.role === "MEMBER",
+							).length,
+					);
 
 	const tabs = [
 		isSuperAdmin && { value: "all" as const, label: "All", href: "/clubs" },
@@ -193,7 +205,7 @@ export default async ({ searchParams }: PageProps<"/clubs">) => {
 			{/* Heading */}
 			<div className="flex items-center justify-between">
 				<div>
-					<h2 className="text-3xl font-semibold tracking-tight mb-2">Clubs</h2>
+					<h1 className="text-3xl font-semibold tracking-tight mb-2">Clubs</h1>
 					<p className="text-sm text-muted-foreground">
 						View all clubs in this system.
 					</p>
@@ -243,7 +255,7 @@ export default async ({ searchParams }: PageProps<"/clubs">) => {
 										key={tab.value}
 										value={tab.value}
 										nativeButton={false}
-										render={<Link href={tab.href} />}
+										render={<Link href={tab.href} replace />}
 									>
 										{tab.label}
 									</TabsTrigger>
@@ -253,7 +265,7 @@ export default async ({ searchParams }: PageProps<"/clubs">) => {
 					)}
 				</div>
 				<ClubList
-					clubs={clubs}
+					clubs={filteredClubs}
 					elections={elections}
 					isSuperAdmin={isSuperAdmin}
 				/>

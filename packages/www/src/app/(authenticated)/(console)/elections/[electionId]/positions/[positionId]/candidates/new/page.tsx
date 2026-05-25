@@ -33,7 +33,6 @@ export default async function NewCandidatePage({
 	const position = (positions as { id: number; title: string }[]).find(
 		(p) => `${p.id}` === positionId,
 	);
-
 	if (!position) return notFound();
 
 	const memberships = await getClubMemberships(api, `${election.clubId}`);
@@ -50,15 +49,18 @@ export default async function NewCandidatePage({
 			positionId,
 			formData,
 		);
-		revalidatePath(`/elections/${electionId}/positions/${positionId}/edit`);
-		redirect(`/elections/${electionId}/positions/${positionId}/edit`);
+		revalidatePath(
+			`/elections/${electionId}/positions/${positionId}/candidates`,
+		);
+		redirect(`/elections/${electionId}/positions/${positionId}/candidates`);
 	}
 
 	return (
 		<NewCandidateClientPage
 			electionId={electionId}
+			election={election}
 			positionId={positionId}
-			positionTitle={position.title}
+			position={position}
 			users={memberships
 				.filter((m) => !taken.has(m.user.id))
 				.map((m) => ({

@@ -1,5 +1,9 @@
-import type { BallotData, ElectionCandidate } from "@myelect.io/client";
-import { IconCheck } from "@tabler/icons-react";
+import type { BallotData } from "@myelect.io/client";
+import {
+	IconArrowBackUp,
+	IconDiscountCheckFilled,
+	IconSearch,
+} from "@tabler/icons-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Button } from "@/components/ui/button";
@@ -43,25 +47,29 @@ export const VerifyResult = async ({
 			const candidates = await getCandidates(api, electionId, `${position.id}`);
 			return {
 				...position,
-				candidates: votes.map(
-					(vote) =>
-						candidates.find(
-							(candidate) => candidate.user.id === vote.candidateId,
-						) as ElectionCandidate,
-				),
+				candidates: votes.map((vote) => {
+					const candidate = candidates.find(
+						(candidate) => candidate.userId === vote.candidateId,
+					);
+					if (!candidate) throw new Error();
+					return candidate;
+				}),
 			};
 		}),
 	);
 
 	return (
-		<div className="w-full max-w-lg flex flex-col gap-6">
+		<div className="w-full max-w-lg flex flex-col gap-8">
 			<Card>
-				<CardHeader className="items-center gap-2 text-center">
-					<div className="flex size-12 items-center justify-center rounded-full bg-green-100 text-green-600 dark:bg-green-900 dark:text-green-400">
-						<IconCheck size={24} />
-					</div>
-					<CardTitle>Ballot verified</CardTitle>
-					<CardDescription>{ballot.election.title}</CardDescription>
+				<CardHeader className="flex flex-col items-center gap-2 text-center">
+					<IconDiscountCheckFilled
+						className="text-green-600 dark:text-green-400"
+						size={48}
+					/>
+					<CardTitle className="text-2xl font-semibold tracking-tight">
+						The ballot is verified
+					</CardTitle>
+					<CardDescription>{election.title}</CardDescription>
 				</CardHeader>
 			</Card>
 
@@ -82,7 +90,7 @@ export const VerifyResult = async ({
 									<ol className="flex flex-col gap-1.5">
 										{position.candidates.map((candidate, index) => (
 											<li
-												key={candidate.user.id}
+												key={candidate.userId}
 												className="flex items-center gap-3"
 											>
 												<span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-muted text-xs font-semibold">
@@ -95,7 +103,7 @@ export const VerifyResult = async ({
 										))}
 									</ol>
 								) : (
-									<p className="text-sm font-medium">
+									<p className="text-sm">
 										{position.candidates[0]?.user.firstName}{" "}
 										{position.candidates[0]?.user.lastName}
 									</p>
@@ -114,12 +122,14 @@ export const VerifyResult = async ({
 					nativeButton={false}
 					render={<Link href={`/elections/${electionId}/verify-ballot`} />}
 				>
+					<IconSearch />
 					Verify another token
 				</Button>
 				<Button
 					nativeButton={false}
 					render={<Link href={`/elections/${electionId}`} />}
 				>
+					<IconArrowBackUp />
 					Return to election
 				</Button>
 			</div>

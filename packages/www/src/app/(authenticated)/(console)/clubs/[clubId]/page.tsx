@@ -12,7 +12,7 @@ import {
 	updateClub,
 } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
-import ClientPage from "./client-page";
+import ClubDetail from "./client-page";
 
 const updateClubStatus = async (clubId: Club["id"], status: Club["status"]) => {
 	"use server";
@@ -42,9 +42,7 @@ const removeClubMember = async (clubId: Club["id"], userId: number) => {
 	await deleteClubMembership(api, `${clubId}`, `${userId}`);
 };
 
-export default async function ClubDetailPage({
-	params,
-}: PageProps<"/clubs/[clubId]">) {
+export default async ({ params }: PageProps<"/clubs/[clubId]">) => {
 	const { clubId } = await params;
 	const api = await getServerApi();
 	const [club, clubMemberships, clubElections, isSuperAdmin, isClubAdmin] =
@@ -63,7 +61,7 @@ export default async function ClubDetailPage({
 	const onClubMemberRemove = removeClubMember.bind(undefined, club.id);
 
 	return (
-		<ClientPage
+		<ClubDetail
 			isSuperAdmin={isSuperAdmin}
 			isClubAdmin={isClubAdmin}
 			initialClub={club}
@@ -75,4 +73,4 @@ export default async function ClubDetailPage({
 			onClubMemberRemove={onClubMemberRemove}
 		/>
 	);
-}
+};
