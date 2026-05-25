@@ -7,10 +7,13 @@ import {
 } from "@tabler/icons-react";
 import { revalidatePath } from "next/cache";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
+import { DeleteElectionButton } from "@/components/delete-election-button";
 import ElectionStatusBadge from "@/components/election-status-badge";
+import { RevertToDraftButton } from "@/components/revert-to-draft-button";
 import { Button } from "@/components/ui/button";
 import {
+	deleteElection,
 	getCandidates,
 	getElection,
 	getPositions,
@@ -21,7 +24,6 @@ import getServerApi from "@/lib/api/server";
 import ElectionInformation from "./election-information";
 import ElectionPositionCandidateList from "./election-position-candidate";
 import { ElectionRules } from "./election-rules";
-import { RevertToDraftButton } from "./revert-to-draft-button";
 
 export default async function VotingInformation({
 	params,
@@ -39,8 +41,8 @@ export default async function VotingInformation({
 	);
 	const electionActive = election.status === "ACTIVE";
 	const electionEnded = election.status === "ENDED";
-	const electionScheduled = election.status === "SCHEDULED";
-	const canEditElection = election.status === "DRAFT";
+	const electionPending = election.status === "PENDING";
+	const electionDraft = election.status === "DRAFT";
 	const canViewElectionStatistics = await isClubAdminOf(
 		api,
 		`${election.clubId}`,
@@ -50,6 +52,14 @@ export default async function VotingInformation({
 		"use server";
 		await updateElection(await getServerApi(), electionId, { status: "DRAFT" });
 		revalidatePath(`/elections/${electionId}`);
+	}
+
+	async function handleDelete() {
+		"use server";
+		await deleteElection(await getServerApi(), electionId);
+		revalidatePath("/elections");
+		revalidatePath("/dashboard");
+		redirect("/elections");
 	}
 
 	return (
@@ -63,16 +73,19 @@ export default async function VotingInformation({
 					/>
 				</h1>
 				<div className="flex gap-2">
-					{canViewElectionStatistics && canEditElection && (
-						<Button
-							variant="outline"
-							nativeButton={false}
-							render={<Link href={`/elections/${electionId}/edit`} />}
-						>
-							<IconEdit /> Edit election
-						</Button>
+					{canViewElectionStatistics && electionDraft && (
+						<>
+							<Button
+								variant="outline"
+								nativeButton={false}
+								render={<Link href={`/elections/${electionId}/edit`} />}
+							>
+								<IconEdit /> Edit election
+							</Button>
+							<DeleteElectionButton onConfirm={handleDelete} />
+						</>
 					)}
-					{canViewElectionStatistics && electionScheduled && (
+					{canViewElectionStatistics && electionPending && (
 						<RevertToDraftButton onConfirm={handleRevertToDraft} />
 					)}
 					{electionEnded && (
@@ -93,7 +106,7 @@ export default async function VotingInformation({
 							<IconGraph /> View demographics
 						</Button>
 					)}
-					{!canEditElection && (
+					{!electionDraft && (
 						<Button
 							variant="outline"
 							nativeButton={false}
