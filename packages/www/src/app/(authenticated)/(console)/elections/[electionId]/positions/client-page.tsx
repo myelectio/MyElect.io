@@ -10,7 +10,6 @@ import {
 	IconPencil,
 	IconPlus,
 	IconTrash,
-	IconUsersGroup,
 } from "@tabler/icons-react";
 import Link from "next/link";
 import { useTransition } from "react";
@@ -25,7 +24,13 @@ import {
 	CardHeader,
 	CardTitle,
 } from "@/components/ui/card";
-import { Item, ItemActions, ItemContent } from "@/components/ui/item";
+import {
+	Item,
+	ItemActions,
+	ItemContent,
+	ItemDescription,
+	ItemTitle,
+} from "@/components/ui/item";
 import { methodLabels } from "@/data/elections";
 
 type Props = {
@@ -153,9 +158,29 @@ export function PositionsListClientPage({
 											{position.candidates.map((candidate) => (
 												<Item variant="outline" key={candidate.userId}>
 													<ItemContent>
-														{candidate.user.firstName} {candidate.user.lastName}
+														<ItemTitle>
+															{candidate.user.firstName} {candidate.user.lastName}
+														</ItemTitle>
+														{candidate.manifesto && (
+															<ItemDescription>
+																{candidate.manifesto}
+															</ItemDescription>
+														)}
 													</ItemContent>
 													<ItemActions>
+														<Button
+															variant="secondary"
+															size="sm"
+															type="button"
+															nativeButton={false}
+															render={
+																<Link
+																	href={`/elections/${electionId}/positions/${position.id}/candidates/${candidate.userId}/edit`}
+																/>
+															}
+														>
+															<IconPencil />
+														</Button>
 														<ConfirmationDialog
 															title={`Remove ${candidate.user.firstName} ${candidate.user.lastName}?`}
 															description={`This will remove this candidate from "${position.title}". This action cannot be undone.`}
@@ -191,12 +216,12 @@ export function PositionsListClientPage({
 										nativeButton={false}
 										render={
 											<Link
-												href={`/elections/${electionId}/positions/${position.id}/candidates`}
+												href={`/elections/${electionId}/positions/${position.id}/candidates/new`}
 											/>
 										}
 									>
-										<IconUsersGroup />
-										Manage candidates
+										<IconPlus />
+										Add candidate
 									</Button>
 								</CardContent>
 							</Card>
