@@ -307,6 +307,23 @@ export const updateElection = cache(
 		return json.data;
 	},
 );
+
+export const deleteElection = async (api: API, electionId: string) => {
+	const response = await api.elections[":electionId"].$delete({
+		param: { electionId },
+	});
+
+	if (process.env.NODE_ENV === "development" && !response.ok)
+		console.error(
+			"API: deleteElection",
+			response.status,
+			await response.clone().text(),
+		);
+	const json = await response.json();
+	if (!json.success) throw new Error(json.error.message, { cause: response });
+	return json.data;
+};
+
 //#endregion
 
 export const getProfile = cache(async (api: API) => {

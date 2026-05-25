@@ -5,15 +5,21 @@ import {
 	IconShieldCheck,
 	IconTrophy,
 } from "@tabler/icons-react";
+import { revalidatePath } from "next/cache";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
+import { DeleteElectionButton } from "@/components/delete-election-button";
 import ElectionStatusBadge from "@/components/election-status-badge";
+import { RevertToDraftButton } from "@/components/revert-to-draft-button";
 import { Button } from "@/components/ui/button";
 import {
+	deleteElection,
 	getCandidates,
 	getElection,
 	getMyClubMembership,
 	getPositions,
+	isClubAdminOf,
+	updateElection,
 } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
 import ElectionInformation from "./election-information";
@@ -38,8 +44,23 @@ export default async function VotingInformation({
 		})),
 	);
 	const isClubAdmin = membership?.role === "ADMIN";
-	const canEditElection = isClubAdmin && election.status === "DRAFT";
+	const electionPending = election.status === "PENDING";
+	const electionDraft = isClubAdmin && election.status === "DRAFT";
 	const canViewElectionStatistics = isClubAdmin;
+
+	async function handleRevertToDraft() {
+		"use server";
+		await updateElection(await getServerApi(), electionId, { status: "DRAFT" });
+		revalidatePath(`/elections/${electionId}`);
+	}
+
+	async function handleDelete() {
+		"use server";
+		await deleteElection(await getServerApi(), electionId);
+		revalidatePath("/elections");
+		revalidatePath("/dashboard");
+		redirect("/elections");
+	}
 
 	return (
 		<div className="flex flex-col gap-y-8 mb-2">
@@ -49,14 +70,20 @@ export default async function VotingInformation({
 				</h1>
 				<ElectionStatusBadge status={election.status} className="me-auto" />
 				<div className="flex flex-wrap gap-2">
-					{canEditElection && (
-						<Button
-							variant="outline"
-							nativeButton={false}
-							render={<Link href={`/elections/${electionId}/edit`} />}
-						>
-							<IconEdit /> Edit election
-						</Button>
+					{electionDraft && (
+						<>
+							<Button
+								variant="outline"
+								nativeButton={false}
+								render={<Link href={`/elections/${electionId}/edit`} />}
+							>
+								<IconEdit /> Edit election
+							</Button>
+							<DeleteElectionButton onConfirm={handleDelete} />
+						</>
+					)}
+					{canViewElectionStatistics && electionPending && (
+						<RevertToDraftButton onConfirm={handleRevertToDraft} />
 					)}
 					{election.status === "ENDED" && (
 						<Button
