@@ -7,10 +7,15 @@ import getServerApi from "@/lib/api/server";
 
 export default async function ElectionsPage() {
 	const api = await getServerApi();
-	const [elections, isClubAdmin] = await Promise.all([
+	const [allElections, adminClubs] = await Promise.all([
 		getElections(api),
-		getClubsAsAdmin(api).then((clubs) => clubs.length > 0),
+		getClubsAsAdmin(api),
 	]);
+	const adminClubIds = new Set(adminClubs.map((c) => c.id));
+	const isClubAdmin = adminClubIds.size > 0;
+	const elections = allElections.filter(
+		(e) => e.status !== "DRAFT" || adminClubIds.has(e.clubId),
+	);
 
 	return (
 		<div className="flex flex-col gap-y-8">
