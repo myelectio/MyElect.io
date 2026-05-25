@@ -166,7 +166,10 @@ const ClubDetail = ({
 						</Button>
 					)}
 				</div>
-				<ClubElectionsList elections={clubElections} />
+				<ClubElectionsList
+					elections={clubElections}
+					showDraftTab={isClubAdmin}
+				/>
 			</div>
 			{/* Admins */}
 			{(isSuperAdmin || isClubAdmin) && (

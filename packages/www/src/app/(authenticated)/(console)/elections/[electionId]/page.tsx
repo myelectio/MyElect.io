@@ -46,6 +46,7 @@ export default async function VotingInformation({
 		})),
 	);
 	const isClubAdmin = membership?.role === "ADMIN";
+	if (election.status === "DRAFT" && !isClubAdmin) notFound();
 	const electionPending = election.status === "PENDING";
 	const canEditElection = isClubAdmin && election.status === "DRAFT";
 	const canViewElectionStatistics = isClubAdmin;
