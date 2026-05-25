@@ -57,16 +57,15 @@ export function NavUser({ profile, isSuperAdmin }: Props) {
 							</Avatar>
 						)}
 						<div className="grid flex-1 text-start text-sm leading-tight">
-							<div className="flex gap-x-1">
+							<div className="flex min-w-0 items-center gap-x-1">
 								<span className="truncate font-medium">{profileName}</span>
 								{isSuperAdmin && (
-									<Badge className="dark:bg-white-950 dark:text-white-300">
+									<Badge className="shrink-0 dark:bg-white-950 dark:text-white-300">
 										<BadgeCheck data-icon="inline-start" />
 										Super Admin
 									</Badge>
 								)}
 							</div>
-
 							<span className="truncate text-xs text-foreground/70">
 								{profile.email}
 							</span>
