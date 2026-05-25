@@ -34,7 +34,7 @@ export default function DashboardStatisticsSection({
 		},
 		{
 			label: "Upcoming elections",
-			value: elections.filter((e) => e.status === "SCHEDULED").length,
+			value: elections.filter((e) => e.status === "PENDING").length,
 			icon: IconClock12,
 			color: "text-grey-500",
 		},
