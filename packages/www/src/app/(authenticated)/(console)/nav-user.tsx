@@ -23,8 +23,8 @@ import {
 	useSidebar,
 } from "@/components/ui/sidebar";
 import useAvatar from "@/hooks/use-avatar";
-import { Badge } from "./ui/badge";
-import { Skeleton } from "./ui/skeleton";
+import { Badge } from "../../../components/ui/badge";
+import { Skeleton } from "../../../components/ui/skeleton";
 
 type Props = {
 	profile: Pick<User, "email" | "firstName" | "lastName">;

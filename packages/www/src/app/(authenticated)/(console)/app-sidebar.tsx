@@ -1,21 +1,17 @@
 "use client";
 
 import type { User } from "@myelect.io/client";
+import { IconLock, IconUsers } from "@tabler/icons-react";
 import {
-	IconBuildingCommunity,
-	IconDashboard,
-	IconFileCheck,
-	IconLock,
-	IconNotification,
-	IconUsers,
-} from "@tabler/icons-react";
-import { AccessibilityIcon, VoteIcon } from "lucide-react";
+	AccessibilityIcon,
+	BellIcon,
+	BuildingIcon,
+	FileCheckIcon,
+	LayoutDashboardIcon,
+	VoteIcon,
+} from "lucide-react";
 import Link from "next/link";
 import { type ComponentProps, useMemo } from "react";
-import { NavDocuments } from "@/components/nav-documents";
-import { NavMain } from "@/components/nav-main";
-import { NavSecondary } from "@/components/nav-secondary";
-import { NavUser } from "@/components/nav-user";
 import {
 	Sidebar,
 	SidebarContent,
@@ -26,28 +22,32 @@ import {
 	SidebarMenuItem,
 } from "@/components/ui/sidebar";
 import { APP_NAME } from "@/lib/config";
+import { NavDocuments } from "./nav-documents";
+import { NavMain } from "./nav-main";
+import { NavSecondary } from "./nav-secondary";
+import { NavUser } from "./nav-user";
 
 const data = {
 	navMain: [
 		{
 			title: "Dashboard",
 			url: "/dashboard",
-			icon: <IconDashboard />,
+			icon: <LayoutDashboardIcon />,
 		},
 		{
 			title: "Elections",
 			url: "/elections",
-			icon: <IconFileCheck />,
+			icon: <FileCheckIcon />,
 		},
 		{
 			title: "Clubs",
 			url: "/clubs",
-			icon: <IconBuildingCommunity />,
+			icon: <BuildingIcon />,
 		},
 		{
 			title: "Notifications",
 			url: "/notifications",
-			icon: <IconNotification />,
+			icon: <BellIcon />,
 		},
 	],
 	navSuperAdmin: [
@@ -97,7 +97,7 @@ export function AppSidebar({
 	const navYourClubs = accessibleClubs.map((club) => ({
 		title: club.name,
 		url: `/clubs/${club.id}`,
-		icon: <IconBuildingCommunity />,
+		icon: <BuildingIcon />,
 	}));
 	return (
 		<Sidebar collapsible="offcanvas" {...props}>
