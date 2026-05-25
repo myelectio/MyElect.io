@@ -10,7 +10,6 @@ import {
 	IconPencil,
 	IconPlus,
 	IconTrash,
-	IconUsersGroup,
 } from "@tabler/icons-react";
 import Link from "next/link";
 import { useTransition } from "react";
@@ -25,7 +24,14 @@ import {
 	CardHeader,
 	CardTitle,
 } from "@/components/ui/card";
-import { Item } from "@/components/ui/item";
+import {
+	Table,
+	TableBody,
+	TableCell,
+	TableHead,
+	TableHeader,
+	TableRow,
+} from "@/components/ui/table";
 import { methodLabels } from "@/data/elections";
 
 type Props = {
@@ -39,6 +45,7 @@ type Props = {
 	})[];
 	totalCandidates: number;
 	onDelete: (positionId: string) => void;
+	onDeleteCandidate: (positionId: string, userId: string) => void;
 };
 
 export function PositionsListClientPage({
@@ -46,6 +53,7 @@ export function PositionsListClientPage({
 	election,
 	positions,
 	onDelete,
+	onDeleteCandidate,
 }: Props) {
 	const [isPending, startTransition] = useTransition();
 
@@ -147,12 +155,70 @@ export function PositionsListClientPage({
 												No candidates added
 											</span>
 										)}
-										<div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-											{position.candidates.map((candidate) => (
-												<Item variant="outline" key={candidate.userId}>
-													{candidate.user.firstName} {candidate.user.lastName}
-												</Item>
-											))}
+										<div className="rounded-md border">
+											<Table>
+												<TableHeader>
+													<TableRow>
+														<TableHead className="w-48">Name</TableHead>
+														<TableHead>Manifesto</TableHead>
+														<TableHead className="w-0" />
+													</TableRow>
+												</TableHeader>
+												<TableBody>
+													{position.candidates.map((candidate) => (
+														<TableRow key={candidate.userId}>
+															<TableCell className="font-medium whitespace-nowrap align-top">
+																{candidate.user.firstName}{" "}
+																{candidate.user.lastName}
+															</TableCell>
+															<TableCell className="text-muted-foreground align-top">
+																{candidate.manifesto || (
+																	<span className="italic">No manifesto</span>
+																)}
+															</TableCell>
+															<TableCell className="align-top">
+																<div className="flex justify-end gap-1">
+																	<Button
+																		variant="secondary"
+																		size="sm"
+																		type="button"
+																		nativeButton={false}
+																		render={
+																			<Link
+																				href={`/elections/${electionId}/positions/${position.id}/candidates/${candidate.userId}/edit`}
+																			/>
+																		}
+																	>
+																		<IconPencil />
+																	</Button>
+																	<ConfirmationDialog
+																		title={`Remove ${candidate.user.firstName} ${candidate.user.lastName}?`}
+																		description={`This will remove this candidate from "${position.title}". This action cannot be undone.`}
+																		confirmLabel="Remove"
+																		onConfirm={() =>
+																			startTransition(() =>
+																				onDeleteCandidate(
+																					`${position.id}`,
+																					`${candidate.userId}`,
+																				),
+																			)
+																		}
+																	>
+																		<Button
+																			variant="destructive"
+																			size="sm"
+																			type="button"
+																			disabled={isPending}
+																		>
+																			<IconTrash />
+																		</Button>
+																	</ConfirmationDialog>
+																</div>
+															</TableCell>
+														</TableRow>
+													))}
+												</TableBody>
+											</Table>
 										</div>
 									</div>
 									<Button
@@ -163,12 +229,12 @@ export function PositionsListClientPage({
 										nativeButton={false}
 										render={
 											<Link
-												href={`/elections/${electionId}/positions/${position.id}/candidates`}
+												href={`/elections/${electionId}/positions/${position.id}/candidates/new`}
 											/>
 										}
 									>
-										<IconUsersGroup />
-										Manage candidates
+										<IconPlus />
+										Add candidate
 									</Button>
 								</CardContent>
 							</Card>

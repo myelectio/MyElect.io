@@ -1,6 +1,7 @@
 import { revalidatePath } from "next/cache";
 import { notFound } from "next/navigation";
 import {
+	deleteCandidate,
 	deletePosition,
 	getCandidates,
 	getElection,
@@ -40,6 +41,13 @@ export default async function PositionsListPage({
 		revalidatePath(`/elections/${electionId}/positions`);
 	}
 
+	async function handleDeleteCandidate(positionId: string, userId: string) {
+		"use server";
+		const api = await getServerApi();
+		await deleteCandidate(api, electionId, positionId, userId);
+		revalidatePath(`/elections/${electionId}/positions`);
+	}
+
 	return (
 		<PositionsListClientPage
 			electionId={electionId}
@@ -47,6 +55,7 @@ export default async function PositionsListPage({
 			positions={positionsWithCandidates}
 			totalCandidates={totalCandidates}
 			onDelete={handleDelete}
+			onDeleteCandidate={handleDeleteCandidate}
 		/>
 	);
 }

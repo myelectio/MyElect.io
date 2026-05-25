@@ -69,9 +69,7 @@ export function NewCandidateClientPage({
 					variant="ghost"
 					nativeButton={false}
 					render={
-						<Link
-							href={`/elections/${electionId}/positions/${positionId}/candidates`}
-						/>
+						<Link href={`/elections/${electionId}/positions`} />
 					}
 				>
 					<IconArrowLeft /> Back
