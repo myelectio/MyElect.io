@@ -5,6 +5,7 @@ import {
 	IconShieldCheck,
 	IconTrophy,
 } from "@tabler/icons-react";
+import { revalidatePath } from "next/cache";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ElectionStatusBadge from "@/components/election-status-badge";
@@ -14,11 +15,13 @@ import {
 	getElection,
 	getPositions,
 	isClubAdminOf,
+	updateElection,
 } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
 import ElectionInformation from "./election-information";
 import ElectionPositionCandidateList from "./election-position-candidate";
 import { ElectionRules } from "./election-rules";
+import { RevertToDraftButton } from "./revert-to-draft-button";
 
 export default async function VotingInformation({
 	params,
@@ -36,11 +39,18 @@ export default async function VotingInformation({
 	);
 	const electionActive = election.status === "ACTIVE";
 	const electionEnded = election.status === "ENDED";
+	const electionPending = election.status === "PENDING";
 	const canEditElection = election.status === "DRAFT";
 	const canViewElectionStatistics = await isClubAdminOf(
 		api,
 		`${election.clubId}`,
 	);
+
+	async function handleRevertToDraft() {
+		"use server";
+		await updateElection(await getServerApi(), electionId, { status: "DRAFT" });
+		revalidatePath(`/elections/${electionId}`);
+	}
 
 	return (
 		<div className="flex flex-col gap-y-8 mb-2">
@@ -61,6 +71,9 @@ export default async function VotingInformation({
 						>
 							<IconEdit /> Edit election
 						</Button>
+					)}
+					{canViewElectionStatistics && electionPending && (
+						<RevertToDraftButton onConfirm={handleRevertToDraft} />
 					)}
 					{electionEnded && (
 						<Button
