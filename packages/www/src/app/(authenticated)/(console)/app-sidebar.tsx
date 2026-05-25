@@ -114,7 +114,7 @@ export function AppSidebar({
 			</SidebarHeader>
 			<SidebarContent>
 				<NavMain items={navMain} isClubAdmin={isClubAdmin} />
-				{navYourClubs.length && <NavClubs items={navYourClubs} />}
+				{navYourClubs.length > 0 && <NavClubs items={navYourClubs} />}
 				<NavSecondary items={data.navSecondary} className="mt-auto" />
 			</SidebarContent>
 			<SidebarFooter>
