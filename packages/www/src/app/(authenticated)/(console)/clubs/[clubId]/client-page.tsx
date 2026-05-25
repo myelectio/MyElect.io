@@ -16,8 +16,9 @@ import {
 	IconUserOff,
 	IconUserPlus,
 } from "@tabler/icons-react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
-import { startTransition, useMemo, useOptimistic, useState } from "react";
+import { startTransition, useMemo } from "react";
 import { toast } from "sonner";
 import { ConfirmationDialog } from "@/components/confirmation-dialog";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -39,20 +40,6 @@ import {
 	TableRow,
 } from "@/components/ui/table";
 import { ClubElectionsList } from "./_components/club-elections-list";
-
-type Props = {
-	isSuperAdmin: boolean;
-	isClubAdmin: boolean;
-	currentUserId: User["id"];
-
-	initialClub: Club;
-	initialClubElections: Omit<ElectionWithId, "canCastVote">[];
-	initialClubMemberships: ClubMembership[];
-	onClubStatusChange: (status: Club["status"]) => Promise<void>;
-	onClubAdminPromote: (userId: User["id"]) => Promise<void>;
-	onClubAdminDemote: (userId: User["id"]) => Promise<void>;
-	onClubMemberRemove: (userId: User["id"]) => Promise<void>;
-};
 
 const groupClubMembershipsByRole = (memberships: ClubMembership[]) => {
 	const admins: ClubMembership[] = [];
@@ -145,13 +132,15 @@ const ClubDetail = ({
 									Deactivate
 								</Button>
 							</form>
-						) : (
+						) : club.status === "INACTIVE" ? (
 							<form action={() => onClubStatusChange("ACTIVE")}>
 								<Button type="submit">
 									<IconUser className="size-4 mr-1" />
 									Activate
 								</Button>
 							</form>
+						) : (
+							void (club.status satisfies never)
 						)}
 					</div>
 				)}
@@ -342,10 +331,34 @@ const ClubDetail = ({
 	);
 };
 
+type Props = {
+	isSuperAdmin: boolean;
+	isClubAdmin: boolean;
+	currentUserId: User["id"];
+
+	clubId: string;
+	fetchClub: () => Promise<Club>;
+	fetchClubElections: () => Promise<Omit<ElectionWithId, "canCastVote">[]>;
+	fetchClubMemberships: () => Promise<ClubMembership[]>;
+
+	initialClub: Club;
+	initialClubElections: Omit<ElectionWithId, "canCastVote">[];
+	initialClubMemberships: ClubMembership[];
+
+	onClubStatusChange: (status: Club["status"]) => Promise<void>;
+	onClubAdminPromote: (userId: User["id"]) => Promise<void>;
+	onClubAdminDemote: (userId: User["id"]) => Promise<void>;
+	onClubMemberRemove: (userId: User["id"]) => Promise<void>;
+};
+
 export default ({
 	isSuperAdmin,
 	isClubAdmin,
 	currentUserId,
+	clubId,
+	fetchClub,
+	fetchClubElections,
+	fetchClubMemberships,
 	initialClub,
 	initialClubElections,
 	initialClubMemberships,
@@ -354,66 +367,100 @@ export default ({
 	onClubAdminDemote,
 	onClubMemberRemove,
 }: Props) => {
-	const [club, setClub] = useState(initialClub);
-	const [optimisticClub, setOptimisticClub] = useOptimistic(club);
+	const queryClient = useQueryClient();
 
-	const [clubMemberships, setClubMemberships] = useState(
-		initialClubMemberships,
-	);
-	const [optimisticClubMemberships, setOptimisticClubMemberships] =
-		useOptimistic(clubMemberships);
+	const clubQueryKey = ["clubs", clubId];
+	const { data: club } = useQuery({
+		queryKey: clubQueryKey,
+		queryFn: fetchClub,
+		initialData: initialClub,
+	});
+
+	const clubElectionsQueryKey = clubQueryKey.concat(["elections"]);
+	const { data: clubElections } = useQuery({
+		queryKey: clubElectionsQueryKey,
+		queryFn: fetchClubElections,
+		initialData: initialClubElections,
+	});
+
+	const clubMembershipsQueryKey = clubQueryKey.concat(["memberships"]);
+	const { data: clubMemberships } = useQuery({
+		queryKey: clubMembershipsQueryKey,
+		queryFn: fetchClubMemberships,
+		initialData: initialClubMemberships,
+	});
 
 	const handleClubStatusChange = (status: Club["status"]) => {
 		startTransition(async () => {
-			const newClub = {
-				...optimisticClub,
-				status,
-			} satisfies Club;
-			setOptimisticClub(newClub);
-			await onClubStatusChange?.(newClub.status);
-			setClub(newClub);
+			const prevClub = club;
+			const nextClub = { ...prevClub, status } satisfies Club;
+			queryClient.setQueryData(clubQueryKey, nextClub);
+			try {
+				await onClubStatusChange(nextClub.status);
+				toast.success(
+					`Club ${status === "ACTIVE" ? "activated" : "deactivated"}`,
+				);
+			} catch {
+				queryClient.setQueryData(clubQueryKey, prevClub);
+				toast.error(
+					`Cannot ${status === "ACTIVE" ? "activate" : "deactivate"} club`,
+				);
+			}
 		});
 	};
 
 	const handleClubAdminPromote = (userId: User["id"]) => {
 		startTransition(async () => {
-			const newClubMemberships = optimisticClubMemberships.map((membership) =>
+			const prevClubMemberships = clubMemberships;
+			const nextClubMemberships = prevClubMemberships.map((membership) =>
 				membership.user.id === userId
 					? ({ ...membership, role: "ADMIN" } satisfies ClubMembership)
 					: membership,
 			);
-			setOptimisticClubMemberships(newClubMemberships);
+			queryClient.setQueryData(clubMembershipsQueryKey, nextClubMemberships);
 			try {
-				await onClubAdminPromote?.(userId);
-				setClubMemberships(newClubMemberships);
-			} catch (error) {
-				if (error instanceof Error) toast.error(error.message);
-				else toast.error("A problem occured."); // TODO: Paraphrase
+				await onClubAdminPromote(userId);
+				toast.success("Member promoted");
+			} catch {
+				queryClient.setQueryData(clubMembershipsQueryKey, prevClubMemberships);
+				toast.error("Cannot promote member");
 			}
 		});
 	};
 
 	const handleClubAdminDemote = (userId: User["id"]) => {
 		startTransition(async () => {
-			const newClubMemberships = optimisticClubMemberships.map((membership) =>
+			const prevClubMemberships = clubMemberships;
+			const nextClubMemberships = prevClubMemberships.map((membership) =>
 				membership.user.id === userId
 					? ({ ...membership, role: "MEMBER" } satisfies ClubMembership)
 					: membership,
 			);
-			setOptimisticClubMemberships(newClubMemberships);
-			await onClubAdminDemote?.(userId);
-			setClubMemberships(newClubMemberships);
+			queryClient.setQueryData(clubMembershipsQueryKey, nextClubMemberships);
+			try {
+				await onClubAdminDemote(userId);
+				toast.success("Admin demoted");
+			} catch {
+				queryClient.setQueryData(clubMembershipsQueryKey, prevClubMemberships);
+				toast.error("Cannot demote admin");
+			}
 		});
 	};
 
 	const handleClubMemberRemove = (userId: User["id"]) => {
 		startTransition(async () => {
-			const newClubMemberships = optimisticClubMemberships.filter(
+			const prevClubMemberships = clubMemberships;
+			const nextClubMemberships = prevClubMemberships.filter(
 				(membership) => membership.user.id !== userId,
 			);
-			setOptimisticClubMemberships(newClubMemberships);
-			await onClubMemberRemove?.(userId);
-			setClubMemberships(newClubMemberships);
+			queryClient.setQueryData(clubMembershipsQueryKey, nextClubMemberships);
+			try {
+				await onClubMemberRemove(userId);
+				toast.success("Member removed");
+			} catch {
+				queryClient.setQueryData(clubMembershipsQueryKey, prevClubMemberships);
+				toast.error("Cannot remove member");
+			}
 		});
 	};
 
@@ -422,9 +469,9 @@ export default ({
 			isSuperAdmin={isSuperAdmin}
 			isClubAdmin={isClubAdmin}
 			currentUserId={currentUserId}
-			club={optimisticClub}
-			clubElections={initialClubElections}
-			clubMemberships={optimisticClubMemberships}
+			club={club}
+			clubElections={clubElections}
+			clubMemberships={clubMemberships}
 			onClubStatusChange={handleClubStatusChange}
 			onClubAdminPromote={handleClubAdminPromote}
 			onClubAdminDemote={handleClubAdminDemote}

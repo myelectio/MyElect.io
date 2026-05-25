@@ -10,6 +10,9 @@ import getServerApi from "@/lib/api/server";
 import {
 	deleteClubMemberAction,
 	demoteClubAdminAction,
+	getClubAction,
+	getClubElectionsAction,
+	getClubMembershipsAction,
 	promoteClubAdminAction,
 	updateClubStatusAction,
 } from "./actions";
@@ -30,6 +33,12 @@ export default async ({ params }: PageProps<"/clubs/[clubId]">) => {
 	const isSuperAdmin = profile.isSuperAdmin;
 	const currentUserId = profile.id;
 
+	const fetchClub = getClubAction.bind(undefined, club.id);
+	const fetchClubElections = getClubElectionsAction.bind(undefined, club.id);
+	const fetchClubMemberships = getClubMembershipsAction.bind(
+		undefined,
+		club.id,
+	);
 	const onClubStatusChange = updateClubStatusAction.bind(undefined, club.id);
 	const onClubAdminPromote = promoteClubAdminAction.bind(undefined, club.id);
 	const onClubAdminDemote = demoteClubAdminAction.bind(undefined, club.id);
@@ -40,6 +49,10 @@ export default async ({ params }: PageProps<"/clubs/[clubId]">) => {
 			isSuperAdmin={isSuperAdmin}
 			isClubAdmin={isClubAdmin}
 			currentUserId={currentUserId}
+			clubId={clubId}
+			fetchClub={fetchClub}
+			fetchClubElections={fetchClubElections}
+			fetchClubMemberships={fetchClubMemberships}
 			initialClub={club}
 			initialClubElections={clubElections}
 			initialClubMemberships={clubMemberships}

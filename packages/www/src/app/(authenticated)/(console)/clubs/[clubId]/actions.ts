@@ -4,10 +4,47 @@ import type { Club } from "@myelect.io/client";
 import {
 	deleteClubMembership,
 	demoteClubAdmin,
+	getClub,
+	getClubElections,
+	getClubMemberships,
 	promoteClubAdmin,
 	updateClub,
 } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
+
+export const getClubAction = async (clubId: Club["id"]) => {
+	const api = await getServerApi();
+	try {
+		const club = await getClub(api, `${clubId}`);
+		if (!club) throw new Error("Club not found.");
+		return club;
+	} catch (error) {
+		if (error instanceof Error) throw { message: error.message };
+		throw error;
+	}
+};
+
+export const getClubElectionsAction = async (clubId: Club["id"]) => {
+	const api = await getServerApi();
+	try {
+		const club = await getClubElections(api, `${clubId}`);
+		return club;
+	} catch (error) {
+		if (error instanceof Error) throw { message: error.message };
+		throw error;
+	}
+};
+
+export const getClubMembershipsAction = async (clubId: Club["id"]) => {
+	const api = await getServerApi();
+	try {
+		const club = await getClubMemberships(api, `${clubId}`);
+		return club;
+	} catch (error) {
+		if (error instanceof Error) throw { message: error.message };
+		throw error;
+	}
+};
 
 export const updateClubStatusAction = async (
 	clubId: Club["id"],
