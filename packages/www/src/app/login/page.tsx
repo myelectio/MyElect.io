@@ -5,6 +5,8 @@ import { getServerAuth } from "@/lib/firebase/server-app";
 import { getSearchParam } from "@/lib/utils";
 import { LoginForm } from "./login-form";
 
+export const dynamic = "force-dynamic";
+
 export default async ({ searchParams }: PageProps<"/login">) => {
 	const { currentUser } = await getServerAuth();
 	if (await currentUser?.getIdToken().catch(() => undefined)) {

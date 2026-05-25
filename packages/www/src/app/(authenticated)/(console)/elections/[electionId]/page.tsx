@@ -28,6 +28,8 @@ import ElectionPositionCandidateList from "./election-position-candidate";
 import { ElectionRules } from "./election-rules";
 import { ElectionScheduleDialog } from "./election-schedule-dialog";
 
+export const dynamic = "force-dynamic";
+
 export default async function VotingInformation({
 	params,
 }: PageProps<"/elections/[electionId]">) {

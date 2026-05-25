@@ -4,6 +4,8 @@ import getServerApi from "@/lib/api/server";
 import { TokenForm } from "./token-form";
 import { VerifyResult } from "./verify-result";
 
+export const dynamic = "force-dynamic";
+
 export default async ({
 	params,
 	searchParams,

@@ -2,9 +2,9 @@ import { notFound } from "next/navigation";
 import {
 	Card,
 	CardContent,
-	CardDescription,
-	CardHeader,
-	CardTitle,
+	// CardDescription,
+	// CardHeader,
+	// CardTitle,
 } from "@/components/ui/card";
 import {
 	getClub,
@@ -16,6 +16,8 @@ import getServerApi from "@/lib/api/server";
 import BackButton from "../back-button";
 import PluralityResult from "./plurality-result";
 import PreferentialResult from "./preferential-result";
+
+export const dynamic = "force-dynamic";
 
 export default async function ElectionResultPage({
 	params,
@@ -56,7 +58,7 @@ export default async function ElectionResultPage({
 
 			{results ? (
 				<>
-					<div className="grid gap-4 md:grid-cols-2">
+					{/* <div className="grid gap-4 md:grid-cols-2">
 						<Card size="sm">
 							<CardHeader>
 								<CardDescription>Votes cast</CardDescription>
@@ -65,7 +67,7 @@ export default async function ElectionResultPage({
 								</CardTitle>
 							</CardHeader>
 						</Card>
-					</div>
+					</div> */}
 
 					<section className="space-y-4">
 						<div>

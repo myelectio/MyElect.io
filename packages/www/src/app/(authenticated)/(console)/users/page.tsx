@@ -10,6 +10,8 @@ import {
 import { getProfile, getUsers } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
 
+export const dynamic = "force-dynamic";
+
 export default async function UserManagementPage() {
 	const api = await getServerApi();
 	const profile = await getProfile(api);

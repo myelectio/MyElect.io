@@ -11,6 +11,8 @@ import {
 import getServerApi from "@/lib/api/server";
 import { PositionsListClientPage } from "./client-page";
 
+export const dynamic = "force-dynamic";
+
 export default async function PositionsListPage({
 	params,
 }: PageProps<"/elections/[electionId]/positions">) {

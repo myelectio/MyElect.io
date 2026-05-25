@@ -136,6 +136,8 @@ const ClubList = ({ clubs, elections, isSuperAdmin }: ClubListProps) => {
 
 type ClubsFilter = "all" | "admin" | "member";
 
+export const dynamic = "force-dynamic";
+
 export default async ({ searchParams }: PageProps<"/clubs">) => {
 	const api = await getServerApi();
 	const [profile, clubs, elections] = await Promise.all([

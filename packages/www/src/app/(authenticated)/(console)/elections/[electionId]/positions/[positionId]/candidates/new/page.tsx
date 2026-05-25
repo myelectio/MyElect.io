@@ -9,6 +9,8 @@ import getServerApi from "@/lib/api/server";
 import { createCandidateAction } from "./actions";
 import { NewCandidateClientPage } from "./client-page";
 
+export const dynamic = "force-dynamic";
+
 export default async function NewCandidatePage({
 	params,
 }: PageProps<"/elections/[electionId]/positions/[positionId]/candidates/new">) {

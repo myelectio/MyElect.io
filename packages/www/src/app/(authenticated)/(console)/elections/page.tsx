@@ -13,6 +13,8 @@ const STATUS_ORDER: Record<ElectionStatus, number> = {
 	DRAFT: 3,
 };
 
+export const dynamic = "force-dynamic";
+
 export default async function ElectionsPage() {
 	const api = await getServerApi();
 	const [allElections, adminClubs] = await Promise.all([

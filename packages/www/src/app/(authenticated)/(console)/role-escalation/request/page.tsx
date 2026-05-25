@@ -31,6 +31,8 @@ const handleSubmit = async (formData: {
 	redirect("/role-escalation");
 };
 
+export const dynamic = "force-dynamic";
+
 export default async () => {
 	const api = await getServerApi();
 	const [profile, clubs, existingRequests] = await Promise.all([

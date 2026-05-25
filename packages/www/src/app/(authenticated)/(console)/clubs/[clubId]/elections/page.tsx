@@ -14,6 +14,8 @@ const sectionTitleMap: Record<ElectionStatus, string> = {
 	DRAFT: "Draft elections",
 };
 
+export const dynamic = "force-dynamic";
+
 export default async function ClubPage({
 	params,
 }: PageProps<"/clubs/[clubId]/elections">) {

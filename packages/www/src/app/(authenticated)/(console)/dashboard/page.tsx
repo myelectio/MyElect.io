@@ -3,6 +3,8 @@ import { getClubsAsAdmin, getElections, getProfile } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
 import DashboardStatisticsSection from "./dashboard-statistics-section";
 
+export const dynamic = "force-dynamic";
+
 export default async function DashboardPage() {
 	const api = await getServerApi();
 	const [elections, adminClubs, isSuperAdmin] = await Promise.all([

@@ -2,6 +2,8 @@ import { getCandidates, getPositions } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
 import { SummaryClient } from "./summary-client";
 
+export const dynamic = "force-dynamic";
+
 export default async ({
 	params,
 }: PageProps<"/elections/[electionId]/cast/summary">) => {

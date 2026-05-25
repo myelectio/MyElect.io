@@ -7,6 +7,8 @@ import {
 } from "./actions";
 import NotificationsPage from "./client-page";
 
+export const dynamic = "force-dynamic";
+
 export default async () => {
 	const api = await getServerApi();
 	const notifications = await getNotifications(api);

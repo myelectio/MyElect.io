@@ -4,6 +4,8 @@ import { getPosition, updatePosition } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
 import { EditPositionClientPage } from "./client-page";
 
+export const dynamic = "force-dynamic";
+
 export default async function EditPositionPage({
 	params,
 }: PageProps<"/elections/[electionId]/positions/[positionId]/edit">) {

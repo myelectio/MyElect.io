@@ -4,6 +4,8 @@ import { getClub, getProfile, updateClub } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
 import { EditClubClientPage } from "./client-page";
 
+export const dynamic = "force-dynamic";
+
 export default async function EditClubPage({
 	params,
 }: PageProps<"/clubs/[clubId]/edit">) {

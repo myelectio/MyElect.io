@@ -11,6 +11,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { getClub, getElection, isClubAdminOf } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
 
+export const dynamic = "force-dynamic";
+
 export default async function ElectionClosedPage({
 	params,
 }: PageProps<"/elections/[electionId]/closed">) {

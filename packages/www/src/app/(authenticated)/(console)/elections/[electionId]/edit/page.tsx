@@ -8,6 +8,8 @@ import {
 import getServerApi from "@/lib/api/server";
 import { EditElectionClientPage } from "./client-page";
 
+export const dynamic = "force-dynamic";
+
 export default async function EditElectionPage({
 	params,
 }: PageProps<"/elections/[electionId]/edit">) {

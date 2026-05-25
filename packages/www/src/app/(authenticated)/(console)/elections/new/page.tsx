@@ -18,6 +18,8 @@ const handleSubmit = async (json: {
 	redirect(`/elections/${election.id}/positions`);
 };
 
+export const dynamic = "force-dynamic";
+
 export default async function NewElectionPage({
 	searchParams,
 }: PageProps<"/elections/new">) {

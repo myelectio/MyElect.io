@@ -10,6 +10,8 @@ import {
 import getServerApi from "@/lib/api/server";
 import { NewClubMembersClientPage } from "../../_components/new-members-client-page";
 
+export const dynamic = "force-dynamic";
+
 export default async function NewClubMemberPage({
 	params,
 }: {

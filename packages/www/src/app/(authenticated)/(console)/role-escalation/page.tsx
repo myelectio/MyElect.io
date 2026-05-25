@@ -44,6 +44,8 @@ const cancelRequest = async (escalationRequestId: number) => {
 	refresh();
 };
 
+export const dynamic = "force-dynamic";
+
 export default async function ReviewRequestsPage() {
 	const api = await getServerApi();
 	const profile = await getProfile(api);

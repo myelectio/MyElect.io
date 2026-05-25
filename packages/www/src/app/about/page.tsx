@@ -7,6 +7,8 @@ import LandingSteps from "./landing-steps";
 import LandingVotingMethods from "./landing-voting-methods";
 import LandingWhoItsFor from "./landing-who-its-for";
 
+export const dynamic = "force-dynamic";
+
 export default () => (
 	<div className="flex min-h-svh flex-col bg-background">
 		<LandingNavbar />

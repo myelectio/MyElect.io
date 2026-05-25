@@ -12,6 +12,8 @@ import {
 import { getClub, getClubAdmins } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
 
+export const dynamic = "force-dynamic";
+
 export default async function ClubAdminsPage({
 	params,
 }: {

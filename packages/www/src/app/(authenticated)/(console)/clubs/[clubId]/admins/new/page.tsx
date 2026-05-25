@@ -11,6 +11,8 @@ import {
 import getServerApi from "@/lib/api/server";
 import { NewClubMembershipClientPage } from "../../_components/new-membership-client-page";
 
+export const dynamic = "force-dynamic";
+
 export default async function NewClubAdminPage({
 	params,
 }: {

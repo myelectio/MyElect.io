@@ -8,6 +8,8 @@ import {
 import { getProfile } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
 
+export const dynamic = "force-dynamic";
+
 export default async function ProfilePage() {
 	const api = await getServerApi();
 	const profile = await getProfile(api);
