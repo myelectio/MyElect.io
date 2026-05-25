@@ -40,7 +40,9 @@ export function ElectionsList({
 
 	const visible = useMemo(
 		() =>
-			filter === "all" ? elections : elections.filter((e) => e.status === filter),
+			filter === "all"
+				? elections
+				: elections.filter((e) => e.status === filter),
 		[elections, filter],
 	);
 

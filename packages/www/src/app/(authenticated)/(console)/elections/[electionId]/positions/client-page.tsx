@@ -190,8 +190,10 @@ export function PositionsListClientPage({
 																</TableCell>
 																<TableCell className="text-muted-foreground align-top">
 																	{candidate.manifesto ? (
-																			<ManifestoCell manifesto={candidate.manifesto} />
-																		) : (
+																		<ManifestoCell
+																			manifesto={candidate.manifesto}
+																		/>
+																	) : (
 																		<span className="italic">No manifesto</span>
 																	)}
 																</TableCell>
@@ -297,9 +299,7 @@ function ManifestoCell({ manifesto }: { manifesto: string }) {
 		<>
 			<p
 				className={
-					expanded
-						? "whitespace-pre-wrap"
-						: "line-clamp-3 whitespace-pre-wrap"
+					expanded ? "whitespace-pre-wrap" : "line-clamp-3 whitespace-pre-wrap"
 				}
 			>
 				{manifesto}

@@ -67,9 +67,7 @@ export function NewCandidateClientPage({
 				<Button
 					variant="ghost"
 					nativeButton={false}
-					render={
-						<Link href={`/elections/${electionId}/positions`} />
-					}
+					render={<Link href={`/elections/${electionId}/positions`} />}
 				>
 					<IconArrowLeft /> Back
 				</Button>
@@ -145,7 +143,9 @@ export function NewCandidateClientPage({
 											</Select>
 											<FieldError
 												errors={field.state.meta.errors.map((error) =>
-													typeof error === "string" ? { message: error } : error,
+													typeof error === "string"
+														? { message: error }
+														: error,
 												)}
 											/>
 										</Field>
@@ -192,9 +192,7 @@ export function NewCandidateClientPage({
 							variant="outline"
 							type="button"
 							nativeButton={false}
-							render={
-								<Link href={`/elections/${electionId}/positions`} />
-							}
+							render={<Link href={`/elections/${electionId}/positions`} />}
 						>
 							<IconCancel />
 							Cancel
