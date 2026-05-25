@@ -3,7 +3,6 @@
 import type { AccessibilitySettings } from "@myelect.io/client";
 import { useQuery } from "@tanstack/react-query";
 import { MotionConfig } from "motion/react";
-import Script from "next/script";
 import {
 	createContext,
 	type PropsWithChildren,
@@ -35,7 +34,12 @@ type AccessibilityScriptProps = {
 };
 
 const AccessibilityScript = ({ settings }: AccessibilityScriptProps) => (
-	<Script strategy="beforeInteractive">{`(${applyAccessibilitySettings})(${JSON.stringify(settings)});`}</Script>
+	<script
+		// biome-ignore lint/security/noDangerouslySetInnerHtml: synchronous inline init to avoid FOUC; runs on initial SSR HTML parse
+		dangerouslySetInnerHTML={{
+			__html: `(${applyAccessibilitySettings})(${JSON.stringify(settings)});`,
+		}}
+	/>
 );
 
 type AccessibilityProviderProps = PropsWithChildren<{

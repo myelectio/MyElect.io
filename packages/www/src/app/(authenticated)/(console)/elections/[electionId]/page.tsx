@@ -18,7 +18,6 @@ import {
 	getElection,
 	getMyClubMembership,
 	getPositions,
-	isClubAdminOf,
 	updateElection,
 } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
@@ -132,14 +131,7 @@ export default async function VotingInformation({
 			</div>
 			<ElectionInformation election={election} />
 			<ElectionRules />
-			<ElectionPositionCandidateList
-				positions={positionsWithCandidates}
-				{...(canEditElection && {
-					viewPositionsUrl: `./${electionId}/positions`,
-					editPositionUrl: (positionId) =>
-						`./${electionId}/positions/${positionId}/edit`,
-				})}
-			/>
+			<ElectionPositionCandidateList positions={positionsWithCandidates} />
 		</div>
 	);
 }

@@ -41,13 +41,16 @@ export default function ElectionCard({
 	});
 
 	return (
-		<Card
-			className="@container/card"
-			{...(href && {
-				render: <Link href={href} aria-label={`View ${election.title}`} />,
-			})}
-			{...props}
-		>
+		<Card className="@container/card relative" {...props}>
+			{href && (
+				<Link
+					href={href}
+					aria-label={`View ${election.title}`}
+					className="absolute inset-0 z-0"
+				>
+					<span className="sr-only">View {election.title}</span>
+				</Link>
+			)}
 			<CardHeader>
 				<div className="flex items-start gap-3">
 					<Avatar size="lg" className="rounded-md after:rounded-md">
