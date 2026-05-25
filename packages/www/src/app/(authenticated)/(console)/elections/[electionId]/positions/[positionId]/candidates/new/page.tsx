@@ -38,7 +38,7 @@ export default async function NewCandidatePage({
 	const memberships = await getClubMemberships(api, `${election.clubId}`);
 
 	const taken = new Set(
-		(candidates as { user: { id: number } }[]).map((c) => c.user.id),
+		(candidates as { userId: number }[]).map((c) => c.userId),
 	);
 
 	async function handleSubmit(formData: { userId: number; manifesto: string }) {
