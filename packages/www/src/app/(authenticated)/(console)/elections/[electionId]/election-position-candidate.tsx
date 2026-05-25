@@ -5,6 +5,12 @@ import type {
 } from "@myelect.io/client";
 import { IconEdit, IconUsersGroup } from "@tabler/icons-react";
 import Link from "next/link";
+import {
+	Accordion,
+	AccordionContent,
+	AccordionItem,
+	AccordionTrigger,
+} from "@/components/ui/accordion";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -15,7 +21,6 @@ import {
 	CardHeader,
 	CardTitle,
 } from "@/components/ui/card";
-import { Item } from "@/components/ui/item";
 import { methodLabels } from "@/data/elections";
 
 type Props = {
@@ -90,11 +95,16 @@ export default ({ positions, viewPositionsUrl, editPositionUrl }: Props) => {
 										Candidates are not available.
 									</p>
 								)}
-								{position.candidates.map((candidate) => (
-									<Item variant="muted" key={candidate.userId} size="xs">
-										{candidate.user.firstName} {candidate.user.lastName}
-									</Item>
-								))}
+								<Accordion>
+									{position.candidates.map((candidate) => (
+										<AccordionItem key={candidate.userId}>
+											<AccordionTrigger>
+												{candidate.user.firstName} {candidate.user.lastName}
+											</AccordionTrigger>
+											<AccordionContent>{candidate.manifesto}</AccordionContent>
+										</AccordionItem>
+									))}
+								</Accordion>
 							</CardContent>
 						</Card>
 					))}

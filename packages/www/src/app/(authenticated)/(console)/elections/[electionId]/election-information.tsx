@@ -44,26 +44,28 @@ export default function ElectionInformation({
 				</h3>
 				<Card className="@container/card relative" {...props}>
 					<CardContent>{election.description}</CardContent>
-					<CardFooter className="flex items-center gap-2">
-						Organised by:
-						<Avatar size="lg" className="rounded-md after:rounded-md">
-							{club?.logoURL && (
-								<AvatarImage
-									src={club.logoURL}
-									alt={`${club.name} logo`}
-									className="rounded-md"
-								/>
-							)}
-							<AvatarFallback className="rounded-md">
-								{club?.shortName?.[0] ?? "?"}
-							</AvatarFallback>
-						</Avatar>
-						<Link
-							href={`/clubs/${election.clubId}`}
-							className="relative z-10 hover:underline"
-						>
-							{club?.name}
-						</Link>
+					<CardFooter className="flex flex-wrap items-center gap-2">
+						<p className="font-medium">Organised by:</p>
+						<div className="flex items-center gap-2">
+							<Avatar size="lg" className="rounded-md after:rounded-md">
+								{club?.logoURL && (
+									<AvatarImage
+										src={club.logoURL}
+										alt={`${club.name} logo`}
+										className="rounded-md"
+									/>
+								)}
+								<AvatarFallback className="rounded-md">
+									{club?.shortName?.[0] ?? "?"}
+								</AvatarFallback>
+							</Avatar>
+							<Link
+								href={`/clubs/${election.clubId}`}
+								className="relative z-10 hover:underline"
+							>
+								{club?.name}
+							</Link>
+						</div>
 					</CardFooter>
 				</Card>
 			</div>
