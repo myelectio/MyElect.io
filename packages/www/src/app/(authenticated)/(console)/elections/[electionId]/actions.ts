@@ -1,6 +1,7 @@
 "use server";
 
 import type { Election } from "@myelect.io/client";
+import { refresh } from "next/cache";
 import { updateElection } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
 
@@ -19,4 +20,5 @@ export const scheduleElectionAction = async (
 		if (error instanceof Error) throw { message: error.message };
 		throw error;
 	}
+	refresh();
 };
