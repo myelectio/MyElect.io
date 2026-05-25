@@ -34,7 +34,6 @@ type UserOption = { id: number; name: string; email: string };
 type Props = {
 	electionId: string;
 	election: Pick<Election, "title">;
-	positionId: string;
 	position: Pick<ElectionPosition, "title">;
 	users: UserOption[];
 	onSubmit: (formData: { userId: number; manifesto: string }) => void;
@@ -43,7 +42,6 @@ type Props = {
 export function NewCandidateClientPage({
 	electionId,
 	election,
-	positionId,
 	position,
 	users,
 	onSubmit,
@@ -61,6 +59,7 @@ export function NewCandidateClientPage({
 		label: `${u.name} (${u.email})`,
 		value: `${u.id}`,
 	}));
+	const hasNoUsers = userItems.length === 0;
 
 	return (
 		<div className="flex flex-col gap-y-6">
@@ -99,48 +98,60 @@ export function NewCandidateClientPage({
 					</CardHeader>
 					<CardContent>
 						<FieldGroup>
-							<form.Field
-								name="userId"
-								validators={{
-									onChange: ({ value }) =>
-										value.trim().length === 0
-											? "Candidate is required."
-											: undefined,
-								}}
-							>
-								{(field) => (
-									<Field
-										data-invalid={
-											field.state.meta.errors.length > 0 || undefined
-										}
-									>
-										<FieldLabel htmlFor={field.name}>Candidate</FieldLabel>
-										<Select
-											items={userItems}
-											value={field.state.value || null}
-											onValueChange={(value) => field.handleChange(value ?? "")}
+							{hasNoUsers ? (
+								<Field>
+									<FieldLabel>Candidate</FieldLabel>
+									<p className="text-sm italic text-muted-foreground">
+										All eligible club members are already candidates for this
+										position.
+									</p>
+								</Field>
+							) : (
+								<form.Field
+									name="userId"
+									validators={{
+										onChange: ({ value }) =>
+											value.trim().length === 0
+												? "Candidate is required."
+												: undefined,
+									}}
+								>
+									{(field) => (
+										<Field
+											data-invalid={
+												field.state.meta.errors.length > 0 || undefined
+											}
 										>
-											<SelectTrigger>
-												<SelectValue placeholder="Select a user" />
-											</SelectTrigger>
-											<SelectContent>
-												<SelectGroup>
-													{userItems.map((item) => (
-														<SelectItem key={item.value} value={item.value}>
-															{item.label}
-														</SelectItem>
-													))}
-												</SelectGroup>
-											</SelectContent>
-										</Select>
-										<FieldError
-											errors={field.state.meta.errors.map((error) =>
-												typeof error === "string" ? { message: error } : error,
-											)}
-										/>
-									</Field>
-								)}
-							</form.Field>
+											<FieldLabel htmlFor={field.name}>Candidate</FieldLabel>
+											<Select
+												items={userItems}
+												value={field.state.value || null}
+												onValueChange={(value) =>
+													field.handleChange(value ?? "")
+												}
+											>
+												<SelectTrigger>
+													<SelectValue placeholder="Select a user" />
+												</SelectTrigger>
+												<SelectContent>
+													<SelectGroup>
+														{userItems.map((item) => (
+															<SelectItem key={item.value} value={item.value}>
+																{item.label}
+															</SelectItem>
+														))}
+													</SelectGroup>
+												</SelectContent>
+											</Select>
+											<FieldError
+												errors={field.state.meta.errors.map((error) =>
+													typeof error === "string" ? { message: error } : error,
+												)}
+											/>
+										</Field>
+									)}
+								</form.Field>
+							)}
 							<form.Field
 								name="manifesto"
 								validators={{
@@ -182,15 +193,13 @@ export function NewCandidateClientPage({
 							type="button"
 							nativeButton={false}
 							render={
-								<Link
-									href={`/elections/${electionId}/positions/${positionId}/candidates`}
-								/>
+								<Link href={`/elections/${electionId}/positions`} />
 							}
 						>
 							<IconCancel />
 							Cancel
 						</Button>
-						<Button type="submit">
+						<Button type="submit" disabled={hasNoUsers}>
 							<IconPlus />
 							Add candidate
 						</Button>
