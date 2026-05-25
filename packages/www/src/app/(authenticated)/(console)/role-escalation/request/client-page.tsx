@@ -1,11 +1,17 @@
 "use client";
 
 import type { Club } from "@myelect.io/client";
-import { IconSend } from "@tabler/icons-react";
+import { IconCancel, IconSend } from "@tabler/icons-react";
 import { useForm } from "@tanstack/react-form";
-import { useMemo } from "react";
+import Link from "next/link";
+import { useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
+import {
+	Field,
+	FieldError,
+	FieldGroup,
+	FieldLabel,
+} from "@/components/ui/field";
 import {
 	Select,
 	SelectContent,
@@ -18,7 +24,10 @@ import { Textarea } from "@/components/ui/textarea";
 
 type Props = {
 	clubs: Club[];
-	onSubmit: (formData: { clubId: string; reason: string }) => void;
+	onSubmit: (formData: {
+		clubId: string;
+		reason: string;
+	}) => Promise<{ error: string } | undefined>;
 };
 
 export function RequestAccessClientPage({ clubs, onSubmit }: Props) {
@@ -26,13 +35,15 @@ export function RequestAccessClientPage({ clubs, onSubmit }: Props) {
 		() => clubs.map((club) => ({ label: club.name, value: `${club.id}` })),
 		[clubs],
 	);
+	const [serverError, setServerError] = useState<string | null>(null);
 
 	const form = useForm({
-		defaultValues: {
-			clubId: "",
-			reason: "",
+		defaultValues: { clubId: "", reason: "" },
+		onSubmit: async ({ value }) => {
+			setServerError(null);
+			const result = await onSubmit(value);
+			if (result?.error) setServerError(result.error);
 		},
-		onSubmit: ({ value }) => onSubmit(value),
 	});
 
 	return (
@@ -40,11 +51,12 @@ export function RequestAccessClientPage({ clubs, onSubmit }: Props) {
 			<form.Field
 				name="clubId"
 				validators={{
-					onBlur: ({ value }) => (value === "" ? "Select a club." : undefined),
+					onSubmit: ({ value }) =>
+						value === "" ? "Select a club." : undefined,
 				}}
 			>
 				{(field) => (
-					<Field>
+					<Field data-invalid={field.state.meta.errors.length > 0 || undefined}>
 						<FieldLabel htmlFor={field.name}>Club</FieldLabel>
 						<Select
 							items={clubIdItems}
@@ -52,7 +64,7 @@ export function RequestAccessClientPage({ clubs, onSubmit }: Props) {
 							onValueChange={(value) => field.handleChange(value ?? "")}
 						>
 							<SelectTrigger onBlur={field.handleBlur}>
-								<SelectValue />
+								<SelectValue placeholder="Select a club" />
 							</SelectTrigger>
 							<SelectContent>
 								<SelectGroup>
@@ -64,17 +76,27 @@ export function RequestAccessClientPage({ clubs, onSubmit }: Props) {
 								</SelectGroup>
 							</SelectContent>
 						</Select>
+						<FieldError
+							errors={field.state.meta.errors.map((e) =>
+								typeof e === "string" ? { message: e } : e,
+							)}
+						/>
 					</Field>
 				)}
 			</form.Field>
+
 			<form.Field
 				name="reason"
 				validators={{
-					onBlur: ({ value }) => (value === "" ? "Select a club." : undefined),
+					onSubmit: ({ value }) =>
+						value.trim() === "" ? "Reason is required." : undefined,
 				}}
 			>
 				{(field) => (
-					<Field className="mt-2">
+					<Field
+						className="mt-4"
+						data-invalid={field.state.meta.errors.length > 0 || undefined}
+					>
 						<FieldLabel htmlFor={field.name}>Reason for Access</FieldLabel>
 						<Textarea
 							id={field.name}
@@ -84,11 +106,30 @@ export function RequestAccessClientPage({ clubs, onSubmit }: Props) {
 							placeholder="Briefly explain why you need access to manage this club..."
 							onBlur={field.handleBlur}
 						/>
+						<FieldError
+							errors={field.state.meta.errors.map((e) =>
+								typeof e === "string" ? { message: e } : e,
+							)}
+						/>
 					</Field>
 				)}
 			</form.Field>
+
+			{serverError && (
+				<p className="mt-3 text-sm text-destructive">{serverError}</p>
+			)}
+
 			<FieldGroup className="mt-4">
-				<Field orientation="horizontal">
+				<Field orientation="horizontal" className="gap-2">
+					<Button
+						variant="outline"
+						type="button"
+						nativeButton={false}
+						render={<Link href="/role-escalation" />}
+					>
+						<IconCancel />
+						Cancel
+					</Button>
 					<Button type="submit">
 						<IconSend />
 						Submit request
