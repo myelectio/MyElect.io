@@ -41,14 +41,13 @@ export default function ElectionCard({
 	});
 
 	return (
-		<Card className="@container/card relative" {...props}>
-			{href && (
-				<Link
-					href={href}
-					aria-label={`View ${election.title}`}
-					className="absolute inset-0 z-0 rounded-[inherit]"
-				/>
-			)}
+		<Card
+			className="@container/card"
+			{...(href && {
+				render: <Link href={href} aria-label={`View ${election.title}`} />,
+			})}
+			{...props}
+		>
 			<CardHeader>
 				<div className="flex items-start gap-3">
 					<Avatar size="lg" className="rounded-md after:rounded-md">
@@ -83,19 +82,27 @@ export default function ElectionCard({
 			</CardHeader>
 			<CardFooter className="flex-col items-start gap-1.5 text-sm mt-auto">
 				<div className="line-clamp-1 flex gap-2 font-medium">
-					<IconCalendar className="size-4" /> {(() => {
-						if (!election.startedAt && !election.endedAt) return "Undefined";
-						return `${new Date(election.startedAt ?? "").toLocaleString(
-							"en-AU",
-							{
-								dateStyle: "full",
-								timeStyle: "short",
-							},
-						)} to ${new Date(election.endedAt ?? "").toLocaleString("en-AU", {
-							dateStyle: "full",
-							timeStyle: "short",
-						})}`;
-					})()}
+					<IconCalendar className="size-4" />
+					{!election.startedAt && !election.endedAt ? (
+						"Undefined"
+					) : (
+						<ul>
+							<li>
+								Opens on{" "}
+								{new Date(election.startedAt ?? "").toLocaleString("en-AU", {
+									dateStyle: "full",
+									timeStyle: "short",
+								})}
+							</li>
+							<li>
+								Closes on{" "}
+								{new Date(election.endedAt ?? "").toLocaleString("en-AU", {
+									dateStyle: "full",
+									timeStyle: "short",
+								})}
+							</li>
+						</ul>
+					)}
 				</div>
 				<div className="line-clamp-1 flex gap-2 font-medium">
 					<IconClock12 className="size-4" />

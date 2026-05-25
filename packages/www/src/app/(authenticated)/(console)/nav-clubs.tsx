@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import {
 	SidebarGroup,
@@ -10,24 +11,28 @@ import {
 	SidebarMenuItem,
 } from "@/components/ui/sidebar";
 
-export function NavDocuments({
+export const NavClubs = ({
 	items,
-	label = "Managed clubs",
 }: {
 	items: {
 		title: string;
 		url: string;
 		icon: ReactNode;
 	}[];
-	label?: string;
-}) {
+}) => {
+	const pathname = usePathname();
+
 	return (
 		<SidebarGroup className="group-data-[collapsible=icon]:hidden">
-			<SidebarGroupLabel>{label}</SidebarGroupLabel>
+			<SidebarGroupLabel>Managed clubs</SidebarGroupLabel>
 			<SidebarMenu>
 				{items.map((item) => (
 					<SidebarMenuItem key={item.title}>
-						<SidebarMenuButton render={<Link href={item.url} />}>
+						<SidebarMenuButton
+							tooltip={item.title}
+							isActive={pathname.startsWith(item.url)}
+							render={<Link href={item.url} />}
+						>
 							{item.icon}
 							<span>{item.title}</span>
 						</SidebarMenuButton>
@@ -36,4 +41,4 @@ export function NavDocuments({
 			</SidebarMenu>
 		</SidebarGroup>
 	);
-}
+};
