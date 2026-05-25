@@ -1,12 +1,14 @@
 import {
+	IconClockShare,
 	IconEdit,
 	IconFileCheck,
 	IconGraph,
 	IconShieldCheck,
 	IconTrophy,
 } from "@tabler/icons-react";
+import { revalidatePath } from "next/cache";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import ElectionStatusBadge from "@/components/election-status-badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -14,11 +16,13 @@ import {
 	getElection,
 	getPositions,
 	isClubAdminOf,
+	updateElection,
 } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
 import ElectionInformation from "./election-information";
 import ElectionPositionCandidateList from "./election-position-candidate";
 import { ElectionRules } from "./election-rules";
+import { ElectionScheduleDialog } from "./election-schedule-dialog";
 
 export default async function VotingInformation({
 	params,
@@ -42,16 +46,28 @@ export default async function VotingInformation({
 		`${election.clubId}`,
 	);
 
+	async function handleSchedule(formData: {
+		startedAt?: string;
+		endedAt?: string;
+	}) {
+		"use server";
+		await updateElection(await getServerApi(), electionId, formData);
+		revalidatePath(`/elections/${electionId}`);
+		redirect(`/elections/${electionId}`);
+	}
+
 	return (
 		<div className="flex flex-col gap-y-8 mb-2">
 			<div className="flex flex-col lg:flex-row lg:justify-between gap-4">
-				<h1 className="text-3xl font-semibold tracking-tight inline-flex flex-wrap gap-4">
-					{election.title}
+				<div className="inline-flex flex-wrap gap-4">
+					<h1 className="text-3xl font-semibold tracking-tight ">
+						{election.title}
+					</h1>
 					<ElectionStatusBadge
 						status={election.status}
 						className="align-center my-auto"
 					/>
-				</h1>
+				</div>
 				<div className="flex gap-2">
 					{canViewElectionStatistics && canEditElection && (
 						<Button
@@ -88,6 +104,20 @@ export default async function VotingInformation({
 						>
 							<IconShieldCheck /> Verify ballot
 						</Button>
+					)}
+					{canEditElection && !electionActive && !electionEnded && (
+						<ElectionScheduleDialog
+							electionTitle={election.title}
+							defaultValues={{
+								startedAt: "",
+								endedAt: "",
+							}}
+							onSubmit={handleSchedule}
+						>
+							<Button>
+								<IconClockShare /> Schedule election
+							</Button>
+						</ElectionScheduleDialog>
 					)}
 					{electionActive &&
 						(election.canCastVote ? (
