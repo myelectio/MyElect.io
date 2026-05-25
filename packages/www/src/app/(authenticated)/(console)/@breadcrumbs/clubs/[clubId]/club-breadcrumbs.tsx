@@ -17,9 +17,6 @@ export default async ({ clubId, children }: Props) => {
 	return (
 		<>
 			<BreadcrumbItem>
-				<BreadcrumbLink>{club?.name ?? `#${clubId}`}</BreadcrumbLink>
-			</BreadcrumbItem>
-			<BreadcrumbItem>
 				<BreadcrumbLink
 					className="hidden md:block"
 					render={<Link href={`/clubs/${clubId}`} />}

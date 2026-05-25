@@ -1,5 +1,3 @@
-"use client";
-
 import type { User } from "@myelect.io/client";
 import { IconLock, IconUsers } from "@tabler/icons-react";
 import {
@@ -22,7 +20,7 @@ import {
 	SidebarMenuItem,
 } from "@/components/ui/sidebar";
 import { APP_NAME } from "@/lib/config";
-import { NavDocuments } from "./nav-documents";
+import { NavClubs } from "./nav-clubs";
 import { NavMain } from "./nav-main";
 import { NavSecondary } from "./nav-secondary";
 import { NavUser } from "./nav-user";
@@ -116,9 +114,7 @@ export function AppSidebar({
 			</SidebarHeader>
 			<SidebarContent>
 				<NavMain items={navMain} isClubAdmin={isClubAdmin} />
-				{!!navYourClubs.length && (
-					<NavDocuments items={navYourClubs} label="Managed clubs" />
-				)}
+				{navYourClubs.length && <NavClubs items={navYourClubs} />}
 				<NavSecondary items={data.navSecondary} className="mt-auto" />
 			</SidebarContent>
 			<SidebarFooter>
