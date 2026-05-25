@@ -49,11 +49,16 @@ export function VotingTimelineChart({
 }: {
 	timeline: ElectionTimelineStatistics;
 }) {
+	let running = 0;
+	const data = timeline.map((point) => {
+		running += point.votes;
+		return { ...point, cumulativeVotes: running };
+	});
 	return (
 		<ChartContainer config={chartConfig} className="aspect-auto h-70 w-full">
 			<ComposedChart
 				accessibilityLayer
-				data={timeline}
+				data={data}
 				margin={{ left: 0, right: 12 }}
 			>
 				<CartesianGrid vertical={false} />
