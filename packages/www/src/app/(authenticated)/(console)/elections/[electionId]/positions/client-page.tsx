@@ -25,7 +25,7 @@ import {
 	CardHeader,
 	CardTitle,
 } from "@/components/ui/card";
-import { Item } from "@/components/ui/item";
+import { Item, ItemActions, ItemContent } from "@/components/ui/item";
 import { methodLabels } from "@/data/elections";
 
 type Props = {
@@ -39,6 +39,7 @@ type Props = {
 	})[];
 	totalCandidates: number;
 	onDelete: (positionId: string) => void;
+	onDeleteCandidate: (positionId: string, userId: string) => void;
 };
 
 export function PositionsListClientPage({
@@ -46,6 +47,7 @@ export function PositionsListClientPage({
 	election,
 	positions,
 	onDelete,
+	onDeleteCandidate,
 }: Props) {
 	const [isPending, startTransition] = useTransition();
 
@@ -150,7 +152,33 @@ export function PositionsListClientPage({
 										<div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
 											{position.candidates.map((candidate) => (
 												<Item variant="outline" key={candidate.userId}>
-													{candidate.user.firstName} {candidate.user.lastName}
+													<ItemContent>
+														{candidate.user.firstName} {candidate.user.lastName}
+													</ItemContent>
+													<ItemActions>
+														<ConfirmationDialog
+															title={`Remove ${candidate.user.firstName} ${candidate.user.lastName}?`}
+															description={`This will remove this candidate from "${position.title}". This action cannot be undone.`}
+															confirmLabel="Remove"
+															onConfirm={() =>
+																startTransition(() =>
+																	onDeleteCandidate(
+																		`${position.id}`,
+																		`${candidate.userId}`,
+																	),
+																)
+															}
+														>
+															<Button
+																variant="destructive"
+																size="sm"
+																type="button"
+																disabled={isPending}
+															>
+																<IconTrash />
+															</Button>
+														</ConfirmationDialog>
+													</ItemActions>
 												</Item>
 											))}
 										</div>
