@@ -45,15 +45,17 @@ const removeClubMember = async (clubId: Club["id"], userId: number) => {
 export default async ({ params }: PageProps<"/clubs/[clubId]">) => {
 	const { clubId } = await params;
 	const api = await getServerApi();
-	const [club, clubMemberships, clubElections, isSuperAdmin, isClubAdmin] =
+	const [club, clubMemberships, clubElections, profile, isClubAdmin] =
 		await Promise.all([
 			getClub(api, clubId),
 			getClubMemberships(api, clubId),
 			getClubElections(api, clubId),
-			getProfile(api).then((profile) => profile.isSuperAdmin),
+			getProfile(api),
 			isClubAdminOf(api, clubId),
 		]);
 	if (!club) notFound();
+	const isSuperAdmin = profile.isSuperAdmin;
+	const currentUserId = profile.id;
 
 	const onClubStatusChange = updateClubStatus.bind(undefined, club.id);
 	const onClubAdminPromote = promoteClubAdmin.bind(undefined, club.id);
@@ -64,6 +66,7 @@ export default async ({ params }: PageProps<"/clubs/[clubId]">) => {
 		<ClubDetail
 			isSuperAdmin={isSuperAdmin}
 			isClubAdmin={isClubAdmin}
+			currentUserId={currentUserId}
 			initialClub={club}
 			initialClubElections={clubElections}
 			initialClubMemberships={clubMemberships}
