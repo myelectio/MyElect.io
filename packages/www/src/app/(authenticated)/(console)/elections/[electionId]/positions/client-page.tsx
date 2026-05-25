@@ -167,16 +167,16 @@ export function PositionsListClientPage({
 												<TableBody>
 													{position.candidates.map((candidate) => (
 														<TableRow key={candidate.userId}>
-															<TableCell className="font-medium whitespace-nowrap align-top">
+															<TableCell className="font-medium whitespace-nowrap">
 																{candidate.user.firstName}{" "}
 																{candidate.user.lastName}
 															</TableCell>
-															<TableCell className="text-muted-foreground align-top">
+															<TableCell className="text-muted-foreground">
 																{candidate.manifesto || (
 																	<span className="italic">No manifesto</span>
 																)}
 															</TableCell>
-															<TableCell className="align-top">
+															<TableCell>
 																<div className="flex justify-end gap-1">
 																	<Button
 																		variant="secondary"
