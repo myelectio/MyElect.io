@@ -201,7 +201,7 @@ const ClubDetail = ({
 						<h3 className="text-xl font-semibold tracking-tight">
 							Club Admins
 						</h3>
-						{isSuperAdmin && (
+						{isSuperAdmin && !clubAdmins.length && (
 							<Button
 								nativeButton={false}
 								render={<Link href={`/clubs/${club.id}/admins/new`} />}
