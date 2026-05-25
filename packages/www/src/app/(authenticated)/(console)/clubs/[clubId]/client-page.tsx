@@ -43,6 +43,7 @@ import { ClubElectionsList } from "./_components/club-elections-list";
 type Props = {
 	isSuperAdmin: boolean;
 	isClubAdmin: boolean;
+	currentUserId: User["id"];
 
 	initialClub: Club;
 	initialClubElections: Omit<ElectionWithId, "canCastVote">[];
@@ -76,6 +77,7 @@ const groupClubMembershipsByRole = (memberships: ClubMembership[]) => {
 type ClubDetailProps = {
 	isSuperAdmin: boolean;
 	isClubAdmin: boolean;
+	currentUserId: User["id"];
 
 	club: Club;
 	clubElections: Omit<ElectionWithId, "canCastVote">[];
@@ -89,6 +91,7 @@ type ClubDetailProps = {
 const ClubDetail = ({
 	isSuperAdmin,
 	isClubAdmin,
+	currentUserId,
 	club,
 	clubElections,
 	clubMemberships,
@@ -298,19 +301,6 @@ const ClubDetail = ({
 													<div className="flex gap-x-2">
 														<form>
 															<ConfirmationDialog
-																title={`Promote ${member.user.firstName} ${member.user.lastName} to admin of ${club.name}?`}
-																onConfirm={() =>
-																	onClubAdminPromote(member.user.id)
-																}
-															>
-																<Button size="sm" variant="outline">
-																	<IconArrowBigUpLines className="size-4" />{" "}
-																	Promote to admin
-																</Button>
-															</ConfirmationDialog>
-														</form>
-														<form>
-															<ConfirmationDialog
 																title={`Remove ${member.user.firstName} ${member.user.lastName} from ${club.name}?`}
 																onConfirm={() =>
 																	onClubMemberRemove(member.user.id)
@@ -322,6 +312,21 @@ const ClubDetail = ({
 																</Button>
 															</ConfirmationDialog>
 														</form>
+														{member.user.id !== currentUserId && (
+															<form>
+																<ConfirmationDialog
+																	title={`Promote ${member.user.firstName} ${member.user.lastName} to admin of ${club.name}?`}
+																	onConfirm={() =>
+																		onClubAdminPromote(member.user.id)
+																	}
+																>
+																	<Button size="sm" variant="outline">
+																		<IconArrowBigUpLines className="size-4" />{" "}
+																		Promote to admin
+																	</Button>
+																</ConfirmationDialog>
+															</form>
+														)}
 													</div>
 												</TableCell>
 											</TableRow>
@@ -340,6 +345,7 @@ const ClubDetail = ({
 export default ({
 	isSuperAdmin,
 	isClubAdmin,
+	currentUserId,
 	initialClub,
 	initialClubElections,
 	initialClubMemberships,
@@ -415,6 +421,7 @@ export default ({
 		<ClubDetail
 			isSuperAdmin={isSuperAdmin}
 			isClubAdmin={isClubAdmin}
+			currentUserId={currentUserId}
 			club={optimisticClub}
 			clubElections={initialClubElections}
 			clubMemberships={optimisticClubMemberships}
