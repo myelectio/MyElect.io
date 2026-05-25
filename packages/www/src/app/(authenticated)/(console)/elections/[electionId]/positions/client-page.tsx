@@ -6,9 +6,7 @@ import type {
 	ElectionPositionWithId,
 } from "@myelect.io/client";
 import {
-	IconAbacus,
 	IconArrowLeft,
-	IconEye,
 	IconFile,
 	IconPencil,
 	IconPlus,
