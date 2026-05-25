@@ -49,19 +49,27 @@ export default function ClubElectionCard({
 			</CardHeader>
 			<CardFooter className="flex-col items-start gap-1.5 text-sm mt-auto">
 				<div className="line-clamp-1 flex gap-2 font-medium">
-					<IconCalendar className="size-4" /> {(() => {
-						if (!election.startedAt && !election.endedAt) return "Undefined";
-						return `${new Date(election.startedAt ?? "").toLocaleString(
-							"en-AU",
-							{
-								dateStyle: "full",
-								timeStyle: "short",
-							},
-						)} to ${new Date(election.endedAt ?? "").toLocaleString("en-AU", {
-							dateStyle: "full",
-							timeStyle: "short",
-						})}`;
-					})()}
+					<IconCalendar className="size-4" />
+					{!election.startedAt && !election.endedAt ? (
+						"Undefined"
+					) : (
+						<ul>
+							<li>
+								Opens on{" "}
+								{new Date(election.startedAt ?? "").toLocaleString("en-AU", {
+									dateStyle: "full",
+									timeStyle: "short",
+								})}
+							</li>
+							<li>
+								Closes on{" "}
+								{new Date(election.endedAt ?? "").toLocaleString("en-AU", {
+									dateStyle: "full",
+									timeStyle: "short",
+								})}
+							</li>
+						</ul>
+					)}
 				</div>
 				<div className="line-clamp-1 flex gap-2 font-medium">
 					<IconClock12 className="size-4" />

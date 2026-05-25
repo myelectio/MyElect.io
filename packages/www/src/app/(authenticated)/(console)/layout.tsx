@@ -1,11 +1,14 @@
 import type { CSSProperties } from "react";
-import { AppSidebar } from "@/components/app-sidebar";
-import { SiteHeader } from "@/components/site-header";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import { getClubsAsAdmin, getProfile } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
+import { AppSidebar } from "./app-sidebar";
+import { SiteHeader } from "./site-header";
 
-export default async function ConsoleLayout({ children }: LayoutProps<"/">) {
+export default async function ConsoleLayout({
+	children,
+	breadcrumbs,
+}: LayoutProps<"/">) {
 	const api = await getServerApi();
 	const [profile, adminClubs] = await Promise.all([
 		getProfile(api),
@@ -32,7 +35,7 @@ export default async function ConsoleLayout({ children }: LayoutProps<"/">) {
 				accessibleClubs={adminClubs}
 			/>
 			<SidebarInset className="light">
-				<SiteHeader />
+				<SiteHeader breadcrumbs={breadcrumbs} />
 				<div className="flex flex-1 flex-col">
 					<div className="@container/main flex flex-1 flex-col gap-2">
 						<div className="flex flex-col p-6">{children}</div>

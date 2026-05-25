@@ -5,7 +5,7 @@ import {
 	IconArrowLeft,
 	IconCancel,
 	IconDeviceFloppy,
-	IconUsersGroup,
+	IconListDetails,
 } from "@tabler/icons-react";
 import { useForm } from "@tanstack/react-form";
 import Link from "next/link";
@@ -73,18 +73,16 @@ export function EditElectionClientPage({
 				</Button>
 			</div>
 			<div>
-				<div className="flex justify-between mb-2">
+				<div className="flex flex-wrap items-center justify-between gap-2 mb-2">
 					<h1 className="text-3xl font-semibold tracking-tight">
 						Edit election
 					</h1>
 					<Button
 						variant="outline"
-						type="button"
 						nativeButton={false}
 						render={<Link href={`/elections/${electionId}/positions`} />}
 					>
-						<IconUsersGroup />
-						Manage positions
+						<IconListDetails /> Manage positions
 					</Button>
 				</div>
 				<p className="text-sm text-muted-foreground">

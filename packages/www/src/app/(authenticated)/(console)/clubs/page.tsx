@@ -255,7 +255,7 @@ export default async ({ searchParams }: PageProps<"/clubs">) => {
 										key={tab.value}
 										value={tab.value}
 										nativeButton={false}
-										render={<Link href={tab.href} />}
+										render={<Link href={tab.href} replace />}
 									>
 										{tab.label}
 									</TabsTrigger>
