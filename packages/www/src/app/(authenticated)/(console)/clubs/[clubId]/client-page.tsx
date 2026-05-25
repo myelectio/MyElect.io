@@ -95,84 +95,67 @@ const ClubDetail = ({
 	return (
 		<div className="flex flex-col gap-y-8">
 			{/* Heading */}
-			<div className="flex items-center justify-between">
-				<div className="flex gap-x-4">
-					<Avatar size="lg" className="rounded-md after:rounded-md">
-						{club?.logoURL && (
-							<AvatarImage
-								src={club.logoURL}
-								alt={`${club.name} logo`}
-								className="rounded-md"
-							/>
-						)}
-						<AvatarFallback className="rounded-md">
-							{club?.shortName?.[0] ?? "?"}
-						</AvatarFallback>
-					</Avatar>
-					<div>
-						<h1 className="text-3xl font-semibold tracking-tight mb-2">
+			<div className="flex flex-wrap gap-4 items-center">
+				<Avatar size="lg" className="rounded-md after:rounded-md mb-auto">
+					{club?.logoURL && (
+						<AvatarImage
+							src={club.logoURL}
+							alt={`${club.name} logo`}
+							className="rounded-md"
+						/>
+					)}
+					<AvatarFallback className="rounded-md">
+						{club?.shortName?.[0] ?? "?"}
+					</AvatarFallback>
+				</Avatar>
+				<div className="me-auto">
+					<div className="flex flex-wrap gap-4 items-center mb-2">
+						<h1 className="text-3xl font-semibold tracking-tight">
 							{club.shortName}
 						</h1>
-						<p className="text-sm text-muted-foreground">{club.name}</p>
-					</div>
-				</div>
-				{isSuperAdmin && (
-					<div className="flex gap-2">
-						<Button
-							variant="outline"
-							nativeButton={false}
-							render={<Link href={`/clubs/${club.id}/edit`} />}
-						>
-							<IconEdit className="size-4 mr-1" /> Edit club
-						</Button>
 						{club.status === "ACTIVE" ? (
-							<form action={() => onClubStatusChange("INACTIVE")}>
-								<Button type="submit" variant="destructive">
-									<IconUserOff className="size-4 mr-1" />
-									Deactivate
-								</Button>
-							</form>
-						) : club.status === "INACTIVE" ? (
-							<form action={() => onClubStatusChange("ACTIVE")}>
-								<Button type="submit">
-									<IconUser className="size-4 mr-1" />
-									Activate
-								</Button>
-							</form>
+							<Badge className="bg-green-100 text-green-700">Active</Badge>
 						) : (
-							void (club.status satisfies never)
+							<Badge className="bg-red-100 text-red-700">Inactive</Badge>
 						)}
 					</div>
-				)}
-			</div>
-			{/* Club Info */}
-			<div className="flex flex-col gap-y-4">
-				<h3 className="text-xl font-semibold tracking-tight">Club Details</h3>
-				<Card>
-					<CardContent className="space-y-2">
-						<div className="flex gap-2">
-							<span className="font-medium w-32">Full Name</span>
-							<span>{club.name}</span>
-						</div>
-						<div className="flex gap-2">
-							<span className="font-medium w-32">Short Name</span>
-							<span>{club.shortName}</span>
-						</div>
-						<div className="flex gap-2">
-							<span className="font-medium w-32">Status</span>
+					<p className="text-sm text-muted-foreground">{club.name}</p>
+				</div>
+				<div className="flex flex-wrap gap-2">
+					{isSuperAdmin && (
+						<div className="flex flex-wrap gap-2">
+							<Button
+								variant="outline"
+								nativeButton={false}
+								render={<Link href={`/clubs/${club.id}/edit`} />}
+							>
+								<IconEdit className="size-4 mr-1" /> Edit club
+							</Button>
 							{club.status === "ACTIVE" ? (
-								<Badge className="bg-green-100 text-green-700">Active</Badge>
+								<form action={() => onClubStatusChange("INACTIVE")}>
+									<Button type="submit" variant="destructive">
+										<IconUserOff className="size-4 mr-1" />
+										Deactivate
+									</Button>
+								</form>
+							) : club.status === "INACTIVE" ? (
+								<form action={() => onClubStatusChange("ACTIVE")}>
+									<Button type="submit">
+										<IconUser className="size-4 mr-1" />
+										Activate
+									</Button>
+								</form>
 							) : (
-								<Badge className="bg-red-100 text-red-700">Inactive</Badge>
+								void (club.status satisfies never)
 							)}
 						</div>
-					</CardContent>
-				</Card>
+					)}
+				</div>
 			</div>
 			{/* Elections */}
 			<div className="flex flex-col gap-y-4">
-				<div className="flex items-center justify-between">
-					<h3 className="text-xl font-semibold tracking-tight">
+				<div className="flex flex-wrap gap-x-4 gap-y-2 items-center">
+					<h3 className="text-xl font-semibold tracking-tight me-auto">
 						Club Elections
 					</h3>
 					{isClubAdmin && (
@@ -189,8 +172,8 @@ const ClubDetail = ({
 			{/* Admins */}
 			{(isSuperAdmin || isClubAdmin) && (
 				<div className="flex flex-col gap-y-4">
-					<div className="flex items-center justify-between">
-						<h3 className="text-xl font-semibold tracking-tight">
+					<div className="flex flex-wrap gap-x-4 gap-y-2 items-center">
+						<h3 className="text-xl font-semibold tracking-tight me-auto">
 							Club Admins
 						</h3>
 						{isSuperAdmin &&
@@ -213,7 +196,7 @@ const ClubDetail = ({
 						<div className="flex flex-col gap-y-2">
 							{clubAdmins.map((admin) => (
 								<Card key={admin.user.email}>
-									<CardHeader className="flex items-center justify-between">
+									<CardHeader className="flex flex-wrap gap-x-4 gap-y-2 items-center justify-between">
 										<div>
 											<CardTitle className="text-base">
 												{admin.user.firstName} {admin.user.lastName}
@@ -245,8 +228,8 @@ const ClubDetail = ({
 			{/* Members */}
 			{(isSuperAdmin || isClubAdmin) && (
 				<div className="flex flex-col gap-y-4">
-					<div className="flex items-center justify-between">
-						<h3 className="text-xl font-semibold tracking-tight">
+					<div className="flex flex-wrap gap-x-4 gap-y-2 items-center">
+						<h3 className="text-xl font-semibold tracking-tight me-auto">
 							Club Members
 						</h3>
 						{isClubAdmin && (
