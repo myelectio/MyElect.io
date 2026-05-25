@@ -201,14 +201,16 @@ const ClubDetail = ({
 						<h3 className="text-xl font-semibold tracking-tight">
 							Club Admins
 						</h3>
-						{isSuperAdmin && (
-							<Button
-								nativeButton={false}
-								render={<Link href={`/clubs/${club.id}/admins/new`} />}
-							>
-								<IconUserPlus className="size-4 mr-1" /> Add admin
-							</Button>
-						)}
+						{isSuperAdmin &&
+							clubAdmins.length === 0 &&
+							clubMembers.length === 0 && (
+								<Button
+									nativeButton={false}
+									render={<Link href={`/clubs/${club.id}/admins/new`} />}
+								>
+									<IconUserPlus className="size-4 mr-1" /> Add admin
+								</Button>
+							)}
 					</div>
 
 					{!clubAdmins.length ? (

@@ -163,20 +163,24 @@ export function EditPositionClientPage({
 								</ItemGroup>
 							);
 						})}
-						<Button
-							type="button"
-							variant="default"
-							className="self-start"
-							nativeButton={false}
-							render={
-								<Link
-									href={`/elections/${electionId}/positions/${positionId}/candidates/new`}
-								/>
-							}
-						>
-							<IconPlus />
-							Add candidate
-						</Button>
+						<div className="flex items-center gap-3 self-start">
+							<Button
+								type="button"
+								variant="default"
+								nativeButton={false}
+								render={
+									<Link
+										href={`/elections/${electionId}/positions/${positionId}/candidates/new`}
+									/>
+								}
+							>
+								<IconPlus />
+								Add candidate
+							</Button>
+							<p className="text-xs text-muted-foreground">
+								All changes are saved automatically.
+							</p>
+						</div>
 					</div>
 				)}
 			</form>

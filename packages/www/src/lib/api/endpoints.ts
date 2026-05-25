@@ -104,12 +104,6 @@ export const getClubMembership = async (
 	const response = await api.clubs[":clubId"].members[":userId"].$get({
 		param: { clubId, userId },
 	});
-	if (process.env.NODE_ENV === "development" && !response.ok)
-		console.error(
-			"API: getClubMembership",
-			response.status,
-			await response.clone().text(),
-		);
 	if (response.status === 404) return null;
 	const json = await response.json();
 	return json.data;
