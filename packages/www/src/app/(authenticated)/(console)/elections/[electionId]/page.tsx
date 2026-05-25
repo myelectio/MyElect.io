@@ -1,4 +1,5 @@
 import {
+	IconClockShare,
 	IconEdit,
 	IconFileCheck,
 	IconGraph,
@@ -24,6 +25,7 @@ import getServerApi from "@/lib/api/server";
 import ElectionInformation from "./election-information";
 import ElectionPositionCandidateList from "./election-position-candidate";
 import { ElectionRules } from "./election-rules";
+import { ElectionScheduleDialog } from "./election-schedule-dialog";
 
 export default async function VotingInformation({
 	params,
@@ -44,7 +46,7 @@ export default async function VotingInformation({
 	);
 	const isClubAdmin = membership?.role === "ADMIN";
 	const electionPending = election.status === "PENDING";
-	const electionDraft = isClubAdmin && election.status === "DRAFT";
+	const canEditElection = isClubAdmin && election.status === "DRAFT";
 	const canViewElectionStatistics = isClubAdmin;
 
 	async function handleRevertToDraft() {
@@ -61,6 +63,16 @@ export default async function VotingInformation({
 		redirect("/elections");
 	}
 
+	async function handleSchedule(formData: {
+		startedAt?: string;
+		endedAt?: string;
+	}) {
+		"use server";
+		await updateElection(await getServerApi(), electionId, formData);
+		revalidatePath(`/elections/${electionId}`);
+		redirect(`/elections/${electionId}`);
+	}
+
 	return (
 		<div className="flex flex-col gap-y-8 mb-2">
 			<div className="flex flex-wrap gap-4 items-center">
@@ -69,7 +81,7 @@ export default async function VotingInformation({
 				</h1>
 				<ElectionStatusBadge status={election.status} className="me-auto" />
 				<div className="flex flex-wrap gap-2">
-					{electionDraft && (
+					{canEditElection && (
 						<>
 							<Button
 								variant="outline"
@@ -114,6 +126,20 @@ export default async function VotingInformation({
 								<IconShieldCheck /> Verify ballot
 							</Button>
 						)}
+					{canEditElection && (
+						<ElectionScheduleDialog
+							electionTitle={election.title}
+							defaultValues={{
+								startedAt: "",
+								endedAt: "",
+							}}
+							onSubmit={handleSchedule}
+						>
+							<Button>
+								<IconClockShare /> Schedule election
+							</Button>
+						</ElectionScheduleDialog>
+					)}
 					{election.status === "ACTIVE" &&
 						(election.canCastVote ? (
 							<Button
