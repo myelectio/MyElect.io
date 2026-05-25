@@ -206,9 +206,7 @@ export default async ({ searchParams }: PageProps<"/clubs">) => {
 			<div className="flex items-center justify-between">
 				<div>
 					<h1 className="text-3xl font-semibold tracking-tight mb-2">Clubs</h1>
-					<p className="text-sm text-muted-foreground">
-						View all clubs in this system.
-					</p>
+					<p className="text-sm text-muted-foreground">View all clubs.</p>
 				</div>
 			</div>
 			{/* Club Management */}
@@ -262,6 +260,11 @@ export default async ({ searchParams }: PageProps<"/clubs">) => {
 								))}
 							</TabsList>
 						</Tabs>
+					)}
+					{tabs.length < 1 && (
+						<p className="text-sm text-muted-foreground">
+							You are not participating in any clubs.
+						</p>
 					)}
 				</div>
 				<ClubList
