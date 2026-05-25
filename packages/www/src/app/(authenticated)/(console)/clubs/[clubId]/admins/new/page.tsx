@@ -27,6 +27,8 @@ export default async function NewClubAdminPage({
 		getProfile(api),
 	]);
 	if (!club) notFound();
+	if (!profile.isSuperAdmin) notFound();
+	if (admins.length > 0) redirect(`/clubs/${clubId}`);
 
 	const taken = new Set([
 		...admins.map((m) => m.user.id),
