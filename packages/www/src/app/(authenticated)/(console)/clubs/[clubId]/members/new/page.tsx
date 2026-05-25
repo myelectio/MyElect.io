@@ -8,7 +8,7 @@ import {
 	getUsers,
 } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
-import { NewClubMembershipClientPage } from "../../_components/new-membership-client-page";
+import { NewClubMembersClientPage } from "../../_components/new-members-client-page";
 
 export default async function NewClubMemberPage({
 	params,
@@ -31,21 +31,20 @@ export default async function NewClubMemberPage({
 		...members.map((m) => m.user.id),
 	]);
 
-	async function handleSubmit(formData: { userId: number }) {
+	async function handleSubmit(formData: { userIds: number[] }) {
 		"use server";
-		await addClubMembership(await getServerApi(), clubId, {
-			userId: formData.userId,
-			role: "MEMBER",
-		});
+		const api = await getServerApi();
+		for (const userId of formData.userIds) {
+			await addClubMembership(api, clubId, { userId, role: "MEMBER" });
+		}
 		revalidatePath(`/clubs/${clubId}`);
 		redirect(`/clubs/${clubId}`);
 	}
 
 	return (
-		<NewClubMembershipClientPage
+		<NewClubMembersClientPage
 			clubId={clubId}
 			clubName={club.name}
-			membershipRole="MEMBER"
 			users={users
 				.filter((u) => !taken.has(u.id))
 				.map((u) => ({

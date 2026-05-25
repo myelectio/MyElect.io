@@ -6,6 +6,7 @@ import {
 	getCandidates,
 	getElection,
 	getPositions,
+	updateCandidate,
 } from "@/lib/api/endpoints";
 import getServerApi from "@/lib/api/server";
 import { PositionsListClientPage } from "./client-page";
@@ -48,6 +49,17 @@ export default async function PositionsListPage({
 		revalidatePath(`/elections/${electionId}/positions`);
 	}
 
+	async function handleUpdateCandidate(
+		positionId: string,
+		userId: string,
+		manifesto: string,
+	) {
+		"use server";
+		const api = await getServerApi();
+		await updateCandidate(api, electionId, positionId, userId, { manifesto });
+		revalidatePath(`/elections/${electionId}/positions`);
+	}
+
 	return (
 		<PositionsListClientPage
 			electionId={electionId}
@@ -56,6 +68,7 @@ export default async function PositionsListPage({
 			totalCandidates={totalCandidates}
 			onDelete={handleDelete}
 			onDeleteCandidate={handleDeleteCandidate}
+			onUpdateCandidate={handleUpdateCandidate}
 		/>
 	);
 }

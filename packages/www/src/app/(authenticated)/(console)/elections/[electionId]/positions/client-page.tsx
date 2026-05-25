@@ -6,13 +6,16 @@ import type {
 	ElectionPositionWithId,
 } from "@myelect.io/client";
 import {
+	IconAbacus,
 	IconArrowLeft,
+	IconEye,
+	IconFile,
 	IconPencil,
 	IconPlus,
 	IconTrash,
 } from "@tabler/icons-react";
 import Link from "next/link";
-import { useTransition } from "react";
+import { useState, useTransition } from "react";
 import { ConfirmationDialog } from "@/components/confirmation-dialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -33,6 +36,7 @@ import {
 	TableRow,
 } from "@/components/ui/table";
 import { methodLabels } from "@/data/elections";
+import { EditCandidateDialog } from "./edit-candidate-dialog";
 
 type Props = {
 	electionId: string;
@@ -46,6 +50,11 @@ type Props = {
 	totalCandidates: number;
 	onDelete: (positionId: string) => void;
 	onDeleteCandidate: (positionId: string, userId: string) => void;
+	onUpdateCandidate: (
+		positionId: string,
+		userId: string,
+		manifesto: string,
+	) => void;
 };
 
 export function PositionsListClientPage({
@@ -54,18 +63,26 @@ export function PositionsListClientPage({
 	positions,
 	onDelete,
 	onDeleteCandidate,
+	onUpdateCandidate,
 }: Props) {
 	const [isPending, startTransition] = useTransition();
 
 	return (
 		<div className="flex flex-col gap-y-8">
-			<div>
+			<div className="flex flex-wrap gap-2 items-center justify-between">
 				<Button
 					variant="ghost"
 					nativeButton={false}
 					render={<Link href={`/elections/${electionId}/edit`} />}
 				>
 					<IconArrowLeft /> Back
+				</Button>
+				<Button
+					variant="outline"
+					nativeButton={false}
+					render={<Link href={`/elections/${electionId}`} />}
+				>
+					<IconFile /> Save and Go to Election Page
 				</Button>
 			</div>
 			<div>
@@ -150,76 +167,92 @@ export function PositionsListClientPage({
 								</CardHeader>
 								<CardContent className="flex flex-col gap-y-4">
 									<div>
-										{!position.candidates.length && (
+										{position.candidates.length === 0 ? (
 											<span className="text-sm text-muted-foreground">
 												No candidates added
 											</span>
-										)}
-										<div className="rounded-md border">
-											<Table>
-												<TableHeader>
-													<TableRow>
-														<TableHead className="w-48">Name</TableHead>
-														<TableHead>Manifesto</TableHead>
-														<TableHead className="w-0" />
-													</TableRow>
-												</TableHeader>
-												<TableBody>
-													{position.candidates.map((candidate) => (
-														<TableRow key={candidate.userId}>
-															<TableCell className="font-medium whitespace-nowrap align-top">
-																{candidate.user.firstName}{" "}
-																{candidate.user.lastName}
-															</TableCell>
-															<TableCell className="text-muted-foreground align-top">
-																{candidate.manifesto || (
-																	<span className="italic">No manifesto</span>
-																)}
-															</TableCell>
-															<TableCell className="align-top">
-																<div className="flex justify-end gap-1">
-																	<Button
-																		variant="secondary"
-																		size="sm"
-																		type="button"
-																		nativeButton={false}
-																		render={
-																			<Link
-																				href={`/elections/${electionId}/positions/${position.id}/candidates/${candidate.userId}/edit`}
-																			/>
-																		}
-																	>
-																		<IconPencil />
-																	</Button>
-																	<ConfirmationDialog
-																		title={`Remove ${candidate.user.firstName} ${candidate.user.lastName}?`}
-																		description={`This will remove this candidate from "${position.title}". This action cannot be undone.`}
-																		confirmLabel="Remove"
-																		onConfirm={() =>
-																			startTransition(() =>
-																				onDeleteCandidate(
-																					`${position.id}`,
-																					`${candidate.userId}`,
-																				),
-																			)
-																		}
-																	>
-																		<Button
-																			variant="destructive"
-																			size="sm"
-																			type="button"
-																			disabled={isPending}
-																		>
-																			<IconTrash />
-																		</Button>
-																	</ConfirmationDialog>
-																</div>
-															</TableCell>
+										) : (
+											<div className="rounded-md border">
+												<Table>
+													<TableHeader>
+														<TableRow>
+															<TableHead className="w-48">Name</TableHead>
+															<TableHead>Manifesto</TableHead>
+															<TableHead className="w-0" />
 														</TableRow>
-													))}
-												</TableBody>
-											</Table>
-										</div>
+													</TableHeader>
+													<TableBody>
+														{position.candidates.map((candidate) => (
+															<TableRow key={candidate.userId}>
+																<TableCell className="font-medium whitespace-nowrap align-top">
+																	{candidate.user.firstName}{" "}
+																	{candidate.user.lastName}
+																</TableCell>
+																<TableCell className="text-muted-foreground align-top">
+																	{candidate.manifesto ? (
+																			<ManifestoCell manifesto={candidate.manifesto} />
+																		) : (
+																		<span className="italic">No manifesto</span>
+																	)}
+																</TableCell>
+																<TableCell className="align-top">
+																	<div className="flex justify-end gap-1">
+																		<EditCandidateDialog
+																			candidate={{
+																				firstName: candidate.user.firstName,
+																				lastName: candidate.user.lastName,
+																				manifesto: candidate.manifesto,
+																			}}
+																			positionTitle={position.title}
+																			onSubmit={(manifesto) =>
+																				startTransition(() =>
+																					onUpdateCandidate(
+																						`${position.id}`,
+																						`${candidate.userId}`,
+																						manifesto,
+																					),
+																				)
+																			}
+																		>
+																			<Button
+																				variant="secondary"
+																				size="sm"
+																				type="button"
+																				disabled={isPending}
+																			>
+																				<IconPencil />
+																			</Button>
+																		</EditCandidateDialog>
+																		<ConfirmationDialog
+																			title={`Remove ${candidate.user.firstName} ${candidate.user.lastName}?`}
+																			description={`This will remove this candidate from "${position.title}". This action cannot be undone.`}
+																			confirmLabel="Remove"
+																			onConfirm={() =>
+																				startTransition(() =>
+																					onDeleteCandidate(
+																						`${position.id}`,
+																						`${candidate.userId}`,
+																					),
+																				)
+																			}
+																		>
+																			<Button
+																				variant="destructive"
+																				size="sm"
+																				type="button"
+																				disabled={isPending}
+																			>
+																				<IconTrash />
+																			</Button>
+																		</ConfirmationDialog>
+																	</div>
+																</TableCell>
+															</TableRow>
+														))}
+													</TableBody>
+												</Table>
+											</div>
+										)}
 									</div>
 									<Button
 										type="button"
@@ -253,5 +286,33 @@ export function PositionsListClientPage({
 				)}
 			</section>
 		</div>
+	);
+}
+
+function ManifestoCell({ manifesto }: { manifesto: string }) {
+	const [expanded, setExpanded] = useState(false);
+	const isLong = manifesto.length > 180 || manifesto.split("\n").length > 3;
+
+	return (
+		<>
+			<p
+				className={
+					expanded
+						? "whitespace-pre-wrap"
+						: "line-clamp-3 whitespace-pre-wrap"
+				}
+			>
+				{manifesto}
+			</p>
+			{isLong && (
+				<button
+					type="button"
+					onClick={() => setExpanded((p) => !p)}
+					className="mt-1 text-xs text-primary underline underline-offset-2 hover:no-underline"
+				>
+					{expanded ? "Show less" : "Show more"}
+				</button>
+			)}
+		</>
 	);
 }
