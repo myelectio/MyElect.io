@@ -26,13 +26,6 @@ const methods = [
 			"Voters rank candidates in order of preference. If no candidate wins a majority, lower-ranked votes are redistributed until one does.",
 		bestFor: "President / single-seat roles",
 	},
-	{
-		icon: IconListCheck,
-		title: "Multi-choice",
-		description:
-			"Voters select multiple candidates up to a set limit. Ideal when filling several seats from a single ballot.",
-		bestFor: "Multi-seat committees",
-	},
 ];
 
 export default () => (
