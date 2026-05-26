@@ -1,8 +1,4 @@
-import {
-	IconListCheck,
-	IconSortAscending,
-	IconTrophy,
-} from "@tabler/icons-react";
+import { IconSortAscending, IconTrophy } from "@tabler/icons-react";
 import {
 	Card,
 	CardDescription,
