@@ -57,8 +57,7 @@ export default () => (
 							Flexible formats
 						</CardTitle>
 						<CardDescription>
-							Preferential, single-vote, or multi-choice, configure the rules
-							you need.
+							Preferential or plurality, configure the rules you need.
 						</CardDescription>
 					</CardHeader>
 					<CardFooter className="text-sm text-muted-foreground">
